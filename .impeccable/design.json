@@ -1,0 +1,504 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-15T20:49:50.426473+00:00",
+  "title": "Design System: 35MM",
+  "extensions": {
+    "colorMeta": {
+      "monolith-ink": {
+        "role": "neutral",
+        "displayName": "Monolith ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.00504 219.71)",
+          "oklch(26.43% 0.00504 219.71)",
+          "oklch(37.86% 0.00504 219.71)",
+          "oklch(49.29% 0.00504 219.71)",
+          "oklch(60.71% 0.00504 219.71)",
+          "oklch(72.14% 0.00504 219.71)",
+          "oklch(83.57% 0.00504 219.71)",
+          "oklch(95.00% 0.00504 219.71)"
+        ]
+      },
+      "monolith-opening": {
+        "role": "neutral",
+        "displayName": "Opening ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.00715 229.20)",
+          "oklch(26.43% 0.00715 229.20)",
+          "oklch(37.86% 0.00715 229.20)",
+          "oklch(49.29% 0.00715 229.20)",
+          "oklch(60.71% 0.00715 229.20)",
+          "oklch(72.14% 0.00715 229.20)",
+          "oklch(83.57% 0.00715 229.20)",
+          "oklch(95.00% 0.00715 229.20)"
+        ]
+      },
+      "monolith-blue": {
+        "role": "primary",
+        "displayName": "Blue-grey",
+        "tonalRamp": [
+          "oklch(15.00% 0.02466 236.77)",
+          "oklch(26.43% 0.02466 236.77)",
+          "oklch(37.86% 0.02466 236.77)",
+          "oklch(49.29% 0.02466 236.77)",
+          "oklch(60.71% 0.02466 236.77)",
+          "oklch(72.14% 0.02466 236.77)",
+          "oklch(83.57% 0.02466 236.77)",
+          "oklch(95.00% 0.02466 236.77)"
+        ]
+      },
+      "monolith-white": {
+        "role": "neutral",
+        "displayName": "Monolith white",
+        "tonalRamp": [
+          "oklch(15.00% 0.01071 100.83)",
+          "oklch(26.43% 0.01071 100.83)",
+          "oklch(37.86% 0.01071 100.83)",
+          "oklch(49.29% 0.01071 100.83)",
+          "oklch(60.71% 0.01071 100.83)",
+          "oklch(72.14% 0.01071 100.83)",
+          "oklch(83.57% 0.01071 100.83)",
+          "oklch(95.00% 0.01071 100.83)"
+        ]
+      },
+      "monolith-muted": {
+        "role": "neutral",
+        "displayName": "Muted silver",
+        "tonalRamp": [
+          "oklch(15.00% 0.00684 185.22)",
+          "oklch(26.43% 0.00684 185.22)",
+          "oklch(37.86% 0.00684 185.22)",
+          "oklch(49.29% 0.00684 185.22)",
+          "oklch(60.71% 0.00684 185.22)",
+          "oklch(72.14% 0.00684 185.22)",
+          "oklch(83.57% 0.00684 185.22)",
+          "oklch(95.00% 0.00684 185.22)"
+        ]
+      },
+      "monolith-detail-ink": {
+        "role": "neutral",
+        "displayName": "Detail ink",
+        "tonalRamp": [
+          "oklch(15.00% 0.01044 229.38)",
+          "oklch(26.43% 0.01044 229.38)",
+          "oklch(37.86% 0.01044 229.38)",
+          "oklch(49.29% 0.01044 229.38)",
+          "oklch(60.71% 0.01044 229.38)",
+          "oklch(72.14% 0.01044 229.38)",
+          "oklch(83.57% 0.01044 229.38)",
+          "oklch(95.00% 0.01044 229.38)"
+        ]
+      },
+      "chalk": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15.00% 0.00808 106.56)",
+          "oklch(26.43% 0.00808 106.56)",
+          "oklch(37.86% 0.00808 106.56)",
+          "oklch(49.29% 0.00808 106.56)",
+          "oklch(60.71% 0.00808 106.56)",
+          "oklch(72.14% 0.00808 106.56)",
+          "oklch(83.57% 0.00808 106.56)",
+          "oklch(95.00% 0.00808 106.56)"
+        ]
+      },
+      "marine": {
+        "role": "neutral",
+        "displayName": "Asphalt",
+        "tonalRamp": [
+          "oklch(15.00% 0.00397 128.64)",
+          "oklch(26.43% 0.00397 128.64)",
+          "oklch(37.86% 0.00397 128.64)",
+          "oklch(49.29% 0.00397 128.64)",
+          "oklch(60.71% 0.00397 128.64)",
+          "oklch(72.14% 0.00397 128.64)",
+          "oklch(83.57% 0.00397 128.64)",
+          "oklch(95.00% 0.00397 128.64)"
+        ]
+      },
+      "steel": {
+        "role": "neutral",
+        "displayName": "Steel",
+        "tonalRamp": [
+          "oklch(15.00% 0.00838 106.59)",
+          "oklch(26.43% 0.00838 106.59)",
+          "oklch(37.86% 0.00838 106.59)",
+          "oklch(49.29% 0.00838 106.59)",
+          "oklch(60.71% 0.00838 106.59)",
+          "oklch(72.14% 0.00838 106.59)",
+          "oklch(83.57% 0.00838 106.59)",
+          "oklch(95.00% 0.00838 106.59)"
+        ]
+      },
+      "burgundy": {
+        "role": "primary",
+        "displayName": "Burgundy",
+        "tonalRamp": [
+          "oklch(15.00% 0.10760 10.10)",
+          "oklch(26.43% 0.10760 10.10)",
+          "oklch(37.86% 0.10760 10.10)",
+          "oklch(49.29% 0.10760 10.10)",
+          "oklch(60.71% 0.10760 10.10)",
+          "oklch(72.14% 0.10760 10.10)",
+          "oklch(83.57% 0.10760 10.10)",
+          "oklch(95.00% 0.10760 10.10)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15.00% 0.00000 0.00)",
+          "oklch(26.43% 0.00000 0.00)",
+          "oklch(37.86% 0.00000 0.00)",
+          "oklch(49.29% 0.00000 0.00)",
+          "oklch(60.71% 0.00000 0.00)",
+          "oklch(72.14% 0.00000 0.00)",
+          "oklch(83.57% 0.00000 0.00)",
+          "oklch(95.00% 0.00000 0.00)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15.00% 0.00985 106.64)",
+          "oklch(26.43% 0.00985 106.64)",
+          "oklch(37.86% 0.00985 106.64)",
+          "oklch(49.29% 0.00985 106.64)",
+          "oklch(60.71% 0.00985 106.64)",
+          "oklch(72.14% 0.00985 106.64)",
+          "oklch(83.57% 0.00985 106.64)",
+          "oklch(95.00% 0.00985 106.64)"
+        ]
+      },
+      "brief-paper": {
+        "role": "neutral",
+        "displayName": "Brief paper",
+        "tonalRamp": [
+          "oklch(15.00% 0.01469 128.66)",
+          "oklch(26.43% 0.01469 128.66)",
+          "oklch(37.86% 0.01469 128.66)",
+          "oklch(49.29% 0.01469 128.66)",
+          "oklch(60.71% 0.01469 128.66)",
+          "oklch(72.14% 0.01469 128.66)",
+          "oklch(83.57% 0.01469 128.66)",
+          "oklch(95.00% 0.01469 128.66)"
+        ]
+      },
+      "field-hover": {
+        "role": "neutral",
+        "displayName": "Active field",
+        "tonalRamp": [
+          "oklch(15.00% 0.00956 119.58)",
+          "oklch(26.43% 0.00956 119.58)",
+          "oklch(37.86% 0.00956 119.58)",
+          "oklch(49.29% 0.00956 119.58)",
+          "oklch(60.71% 0.00956 119.58)",
+          "oklch(72.14% 0.00956 119.58)",
+          "oklch(83.57% 0.00956 119.58)",
+          "oklch(95.00% 0.00956 119.58)"
+        ]
+      },
+      "prototype-silver": {
+        "role": "neutral",
+        "displayName": "Historical prototype silver",
+        "tonalRamp": [
+          "oklch(15.00% 0.00517 164.98)",
+          "oklch(26.43% 0.00517 164.98)",
+          "oklch(37.86% 0.00517 164.98)",
+          "oklch(49.29% 0.00517 164.98)",
+          "oklch(60.71% 0.00517 164.98)",
+          "oklch(72.14% 0.00517 164.98)",
+          "oklch(83.57% 0.00517 164.98)",
+          "oklch(95.00% 0.00517 164.98)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Monolith heavy display",
+        "purpose": "Unbounded 650 on the first opening line, 250 on the second; local WOFF2 and separate mobile scales."
+      },
+      "headline": {
+        "displayName": "Inner-route headline",
+        "purpose": "Barlow Condensed 600 uppercase default for the retained commercial, archive and project routes."
+      },
+      "title": {
+        "displayName": "Inner-route title",
+        "purpose": "Shared condensed title default with local archive, project and commercial sizes."
+      },
+      "body": {
+        "displayName": "Reading and explanation",
+        "purpose": "Instrument Sans 400, with 500 for emphasis and text links."
+      },
+      "navigation": {
+        "displayName": "Navigation",
+        "purpose": "Compact Instrument Sans desktop destinations and header actions."
+      },
+      "field": {
+        "displayName": "Brief field",
+        "purpose": "Paper-filled, square inputs with 16px text retained on mobile."
+      },
+      "action": {
+        "displayName": "Prepare-brief action",
+        "purpose": "Uppercase Barlow Condensed 600 on the full-width burgundy action."
+      },
+      "text-link": {
+        "displayName": "Ruled link",
+        "purpose": "Instrument Sans 500 and an inline arrow; commercial variant is 14px."
+      },
+      "display-light": {
+        "displayName": "Monolith light display",
+        "purpose": "Unbounded 250 on the second opening line; wide letterforms and heavy/light contrast."
+      },
+      "monolith-headline": {
+        "displayName": "Monolith introduction",
+        "purpose": "Unbounded 400 introduction base; individual film scenes use their own local scales."
+      },
+      "film-caption": {
+        "displayName": "Film caption",
+        "purpose": "Instrument Sans 500 for standard Monolith film titles; the first-film caption uses a larger Unbounded variant."
+      }
+    },
+    "shadows": [
+      {
+        "name": "monolith-plane",
+        "value": "0 44px 45px -30px #000b",
+        "purpose": "Perspective film screens only; their fine inset lit edge is inset 1px 0 #ccdce642."
+      },
+      {
+        "name": "mobile-menu",
+        "value": "0 20px 25px rgba(20,28,20,.13)",
+        "purpose": "Open mobile navigation only; content surfaces remain flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "monolith-scroll",
+        "value": "passive scroll; one pending requestAnimationFrame per visible scene; --progress 0–1",
+        "purpose": "Native scroll moves two bounded desktop scenes: Editorial opening and Ilden. No perpetual loop."
+      },
+      {
+        "name": "monolith-travel",
+        "value": "108svh opening / 124svh Ilden on desktop; intrinsic height on mobile",
+        "purpose": "Mobile uses ordinary document flow. Reduced motion removes pinning; intermediate desktop opening uses automatic height."
+      },
+      {
+        "name": "monolith-frame-action",
+        "value": "opacity .3s; transform .4s cubic-bezier(.22,.68,0,1)",
+        "purpose": "Square project arrow enters on editorial-frame hover or keyboard focus; overlay is hidden on mobile."
+      },
+      {
+        "name": "monolith-contact-arrow",
+        "value": "transform .4s cubic-bezier(.22,.68,0,1)",
+        "purpose": "Closing invitation arrow moves 5px right/up on hover."
+      },
+      {
+        "name": "composition-reveal",
+        "value": "1.6s cubic-bezier(.76,0,.24,1)",
+        "purpose": "Once in view at 35% intersection, reveals the final frame. Direct interaction takes over; static default is complete."
+      },
+      {
+        "name": "archive-crop",
+        "value": "clip-path .22s steps(2,end)",
+        "purpose": "Hover/focus crops 3% from the right edge of an archive poster."
+      },
+      {
+        "name": "production-selection",
+        "value": "flex .5s cubic-bezier(.16,1,.3,1); filter .25s",
+        "purpose": "Expands the chosen process image and restores its colour; mobile uses a selected row."
+      },
+      {
+        "name": "text-arrow",
+        "value": "transform .2s",
+        "purpose": "Moves the arrow 3px right/up on text-link hover."
+      },
+      {
+        "name": "motion-policy",
+        "value": "prefers-reduced-motion; Save-Data; slow-2g; 2g; data-motion=paused",
+        "purpose": "Motion/data preferences suppress ambient playback and scroll updates. Manual pause returns progress transforms to rest; deliberate full playback remains available."
+      },
+      {
+        "name": "media-visibility",
+        "value": "IntersectionObserver threshold .08; document visibility; 12000ms source release",
+        "purpose": "Visible, active, permitted players acquire responsive sources. Offscreen/hidden/paused players stop and release after twelve seconds. Mobile hero side planes are hidden."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-max",
+        "value": "370px"
+      },
+      {
+        "name": "archive-single-max",
+        "value": "500px"
+      },
+      {
+        "name": "mobile-max",
+        "value": "700px"
+      },
+      {
+        "name": "commercial-stack-max",
+        "value": "760px"
+      },
+      {
+        "name": "header-compact-max",
+        "value": "800px"
+      },
+      {
+        "name": "archive-two-max",
+        "value": "1000px"
+      },
+      {
+        "name": "commercial-compact-max",
+        "value": "1080px"
+      },
+      {
+        "name": "archive-four-min",
+        "value": "1800px"
+      },
+      {
+        "name": "monolith-laptop-max",
+        "value": "1050px"
+      },
+      {
+        "name": "monolith-short-desktop",
+        "value": "max-height:700px and min-width:701px"
+      },
+      {
+        "name": "monolith-short-mobile",
+        "value": "max-width:700px and max-height:650px"
+      },
+      {
+        "name": "monolith-wide-min",
+        "value": "1800px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Prepare brief",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Full-width local-brief action; preparing does not send.",
+      "html": "<button class=\"ds-primary\" type=\"button\">Prepare my brief<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></button>",
+      "css": ".ds-primary{font-family:var(--font-display,'Barlow Condensed'),sans-serif;display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;min-height:60px;padding:15px 20px;border:0;border-radius:0;background:var(--burgundy,#722637);color:var(--chalk,#deded8);font-size:27px;font-weight:600;line-height:1;text-transform:uppercase;cursor:pointer}.ds-primary:hover{background:var(--marine,#222321)}.ds-primary:focus-visible{outline:2px solid var(--burgundy,#722637);outline-offset:4px}"
+    },
+    {
+      "name": "Header enquiry",
+      "kind": "button",
+      "refersTo": "button-header",
+      "description": "Compact enquiry link, visible alongside the mobile mark.",
+      "html": "<a class=\"ds-header-action\" href=\"/contact\">Start a project<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-header-action{font-family:var(--font-instrument,'Instrument Sans'),sans-serif;display:inline-flex;align-items:center;gap:24px;min-height:44px;padding:10px 18px;background:var(--burgundy,#722637);color:#fff;font-size:12px;text-decoration:none;border-radius:0}.ds-header-action svg{width:18px}.ds-header-action:hover{background:var(--marine,#222321)}.ds-header-action:focus-visible{outline:2px solid currentColor;outline-offset:6px}"
+    },
+    {
+      "name": "Ruled text link",
+      "kind": "button",
+      "refersTo": "text-link",
+      "description": "Shared inner-route link with a fine rule and arrow.",
+      "html": "<a class=\"ds-text-link\" href=\"/work\">All films<svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a>",
+      "css": ".ds-text-link{font-family:var(--font-instrument,'Instrument Sans'),sans-serif;display:inline-flex;align-items:center;justify-content:space-between;gap:32px;min-height:46px;border-bottom:1px solid currentColor;font-size:13px;font-weight:500;color:var(--marine,#222321);text-decoration:none}.ds-text-link svg{width:21px;transition:transform .2s}.ds-text-link:hover svg{transform:translate(3px,-3px)}.ds-text-link:focus-visible{outline:2px solid currentColor;outline-offset:6px}@media(prefers-reduced-motion:reduce){.ds-text-link svg{transition:none}}"
+    },
+    {
+      "name": "Brief field",
+      "kind": "input",
+      "refersTo": "field",
+      "description": "Paper-filled square field on the brief working surface.",
+      "html": "<label class=\"ds-field\">Your name<input autocomplete=\"name\" placeholder=\"Full name\" /></label>",
+      "css": ".ds-field{font-family:var(--font-instrument,'Instrument Sans'),sans-serif;display:flex;flex-direction:column;gap:9px;padding:22px;background:#c9cec4;color:#222321;font-size:13px;line-height:1.4}.ds-field input{font-family:inherit;width:100%;min-height:48px;padding:12px 11px;font-size:16px;line-height:1.4;border:0;border-bottom:1px solid #7b8475;border-radius:0;background:var(--chalk,#deded8);color:var(--marine,#222321);caret-color:var(--burgundy,#722637)}.ds-field input::placeholder{color:#535c4c;opacity:1}.ds-field input:hover{background:#e9ebe4;border-color:#222321}.ds-field input:focus-visible{outline:2px solid var(--burgundy,#722637);outline-offset:3px;background:#e9ebe4}"
+    },
+    {
+      "name": "Inner-route navigation",
+      "kind": "nav",
+      "description": "Ordinary route links with uppercase labels and current-page underline.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"/work\" aria-current=\"page\">Work</a><a href=\"/capabilities\">What we do</a><a href=\"/studio\">Studio</a></nav>",
+      "css": ".ds-nav{font-family:var(--font-instrument,'Instrument Sans'),sans-serif;display:flex;flex-wrap:wrap;gap:30px;color:var(--marine,#222321);font-size:12px;text-transform:uppercase}.ds-nav a{padding:14px 0;color:inherit;text-decoration:none;white-space:nowrap}.ds-nav a:hover,.ds-nav [aria-current=page]{text-decoration:underline;text-underline-offset:6px}.ds-nav a:focus-visible{outline:2px solid currentColor;outline-offset:6px}"
+    },
+    {
+      "name": "Composition stages",
+      "kind": "custom",
+      "refersTo": "composition-stage",
+      "description": "Source, Matte and Final are explicit states; this specimen shows Final selected.",
+      "html": "<div class=\"ds-stages\" role=\"group\" aria-label=\"Compositing stages\"><button type=\"button\" aria-pressed=\"false\"><span>01</span>Source</button><button type=\"button\" aria-pressed=\"false\"><span>02</span>Matte</button><button type=\"button\" aria-pressed=\"true\"><span>03</span>Final</button></div>",
+      "css": ".ds-stages{font-family:var(--font-instrument,'Instrument Sans'),sans-serif;display:flex;gap:6px;padding:20px;background:var(--burgundy,#722637);color:#f1efe8}.ds-stages button{font-family:inherit;font-size:12px;display:flex;gap:25px;align-items:center;border:1px solid #b68f97;border-radius:0;padding:11px 17px;min-height:44px;background:transparent;color:inherit;cursor:pointer}.ds-stages button[aria-pressed=true]{background:var(--chalk,#deded8);color:var(--marine,#222321);border-color:var(--chalk,#deded8)}.ds-stages button>span{font-family:monospace;font-size:10px}.ds-stages button:focus-visible{outline:2px solid currentColor;outline-offset:6px}"
+    },
+    {
+      "name": "Selected capability",
+      "kind": "custom",
+      "refersTo": "capability-tab-selected",
+      "description": "Burgundy identifies the selected service in a ruled tab group.",
+      "html": "<button class=\"ds-capability\" type=\"button\" role=\"tab\" aria-selected=\"true\"><span>VFX &amp; post</span><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></button>",
+      "css": ".ds-capability{font-family:var(--font-display,'Barlow Condensed'),sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 17px;min-height:70px;text-align:left;font-weight:600;font-size:clamp(22px,2.5vw,35px);line-height:1;text-transform:uppercase;letter-spacing:-.015em;border:0;border-radius:0;background:var(--burgundy,#722637);color:var(--chalk,#deded8);cursor:pointer}.ds-capability svg{width:21px;height:21px}.ds-capability:hover{background:var(--burgundy,#722637)}.ds-capability:focus-visible{outline:2px solid var(--burgundy,#722637);outline-offset:4px}"
+    },
+    {
+      "name": "Monolith navigation",
+      "kind": "nav",
+      "description": "Compact film-room destinations, with a ruled contact link.",
+      "html": "<nav class=\"ds-monolith-nav\" aria-label=\"Main navigation\"><a href=\"#films\">Films</a><a href=\"/studio\">Studio</a><a href=\"/contact\">Let's talk<svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></nav>",
+      "css": ".ds-monolith-nav{display:flex;align-items:center;gap:34px;background:#191d1f;color:#ecebe3;padding:20px;font-family:var(--font-instrument,\"Instrument Sans\"),sans-serif;font-size:12px}.ds-monolith-nav a{display:flex;align-items:center;gap:30px;min-height:44px;color:inherit;text-decoration:none}.ds-monolith-nav a:last-child{border-bottom:1px solid #929a9b}.ds-monolith-nav a:hover{text-decoration:underline;text-underline-offset:5px}.ds-monolith-nav a:focus-visible{outline:2px solid currentColor;outline-offset:7px}"
+    },
+    {
+      "name": "Monolith play film",
+      "kind": "button",
+      "refersTo": "monolith-play",
+      "description": "Explicit full-film action under a fine rule; the site opens a native film dialog.",
+      "html": "<div class=\"ds-monolith-play-ground\"><button class=\"ds-monolith-play\" type=\"button\"><svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"m8 5 11 7-11 7z\"/></svg><span>Play film</span></button></div>",
+      "css": ".ds-monolith-play-ground{padding:20px;background:#151819;color:#ecebe3}.ds-monolith-play{display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;border-bottom:1px solid #aab2b370;border-radius:0;padding:9px 0;background:transparent;color:inherit;font-family:var(--font-instrument,\"Instrument Sans\"),sans-serif;font-size:11px;cursor:pointer}.ds-monolith-play:hover{border-color:currentColor}.ds-monolith-play:focus-visible{outline:2px solid currentColor;outline-offset:7px}"
+    },
+    {
+      "name": "Monolith film caption",
+      "kind": "card",
+      "refersTo": "monolith-caption",
+      "description": "Linked working title, duration and project access; actual footage supplies the frame above.",
+      "html": "<div class=\"ds-monolith-caption\"><div><a href=\"/work/tokyo\"><h3>54 / Tokyo</h3></a><span>0:20</span></div><a class=\"ds-monolith-project\" href=\"/work/tokyo\" aria-label=\"Project: 54 / Tokyo\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\"/></svg></a></div>",
+      "css": ".ds-monolith-caption{display:flex;align-items:center;gap:20px;padding:19px 20px 0;background:#151819;color:#ecebe3;font-family:var(--font-instrument,\"Instrument Sans\"),sans-serif}.ds-monolith-caption>div{display:flex;flex:1;align-items:baseline;gap:20px}.ds-monolith-caption h3{margin:0;font-family:inherit;font-size:23px;font-weight:500;letter-spacing:-.035em;line-height:1.15}.ds-monolith-caption span{font-size:10px;color:#b4bab9}.ds-monolith-caption a{color:inherit;text-decoration:none}.ds-monolith-caption a:hover{text-decoration:underline;text-underline-offset:5px}.ds-monolith-caption a:focus-visible{outline:2px solid currentColor;outline-offset:7px}.ds-monolith-project{display:grid;place-items:center;width:44px;min-height:44px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Monolith",
+    "overview": "35MM uses the user-selected Editorial composition within the Monolith world. Monumental Unbounded lettering and the original mark accompany one dominant campaign image on mobile and three layered native-format screens on desktop. The original cool hero light is preserved. Selected work, short positioning and ways of collaborating share the sales task.\n\nThe homepage moves between image-led passages and quiet explanation. Purple and pastel replacements were explicitly rejected; retain the original cool atmosphere. Heavy and light lettering, unequal complete frames and a gently expanding widescreen feature give the sequence its rhythm. Dark blue-grey gradients continue from one section's endpoint to the next, including through the collaboration section. Instrument Sans keeps navigation and playback controls practical. The established Barlow Condensed, chalk and burgundy system remains active on commercial, archive and project routes.",
+    "keyCharacteristics": [
+      "Original 35MM SVG paths, local Unbounded heavy/light type and Instrument Sans on Monolith.",
+      "The retained cool hero gradient and continuous dark blue-grey sections; no light collaboration panel.",
+      "Selected supplied work presented through varied scales and native aspect ratios, with fifteen entries in the archive.",
+      "Native scroll, bounded sticky scenes and complete poster-based alternatives.",
+      "Barlow Condensed, chalk and burgundy retained for the inner route system.",
+      "Clear film playback, project links, contact access and truthful attribution."
+    ],
+    "rules": [
+      {
+        "name": "The Footage Supplies Colour Rule",
+        "body": "Use dark and blue-grey structure for Monolith, and chalk and burgundy for the retained inner routes. Let actual footage provide warmth and local colour.",
+        "section": "neutral"
+      },
+      {
+        "name": "The Signature Is Artwork Rule",
+        "body": "Preserve the supplied logo paths. Display typography supports the mark; it does not replace it.",
+        "section": "hierarchy"
+      },
+      {
+        "name": "The Image Before Explanation Rule",
+        "body": "Give each scene a clear subject and a short useful message. Put detailed scope, credits and process in the routes or disclosures that serve them.",
+        "section": "layout"
+      }
+    ],
+    "dos": [
+      "Do preserve the original SVG and Monolith's local Unbounded heavy/light pairing with Instrument Sans.",
+      "Do retain Barlow Condensed, chalk and burgundy on the existing inner routes.",
+      "Do make the supplied footage the subject, with varied scale, negative space and short production language.",
+      "Do use native scroll and complete poster states, with motion and data preferences respected.",
+      "Do retain working-title honesty, optional years, study attribution and local-brief truth.",
+      "Do keep film playback, project links, contact and keyboard focus clear on mobile."
+    ],
+    "donts": [
+      "Don't apply historical homepage selectors or the rejected Optical world to the active Monolith experience.",
+      "Don't redraw the mark or typeset a replacement logo.",
+      "Don't flatten the homepage into identical video cards or add a generic service-card template.",
+      "Don't add arbitrary grain, fake camera HUDs, neon, a custom cursor or animated filler.",
+      "Don't invent clients, crew, production years, awards, results or successful enquiry delivery.",
+      "Don't add a loading gate, scroll hijacking or automatic sound."
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+.language-switch { display: inline-flex; align-items: center; gap: 0; flex-shrink: 0; font: 500 12px/1 var(--font-barlow), sans-serif; }
+.language-switch button { min-width: 35px; min-height: 44px; padding: 0 7px; color: inherit; background: transparent; border: 0; cursor: pointer; opacity: .68; font: inherit; }
+.language-switch button[aria-pressed="true"] { opacity: 1; text-decoration: underline; text-underline-offset: 5px; }
+.language-switch button:hover { opacity: 1; }
+.language-switch button:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.language-switch button:disabled { cursor: wait; }
+.site-header nav { align-items: center; }
+@media (max-width: 700px) {
+  .site-header nav { gap: 12px; }
+  .site-header .language-switch { font-size: 11px; }
+  .site-header .language-switch button { min-width: 28px; padding: 0 3px; }
+}
+@media (max-width: 390px) {
+  .site-header { gap: 10px; }
+  .site-header nav { gap: 8px; }
+  .site-header .brand-link { min-width: 55px; }
+  .site-header .brand { width: 55px; }
+}

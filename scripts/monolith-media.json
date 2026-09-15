@@ -1,0 +1,18 @@
+[
+  {"id":"ilden","file":"ILDENPUSTERLIV.mp4","start":10.5,"length":7,"poster":13.2,"detail":76.98,"portrait":false},
+  {"id":"tokyo","file":"54.mp4","start":8.5,"length":8,"poster":13.8,"detail":7.2,"portrait":false},
+  {"id":"oslo","file":"finnale oslo'.mp4","start":5,"length":9,"poster":0.93,"detail":18.69,"portrait":false},
+  {"id":"texyy","file":"helt texyy 1.mp4","start":1,"length":10,"poster":8.27,"detail":10.21,"portrait":true},
+  {"id":"megamo","file":"megamo megamo4.mp4","start":2,"length":10,"poster":14.5,"detail":24.69,"portrait":false},
+  {"id":"jewels","file":"Timeline 1.mp4","start":3,"length":9,"poster":5.02,"detail":13.85,"portrait":false},
+  {"id":"the-team","file":"the team.mp4","start":16.8,"length":8.3,"poster":24,"detail":19.7,"portrait":false},
+  {"id":"hoang","file":"hoang.mp4","start":1.7,"length":12.9,"poster":7.4,"detail":0.6,"portrait":false},
+  {"id":"brodre","file":"brødre_5.mp4","start":12.2,"length":13.5,"poster":24.6,"detail":38.1,"portrait":false},
+  {"id":"darlig-taper","file":"dårlig taper finale 1.mp4","start":28.2,"length":11.4,"poster":29,"detail":37.8,"portrait":false},
+  {"id":"spillervinne","file":"spiller for å vinne.mp4","start":33.5,"length":12.7,"poster":35.1,"detail":38.9,"portrait":false},
+  {"id":"lokern","file":"1920 50.mp4","start":8.3,"length":5.75,"poster":12.3,"detail":3.9,"portrait":false},
+  {"id":"pauserommet","file":"uten tekst pr.mp4","start":57.2,"length":11.3,"poster":66.8,"detail":24.9,"portrait":false,"confirmed_black_bar_crop":"3840:1620:0:270","crop_reason":"Only fixed baked black bars, confirmed by source contact sheets and cropdetect; active composition preserved at 64:27."},
+  {"id":"passages","assembly_version":2,"segments":[{"file":"1 (1).mp4","start":0.25,"length":3.7},{"file":"8.mp4","start":0.5,"length":3.6},{"file":"3.mp4","start":0.3,"length":1.5},{"file":"7 (1).mp4","start":0.8,"length":5.6}],"length":14.4,"poster":0.8,"detail":4.4,"portrait":false,"editorial_note":"Silent editorial montage of supplied travel footage: hills, rickshaw, neon, coastal train. No claimed client commission. Straight cuts, native 16:9. Cut durations quantized to nearest 24fps frame (345 frames total)."},
+  {"id":"the-team-opening","file":"the team.mp4","start":0.2,"length":7.7,"poster":3.5,"detail":6,"portrait":false,"preview_only":true},
+  {"id":"shadows-of-evil","file":"shadows of evil 1.0.mp4","start":1.6,"length":14.7,"poster":8.83,"detail":13,"portrait":false,"editorial_note":"Native 16:9. Sunlit approach, car detail, low viewpoint, wide and window portrait. Full source edit and soundtrack preserved in deliberate playback."}
+]

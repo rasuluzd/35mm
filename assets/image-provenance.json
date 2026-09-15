@@ -1,0 +1,35 @@
+{
+  "description": "Original AI visual studies for 35MM. Exactly three built-in calls in a parallel batch, no variants or retries.",
+  "assets": [
+    {
+      "key": "after-hours",
+      "prompt": "Use case: ads-marketing\nAsset type: original cinematic raster still for a film-production website; standalone image only.\nPrimary request: AFTER HOURS, a widescreen 16:9 photoreal cinematic fashion film still.\nScene/backdrop: rain-wet urban underpass at blue hour/night, a silver unbranded car low in frame.\nSubject: a stylish adult woman with dark slicked-back hair in a sculptural oxblood coat near the car on the RIGHT third, looking toward camera, wind moving the coat.\nComposition/framing: landscape 16:9, strong negative space across the LEFT half suitable for later white logo overlay. Elegant real-world production design and deliberate cinematic blocking.\nLighting/mood: soft tungsten and red practical light behind her, cold blue-silver shadows, tactile quiet grain, strong desaturated cinematic grade.\nConstraints: original fictional visual study, no stock or borrowed media, no real brands, no text, no logos, no watermark, no UI, no collage. No science fiction. This must look like a frame from a sophisticated fashion film rather than a stock lifestyle photo.",
+      "output_hint": "Generated images are saved to C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f as C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f\\exec-bcb65010-9fc6-417d-aaf0-f3eed85b24f6.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "source": "C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f\\exec-bcb65010-9fc6-417d-aaf0-f3eed85b24f6.png",
+      "file": "C:/Users/rasul/.codex/generated_images/35mm/after-hours.png",
+      "tool": "tools.image_gen__imagegen (built-in imagegen)",
+      "mode": "generate",
+      "calls": 1
+    },
+    {
+      "key": "soft-power",
+      "prompt": "Use case: ads-marketing\nAsset type: original cinematic raster still for a film-production website; standalone image only.\nPrimary request: SOFT POWER, a widescreen 16:9 photoreal fine-art fashion film still.\nScene/backdrop: monumental muted ochre/sand plaster room.\nSubject: an adult Black male dancer in fluid offwhite tailoring, mid-motion reaching up with cloth moving.\nComposition/framing: landscape 16:9, slightly low camera, sculptural human framing.\nLighting/mood: one strong side-lit beam, dark deep shadows on the left, amber/gold midtones, expensive contemporary campaign craft. No stage lights visible.\nConstraints: original fictional visual study, no stock or borrowed media, no real brands, no text, no logos, no watermark, no UI, no collage. It should feel like a still from a coherent carefully produced fashion film.",
+      "output_hint": "Generated images are saved to C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f as C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f\\exec-770ad81e-0967-44e1-83e2-ea0190a102ec.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "source": "C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f\\exec-770ad81e-0967-44e1-83e2-ea0190a102ec.png",
+      "file": "C:/Users/rasul/.codex/generated_images/35mm/soft-power.png",
+      "tool": "tools.image_gen__imagegen (built-in imagegen)",
+      "mode": "generate",
+      "calls": 1
+    },
+    {
+      "key": "night-swim",
+      "prompt": "Use case: ads-marketing\nAsset type: original cinematic raster still for a film-production website; standalone image only.\nPrimary request: NIGHT SWIM, a widescreen 16:9 photoreal narrative/music film still.\nScene/backdrop: an otherwise empty outdoor swimming pool at night. Deep cobalt water in the foreground reflects an intense rectangular light from a concrete building.\nSubject: two adult figures on the far edge of the pool, one in a dark red tracksuit, one in silver grey.\nComposition/framing: landscape 16:9, unusually low wide camera, memorable graphic composition with human scale.\nLighting/mood: intimate youth-culture film mood with subtle haze, a single red practical reflection, black-blue palette.\nConstraints: original fictional visual study, no stock or borrowed media, no real brands, no text, no logos, no watermark, no UI, no collage. It should feel like a frame from a coherent carefully produced narrative/music film.",
+      "output_hint": "Generated images are saved to C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f as C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f\\exec-e2addcd0-1842-404a-a64c-5b81e88d4a29.png by default.\nIf you need to use a generated image at another path, copy it and leave the original in place unless the user explicitly asks you to delete it.\nThe generated image is already displayed to the user. There is no need to render it in the final response as a Markdown image or file link.",
+      "source": "C:\\Users\\rasul\\.codex\\generated_images\\01a08cf2-fd69-79a1-817d-64d864e30f1f\\exec-e2addcd0-1842-404a-a64c-5b81e88d4a29.png",
+      "file": "C:/Users/rasul/.codex/generated_images/35mm/night-swim.png",
+      "tool": "tools.image_gen__imagegen (built-in imagegen)",
+      "mode": "generate",
+      "calls": 1
+    }
+  ]
+}

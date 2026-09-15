@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-09-12T00:00:00Z",
+  "title": "Design System: 35MM — Five hero directions",
+  "extensions": {
+    "scope": {
+      "designDocument": "docs/HERO-DIRECTIONS-DESIGN.md",
+      "routes": ["/retninger", "/retninger/[direction]"],
+      "status": "selection-pending",
+      "selectedDirection": null,
+      "globalIdentityApproved": false,
+      "authority": "Built prototype scan. Prior Street Cut is rejected as a proposal and is not authority for these alternatives. Global DESIGN.md and .impeccable/design.json remain untouched.",
+      "review": "Sole Obsession contrast issue resolved; fix list clear; disposition ship. No direction selected.",
+      "verification": "Existing review and verification records were read. No browser pass or executable was run for this documentation pass. Windows Application Control block was respected."
+    },
+    "typographyMeta": {
+      "gallery-display": {"displayName": "Archivo Black", "purpose": "Chooser headline with Bodoni italic emphasis."},
+      "hard-display": {"displayName": "Archivo Black", "purpose": "Two massive uppercase trailer-title lines."},
+      "portal-display": {"displayName": "Unbounded / Bodoni Moda italic", "purpose": "Geometric opening and fluid italic continuation."},
+      "press-display": {"displayName": "Archivo Black / Bodoni Moda italic", "purpose": "Printed statement and oversized expressive italic."},
+      "monolith-display": {"displayName": "Unbounded", "purpose": "Spatial title with 600-to-300 weight change."},
+      "obsession-display": {"displayName": "Bodoni Moda italic", "purpose": "Monumental title over a slow monochrome crop."}
+    },
+    "shadows": [
+      {"name": "portal-lens", "value": "20px 30px 45px -30px #525065, 0 0 0 1px #f5f4ff", "purpose": "Outer lens volume."},
+      {"name": "portal-glass", "value": "inset 6px 9px 13px #ffffffa6, inset -11px -14px 30px #c2bbf6a6", "purpose": "Glass rim and inset light."},
+      {"name": "press-print", "value": "8px 10px 0 #16265780", "purpose": "Physical paper offset."},
+      {"name": "press-label", "value": "3px 3px #182c78", "purpose": "Pasted label offset."},
+      {"name": "monolith-screen", "value": "0 45px 40px -35px #000, inset 0 0 0 1px #ffffff40", "purpose": "Plane grounding and screen edge."}
+    ],
+    "motion": [
+      {"name": "contact-arrow", "value": "transform .25s; hover translate(4px,-4px)", "purpose": "Contact invitation response."},
+      {"name": "hard-type", "value": ".85s cubic-bezier(.77,0,.18,1) both; second line delay .13s", "purpose": "Clipped upward headline entrance."},
+      {"name": "hard-cut", "value": "16.3s steps(1,end) infinite", "purpose": "Film crop and ribbon interruption."},
+      {"name": "hard-line", "value": "4.1s steps(1,end) infinite", "purpose": "Jumping side rule."},
+      {"name": "portal-breathe", "value": "15s ease-in-out infinite alternate", "purpose": "Organic lens contour and tilt."},
+      {"name": "press-drift", "value": "9s ease-in-out infinite alternate", "purpose": "Independent main/left print drift."},
+      {"name": "monolith-arrive", "value": "1.5s cubic-bezier(.16,1,.3,1) both", "purpose": "Unfold the spatial stage."},
+      {"name": "monolith-planes", "value": "13s ease-in-out infinite alternate", "purpose": "Independent plane rotation and depth."},
+      {"name": "obsession-open", "value": "2s cubic-bezier(.16,1,.3,1) both", "purpose": "Open the tapered frame."},
+      {"name": "obsession-zoom", "value": "24s ease-in-out infinite alternate", "purpose": "Slow 1.38-to-1.6 image enlargement."}
+    ],
+    "breakpoints": [
+      {"name": "mobile", "value": "max-width:700px"},
+      {"name": "compact-navigation", "value": "max-width:1100px"},
+      {"name": "large-desktop", "value": "min-width:1700px"}
+    ],
+    "media": {
+      "provenance": ["docs/TEMP-MEDIA-SOURCES.md", "assets/media-provenance.json", "assets/concept-reel-edl.json"],
+      "claim": "Licensed Pexels reference material; no 35MM commission claim.",
+      "landscape": "/media/concepts/reel.mp4",
+      "portrait": "/media/concepts/reel-mobile.mp4",
+      "durationSeconds": 16.3,
+      "audio": "none",
+      "controls": false,
+      "reducedMotionOrData": "Composed poster only; source not attached; animation disabled.",
+      "autoplayFailure": "Poster remains.",
+      "portalFallback": "Native video under WebGL; context loss hides canvas.",
+      "portalBudget": "Render interval at least 32ms; device pixel ratio at most 1.5.",
+      "ctaRoute": "/contact",
+      "ctaOutcome": "Existing local brief preparation/copy/download; configured recipient enables email draft; no backend delivery claim."
+    }
+  },
+  "components": [
+    {
+      "name": "Hero Contact Link",
+      "kind": "button",
+      "refersTo": "contact-link",
+      "description": "Inherited-color footer invitation; actual route is /contact.",
+      "html": "<a class=\"ds-contact\" href=\"/contact\">Skap noe med oss<svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+      "css": ".ds-contact{display:inline-flex;align-items:center;justify-content:space-between;gap:28px;min-height:52px;border-bottom:1px solid currentColor;color:inherit;text-decoration:none;font-family:var(--font-instrument),sans-serif;font-size:15px;white-space:nowrap}.ds-contact svg{width:23px;transition:transform .25s}.ds-contact:hover svg{transform:translate(4px,-4px)}.ds-contact:focus-visible{outline:2px solid currentColor;outline-offset:5px}@media(max-width:700px){.ds-contact{font-size:14px;min-height:48px}}@media(prefers-reduced-motion:reduce){.ds-contact svg{transition:none}}"
+    },
+    {
+      "name": "Chooser Open Link",
+      "kind": "button",
+      "refersTo": "gallery-open",
+      "description": "Round outlined link beside a direction caption.",
+      "html": "<a class=\"ds-open\" href=\"/retninger/hard-cut\" aria-label=\"Opplev Hard Cut\"><svg viewBox=\"0 0 24 24\" fill=\"none\" aria-hidden=\"true\"><path d=\"M5 19 19 5M5 5h14v14\" stroke=\"currentColor\" stroke-width=\"1.5\"/></svg></a>",
+      "css": ".ds-open{width:46px;height:46px;border:1px solid #a4a69e;border-radius:50%;display:grid;place-items:center;color:var(--lab-ink,#181819);text-decoration:none;transition:background .2s,color .2s}.ds-open svg{width:22px}.ds-open:hover{background:var(--lab-ink,#181819);color:var(--lab-paper,#f0efe9)}.ds-open:focus-visible{outline:2px solid currentColor;outline-offset:5px}@media(max-width:700px){.ds-open{width:42px;height:42px}}"
+    },
+    {
+      "name": "Direction Review Navigation",
+      "kind": "nav",
+      "refersTo": "review-navigation",
+      "description": "Review shell outside the hero. Current route is navigation state, not an approved choice.",
+      "html": "<nav class=\"ds-review\" aria-label=\"Velg en hero-retning\"><a href=\"/retninger\">← Alle fem</a><div><a href=\"/retninger/hard-cut\" aria-label=\"01 Hard Cut\" aria-current=\"page\">01 <strong>Hard Cut</strong></a><a href=\"/retninger/portal\" aria-label=\"02 Portal\">02 <strong>Portal</strong></a><a href=\"/retninger/street-press\" aria-label=\"03 Street Press\">03 <strong>Street Press</strong></a><a href=\"/retninger/monolith\" aria-label=\"04 Monolith\">04 <strong>Monolith</strong></a><a href=\"/retninger/obsession\" aria-label=\"05 Obsession\">05 <strong>Obsession</strong></a></div></nav>",
+      "css": ".ds-review{height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#f0efe9;color:#181819;border-top:1px solid #a8a8a2;font:11px var(--font-instrument),sans-serif;gap:18px}.ds-review>div{height:100%;display:flex;align-items:stretch;gap:10px}.ds-review a{color:inherit;text-decoration:none;white-space:nowrap}.ds-review>div>a{display:flex;align-items:center;gap:8px;padding:0 15px;border-top:3px solid transparent;border-bottom:3px solid transparent}.ds-review [aria-current=page]{border-top-color:#181819;background:#e2e2dc}.ds-review strong{font-weight:500}.ds-review a:hover{text-decoration:underline;text-underline-offset:3px}.ds-review a:focus-visible{outline:2px solid currentColor;outline-offset:5px}@media(max-width:700px){.ds-review{padding:0 12px;gap:12px}.ds-review>div{flex:1;justify-content:space-between;gap:0}.ds-review>div>a{padding:0 13px;font-size:12px}.ds-review strong{display:none}}"
+    },
+    {
+      "name": "Street Press Pasted Label",
+      "kind": "custom",
+      "description": "Non-interactive rotated overprint fragment in Street Press.",
+      "html": "<span class=\"ds-press-label\" aria-hidden=\"true\">INGEN<br>BAKGRUNNSSTØY.</span>",
+      "css": ".ds-press-label{display:inline-block;font-family:var(--font-unbounded),sans-serif;font-size:1.3cqw;font-weight:700;line-height:1;background:#fff4cc;color:#173cc9;transform:rotate(-5deg);padding:1cqw;box-shadow:3px 3px #182c78}"
+    },
+    {
+      "name": "Street Press Sticker",
+      "kind": "custom",
+      "description": "Non-interactive polygon-cut pink sticker; a direction-specific shape.",
+      "html": "<span class=\"ds-press-sticker\" aria-hidden=\"true\"><span>Mer mage.<br>Mindre mal.</span></span>",
+      "css": ".ds-press-sticker{width:10cqw;height:10cqw;background:#f5a1c9;color:#231f48;transform:rotate(15deg);clip-path:polygon(50% 0,58% 8%,69% 4%,74% 15%,86% 14%,88% 27%,98% 33%,93% 44%,100% 53%,90% 62%,91% 74%,78% 78%,73% 91%,60% 90%,51% 100%,42% 91%,28% 96%,23% 81%,10% 80%,12% 65%,0 58%,7% 47%,1% 34%,15% 28%,17% 15%,31% 15%,38% 4%);display:grid;place-items:center;text-align:center;font-family:var(--font-instrument),sans-serif;font-size:1.08cqw;font-weight:600;line-height:1.15}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Five independent worlds; selection pending",
+    "overview": "This is a scoped scan of the built /retninger chooser and /retninger/[direction] prototypes on 12 September 2026. No direction is selected, final, or approved as the global 35MM identity. The five worlds are deliberately separate proposals. Global DESIGN.md and .impeccable/design.json are preserved; this record and .impeccable/hero-directions.design.json describe only the choice round.\n\nThe user requested five entirely different, engaging hero experiences, an automatic silent showreel and indirect Norwegian selling copy. Prior Street Cut is rejected as a proposal and is not visual authority for these alternatives. Older visual guides do not constrain this round. The original public/brand/35mm.svg geometry remains intact.",
+    "keyCharacteristics": ["Five distinct compositions, type treatments and motion rhythms.", "Authored moving-image frames with short Norwegian invitations.", "A separate review shell and a working contact route.", "Truthful licensed reference media and composed static fallbacks."],
+    "rules": [],
+    "dos": ["Do preserve the five worlds as alternatives until the user chooses.", "Do keep each direction's type, frame, color and motion relationship intact when documenting it.", "Do retain working contact routing, visible keyboard focus, original logo paths and composed poster fallbacks.", "Do label the reel as licensed reference material and keep its source and edit records."],
+    "donts": ["Don't treat Street Cut or old design guides as authority for this choice round.", "Don't promote a route's active review link or the reviewer's ship disposition into a selected identity.", "Don't add play/pause or film-study controls to these hero proposals.", "Don't invent clients, production credits, awards, successful submissions or approval claims.", "Don't generalize this prototype record into global site rules before a direction is selected."]
+  }
+}

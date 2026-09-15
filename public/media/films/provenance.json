@@ -1,0 +1,1634 @@
+{
+  "source": "User-provided Downloads/35mm_material; originals unchanged",
+  "updated_utc": "2026-09-15T20:31:07.451285+00:00",
+  "pipeline": "native-composition-v3-fast-24fps-preview",
+  "encoding": {
+    "video_codec": "libx264",
+    "pixel_format": "yuv420p",
+    "preset": "fast",
+    "preview_fps": 24,
+    "preview_crf": 25,
+    "full_crf": 23,
+    "montage_crf": 24,
+    "full_audio": "source soundtrack, AAC 160k",
+    "previews_audio": "none",
+    "max_jobs": 2,
+    "codec_threads": 2,
+    "faststart": true
+  },
+  "framing": "Native composition. Only Pauserommet baked black bars removed, as documented in its edit.",
+  "edits": [
+    {
+      "id": "ilden",
+      "file": "ILDENPUSTERLIV.mp4",
+      "start": 10.5,
+      "length": 7,
+      "poster": 13.2,
+      "detail": 76.98,
+      "portrait": false
+    },
+    {
+      "id": "tokyo",
+      "file": "54.mp4",
+      "start": 8.5,
+      "length": 8,
+      "poster": 13.8,
+      "detail": 7.2,
+      "portrait": false
+    },
+    {
+      "id": "oslo",
+      "file": "finnale oslo'.mp4",
+      "start": 5,
+      "length": 9,
+      "poster": 0.93,
+      "detail": 18.69,
+      "portrait": false
+    },
+    {
+      "id": "texyy",
+      "file": "helt texyy 1.mp4",
+      "start": 1,
+      "length": 10,
+      "poster": 8.27,
+      "detail": 10.21,
+      "portrait": true
+    },
+    {
+      "id": "megamo",
+      "file": "megamo megamo4.mp4",
+      "start": 2,
+      "length": 10,
+      "poster": 14.5,
+      "detail": 24.69,
+      "portrait": false
+    },
+    {
+      "id": "jewels",
+      "file": "Timeline 1.mp4",
+      "start": 3,
+      "length": 9,
+      "poster": 5.02,
+      "detail": 13.85,
+      "portrait": false
+    },
+    {
+      "id": "the-team",
+      "file": "the team.mp4",
+      "start": 16.8,
+      "length": 8.3,
+      "poster": 24,
+      "detail": 19.7,
+      "portrait": false
+    },
+    {
+      "id": "hoang",
+      "file": "hoang.mp4",
+      "start": 1.7,
+      "length": 12.9,
+      "poster": 7.4,
+      "detail": 0.6,
+      "portrait": false
+    },
+    {
+      "id": "brodre",
+      "file": "brødre_5.mp4",
+      "start": 12.2,
+      "length": 13.5,
+      "poster": 24.6,
+      "detail": 38.1,
+      "portrait": false
+    },
+    {
+      "id": "darlig-taper",
+      "file": "dårlig taper finale 1.mp4",
+      "start": 28.2,
+      "length": 11.4,
+      "poster": 29,
+      "detail": 37.8,
+      "portrait": false
+    },
+    {
+      "id": "spillervinne",
+      "file": "spiller for å vinne.mp4",
+      "start": 33.5,
+      "length": 12.7,
+      "poster": 35.1,
+      "detail": 38.9,
+      "portrait": false
+    },
+    {
+      "id": "lokern",
+      "file": "1920 50.mp4",
+      "start": 8.3,
+      "length": 5.75,
+      "poster": 12.3,
+      "detail": 3.9,
+      "portrait": false
+    },
+    {
+      "id": "pauserommet",
+      "file": "uten tekst pr.mp4",
+      "start": 57.2,
+      "length": 11.3,
+      "poster": 66.8,
+      "detail": 24.9,
+      "portrait": false,
+      "confirmed_black_bar_crop": "3840:1620:0:270",
+      "crop_reason": "Only fixed baked black bars, confirmed by source contact sheets and cropdetect; active composition preserved at 64:27."
+    },
+    {
+      "id": "passages",
+      "assembly_version": 2,
+      "segments": [
+        {
+          "file": "1 (1).mp4",
+          "start": 0.25,
+          "length": 3.7
+        },
+        {
+          "file": "8.mp4",
+          "start": 0.5,
+          "length": 3.6
+        },
+        {
+          "file": "3.mp4",
+          "start": 0.3,
+          "length": 1.5
+        },
+        {
+          "file": "7 (1).mp4",
+          "start": 0.8,
+          "length": 5.6
+        }
+      ],
+      "length": 14.4,
+      "poster": 0.8,
+      "detail": 4.4,
+      "portrait": false,
+      "editorial_note": "Silent editorial montage of supplied travel footage: hills, rickshaw, neon, coastal train. No claimed client commission. Straight cuts, native 16:9. Cut durations quantized to nearest 24fps frame (345 frames total)."
+    },
+    {
+      "id": "the-team-opening",
+      "file": "the team.mp4",
+      "start": 0.2,
+      "length": 7.7,
+      "poster": 3.5,
+      "detail": 6,
+      "portrait": false,
+      "preview_only": true
+    },
+    {
+      "id": "shadows-of-evil",
+      "file": "shadows of evil 1.0.mp4",
+      "start": 1.6,
+      "length": 14.7,
+      "poster": 8.83,
+      "detail": 13,
+      "portrait": false,
+      "editorial_note": "Native 16:9. Sunlit approach, car detail, low viewpoint, wide and window portrait. Full source edit and soundtrack preserved in deliberate playback."
+    }
+  ],
+  "deliveries": {
+    "ilden": {
+      "signature": "fb2c27ccfd581e2b58125b174d5810fa89847de6fabc221a5c8321d36d1727f5",
+      "sources": [
+        {
+          "file": "ILDENPUSTERLIV.mp4",
+          "bytes": 165491506,
+          "mtime_ns": 1789484749952736000,
+          "sha256": "47587f0c93a708beabe67825d66a3dfc13663961f1d9cf41c2c591e81008dc53",
+          "width": 3840,
+          "height": 2160,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 96.22,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "ilden.mp4": {
+          "bytes": 1243955,
+          "sha256": "e2107e97ab0d85f5237a072753a6381b38cc9ddf6d45aac357c571d3bc0d8a0f",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 7.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "ilden-mobile.mp4": {
+          "bytes": 396827,
+          "sha256": "b0344e629e7b09459f0ae7e0d786e02e6ce289fb75b47274142eb078b78176dd",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": 7.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "ilden.webp": {
+          "bytes": 74700,
+          "sha256": "a8b4a1da63a7dd66ca4867826e72f4a2777f014a99e8177e279b926e1871e68f",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "ilden-mobile.webp": {
+          "bytes": 30658,
+          "sha256": "07c4dae89f99352809feae35fd94e6ab902f75f2cb7e8c73c7abb0d557708125",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "ilden-detail.webp": {
+          "bytes": 34954,
+          "sha256": "2206a0d00c35d2899c1461120a135d8661a0ea2d79b1e41d8e10be96ac027a6a",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "ilden-full.mp4": {
+          "bytes": 30662562,
+          "sha256": "55134d2714da08aff168e9641ac1c13c0b063b9a62df21c687dde02679654485",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 96.23,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "ilden-full-mobile.mp4": {
+          "bytes": 9517867,
+          "sha256": "6dbaa3e4844bac7cfd901cd3a0a405f98d899acf9079cb63ca81c6aa634b00ba",
+          "width": 960,
+          "height": 540,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 96.23,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      }
+    },
+    "tokyo": {
+      "signature": "6fcf94aee88134d3c5221ef7e5771d3da2450127dba3bde6097ad810bdaf5826",
+      "sources": [
+        {
+          "file": "54.mp4",
+          "bytes": 36083014,
+          "mtime_ns": 1789485295780525100,
+          "sha256": "230769a24397848cd103e437643a5ea1fe07f98cba4d82e0287d3d80f9e3cff1",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 20.0,
+          "fps": 25.0,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "tokyo.mp4": {
+          "bytes": 5340572,
+          "sha256": "875c77afc5b4d254e46c60d29f968bdc703c3c2c00d53fd0d2de752abdf0bf85",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": 8.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "tokyo-mobile.mp4": {
+          "bytes": 1773684,
+          "sha256": "f3ea0eb7a9c8f92f5e994f6a49711f8cac6473aae5be9a5e4b4593a69bbbbc78",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": 8.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "tokyo.webp": {
+          "bytes": 122986,
+          "sha256": "493c172fc379df5463bb255ff6d87cd4f3ba816d03c1ca8e189f90e95eba25ae",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "tokyo-mobile.webp": {
+          "bytes": 57114,
+          "sha256": "0893d6f48632229594b53346c5f59751acd346b14ba0b780df8b377585413827",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "tokyo-detail.webp": {
+          "bytes": 152352,
+          "sha256": "b56457bcbd1f8efb173933e7ee271a0d645d192231bddca69cb94c32ee844c3c",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "tokyo-full.mp4": {
+          "bytes": 17357650,
+          "sha256": "927b950f1a90e3e3f5d3cc80875858936559b8ef3049a167f00891fae0372de9",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 20.01,
+          "fps": 25.0,
+          "has_audio": true
+        },
+        "tokyo-full-mobile.mp4": {
+          "bytes": 7611034,
+          "sha256": "f245bbb913ce27998016f3d3d36371213794cb91f1362f562e276dd0ad1e94ee",
+          "width": 960,
+          "height": 662,
+          "ratio": 1.4501510574018126,
+          "duration_seconds": 20.01,
+          "fps": 25.0,
+          "has_audio": true
+        }
+      }
+    },
+    "oslo": {
+      "signature": "7795ff286f2f6af95ba7998fe0e61b3be776400cffe10d3453972ac4671c57ba",
+      "sources": [
+        {
+          "file": "finnale oslo'.mp4",
+          "bytes": 46706031,
+          "mtime_ns": 1789485292004345900,
+          "sha256": "ff901364f32662bcca47396dd29a93d0bebcc17f69f2168f1232f8f86068f2ec",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 23.36,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "oslo.mp4": {
+          "bytes": 3364456,
+          "sha256": "fe3e034adf5306b9fce258bb428b0c49089b3be9dc6303129de6daa6933b4326",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": 9.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "oslo-mobile.mp4": {
+          "bytes": 1052018,
+          "sha256": "8cdef9650eac8f99db66c2c4a505c364c4f8cce430a65455daa01cfa60a95b69",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": 9.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "oslo.webp": {
+          "bytes": 105612,
+          "sha256": "37cdbd10d779cb47bd11f0263674f60e61fdd6f60bff4aa1fe5d740b5c194c18",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "oslo-mobile.webp": {
+          "bytes": 41498,
+          "sha256": "c64cac37d634378cbe7acf5b2af62ce5adea80461d3d9c2ac810c584ac85504f",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "oslo-detail.webp": {
+          "bytes": 289248,
+          "sha256": "2b418684513c86d888b2d5df5778fcc6e0baaf063470f8080e743b4516a6eeaf",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "oslo-full.mp4": {
+          "bytes": 12702341,
+          "sha256": "49fe47f1fd9af1d7ef16fb726dfb776116dcb00e5ea23ba2ef5726cc7c63d0e8",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 23.36,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "oslo-full-mobile.mp4": {
+          "bytes": 5576375,
+          "sha256": "1b607e00067a810aa4c45e262483e781c48325044c70da318135c08d6acc48e4",
+          "width": 960,
+          "height": 662,
+          "ratio": 1.4501510574018126,
+          "duration_seconds": 23.36,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      }
+    },
+    "texyy": {
+      "signature": "e5016fae2c74451a87574db21a0b88dba691425dc6e938746aa0379ebd738cc3",
+      "sources": [
+        {
+          "file": "helt texyy 1.mp4",
+          "bytes": 30535983,
+          "mtime_ns": 1789484897469494400,
+          "sha256": "7e1532215a8f39213d662ef975331ffa1e109b30b482916462e8d7a7bc82306c",
+          "width": 2160,
+          "height": 3840,
+          "ratio": 0.5625,
+          "duration_seconds": 17.6,
+          "fps": 25.0,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "texyy.mp4": {
+          "bytes": 1751329,
+          "sha256": "ef255d496cf8b17f0bd28acc4f85ffa205ed6c72bfba1c59c031dbd28b6746f1",
+          "width": 720,
+          "height": 1280,
+          "ratio": 0.5625,
+          "duration_seconds": 10.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "texyy-mobile.mp4": {
+          "bytes": 714733,
+          "sha256": "ede6f52fdf056e3533d213030016e2d5a20dff8bb69d0c14619c692b38f1d90b",
+          "width": 432,
+          "height": 768,
+          "ratio": 0.5625,
+          "duration_seconds": 10.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "texyy.webp": {
+          "bytes": 55752,
+          "sha256": "bd03f825b01ec1a5a6971d291bba592ac8451d67ce4ecaa1554c30092cde3627",
+          "width": 720,
+          "height": 1280,
+          "ratio": 0.5625,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "texyy-mobile.webp": {
+          "bytes": 28148,
+          "sha256": "54f7084ce421d39bdacbc0d1b4f37fb71d18994a52f1fc81723c76b703bf569f",
+          "width": 432,
+          "height": 768,
+          "ratio": 0.5625,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "texyy-detail.webp": {
+          "bytes": 44706,
+          "sha256": "ab11a102b6ffae4b8ce75c70daa8431b39489fc2b48b1e3864624a9bd047a93a",
+          "width": 720,
+          "height": 1280,
+          "ratio": 0.5625,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "texyy-full.mp4": {
+          "bytes": 3493918,
+          "sha256": "9ae11647d5acf532133928f52192c7199401f58dff908a31613e2c4248967757",
+          "width": 720,
+          "height": 1280,
+          "ratio": 0.5625,
+          "duration_seconds": 17.6,
+          "fps": 25.0,
+          "has_audio": true
+        },
+        "texyy-full-mobile.mp4": {
+          "bytes": 2242252,
+          "sha256": "a55c0af139b505d0d39edf98292b75772fa7d73f921505445b071a02611d2e00",
+          "width": 540,
+          "height": 960,
+          "ratio": 0.5625,
+          "duration_seconds": 17.6,
+          "fps": 25.0,
+          "has_audio": true
+        }
+      }
+    },
+    "megamo": {
+      "signature": "9ee4c13f4d04551b7590e425482fd22aed02cb6c8e6e4755f8a1de40c8fcc0d8",
+      "sources": [
+        {
+          "file": "megamo megamo4.mp4",
+          "bytes": 51589183,
+          "mtime_ns": 1789485071642667500,
+          "sha256": "72c498ee052fc0d595bef6cfee20c0f0ef3dc6cead8ea746cb9b5c9350d1ce91",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 30.86,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "megamo.mp4": {
+          "bytes": 3462230,
+          "sha256": "c8bb3efc532f7ce19de92cd248f2f4b351661a1bedd325410f404d543b9a51d7",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": 10.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "megamo-mobile.mp4": {
+          "bytes": 1246398,
+          "sha256": "28c17604f37ce8c98a72d8fb23c59fbf8dfe59e233469bbf05d90e6d5754a948",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": 10.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "megamo.webp": {
+          "bytes": 33298,
+          "sha256": "3504b23f25962f0fe1e5c6a4cffff060994c5e86111a40aa3c3b8ac51a698d7c",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "megamo-mobile.webp": {
+          "bytes": 13576,
+          "sha256": "4a6b857631c34de28f7eb793321def007466e633e228bec322ad4ae3629ed8ba",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "megamo-detail.webp": {
+          "bytes": 45034,
+          "sha256": "2b64f12ad001422755f06aefc3bcdb15aea3aec1a0e2e563b47d6267fd134280",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "megamo-full.mp4": {
+          "bytes": 13303179,
+          "sha256": "eab8e70e48944e678f98742a1e4539862e2531e5ce127999c99cbe4c6f438725",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 30.87,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "megamo-full-mobile.mp4": {
+          "bytes": 6082668,
+          "sha256": "78bf01edebcd59d35ea39db8361cc374050cded69bf2d48782a26e2243ef5756",
+          "width": 960,
+          "height": 662,
+          "ratio": 1.4501510574018126,
+          "duration_seconds": 30.87,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      }
+    },
+    "jewels": {
+      "signature": "ee484dbb0ecd8c662c0040d2eb463a13b7ae4639408ea698285dbe87200f0a2c",
+      "sources": [
+        {
+          "file": "Timeline 1.mp4",
+          "bytes": 307946911,
+          "mtime_ns": 1789400366690775700,
+          "sha256": "d0f68723aa55b8a34b4047ababa4bb3976e86636095fef1524dde3f83281ac30",
+          "width": 3840,
+          "height": 2160,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 20.07,
+          "fps": 29.97,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "jewels.mp4": {
+          "bytes": 3466820,
+          "sha256": "be2a22abd2fd820a10d2c64ced38a5d79b1a298588bc804c7e7e0272355193c5",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 9.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "jewels-mobile.mp4": {
+          "bytes": 1189801,
+          "sha256": "ea8be4c171dc3ab04fc5d1910458819d0fad63858e5863819ab1e66edd57841b",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": 9.0,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "jewels.webp": {
+          "bytes": 316090,
+          "sha256": "613cdac1b946e37d881dce16b8c92796376e30a26d39e913d369b29dac20bb1d",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "jewels-mobile.webp": {
+          "bytes": 109198,
+          "sha256": "c44f8200a82358815b5f235ae009da01cab0c94f87b12838157ca76c3acb2207",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "jewels-detail.webp": {
+          "bytes": 278216,
+          "sha256": "f8e6d2201c3ad2e39129c62ab905d6dd154d3dc7b34368f32ffd4006cea7f234",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "jewels-full.mp4": {
+          "bytes": 15399877,
+          "sha256": "bb82c1c40e70488386355a6d4a2a41c098d74cf82bfc8ffd479a834e4bce00bb",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 20.07,
+          "fps": 29.97,
+          "has_audio": true
+        },
+        "jewels-full-mobile.mp4": {
+          "bytes": 5474054,
+          "sha256": "04db9408e1f35d9efaef04984d2896bf759dfcd97901688b29cecefc0d329b8b",
+          "width": 960,
+          "height": 540,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 20.07,
+          "fps": 29.97,
+          "has_audio": true
+        }
+      }
+    },
+    "the-team": {
+      "signature": "2467ed2726c78b77a072e6efaaa396b8bef533ff3683eee5ad1acf5fe874fb20",
+      "sources": [
+        {
+          "file": "the team.mp4",
+          "bytes": 66672651,
+          "mtime_ns": 1789497892469282300,
+          "sha256": "cad5ad19476d7de88c41619f0df308ce72154039c1058119dee3aa3e202acaa4",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": 37.79,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "the-team.mp4": {
+          "bytes": 2934257,
+          "sha256": "e6a64aa9f37831027047a412161800e6307faf4d7b4b237dd58bf37824caf675",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": 8.33,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "the-team-mobile.mp4": {
+          "bytes": 1055135,
+          "sha256": "87bef6e56d6a00c39825cf0f2c2d6dafd38e4bcd5a76d08bb59764089ab26546",
+          "width": 720,
+          "height": 576,
+          "ratio": 1.25,
+          "duration_seconds": 8.33,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "the-team.webp": {
+          "bytes": 78572,
+          "sha256": "be421790ac79b6e706023bebc639d77216e7cf73e7fa17a83a0ac5bf1de61b86",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "the-team-mobile.webp": {
+          "bytes": 33684,
+          "sha256": "3bb08e5098113e957f00a13fe98d0e6c2642f729b82edda7d3d35127e25709f2",
+          "width": 720,
+          "height": 576,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "the-team-detail.webp": {
+          "bytes": 41286,
+          "sha256": "818c05b3b4b78dde0592b5bb2890802536c70428855e5983f4eb1f251a8b7186",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "the-team-full.mp4": {
+          "bytes": 20225921,
+          "sha256": "628999f00570dd76bde1b862acf7ac855de66d590c74bb0f0914226b9245cbfc",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": 37.8,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "the-team-full-mobile.mp4": {
+          "bytes": 11481418,
+          "sha256": "cdf58dcf89a13dadda7c9f724a70f9bb16a99dd9ebfe447611634c009d0f565c",
+          "width": 960,
+          "height": 768,
+          "ratio": 1.25,
+          "duration_seconds": 37.8,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      }
+    },
+    "hoang": {
+      "signature": "e795d7e6405dfd8468b75499cf757af11d62473fd4866e031f00e0d07c0f608b",
+      "sources": [
+        {
+          "file": "hoang.mp4",
+          "bytes": 30812011,
+          "mtime_ns": 1789497341592434400,
+          "sha256": "3d14d16f486428aaa4f58314b1db9b2ef486af56436945b711c2893764b054f9",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 20.44,
+          "fps": 25.0,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "hoang.mp4": {
+          "bytes": 2895142,
+          "sha256": "b487657ea5472466d3cb61885368bd07c23c59c57309c8efaa301ebf29a46d1c",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": 12.92,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "hoang-mobile.mp4": {
+          "bytes": 926240,
+          "sha256": "8bb9f9ea82254c62cbe079995e434b7c560c4366e6ad5516e2397123adf754d8",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": 12.92,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "hoang.webp": {
+          "bytes": 27406,
+          "sha256": "595457c386ba3f6479c50b3b91d88538c980e002db0a28ac6b9a33ab6c65b2c0",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "hoang-mobile.webp": {
+          "bytes": 12014,
+          "sha256": "0c4de32b3d67246509af3817f490e5faf7ceb14407c5ef9eba91ed431b8a5340",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "hoang-detail.webp": {
+          "bytes": 102180,
+          "sha256": "4b1962027741a5d235d9566d6b9ff84d1310e6171819a001e13a11fc7dd2c300",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "hoang-full.mp4": {
+          "bytes": 6248131,
+          "sha256": "083e0eea2657b9d54437027a10878d71adf2ad4e0089016838ea2c7fe4459eab",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 20.46,
+          "fps": 25.0,
+          "has_audio": true
+        },
+        "hoang-full-mobile.mp4": {
+          "bytes": 2792868,
+          "sha256": "cc23ebe38fb4c4c6d91e12b078092efa0cb7cffe2e54409094eeaf820770a69e",
+          "width": 960,
+          "height": 662,
+          "ratio": 1.4501510574018126,
+          "duration_seconds": 20.46,
+          "fps": 25.0,
+          "has_audio": true
+        }
+      }
+    },
+    "brodre": {
+      "signature": "54afba207a17699395b0a458e4e7917df3b7d273e078fb5bc3ec90fdb3feb891",
+      "sources": [
+        {
+          "file": "brødre_5.mp4",
+          "bytes": 104120628,
+          "mtime_ns": 1789497777992697700,
+          "sha256": "761f76c2e299f349a108b64eb6728c32d3cf9ff1700f4255d13af8e1b07faa7a",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 53.72,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "brodre-full.mp4": {
+          "bytes": 47392869,
+          "sha256": "b2ae95bc2dce7c36af0bcf97c2456aea475812e8fad923f382e611f872ffa6ab",
+          "width": 1564,
+          "height": 1080,
+          "ratio": 1.4481481481481482,
+          "duration_seconds": 53.74,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "brodre-full-mobile.mp4": {
+          "bytes": 16440913,
+          "sha256": "fed0fff8cdd7fc6fa7f57caf9e3c46bdd476e786b819298cc0f6034bda9ac007",
+          "width": 960,
+          "height": 662,
+          "ratio": 1.4501510574018126,
+          "duration_seconds": 53.74,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "brodre.mp4": {
+          "bytes": 8974344,
+          "sha256": "9ef6acf24948dbc1f8956e09b419c6f88f3ede0f6b601fbdd5ca9f46feec83ff",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": 13.5,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "brodre-mobile.mp4": {
+          "bytes": 2452283,
+          "sha256": "be8e758a7a3b2b3d31786c20e9dfe8428d8697ac051934ed17ec7e846cd086ee",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": 13.5,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "brodre.webp": {
+          "bytes": 129408,
+          "sha256": "140e888c213c4e3780b27592c4ba9ddb7d3b67e8d6a8e7bf32eff3497041b185",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "brodre-mobile.webp": {
+          "bytes": 50410,
+          "sha256": "db76387e6ac5ff8d394351aacf81a5c68e729eb1265e26dc7b09a479c4f91e86",
+          "width": 720,
+          "height": 498,
+          "ratio": 1.4457831325301205,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "brodre-detail.webp": {
+          "bytes": 97804,
+          "sha256": "bce66902d59fb3afcdeb182b22e4654924f4b1c5e1d24a9f66dccd7d6f95ad52",
+          "width": 1440,
+          "height": 994,
+          "ratio": 1.448692152917505,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        }
+      }
+    },
+    "darlig-taper": {
+      "signature": "7a7351aa02bcdf9a4fb44e09ba2090d9cf50f27e03ac7ac3a27fe95539103dc4",
+      "sources": [
+        {
+          "file": "dårlig taper finale 1.mp4",
+          "bytes": 98925644,
+          "mtime_ns": 1789497834779760400,
+          "sha256": "dd027ca355ad0077ae40b79f096ecf2e08e10029d842c303bde440b58a86e465",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": 53.39,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "darlig-taper.mp4": {
+          "bytes": 3415115,
+          "sha256": "bebcd87da2bf0d4754cdbf730743dc884e0fa6091ec0b3b67ddb6c8b726e12cf",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": 11.42,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "darlig-taper-mobile.mp4": {
+          "bytes": 1139255,
+          "sha256": "a8dce801a5861377509c32678ab1f252cae8f033f71b87122f2bae07ff42a492",
+          "width": 720,
+          "height": 576,
+          "ratio": 1.25,
+          "duration_seconds": 11.42,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "darlig-taper.webp": {
+          "bytes": 109870,
+          "sha256": "bdb9e4bbf11c568f4ef23a1b7c498f06d5443b06956a8ffe82025b8ee0204da9",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "darlig-taper-mobile.webp": {
+          "bytes": 48174,
+          "sha256": "3b695cede2057fc58956aae54f1c49e9f856b67eed00522e7d4eb4d1a3d339ef",
+          "width": 720,
+          "height": 576,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "darlig-taper-detail.webp": {
+          "bytes": 103126,
+          "sha256": "ee8d0c66b7f6500fadc98b37ba5e6423ec6d47241afa33170c2bdd27dab6f15d",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "darlig-taper-full.mp4": {
+          "bytes": 29003067,
+          "sha256": "eb57418d1fbed9f3b8f4e208c6ddba6ed99e362993fb95451b01cc5eb53c5a17",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": 53.4,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "darlig-taper-full-mobile.mp4": {
+          "bytes": 15640383,
+          "sha256": "d265e461a9ff8914fbf0b7820d01fcf3389d3b3f679d063b075abf6f9e43820e",
+          "width": 960,
+          "height": 768,
+          "ratio": 1.25,
+          "duration_seconds": 53.4,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      }
+    },
+    "spillervinne": {
+      "signature": "1928b512a2e5b5ae3ebbc58d964e4cd91adc72bf527a117177bf541a9c91a827",
+      "sources": [
+        {
+          "file": "spiller for å vinne.mp4",
+          "bytes": 96120689,
+          "mtime_ns": 1789497885653471100,
+          "sha256": "fec0f8e3d53ec229f1803b5848fbf11319119ada0b889db77c19b40b867705c3",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 60.06,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "spillervinne.mp4": {
+          "bytes": 1914541,
+          "sha256": "43343b706e96231e3f58d57b560012ca33abe49a65115bc44f1d3172446fddd8",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 12.71,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "spillervinne-mobile.mp4": {
+          "bytes": 589066,
+          "sha256": "66fa8c9ed60cc878e5cdeb54a0d5ae4d4f8c11e9f5949e57af4ac013f5bb4642",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": 12.71,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "spillervinne.webp": {
+          "bytes": 21416,
+          "sha256": "65abef6615139428f795ea2545c08817c8ba5f40dc6b2ba087f87d4ddaa0a5dd",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "spillervinne-mobile.webp": {
+          "bytes": 8502,
+          "sha256": "8175cb38f8db2b55eb7d80f27a5313dc38b7da4f2a364c618127e9350dc1ed4d",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "spillervinne-detail.webp": {
+          "bytes": 53356,
+          "sha256": "998ad828c837d0b431c2eae6bc619ea6ce1f0c03938160bca2f14b455d00505e",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "spillervinne-full.mp4": {
+          "bytes": 19446631,
+          "sha256": "572f5e65706d6a2fed82fe6d055941b440569d77bb3e344553cb0cc4d4615ca9",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 60.07,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "spillervinne-full-mobile.mp4": {
+          "bytes": 6289843,
+          "sha256": "8195f130d75df94fd6eabf138af1311e7fd19be13106fe5ba86d4ddb561f27c9",
+          "width": 960,
+          "height": 540,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 60.07,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      }
+    },
+    "lokern": {
+      "signature": "5b12327e6e3a2846f11e9fbf9e6dd8e97152a593c639fd07e1d6353787300ba3",
+      "sources": [
+        {
+          "file": "1920 50.mp4",
+          "bytes": 32539772,
+          "mtime_ns": 1789497788982480600,
+          "sha256": "aaac107cbca8a416564565e0d7d11694c9d1739d64a8fdbb078a48380ba4eeb0",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 20.02,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "lokern-full.mp4": {
+          "bytes": 11465218,
+          "sha256": "14d09caae7d4c78e46d700ec77011c35980e0f2dfe526a5a609b35447973ab15",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 20.03,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "lokern-full-mobile.mp4": {
+          "bytes": 3568208,
+          "sha256": "eb90d7e1ecb20d37456e599b0709ea68f9f3f82637ea9a086a5cebe1f19e7a0b",
+          "width": 960,
+          "height": 540,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 20.03,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "lokern.mp4": {
+          "bytes": 853779,
+          "sha256": "c05d1ee8b44c557fc618498331a714d82a4b0d3e97a29fb1cdf75212644227e2",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 5.75,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "lokern-mobile.mp4": {
+          "bytes": 278531,
+          "sha256": "02de5f6e0c5c22dc8b2eac5694456028808bc3a3c96c47fe844b3cf8b46906b8",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": 5.75,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "lokern.webp": {
+          "bytes": 75226,
+          "sha256": "a7746e95cf91ee3794b556e93a844b74e17209ebf3235f36b9988c1ab57b2bac",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "lokern-mobile.webp": {
+          "bytes": 26122,
+          "sha256": "42d633c2baca948c3017801437ddafe9e42a8a5ec51d571da6b3cdbf02afe1b0",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "lokern-detail.webp": {
+          "bytes": 56140,
+          "sha256": "29a2a3b0c51b68e3f0f8897eb9ef5425e7a5e58459c4e38d485d1d85348c2a09",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        }
+      }
+    },
+    "pauserommet": {
+      "signature": "a6c34960aa0c2ab04f5b56f6ff3bd19f56fd4d577c2e5057713c100000e27563",
+      "sources": [
+        {
+          "file": "uten tekst pr.mp4",
+          "bytes": 148975839,
+          "mtime_ns": 1789497369108050800,
+          "sha256": "733ec7226ccd866aeae4bcec9d16e12df5b6c1b1cc5825515cc70322aba24573",
+          "width": 3840,
+          "height": 2160,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 74.54,
+          "fps": 24.0,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "pauserommet.mp4": {
+          "bytes": 1556849,
+          "sha256": "57f51649c522a0777a64cd288ffab7456e872d498be69e4e057b023e7e99b417",
+          "width": 1440,
+          "height": 608,
+          "ratio": 2.3684210526315788,
+          "duration_seconds": 11.33,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "pauserommet-mobile.mp4": {
+          "bytes": 465368,
+          "sha256": "eda2eedb2d47a7ca13c9f13a1a88ec3785107999bc3fe5a1058edf54b8020e78",
+          "width": 720,
+          "height": 304,
+          "ratio": 2.3684210526315788,
+          "duration_seconds": 11.33,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "pauserommet.webp": {
+          "bytes": 159938,
+          "sha256": "f5cad716a80f8d011989e4d7625ab2df61e03a7096081468474b018d78f711f8",
+          "width": 1440,
+          "height": 608,
+          "ratio": 2.3684210526315788,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "pauserommet-mobile.webp": {
+          "bytes": 45598,
+          "sha256": "3620e6bf696dace7d355cc3071084548eae9e45c540fa79598640df720346906",
+          "width": 720,
+          "height": 304,
+          "ratio": 2.3684210526315788,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "pauserommet-detail.webp": {
+          "bytes": 63482,
+          "sha256": "0a86349e984c5825ca2771353f714f5eba382cc49efa39cdc49559adfa05f828",
+          "width": 1440,
+          "height": 608,
+          "ratio": 2.3684210526315788,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "pauserommet-full.mp4": {
+          "bytes": 26126571,
+          "sha256": "d1aa4e5fc7036ce0fffe67b5ca1c5bc35eb12e93ef19ed591017dbe9f4fbb8eb",
+          "width": 1920,
+          "height": 810,
+          "ratio": 2.3703703703703702,
+          "duration_seconds": 74.56,
+          "fps": 24.0,
+          "has_audio": true
+        },
+        "pauserommet-full-mobile.mp4": {
+          "bytes": 8995287,
+          "sha256": "ecd04c6e7a3bc57c80228c4bf806b0e65c7974a72da48e2cfa924faff482ceea",
+          "width": 960,
+          "height": 406,
+          "ratio": 2.3645320197044337,
+          "duration_seconds": 74.56,
+          "fps": 24.0,
+          "has_audio": true
+        }
+      }
+    },
+    "passages": {
+      "signature": "e7318ecdf6b6c2cdd789ac743c62f6f04da05ecdd25795a0cdde14789c35acab",
+      "sources": [
+        {
+          "file": "1 (1).mp4",
+          "bytes": 10765537,
+          "mtime_ns": 1789497441008163700,
+          "sha256": "805163c0d49303a176c337fcc010cf16122f94e14efb8a015db2753154403ffa",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 4.84,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        {
+          "file": "8.mp4",
+          "bytes": 12512907,
+          "mtime_ns": 1789497764522679500,
+          "sha256": "9f8da9f1031d2940ba721ae6f00e995f630fe5087977b2eb9c6f75b28ab64f78",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 5.8,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        {
+          "file": "3.mp4",
+          "bytes": 5012518,
+          "mtime_ns": 1789497611115903900,
+          "sha256": "4fe5836fe7c6f9343cb258ec820e674d4bc98eca55db7fd379c794ef490e948b",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 2.32,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        {
+          "file": "7 (1).mp4",
+          "bytes": 15430436,
+          "mtime_ns": 1789497755667437900,
+          "sha256": "46d28e27df36e9fcadbe2dfb43f11d957d2e515584e91ffdd0521312cc06570a",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 7.32,
+          "fps": 25.0,
+          "has_audio": false
+        }
+      ],
+      "artifacts": {
+        "passages.mp4": {
+          "bytes": 7102322,
+          "sha256": "f831ab881a40494d8e26253cc94f6dc0e650166aac3489d95cb6360ad8b36a6e",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 14.38,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "passages-mobile.mp4": {
+          "bytes": 2300831,
+          "sha256": "add8c6ebf2ef1c6e1fee09cd02479154cc43b44f2117d59bb630399115cae0d8",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": 14.38,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "passages.webp": {
+          "bytes": 133642,
+          "sha256": "6c7ee4be86839fcd06a0980a4ffbe5d0cf8bde8abd7f15437671b2c2f376f929",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "passages-mobile.webp": {
+          "bytes": 45798,
+          "sha256": "3a1d80041008b724c7d379e0f868f9868d43ddb47a9fbc2de2fc1271e101e4de",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "passages-detail.webp": {
+          "bytes": 123118,
+          "sha256": "de9ff07f636baa85049c40943b47e5d927140784af7e7735408ba36938d6026a",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "passages-full.mp4": {
+          "bytes": 12634718,
+          "sha256": "4002203bf62c30ca07d903bcb72879a49993de2539411d0fe9faf40a93b14648",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 14.38,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "passages-full-mobile.mp4": {
+          "bytes": 3619362,
+          "sha256": "710d02500fad943d6e3328579dcc09b103ea0bdd02751813313a5045a54fdbc0",
+          "width": 960,
+          "height": 540,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 14.38,
+          "fps": 24.0,
+          "has_audio": false
+        }
+      }
+    },
+    "the-team-opening": {
+      "signature": "879172a7c071f8f86014cee10ffe6369309aca4ce6ebcaa1758a202ad4a58e0f",
+      "sources": [
+        {
+          "file": "the team.mp4",
+          "bytes": 66672651,
+          "mtime_ns": 1789497892469282300,
+          "sha256": "cad5ad19476d7de88c41619f0df308ce72154039c1058119dee3aa3e202acaa4",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": 37.79,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "the-team-opening.mp4": {
+          "bytes": 3738611,
+          "sha256": "0450f751388b79c02643980ce1d9ef570e5b1c295ab8001f8c2f7e6ac87ddb7b",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": 7.71,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "the-team-opening-mobile.mp4": {
+          "bytes": 1282204,
+          "sha256": "16b98a6d482a5a9de05f4aa8acfac8f9abd315ace58e45bd9c973f94209d1f3d",
+          "width": 720,
+          "height": 576,
+          "ratio": 1.25,
+          "duration_seconds": 7.71,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "the-team-opening.webp": {
+          "bytes": 133258,
+          "sha256": "665803cbe93147760a6218ce5f3cb4622493d1b5b0054bd47bda1ed877970eb4",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "the-team-opening-mobile.webp": {
+          "bytes": 61944,
+          "sha256": "91f038328d759c6b05f69cabe34666e17bffa41bd2822520a747ea82f23bb458",
+          "width": 720,
+          "height": 576,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "the-team-opening-detail.webp": {
+          "bytes": 142094,
+          "sha256": "bbe9708c157cd4d4db828564236d9ad239e371de83672af0c7d367fb1fbf7cd6",
+          "width": 1350,
+          "height": 1080,
+          "ratio": 1.25,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        }
+      }
+    },
+    "shadows-of-evil": {
+      "signature": "39bbd9366012b5bc337ebaf4ae24a8248944553ae65bbf50e2d7a919be6ca465",
+      "sources": [
+        {
+          "file": "shadows of evil 1.0.mp4",
+          "bytes": 32945204,
+          "mtime_ns": 1789503559009311400,
+          "sha256": "2a0b8c70d0900f15f35a2e0870fc1b55ce6cde46c4bbd92e91040f10094abf0e",
+          "width": 3840,
+          "height": 2160,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 16.68,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      ],
+      "artifacts": {
+        "shadows-of-evil.mp4": {
+          "bytes": 3139987,
+          "sha256": "e9857ae2b6df430f66e680c754882f05d00d25d3c5578aaf0341be9fd9764cc8",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 14.71,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "shadows-of-evil-mobile.mp4": {
+          "bytes": 1097874,
+          "sha256": "71de016699b011820870fa1a283e569c950e0115bda20013683e818b1e7e9517",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": 14.71,
+          "fps": 24.0,
+          "has_audio": false
+        },
+        "shadows-of-evil.webp": {
+          "bytes": 60544,
+          "sha256": "2e39ae64c265c299f6bc1f6c3edf908a210883c165d2f27fbcaf0a5bad8245fb",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "shadows-of-evil-mobile.webp": {
+          "bytes": 26154,
+          "sha256": "6748713fb7d4cd1062bbdf883bb5864c8c87b8460dc7ec95505e110327eaf095",
+          "width": 720,
+          "height": 406,
+          "ratio": 1.7733990147783252,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "shadows-of-evil-detail.webp": {
+          "bytes": 85200,
+          "sha256": "e1b8b19e71eb148d6a7851d83397efd5369586497e280aa8793843fa451a0a61",
+          "width": 1440,
+          "height": 810,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": null,
+          "fps": 25.0,
+          "has_audio": false
+        },
+        "shadows-of-evil-full.mp4": {
+          "bytes": 8341325,
+          "sha256": "4eac3f0bd195a1258404324ffee26786c3743b47be8f83db0cea5a39baaed213",
+          "width": 1920,
+          "height": 1080,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 16.7,
+          "fps": 23.98,
+          "has_audio": true
+        },
+        "shadows-of-evil-full-mobile.mp4": {
+          "bytes": 2899965,
+          "sha256": "72a3c8dae02244112b6c6fca67fb89c2927d99cbe1813600e2feb79576f6de1c",
+          "width": 960,
+          "height": 540,
+          "ratio": 1.7777777777777777,
+          "duration_seconds": 16.7,
+          "fps": 23.98,
+          "has_audio": true
+        }
+      }
+    }
+  }
+}

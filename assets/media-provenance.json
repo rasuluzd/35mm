@@ -1,0 +1,197 @@
+{
+  "description": "Licensed temporary footage and un-recompressed frame derivatives. Origins embedded as XMP in all delivery rasters.",
+  "assets": [
+    {
+      "key": "street",
+      "status": "temporary",
+      "creator": "PNW Production",
+      "source": "https://www.pexels.com/video/man-posing-and-looking-at-the-camera-7326111/",
+      "licence": "https://www.pexels.com/license/",
+      "range_seconds": [
+        0,
+        5
+      ],
+      "files": [
+        {
+          "file": "public/media/street-detail.webp",
+          "bytes": 92880,
+          "sha256": "4a82245d68f795fc7a2927d8c88fe6d5c327bce5b6a9a771b435b8a3f80717d3"
+        },
+        {
+          "file": "public/media/street-last.webp",
+          "bytes": 94106,
+          "sha256": "e2e80b0e1ea2348ff190fa85fb484b7b0f33c7564a960fd2407cc1e1af73b2cf"
+        },
+        {
+          "file": "public/media/street-mobile.mp4",
+          "bytes": 228364,
+          "sha256": "595c4eb0eed4e4d43f478f8da06cb4cefb2deaa246f4f6b31eab3ae58113e4d6"
+        },
+        {
+          "file": "public/media/street-mobile.webp",
+          "bytes": 40494,
+          "sha256": "1b3252549f49ffbd936dc883e565e10571f33cd3a16a5b0a14480d2662691609"
+        },
+        {
+          "file": "public/media/street-social.jpg",
+          "bytes": 93362,
+          "sha256": "9215480187bd038a39921f1e4992e6f927fcfefd96b8bc70262f8f8d9860b5cf"
+        },
+        {
+          "file": "public/media/street.mp4",
+          "bytes": 406349,
+          "sha256": "3f87c1359e8383d62a0e620b701d82372ba9d782c6087c961d71d2ef07748af2"
+        },
+        {
+          "file": "public/media/street.webp",
+          "bytes": 93336,
+          "sha256": "81e2cc9e103a681d51149268a3480b1b654d51bb6375e6559e9596d1e67abb94"
+        }
+      ]
+    },
+    {
+      "key": "court",
+      "status": "temporary",
+      "creator": "Tima Miroshnichenko",
+      "source": "https://www.pexels.com/video/man-dribbling-a-ball-on-a-basketball-court-5586538/",
+      "licence": "https://www.pexels.com/license/",
+      "range_seconds": [
+        0,
+        9
+      ],
+      "files": [
+        {
+          "file": "public/media/court-detail.webp",
+          "bytes": 56836,
+          "sha256": "f2f99e2a1fd7e14be866037d9da7f62c0599276506cf04285385f96c18b2ecab"
+        },
+        {
+          "file": "public/media/court-last.webp",
+          "bytes": 43164,
+          "sha256": "92be06a182a0e14e753da52ec07a9e7d5e4b249dfe92eb39e32f81f654cfd570"
+        },
+        {
+          "file": "public/media/court-mobile.mp4",
+          "bytes": 1207418,
+          "sha256": "b7c18b4430246298d9075ed8676e1297f5b8eabff1d4c7f54c15cb2fd54a5e57"
+        },
+        {
+          "file": "public/media/court-mobile.webp",
+          "bytes": 19610,
+          "sha256": "b6f2fe71ce3aed1799320b963b4813a02d9fd876692338fcb0e9763ffe838d9c"
+        },
+        {
+          "file": "public/media/court-social.jpg",
+          "bytes": 26976,
+          "sha256": "4ac2c78792217c17f9ebcbb3b66a0307d9d815cfccc0944c28dd24950c6dd35e"
+        },
+        {
+          "file": "public/media/court.mp4",
+          "bytes": 1874751,
+          "sha256": "1b80628c0c3f1dac04beeb505d6d809728639a54c623c7e3825b5f137e9e3b05"
+        },
+        {
+          "file": "public/media/court.webp",
+          "bytes": 31068,
+          "sha256": "c5093d77f172faa5d948868e04c1d7b5dd7a91291b3367def65d1d4254d10bbe"
+        }
+      ]
+    },
+    {
+      "key": "night",
+      "status": "temporary",
+      "creator": "Huu Huynh",
+      "source": "https://www.pexels.com/video/a-street-with-cars-driving-under-a-bridge-at-night-17440181/",
+      "licence": "https://www.pexels.com/license/",
+      "range_seconds": [
+        0,
+        9
+      ],
+      "files": [
+        {
+          "file": "public/media/night-detail.webp",
+          "bytes": 100750,
+          "sha256": "9ebecfb8264e770cd0d48d591d587978fb870646e2ba0efaf3db9bd345a8cd49"
+        },
+        {
+          "file": "public/media/night-last.webp",
+          "bytes": 106924,
+          "sha256": "e7415a51dd23b8185cbf083643003bb6538c016d788519361225dfbe6af420f2"
+        },
+        {
+          "file": "public/media/night-mobile.mp4",
+          "bytes": 958783,
+          "sha256": "52f1e15dab3b1ff2657fd3eab19f3bf7a41b3bb886bef21415fb56645e8e7a1f"
+        },
+        {
+          "file": "public/media/night-mobile.webp",
+          "bytes": 51688,
+          "sha256": "0933cb67cbe24cb7e924676bd9f9b95e5e841abc29a788a601cbf0b73c6eb1db"
+        },
+        {
+          "file": "public/media/night-social.jpg",
+          "bytes": 106861,
+          "sha256": "ba147a6f1652b0a8dcff33075a014c1ea376b0f75d0c373f0f49ebe2305f6081"
+        },
+        {
+          "file": "public/media/night.mp4",
+          "bytes": 1321533,
+          "sha256": "e5ed7c184753eff81297192d266296b35296f1697fc465a71b145442dfb794b8"
+        },
+        {
+          "file": "public/media/night.webp",
+          "bytes": 98448,
+          "sha256": "a954f85d3dbb2d7d9613e2cb314d1e4819bb5aeb25e1c4794055d3ebbe601817"
+        }
+      ]
+    },
+    {
+      "key": "boxer",
+      "status": "temporary",
+      "creator": "KoolShooters",
+      "source": "https://www.pexels.com/video/a-man-sitting-on-the-corner-of-a-boxing-ring-after-removing-his-punching-gloves-9944596/",
+      "licence": "https://www.pexels.com/license/",
+      "range_seconds": [
+        19,
+        28
+      ],
+      "files": [
+        {
+          "file": "public/media/boxer-detail.webp",
+          "bytes": 23602,
+          "sha256": "6d8305f2c84c08675c58ae6dce0f79747cc206b7d5315068c4ff3bb36ca7b7c7"
+        },
+        {
+          "file": "public/media/boxer-last.webp",
+          "bytes": 24698,
+          "sha256": "e1b322edb8d3eff7c95a1e48bd1ae197429b920e276687cb093c2e95240ac593"
+        },
+        {
+          "file": "public/media/boxer-mobile.mp4",
+          "bytes": 430891,
+          "sha256": "0dbf62981bfc24fa96f86be8fa5107fc70cb91eda349ae18f4201cd7825e3cff"
+        },
+        {
+          "file": "public/media/boxer-mobile.webp",
+          "bytes": 14408,
+          "sha256": "262a24bf27dc15ea631419dd12673c20937e9096f96d31ca2c91a92d6764d9cc"
+        },
+        {
+          "file": "public/media/boxer-social.jpg",
+          "bytes": 30668,
+          "sha256": "476e97131d248f029d3f29ec51cbd526eebc46f6423d96856a5458e16fbd3b58"
+        },
+        {
+          "file": "public/media/boxer.mp4",
+          "bytes": 630661,
+          "sha256": "806c176282f77d4f1705f4fef24ba6873cccf19a2ffe7fa790567052a47c818a"
+        },
+        {
+          "file": "public/media/boxer.webp",
+          "bytes": 25262,
+          "sha256": "1047540046d7b9148e174bfc46eaf62efe4b260e3212c7354a6a274b0c3fe3a8"
+        }
+      ]
+    }
+  ]
+}

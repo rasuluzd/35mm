@@ -1,0 +1,32 @@
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
+import { Header } from "@/components/header";
+import { MotionProvider } from "@/components/motion-provider";
+import { LanguageProvider } from "@/components/language-provider";
+import { getLanguage } from "@/lib/server-language";
+import { siteDescription } from "@/lib/language";
+import { indexable, siteUrl } from "@/lib/site";
+import "./globals.css";
+
+const instrument = localFont({ src: [{ path: "./fonts/instrument-sans.woff", weight: "400", style: "normal" }, { path: "./fonts/instrument-sans-medium.woff", weight: "500", style: "normal" }], variable: "--font-instrument", display: "swap" });
+const display = localFont({ src: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600", variable: "--font-display", display: "swap" });
+
+export async function generateMetadata(): Promise<Metadata> {
+  const locale = await getLanguage();
+  const title = locale === "nb" ? "Kreativ produksjon" : "Creative production";
+  return {
+  metadataBase: new URL(siteUrl || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")),
+  title: { default: `35MM — ${title}`, template: "%s — 35MM" }, description: siteDescription[locale],
+  robots: { index: indexable, follow: indexable },
+  applicationName: "35MM", category: title,
+  icons: { icon: "/icon.svg" },
+  };
+}
+export const viewport: Viewport = { themeColor: "#deded8", width: "device-width", initialScale: 1 };
+
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const locale = await getLanguage(); const description = siteDescription[locale];
+  const organization = { "@context": "https://schema.org", "@type": "Organization", name: "35MM", description, ...(siteUrl ? { url: siteUrl, logo: `${siteUrl}/brand/35mm.svg` } : {}), parentOrganization: { "@type": "Organization", name: "Syntax" } };
+  return <html lang={locale} className={`${instrument.variable} ${display.variable}`} data-scroll-behavior="smooth"><body><LanguageProvider initialLocale={locale}><MotionProvider><a href="#main" className="skip-link">{locale === "nb" ? "Hopp til innholdet" : "Skip to content"}</a><Header />{children}</MotionProvider></LanguageProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} /></body></html>;
+}
+

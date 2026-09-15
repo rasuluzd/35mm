@@ -1,0 +1,134 @@
+/* Selected Editorial world. The phone composition is the starting point. */
+html:has(.m-concept-spread){scrollbar-color:#68767c #151819}
+.m-concept-spread{
+ --m-ink:#151819;--m-white:#ecebe3;--m-silver:#bbc7cb;
+ background:var(--m-ink);color:var(--m-white)
+}
+.m-concept-spread ::selection{background:#afc8d3;color:#151819}
+.m-concept-spread :is(h1,h2,h3){letter-spacing:-.04em}
+.m-concept-spread .m-feature-title,.m-concept-spread .m-footer-top>a:not(.m-footer-contact),.m-concept-spread .m-collaboration-choice h3 button{letter-spacing:-.04em}
+.m-concept-spread .m-header{background:#191d1f;border-bottom-color:#c1cace16}
+.m-concept-spread .m-identity{color:#c1c9cc}
+.m-concept-spread .m-underlined{border-color:currentColor}
+
+/* One complete image on a phone; the editorial triptych opens up on desktop. */
+.m-concept-spread .m-opening{height:auto;background:#1b2023}
+.m-concept-spread .m-opening-pin{
+ position:relative;top:auto;display:grid;align-content:start;gap:28px;
+ height:auto;min-height:0;max-height:none;padding:25px 0 38px;
+ background:linear-gradient(145deg,#191d1f 20%,#202a30 76%,#1b2023)
+}
+.m-concept-spread .m-light{inset:45% -25% -45%;background:radial-gradient(ellipse at 60% 25%,#b28c5b20,transparent 45%),radial-gradient(ellipse at 65% 40%,#86a8ba40,transparent 58%)}
+.m-concept-spread .m-opening-pin::after{content:"";position:absolute;inset:auto 0 0;height:85px;background:linear-gradient(transparent,#1b2023);pointer-events:none}
+.m-concept-spread .m-title,.m-concept-spread[data-language=en] .m-title{
+ position:relative;inset:auto;margin:0 22px;display:block;width:auto;font-size:19vw;
+ transform:none;opacity:1;line-height:1.06!important
+}
+.m-concept-spread .m-title>span:last-child{text-align:right}
+.m-concept-spread[data-language=en] .m-title{font-size:15.5vw}
+.m-concept-spread .m-room{position:relative;inset:auto;height:auto;width:calc(100% - 22px);transform:none;perspective:none}
+.m-concept-spread .m-plane-campaign{position:relative;inset:auto;transform:none;width:100%;aspect-ratio:5/4;box-shadow:14px 24px 35px -22px #080d10a6}
+.m-concept-spread .m-plane::after{display:none}
+.m-concept-spread .m-plane-wide,.m-concept-spread .m-plane-portrait{display:none}
+.m-concept-spread .m-opening-bottom{position:relative;inset:auto;margin:0 22px;grid-template-columns:1fr auto;gap:13px 18px;align-items:center}
+.m-concept-spread .m-opening-bottom p{grid-column:1/-1;font-size:13px;color:#d6dddf}
+.m-concept-spread .m-opening-bottom .m-underlined{grid-column:1;min-height:48px;font-size:12px;gap:24px;max-width:255px}
+.m-concept-spread .m-opening-bottom>.motion-toggle{grid-column:2;font-size:11px}
+
+/* Work begins as an asymmetric spread, with a true portrait for social. */
+.m-concept-spread .m-campaign-section{padding-top:60px;background:linear-gradient(#1b2023,#151b20)}
+.m-concept-spread .m-work-intro{padding-bottom:30px}
+.m-concept-spread .m-work-intro h2{font-size:9vw}
+.m-concept-spread .m-campaign-edit{padding-bottom:75px;gap:42px 12px}
+.m-concept-spread .m-food-column{grid-template-columns:1fr 1.65fr;gap:24px}
+.m-concept-spread .m-work-note{font-size:16px;max-width:12ch;color:#c7d1d4;margin-top:42px}
+.m-concept-spread .m-caption .play-film{min-height:48px;font-size:12px}
+.m-concept-spread .m-caption>div>span{font-size:11px}
+.m-concept-spread .m-image-action{background:#ecebe3;color:#151819}
+
+/* A wider frame gives the new edit room, within the same work sequence. */
+.m-concept-spread .m-sunlit{grid-column:1/-1;margin:10px -22px 0;width:calc(100% + 44px)}
+.m-concept-spread .m-sunlit .m-caption{padding-left:22px;padding-right:22px}
+
+/* Each section continues the previous section's cool, dark endpoint. */
+.m-concept-spread .m-introduction{background:linear-gradient(#151b20,#23313a);padding-top:75px;padding-bottom:80px}
+.m-concept-spread .m-section-note p{color:#bbc7cb}
+.m-concept-spread .m-introduction-copy>p{color:#c6d0d4}
+.m-concept-spread .m-collaborations{background:linear-gradient(#23313a,#293940 48%,#162127);color:#ecebe3;padding-top:65px;color-scheme:dark}
+.m-concept-spread .m-capability-heading .m-eyebrow{display:none}
+.m-concept-spread .m-capability-heading h2{font-size:12vw}
+.m-concept-spread .m-capability-heading>p{color:#c1cdd1}
+.m-concept-spread .m-collaboration-layout{direction:ltr}
+.m-concept-spread .m-collaboration-choice{border-color:#acbec350}
+.m-concept-spread .m-collaboration-choice button[aria-expanded=false]{color:#bac8ce}
+.m-concept-spread .m-collaboration-choice button:hover{color:#fff}
+.m-concept-spread .m-way-panel>p{color:#ccd7da}
+.m-concept-spread .m-capability-proof .m-caption>div>span{color:#bbc7cb}
+.m-concept-spread .m-capability-proof .play-film,.m-concept-spread .m-way-panel .m-underlined{border-color:#93a6af}
+.m-concept-spread .m-production-line{border-color:#acbec350;color:#bbc7cb}
+.m-concept-spread .m-feature{background:linear-gradient(#162127,#101618)}
+.m-concept-spread .m-feature-title{color:#ecebe3}
+.m-concept-spread .m-studio-note{background:linear-gradient(#101618,#1b252a)}
+.m-concept-spread .m-studio-copy>.m-eyebrow{display:none}
+.m-concept-spread .m-studio-copy h2>span{color:#bdc5c8}
+.m-concept-spread .m-studio-copy>p{color:#c3ccce}
+.m-concept-spread .m-endorsement,.m-concept-spread .m-studio-visual>p{color:#adbec5}
+.m-concept-spread .m-archive-invitation{border-color:#a3b0b544}
+.m-concept-spread .m-footer{background:linear-gradient(#1b252a,#28363e);color:#e6ebec;color-scheme:dark}
+.m-concept-spread .m-footer-bottom>p{color:#c2ccd0}
+.m-concept-spread .m-footer-bottom{border-color:#abb9be55}
+.m-concept-spread .m-footer-contact{border-color:#a0b0b8}
+.m-concept-spread .m-footer-prelude .m-eyebrow{display:none}
+.m-concept-spread .m-footer-prelude>p{grid-column:1/-1}
+.m-concept-spread .m-footer .language-switch button{min-height:44px}
+
+@media(min-width:701px){
+ .m-concept-spread .m-opening{height:108svh}
+ .m-concept-spread .m-opening-pin{display:block;position:sticky;top:84px;height:calc(100svh - 84px);min-height:540px;max-height:1150px;padding:0}
+ .m-concept-spread .m-title,.m-concept-spread[data-language=en] .m-title{position:absolute;left:var(--m-gutter);right:51%;top:17%;margin:0;font-size:10.8vw;transform:translateY(calc(var(--progress)*-18px))}
+ .m-concept-spread[data-language=en] .m-title{font-size:8.7vw}
+ .m-concept-spread .m-title>span:last-child{text-align:left}
+ .m-concept-spread .m-room{position:absolute;left:49%;right:4%;top:9%;width:auto;height:66%;perspective:1500px;transform:translateY(calc(var(--progress)*-10px))}
+ .m-concept-spread .m-plane-campaign{position:absolute;left:0;top:0;width:min(81%,calc((100svh - 84px)*.56*1.25));transform:rotateY(-4deg)}
+ .m-concept-spread .m-plane-wide{display:block;width:56%;left:-10%;top:69%;transform:rotateY(5deg)}
+ .m-concept-spread .m-plane-portrait{display:block;width:24%;top:47%;right:0;transform:rotateY(-7deg)}
+ .m-concept-spread .m-opening-bottom{position:absolute;bottom:5%;left:var(--m-gutter);right:var(--m-gutter);margin:0;grid-template-columns:1.1fr 1fr .45fr;align-items:end;gap:5vw}
+ .m-concept-spread .m-opening-bottom p{grid-column:1;font-size:clamp(13px,1.15vw,18px)}
+ .m-concept-spread .m-opening-bottom .m-underlined{grid-column:2;font-size:13px;max-width:330px}
+ .m-concept-spread .m-opening-bottom>.motion-toggle{grid-column:3}
+ .m-concept-spread .m-campaign-section{padding-top:100px}
+ .m-concept-spread .m-work-intro{padding-bottom:55px}
+ .m-concept-spread .m-work-intro h2{font-size:clamp(42px,5.2vw,92px)}
+ .m-concept-spread .m-campaign-edit{padding-bottom:115px;gap:2.4vw}
+ .m-concept-spread .m-food-column{display:block;padding-top:80px}
+ .m-concept-spread .m-work-note{font-size:clamp(18px,1.6vw,25px);max-width:15ch;margin:0 0 70px}
+ .m-concept-spread .m-sunlit{grid-column:2/-1;width:auto;margin:65px 0 0}
+ .m-concept-spread .m-sunlit .m-caption{padding-left:0;padding-right:0}
+ .m-concept-spread .m-introduction{padding-top:120px;padding-bottom:125px}
+ .m-concept-spread .m-collaborations{padding-top:100px}
+ .m-concept-spread .m-capability-heading{grid-template-columns:1.2fr 1fr;gap:4vw;align-items:end}
+ .m-concept-spread .m-capability-heading h2{font-size:clamp(48px,7.2vw,126px)}
+ .m-concept-spread .m-capability-heading>p{grid-column:2;padding-bottom:10px}
+ .m-concept-spread .m-collaboration-layout{direction:rtl}
+ .m-concept-spread .m-collaboration-layout>*{direction:ltr}
+ .m-concept-spread .m-footer-prelude>p{grid-column:2}
+}
+@media(min-width:701px) and (max-height:760px){
+ .m-concept-spread .m-title,.m-concept-spread[data-language=en] .m-title{top:13%}
+ .m-concept-spread .m-room{top:5%;height:60%}
+ .m-concept-spread .m-plane-campaign{width:min(76%,calc((100svh - 84px)*.53*1.25))}
+ .m-concept-spread .m-plane-wide{width:50%;top:72%}
+ .m-concept-spread .m-plane-portrait{width:20%;top:37%}
+}
+@media(min-width:701px) and (max-width:1000px){
+ .m-concept-spread .m-opening{height:auto}
+ .m-concept-spread .m-opening-pin{min-height:570px}
+ .m-concept-spread .m-room{top:17%}
+ .m-concept-spread .m-plane-wide{top:56%}
+ .m-concept-spread .m-plane-portrait{top:28%}
+}
+@media(prefers-reduced-motion:reduce){
+ .m-concept-spread .m-opening{height:auto}
+ .m-concept-spread .m-opening-pin{position:relative;top:auto}
+ .m-concept-spread .m-title,.m-concept-spread .m-room,.m-concept-spread .m-plane{transform:none!important}
+}

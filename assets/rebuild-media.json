@@ -1,0 +1,26 @@
+[
+  {
+    "path": "public/media/street-opening.webp",
+    "origin": "Existing licensed Pexels source: street; see docs/TEMP-MEDIA-SOURCES.md",
+    "source_seconds": 2.6,
+    "sha256": "e28bf4430e924644f5de5eb16affc6aae2400d91b98c07871bc2059cca533bf1"
+  },
+  {
+    "path": "public/media/court-opening.webp",
+    "origin": "Existing licensed Pexels source: court; see docs/TEMP-MEDIA-SOURCES.md",
+    "source_seconds": 5.2,
+    "sha256": "c0e1732a84c8c2aa15ed42f36d5d30d50763a0edb4f5d70e32c4d4fd9bcdc7e7"
+  },
+  {
+    "path": "public/media/night-opening.webp",
+    "origin": "Existing licensed Pexels source: night; see docs/TEMP-MEDIA-SOURCES.md",
+    "source_seconds": 6.2,
+    "sha256": "9357cb75ba57b1622d60e5ebb62147cc73a4d29be6d8e9263c7048b1d9f75c2e"
+  },
+  {
+    "path": "public/media/boxer-opening.webp",
+    "origin": "Existing licensed Pexels source: boxer; see docs/TEMP-MEDIA-SOURCES.md",
+    "source_seconds": 21.5,
+    "sha256": "205aea3dfaed463aee9f16f3ec88148beb31e74853b400b42fc0bb2b710ec1c9"
+  }
+]

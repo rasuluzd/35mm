@@ -1,0 +1,206 @@
+{
+  "routes": [
+    {
+      "route": "/",
+      "status": 200
+    },
+    {
+      "route": "/work",
+      "status": 200
+    },
+    {
+      "route": "/contact",
+      "status": 200
+    },
+    {
+      "route": "/studio",
+      "status": 200
+    },
+    {
+      "route": "/capabilities",
+      "status": 200
+    },
+    {
+      "route": "/retninger/monolith?showcase=sequence",
+      "status": 200
+    },
+    {
+      "route": "/retninger/monolith?showcase=editorial",
+      "status": 200
+    },
+    {
+      "route": "/retninger/monolith?showcase=diptych",
+      "status": 200
+    },
+    {
+      "route": "/work/ilden",
+      "status": 200
+    },
+    {
+      "route": "/work/tokyo",
+      "status": 200
+    },
+    {
+      "route": "/work/oslo",
+      "status": 200
+    },
+    {
+      "route": "/work/jewels",
+      "status": 200
+    },
+    {
+      "route": "/work/megamo",
+      "status": 200
+    },
+    {
+      "route": "/work/texyy",
+      "status": 200
+    }
+  ],
+  "media": [
+    {
+      "file": "ilden.mp4",
+      "bytes": 1172645,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "ilden-mobile.mp4",
+      "bytes": 391293,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "ilden-full.mp4",
+      "bytes": 27519573,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "ilden-full-mobile.mp4",
+      "bytes": 7095554,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "tokyo.mp4",
+      "bytes": 5225494,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "tokyo-mobile.mp4",
+      "bytes": 1762835,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "tokyo-full.mp4",
+      "bytes": 21871320,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "tokyo-full-mobile.mp4",
+      "bytes": 5899959,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "oslo.mp4",
+      "bytes": 3241205,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "oslo-mobile.mp4",
+      "bytes": 1029773,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "oslo-full.mp4",
+      "bytes": 15622136,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "oslo-full-mobile.mp4",
+      "bytes": 4214129,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "jewels.mp4",
+      "bytes": 3549635,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "jewels-mobile.mp4",
+      "bytes": 1224651,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "jewels-full.mp4",
+      "bytes": 15624739,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "jewels-full-mobile.mp4",
+      "bytes": 4470601,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "megamo.mp4",
+      "bytes": 3394580,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "megamo-mobile.mp4",
+      "bytes": 1222493,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "megamo-full.mp4",
+      "bytes": 16558351,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "megamo-full-mobile.mp4",
+      "bytes": 4729514,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "texyy.mp4",
+      "bytes": 1561923,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "texyy-mobile.mp4",
+      "bytes": 685089,
+      "audio": false,
+      "faststart": true
+    },
+    {
+      "file": "texyy-full.mp4",
+      "bytes": 3151356,
+      "audio": true,
+      "faststart": true
+    },
+    {
+      "file": "texyy-full-mobile.mp4",
+      "bytes": 1650516,
+      "audio": true,
+      "faststart": true
+    }
+  ]
+}

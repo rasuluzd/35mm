@@ -1,0 +1,14 @@
+.git
+.next
+node_modules
+.openai
+.impeccable
+.playwright-mcp
+assets
+docs
+scripts
+tmp
+dist
+*.log
+*.tsbuildinfo
+.env*
