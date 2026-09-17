@@ -7,6 +7,7 @@ import { getLanguage } from "@/lib/server-language";
 import { siteDescription } from "@/lib/language";
 import { indexable, siteUrl } from "@/lib/site";
 import "./globals.css";
+import "@/components/directors-cut/inner-routes.css";
 
 const instrument = localFont({ src: [{ path: "./fonts/instrument-sans.woff", weight: "400", style: "normal" }, { path: "./fonts/instrument-sans-medium.woff", weight: "500", style: "normal" }], variable: "--font-instrument", display: "swap" });
 const display = localFont({ src: "./fonts/barlow-condensed-latin-600-normal.woff2", weight: "600", variable: "--font-display", display: "swap" });
@@ -22,7 +23,7 @@ export async function generateMetadata(): Promise<Metadata> {
   icons: { icon: "/icon.svg" },
   };
 }
-export const viewport: Viewport = { themeColor: "#deded8", width: "device-width", initialScale: 1 };
+export const viewport: Viewport = { themeColor: "#0b1325", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLanguage(); const description = siteDescription[locale];

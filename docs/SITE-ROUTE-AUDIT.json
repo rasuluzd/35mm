@@ -1,0 +1,382 @@
+{
+  "checked": "2026-09-17T21:32:04.992Z",
+  "origin": "http://127.0.0.1:3000",
+  "routes": [
+    {
+      "route": "/",
+      "status": 200,
+      "destination": "/",
+      "title": "Kreativ produksjon — 35MM",
+      "films": [
+        "ilden",
+        "the-team",
+        "texyy"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/capabilities",
+      "status": 200,
+      "destination": "/services",
+      "title": "Tjenester — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/capabilities?service=campaign",
+      "status": 200,
+      "destination": "/services/kampanje",
+      "title": "Kampanjeinnhold — 35MM",
+      "films": [
+        "megamo",
+        "jewels"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/contact",
+      "status": 200,
+      "destination": "/contact",
+      "title": "Kontakt — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/services",
+      "status": 200,
+      "destination": "/services",
+      "title": "Tjenester — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/services/film",
+      "status": 200,
+      "destination": "/services/film",
+      "title": "Filmproduksjon — 35MM",
+      "films": [
+        "pauserommet",
+        "spillervinne"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/services/kampanje",
+      "status": 200,
+      "destination": "/services/kampanje",
+      "title": "Kampanjeinnhold — 35MM",
+      "films": [
+        "megamo",
+        "jewels"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/services/missing-service",
+      "status": 404,
+      "destination": "/services/missing-service",
+      "title": "35MM — Kreativ produksjon",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/services/sosialt",
+      "status": 200,
+      "destination": "/services/sosialt",
+      "title": "Innhold til sosiale kanaler — 35MM",
+      "films": [
+        "texyy",
+        "brodre"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/studio",
+      "status": 200,
+      "destination": "/studio",
+      "title": "Studio — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/utforsk/innhold",
+      "status": 200,
+      "destination": "/utforsk/innhold",
+      "title": "35MM / Materialeoversikt — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work",
+      "status": 200,
+      "destination": "/work",
+      "title": "Arbeid — 35MM",
+      "films": [],
+      "works": [
+        "tokyo",
+        "brodre",
+        "darlig-taper",
+        "jewels",
+        "texyy",
+        "hoang",
+        "ilden",
+        "passages",
+        "lokern",
+        "oslo",
+        "megamo",
+        "pauserommet",
+        "solstreif",
+        "spillervinne",
+        "the-team"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/work?page=2",
+      "status": 200,
+      "destination": "/work",
+      "title": "Arbeid — 35MM",
+      "films": [],
+      "works": [
+        "tokyo",
+        "brodre",
+        "darlig-taper",
+        "jewels",
+        "texyy",
+        "hoang",
+        "ilden",
+        "passages",
+        "lokern",
+        "oslo",
+        "megamo",
+        "pauserommet",
+        "solstreif",
+        "spillervinne",
+        "the-team"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/work?q=nomatchingwork35mm",
+      "status": 200,
+      "destination": "/work",
+      "title": "Arbeid — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work?q=OVERHAND",
+      "status": 200,
+      "destination": "/work",
+      "title": "Arbeid — 35MM",
+      "films": [],
+      "works": [
+        "megamo"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/work?view=index",
+      "status": 200,
+      "destination": "/work",
+      "title": "Arbeid — 35MM",
+      "films": [],
+      "works": [
+        "tokyo",
+        "brodre",
+        "darlig-taper",
+        "jewels",
+        "texyy",
+        "hoang",
+        "ilden",
+        "passages",
+        "lokern",
+        "oslo",
+        "megamo",
+        "pauserommet",
+        "solstreif",
+        "spillervinne",
+        "the-team"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/work/brodre",
+      "status": 200,
+      "destination": "/work/brodre",
+      "title": "BRØDRE — 35MM",
+      "films": [
+        "brodre"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/darlig-taper",
+      "status": 200,
+      "destination": "/work/darlig-taper",
+      "title": "DÅRLIG TAPER — 35MM",
+      "films": [
+        "darlig-taper"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/hoang",
+      "status": 200,
+      "destination": "/work/hoang",
+      "title": "HOANG — 35MM",
+      "films": [
+        "hoang"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/ilden",
+      "status": 200,
+      "destination": "/work/ilden",
+      "title": "ILDEN PUSTER LIV — 35MM",
+      "films": [
+        "ilden"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/jewels",
+      "status": 200,
+      "destination": "/work/jewels",
+      "title": "GRILLZ — 35MM",
+      "films": [
+        "jewels"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/lokern",
+      "status": 200,
+      "destination": "/work/lokern",
+      "title": "LOKERN — 35MM",
+      "films": [
+        "lokern"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/megamo",
+      "status": 200,
+      "destination": "/work/megamo",
+      "title": "OVERHAND — 35MM",
+      "films": [
+        "megamo"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/oslo",
+      "status": 200,
+      "destination": "/work/oslo",
+      "title": "OSLO — 35MM",
+      "films": [
+        "oslo"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/passages",
+      "status": 200,
+      "destination": "/work/passages",
+      "title": "JAPAN — 35MM",
+      "films": [
+        "passages"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/pauserommet",
+      "status": 200,
+      "destination": "/work/pauserommet",
+      "title": "PAUSEROMMET — 35MM",
+      "films": [
+        "pauserommet"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/solstreif",
+      "status": 200,
+      "destination": "/work/solstreif",
+      "title": "SOLSTREIF — 35MM",
+      "films": [
+        "solstreif"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/spillervinne",
+      "status": 200,
+      "destination": "/work/spillervinne",
+      "title": "SPILLER FOR Å VINNE — 35MM",
+      "films": [
+        "spillervinne"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/texyy",
+      "status": 200,
+      "destination": "/work/texyy",
+      "title": "HELT TEXYY — 35MM",
+      "films": [
+        "texyy"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/the-team",
+      "status": 200,
+      "destination": "/work/the-team",
+      "title": "THE TEAM — 35MM",
+      "films": [
+        "the-team"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/tokyo",
+      "status": 200,
+      "destination": "/work/tokyo",
+      "title": "54 / TOKYO — 35MM",
+      "films": [
+        "tokyo"
+      ],
+      "works": [],
+      "errors": []
+    }
+  ],
+  "archiveMissing": []
+}

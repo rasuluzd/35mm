@@ -15,13 +15,15 @@ export function MotionMedia({ media, active = true, priority = false, mobilePlay
     const release = () => { if (player.hasAttribute("src")) { player.removeAttribute("src"); player.load(); } };
     const sync = () => {
       clearTimeout(releaseTimer);
+      const source = mobile.matches && media.mobileSrc ? media.mobileSrc : media.src!;
+      // A paused frame must still match the current composition after a breakpoint change.
+      if (player.hasAttribute("src") && player.getAttribute("src") !== source) release();
       if (!visible || document.hidden || !active || !playing || (!mobilePlayback && mobile.matches)) {
         player.pause();
         // Keep a short return-to-frame buffer, then release decoder/network resources.
         if (!visible || document.hidden || !playing) releaseTimer = setTimeout(release, 12000);
         return;
       }
-      const source = mobile.matches && media.mobileSrc ? media.mobileSrc : media.src!;
       if (player.getAttribute("src") !== source) { player.src = source; player.load(); }
       player.play().catch(() => { /* Keep the poster if autoplay is blocked. */ });
     };

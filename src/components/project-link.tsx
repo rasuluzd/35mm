@@ -11,7 +11,7 @@ export function ProjectLink({ project: source, index = 0, locale = "nb", feature
   const t = (en: string, nb: string) => locale === "en" ? en : nb;
   const directors = project.directors.map((director) => director.name).join(", ") || project.director;
   const byline = directors ? `${t("Direction", "Regi")}: ${directors}` : project.authorship.map((credit) => `${localizedText(credit.role, locale)}: ${credit.name}`).join(" / ");
-  return <article className={`archive-project${featured ? " archive-project--featured" : ""}`} data-portrait={project.hero.aspectRatio === "9 / 16"} style={{ "--project-ratio": project.hero.aspectRatio } as CSSProperties}>
+  return <article className={`archive-project${featured ? " archive-project--featured" : ""}`} data-work-id={project.slug} data-portrait={project.hero.aspectRatio === "9 / 16"} style={{ "--project-ratio": project.hero.aspectRatio } as CSSProperties}>
     <Link href={`/work/${project.slug}`} className="archive-project-link" prefetch={false} aria-label={`${t("Explore", "Utforsk")} ${project.title}${project.study ? `, ${t("licensed motion study", "lisensiert filmstudie")}` : ""}`}>
       <div className="archive-poster">
         <Image src={project.hero.poster} alt={project.hero.alt} fill preload={featured && index === 0} sizes={featured ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 600px) 100vw, (max-width: 1000px) 48vw, 31vw"} style={{ objectPosition: project.hero.position }} />

@@ -1,0 +1,331 @@
+{
+  "verified_utc": "2026-09-17T16:33:07.410985+00:00",
+  "originals": [
+    {
+      "source": "1 (1).mp4",
+      "unchanged": true
+    },
+    {
+      "source": "1920 50.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "3.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "54.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "7 (1).mp4",
+      "unchanged": true
+    },
+    {
+      "source": "8.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "brødre_5.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "dårlig taper finale 1.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "finnale oslo'.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "helt texyy 1.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "hoang.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "ILDENPUSTERLIV.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "megamo megamo4.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "shadows of evil 1.0.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "spiller for å vinne.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "the team.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "Timeline 1.mp4",
+      "unchanged": true
+    },
+    {
+      "source": "uten tekst pr.mp4",
+      "unchanged": true
+    }
+  ],
+  "existing_source_provenance": [
+    {
+      "source": "1 (1).mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "1920 50.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "3.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "54.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "7 (1).mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "8.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "brødre_5.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "dårlig taper finale 1.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "finnale oslo'.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "helt texyy 1.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "hoang.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "ILDENPUSTERLIV.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "megamo megamo4.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "shadows of evil 1.0.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "spiller for å vinne.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "the team.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "Timeline 1.mp4",
+      "matches_existing_delivery_source": true
+    },
+    {
+      "source": "uten tekst pr.mp4",
+      "matches_existing_delivery_source": true
+    }
+  ],
+  "existing_full_films": [
+    {
+      "file": "ilden-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "ilden-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "tokyo-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "tokyo-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "oslo-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "oslo-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "texyy-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "texyy-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "megamo-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "megamo-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "jewels-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "jewels-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "the-team-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "the-team-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "hoang-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "hoang-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "brodre-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "brodre-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "darlig-taper-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "darlig-taper-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "spillervinne-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "spillervinne-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "lokern-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "lokern-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "pauserommet-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "pauserommet-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "passages-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "passages-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "shadows-of-evil-full.mp4",
+      "matches_recorded_sha256": true
+    },
+    {
+      "file": "shadows-of-evil-full-mobile.mp4",
+      "matches_recorded_sha256": true
+    }
+  ],
+  "outputs": [
+    {
+      "id": "monument",
+      "src": "/media/directors-cut/monument.mp4",
+      "poster": "/media/directors-cut/monument.webp",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "frames": 600,
+      "expected_frames": 600,
+      "duration": 25.0,
+      "expected_duration": 25.0,
+      "audio_streams": 0,
+      "full_decode_passed": true,
+      "decode_output": "",
+      "bytes": 30392117,
+      "sha256": "ac124130253ae5126eea60147c6d0323b492e2d639d9535ad4f3d8d96132a77a"
+    },
+    {
+      "id": "sequence",
+      "src": "/media/directors-cut/sequence.mp4",
+      "poster": "/media/directors-cut/sequence.webp",
+      "canvas": [
+        1920,
+        1080
+      ],
+      "frames": 360,
+      "expected_frames": 360,
+      "duration": 15.0,
+      "expected_duration": 15.0,
+      "audio_streams": 0,
+      "full_decode_passed": true,
+      "decode_output": "",
+      "bytes": 11427655,
+      "sha256": "39b47b2b98e4ad85d832b6f3837bf5fb363a50f3635538db22acd8df9019b3fa"
+    },
+    {
+      "id": "mobile-sequence",
+      "src": "/media/directors-cut/mobile-sequence.mp4",
+      "poster": "/media/directors-cut/mobile-sequence.webp",
+      "canvas": [
+        720,
+        1280
+      ],
+      "frames": 474,
+      "expected_frames": 474,
+      "duration": 19.75,
+      "expected_duration": 19.75,
+      "audio_streams": 0,
+      "full_decode_passed": true,
+      "decode_output": "",
+      "bytes": 5239608,
+      "sha256": "4dbb08b49e2727858bf1972ec3aaa0d7512ca94ff4ee864d2a55123371c5fcd3"
+    }
+  ],
+  "audio_audition": "Not performed; soundtrack streams inspected, all new montage outputs intentionally silent.",
+  "visual_review": "All source contact sheets and selected in/middle/out frames inspected; no claim of uninterrupted full source playback."
+}

@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "source": "User supplied footage, inventoried in inventory.json",
+  "frame_rate": 24,
+  "sound": "No audio. Soundtracks are not remixed or republished in these montages.",
+  "framing": "Scale down preserving full photographed compositions. Dark projection canvas where ratios differ. No subject crop; Pauserommet only removes previously confirmed baked black bars.",
+  "edits": [
+    {
+      "id": "monument",
+      "canvas": [1920, 1080],
+      "poster_at": 1.2,
+      "purpose": "A deliberate warm opening, campaign colour, product detail, dramatic blue, human scale and complete lateral release. Long holds make room for monumental typography around the frame.",
+      "clips": [
+        {"source":"shadows of evil 1.0.mp4","work":"solstreif","start":6.7,"frames":60,"reason":"Low viewpoint and warm sunlight establish presence immediately; ends before the source cut at 9.218s."},
+        {"source":"the team.mp4","work":"the-team","start":19.0,"frames":138,"reason":"Orange product arrangement opens into cyan garment and portrait; native 5:4 is contained."},
+        {"source":"Timeline 1.mp4","work":"jewels","start":13.3,"frames":84,"reason":"Sustained macro sparkle is the material counterpoint to garments."},
+        {"source":"ILDENPUSTERLIV.mp4","work":"ilden","start":12.5,"frames":84,"reason":"Fire and blue eye detail shift scale from spectacle to human attention; ends before the source cut at 16.058s."},
+        {"source":"uten tekst pr.mp4","work":"pauserommet","start":64.0,"frames":96,"crop":"3840:1620:0:270","reason":"The authored wide human tableau lets the composition settle."},
+        {"source":"7 (1).mp4","work":"passages","start":0.65,"frames":138,"reason":"Train enters, traverses and leaves; a full breath before looping."}
+      ]
+    },
+    {
+      "id": "sequence",
+      "canvas": [1920, 1080],
+      "poster_at": 0.75,
+      "purpose": "A tighter edit for contact-sheet and title-led directions. Human gestures, garments, food and product surfaces trade places; the final window portrait lets the short cuts resolve.",
+      "clips": [
+        {"source":"the team.mp4","work":"the-team","start":19.0,"frames":36,"reason":"Orange composition creates the first decisive colour field."},
+        {"source":"megamo megamo4.mp4","work":"megamo","start":13.3,"frames":30,"reason":"Punching movement crosses the campaign's still pose."},
+        {"source":"Timeline 1.mp4","work":"jewels","start":13.8,"frames":30,"reason":"Macro glint creates a precise cut in scale."},
+        {"source":"helt texyy 1.mp4","work":"texyy","start":6.2,"frames":42,"reason":"The closing hand gesture demonstrates true portrait content."},
+        {"source":"the team.mp4","work":"the-team","start":23.1,"frames":36,"reason":"Cyan clothing reconnects colour and person."},
+        {"source":"dårlig taper finale 1.mp4","work":"darlig-taper","start":37.2,"frames":24,"reason":"A complete brief hoop detail extends the circular motif."},
+        {"source":"hoang.mp4","work":"hoang","start":6.8,"frames":42,"reason":"A cooler portrait brings the energy down without stopping."},
+        {"source":"shadows of evil 1.0.mp4","work":"solstreif","start":4.65,"frames":36,"reason":"Car-door hand detail makes the next cut tactile."},
+        {"source":"ILDENPUSTERLIV.mp4","work":"ilden","start":13.0,"frames":24,"reason":"A short fire accent connects warm metal to deep blue."},
+        {"source":"shadows of evil 1.0.mp4","work":"solstreif","start":12.9,"frames":60,"reason":"Window portrait ends in stillness before the return to orange."}
+      ]
+    },
+    {
+      "id": "mobile-sequence",
+      "canvas": [720, 1280],
+      "poster_at": 0.75,
+      "purpose": "An independently composed tall projection surface. Full native pictures change height and placement rather than losing their edges. Only the truly vertical food film fills the tall frame.",
+      "clips": [
+        {"source":"the team.mp4","work":"the-team","start":19.0,"frames":72,"bounds":[720,576],"y":224,"reason":"A 5:4 campaign image sits high, with deliberate negative space below."},
+        {"source":"Timeline 1.mp4","work":"jewels","start":13.8,"frames":60,"bounds":[720,406],"y":400,"reason":"The whole horizontal macro image rests at the visual centre."},
+        {"source":"helt texyy 1.mp4","work":"texyy","start":6.2,"frames":84,"reason":"True 9:16 production expands naturally to the whole canvas."},
+        {"source":"shadows of evil 1.0.mp4","work":"solstreif","start":6.7,"frames":60,"bounds":[720,406],"y":336,"reason":"Warm low viewpoint returns to a wide frame with sky intact."},
+        {"source":"ILDENPUSTERLIV.mp4","work":"ilden","start":14.0,"frames":48,"bounds":[720,406],"y":400,"reason":"Quiet eye detail follows the warm face; full horizontal frame remains."},
+        {"source":"7 (1).mp4","work":"passages","start":0.65,"frames":150,"bounds":[720,406],"y":256,"reason":"The train traverses with ocean and crossing preserved and a longer quiet exit for mobile; no squeezed portrait crop."}
+      ]
+    }
+  ]
+}

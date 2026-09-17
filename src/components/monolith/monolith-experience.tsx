@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { originalFilm, type OriginalFilm } from "@/lib/original-films";
 import { Arrow } from "../icons";
@@ -9,6 +10,9 @@ import { MotionToggle, useMotion } from "../motion-provider";
 import { FilmPlayer } from "../film-player";
 import { LanguageSwitch, useLanguage } from "../language-provider";
 import { contactEmail } from "@/lib/site";
+import { CinematicHeader, type HeaderDirection } from "./cinematic-header";
+import { useCinematicMotion } from "./cinematic-motion";
+import { CinematicOpening, heroDirection } from "./cinematic-opening";
 
 export type ShowcaseVariant = "sequence" | "editorial" | "diptych";
 export type MonolithConcept = "billboard" | "spread" | "wordmark";
@@ -129,7 +133,7 @@ function Collaborations() {
 
 function Feature({ variant }: { variant: ShowcaseVariant }) {
   return <Scene className={`m-feature m-feature-${variant}`} id="ilden"><div className="m-feature-pin">
-    <div className="m-feature-title" aria-hidden="true"><span>Ilden</span><span>puster liv.</span></div>
+    <div className="m-feature-title" aria-hidden="true"><span>ILDEN</span><span>PUSTER LIV.</span></div>
     <article className="m-feature-work"><div className="m-feature-image"><MotionMedia media={ilden.media} sizes="100vw" /></div><Caption project={ilden} /></article>
     {variant === "diptych" && <div className="m-feature-still"><Image src={ilden.detail} alt="" width={960} height={540} /></div>}
   </div></Scene>;
@@ -145,14 +149,15 @@ function StudioNote() {
   </section>;
 }
 
-export function MonolithExperience({ variant, preview, concept = "spread" }: { variant: ShowcaseVariant; preview: boolean; concept?: MonolithConcept }) {
+export function MonolithExperience({ variant, preview, concept = "spread", header = "cinemascope" }: { variant: ShowcaseVariant; preview: boolean; concept?: MonolithConcept; header?: HeaderDirection }) {
   const { t, locale } = useLanguage();
-  return <main id="main" className={`monolith m-concept-${concept}`} data-language={locale}>
-    <header className="m-header">
-      <Link href="/" aria-label={t("35MM home", "35MM forside")}><Mark /></Link><span className="m-identity">{t("Creative production", "Kreativ produksjon")}</span>
-      <nav aria-label={t("Main navigation", "Hovedmeny")}><a href="#work">{t("Work", "Prosjekter")}</a><a className="m-nav-capabilities" href="#capabilities">{t("What we do", "Hva vi gjør")}</a><Link href="/studio">Studio</Link><Link href="/contact">{t("Let's talk", "Ta kontakt")}<Arrow diagonal /></Link></nav>
-    </header>
-    <Opening concept={concept} />
+  const query = useSearchParams();
+  const hero = heroDirection(query.get("hero"));
+  const mainRef = useRef<HTMLElement>(null);
+  useCinematicMotion(mainRef);
+  return <main ref={mainRef} id="main" className={`monolith m-concept-${concept} m-cinematic`} data-language={locale}>
+    <CinematicHeader initialDirection={header} preview={preview} />
+    {hero === "original" ? <Opening concept={concept} /> : <CinematicOpening direction={hero} />}
     {concept === "spread" ? <><CampaignEdit includeSunlit /><Introduction /><Collaborations /></> : concept === "wordmark" ? <><Introduction /><Collaborations /><CampaignEdit /></> : <><Introduction /><CampaignEdit /><Collaborations /></>}
     <Feature variant={variant} />
     <StudioNote />

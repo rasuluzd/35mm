@@ -70,14 +70,24 @@ const studies: Project[] = [
     alternateCuts: [], bts: [], credits: credits("KoolShooters", "https://www.pexels.com/video/a-man-sitting-on-the-corner-of-a-boxing-ring-after-removing-his-punching-gloves-9944596/"), socialImage: "/media/boxer-social.jpg" },
 ];
 // Licensed studies remain addressable for existing studio demonstrations.
-export const projects: Project[] = [...originalProjects, ...studies.map(project => ({ ...project, featured: false, archiveStatus: "unlisted" as const }))];
+export const projects: Project[] = [...originalProjects, ...studies.map(project => ({
+  ...project,
+  title: project.title.toLocaleUpperCase("en-GB"),
+  translations: project.translations?.nb ? {
+    ...project.translations,
+    nb: { ...project.translations.nb, title: project.translations.nb.title?.toLocaleUpperCase("nb-NO") },
+  } : project.translations,
+  featured: false,
+  archiveStatus: "unlisted" as const,
+}))];
 export const hasStudies = projects.some((project) => project.archiveStatus === "published" && (project.study || project.hero.status === "temporary"));
 export function getProject(slug: string) { return projects.find((project) => project.slug === slug && project.archiveStatus !== "draft"); }
 export function projectLabel(project: Project) { return project.study ? "Motion study / Stock footage" : project.client || project.category; }
 
 export function getFeaturedProjects(limit = 2, catalog: Project[] = projects) {
+  const rank = (project: Project) => project.featuredOrder !== undefined && project.featuredOrder >= 0 ? project.featuredOrder : Number.MAX_SAFE_INTEGER;
   return catalog.filter((project) => project.archiveStatus === "published" && project.featured)
-    .sort((a, b) => (a.featuredOrder ?? Number.MAX_SAFE_INTEGER) - (b.featuredOrder ?? Number.MAX_SAFE_INTEGER) || (b.year ?? 0) - (a.year ?? 0) || a.slug.localeCompare(b.slug)).slice(0, limit);
+    .sort((a, b) => rank(a) - rank(b) || (b.year ?? 0) - (a.year ?? 0) || a.slug.localeCompare(b.slug)).slice(0, limit);
 }
 
 export function getRelatedProjects(project: Project, limit = 2, catalog: Project[] = projects) {

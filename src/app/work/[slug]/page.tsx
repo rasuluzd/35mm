@@ -12,6 +12,10 @@ import { getProject, getRelatedProjects, projects, type Credit, type ProjectModu
 import { pageMetadata } from "@/lib/site";
 import { getLanguage } from "@/lib/server-language";
 import { categoryLabel, localizedMedia, localizedProject, localizedText, type Locale } from "@/lib/language";
+import { workNotes } from "@/lib/work-notes";
+import { originalFilms } from "@/lib/original-films";
+import { DirectorsSurface } from "@/components/directors-cut/page";
+import { ProjectExperience } from "@/components/directors-cut/project-page";
 import "../../archive.css";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -20,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   const locale = await getLanguage(); const source = getProject((await params).slug);
   if (!source) return { title: locale === "nb" ? "Fant ikke prosjektet" : "Project not found" };
   const project = localizedProject(source, locale);
-  const metadata = pageMetadata(project.title, `/work/${project.slug}`, `${project.description} ${project.study ? locale === "nb" ? "En midlertidig filmstudie med lisensierte opptak." : "A temporary motion study using licensed footage." : project.note}`, `/work/${project.slug}/opengraph-image`, locale);
+  const metadata = pageMetadata(project.title, `/work/${project.slug}`, workNotes[source.slug]?.[locale] || `${project.description} ${project.study ? locale === "nb" ? "En midlertidig filmstudie med lisensierte opptak." : "A temporary motion study using licensed footage." : project.note}`, `/work/${project.slug}/opengraph-image`, locale);
   return source.archiveStatus === "unlisted" ? { ...metadata, robots: { index: false, follow: false } } : metadata;
 }
 
@@ -39,6 +43,7 @@ function ContentModule({ module, locale, study }: { module: ProjectModule; local
 
 export default async function ProjectPage({ params }: Props) {
   const source = getProject((await params).slug); if (!source) notFound();
+  if (originalFilms.some((film) => film.id === source.slug)) return <DirectorsSurface><ProjectExperience id={source.slug} /></DirectorsSurface>;
   const locale = await getLanguage(); const t = (en: string, nb: string) => locale === "en" ? en : nb;
   const project = localizedProject(source, locale); const related = getRelatedProjects(source, 2);
   const portrait = project.hero.aspectRatio === "9 / 16";

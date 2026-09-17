@@ -1,0 +1,11 @@
+import Link from "next/link";
+import { originalFilms } from "@/lib/original-films";
+import { sitePlacements } from "@/lib/home-program";
+import "../review.css";
+export const metadata = { title: "35MM / Materialeoversikt", robots: { index: false, follow: false } };
+export default function ContentReview() {
+ return <main id="main" className="dc-review dc-content-review"><header><Link href="/">Til nettstedet</Link><span>Intern materialeoversikt</span></header><section className="dc-content-intro"><h1>Materialet på nettstedet.</h1><p>15 arbeider fra 18 kildefiler. Forsiden bruker Ilden, The team og Helt texyy én gang hver. Tjenestesidene har egne, relevante eksempler. Alle arbeider finnes i arkivet og på egne prosjektsider. Ingen videoer brukes i tjenesteoversikten, studio, kontakt eller footer.</p><div><Link href="/work">Arbeidsoversikt</Link><Link href="/services">Tjenester</Link></div></section><div className="dc-content-table"><table><thead><tr><th>Arbeid / originalformat</th><th>Redaksjonell plassering</th><th>Oppdagelse og avspilling</th></tr></thead><tbody>{originalFilms.map(film => {
+ const pages = Object.entries(sitePlacements).filter(([, ids]) => (ids as readonly string[]).includes(film.id)).map(([path]) => path);
+ return <tr key={film.id}><th scope="row">{film.title}<small>{film.ratio} · {film.duration}<br />{film.categoryNb}</small></th><td>{pages.length ? pages.map(path => <span key={path}><Link href={path}>{path === "/" ? "Forsiden" : path}</Link></span>) : <span>Arbeidsoversikt og egen prosjektside</span>}</td><td><Link href={`/work/${film.id}`}>Åpne prosjekt og film</Link></td></tr>;
+ })}</tbody></table></div><section className="dc-content-note"><h2>Faktiske innholdshull</h2><p>Solstreif, Grillz og Japan er beskrivende arbeidstitler. Godkjente kundeopplysninger, produksjonsår, teamkreditering, dokumenterte resultater og studiobilder er ikke levert. De presenteres ikke som fakta.</p><p>Forhåndsvisning og full film er én sammenhengende visning. Montasjene fra de tidligere retningene ligger bare i de historiske eksperimentene. Japan samler fire korte reiseopptak. Alle filmer vises i originalformat; Pauserommet har kun fått fjernet innbakte svarte felt.</p></section></main>;
+}

@@ -1,0 +1,729 @@
+{
+  "reviewed_utc": "2026-09-17T16:23:07.101566+00:00",
+  "source_directory": "C:\\Users\\rasul\\Downloads\\35mm_material",
+  "source_files": 18,
+  "work_entries": 15,
+  "exact_duplicates": [],
+  "records": [
+    {
+      "source": "1 (1).mp4",
+      "bytes": 10765537,
+      "mtime_ns": 1789497441008163700,
+      "sha256": "805163c0d49303a176c337fcc010cf16122f94e14efb8a015db2753154403ffa",
+      "width": 1920,
+      "height": 1080,
+      "frame_rate": "25/1",
+      "duration": 4.84,
+      "audio_streams": [],
+      "work_slug": "passages",
+      "media_id": "passages",
+      "project_url": "/work/passages",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/01-contact.jpg",
+        "timestamps": [
+          0.3,
+          0.54,
+          0.95,
+          1.35,
+          1.75,
+          2.16,
+          2.56,
+          2.96,
+          3.37,
+          3.77,
+          4.17,
+          4.54
+        ]
+      },
+      "classification": "single supplied travel shot grouped as Japan"
+    },
+    {
+      "source": "1920 50.mp4",
+      "bytes": 32539772,
+      "mtime_ns": 1789497788982480600,
+      "sha256": "aaac107cbca8a416564565e0d7d11694c9d1739d64a8fdbb078a48380ba4eeb0",
+      "width": 1920,
+      "height": 1080,
+      "frame_rate": "24000/1001",
+      "duration": 20.02,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "lokern",
+      "media_id": "lokern",
+      "project_url": "/work/lokern",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/02-contact.jpg",
+        "timestamps": [
+          0.58,
+          2.25,
+          3.92,
+          5.59,
+          7.26,
+          8.93,
+          10.59,
+          12.26,
+          13.93,
+          15.6,
+          17.27,
+          18.94
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "3.mp4",
+      "bytes": 5012518,
+      "mtime_ns": 1789497611115903900,
+      "sha256": "4fe5836fe7c6f9343cb258ec820e674d4bc98eca55db7fd379c794ef490e948b",
+      "width": 1920,
+      "height": 1080,
+      "frame_rate": "25/1",
+      "duration": 2.32,
+      "audio_streams": [],
+      "work_slug": "passages",
+      "media_id": "passages",
+      "project_url": "/work/passages",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/03-contact.jpg",
+        "timestamps": [
+          0.3,
+          0.3,
+          0.45,
+          0.65,
+          0.84,
+          1.03,
+          1.23,
+          1.42,
+          1.61,
+          1.81,
+          2.0,
+          2.02
+        ]
+      },
+      "classification": "single supplied travel shot grouped as Japan"
+    },
+    {
+      "source": "54.mp4",
+      "bytes": 36083014,
+      "mtime_ns": 1789485295780525100,
+      "sha256": "230769a24397848cd103e437643a5ea1fe07f98cba4d82e0287d3d80f9e3cff1",
+      "width": 1564,
+      "height": 1080,
+      "frame_rate": "25/1",
+      "duration": 20.0,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "tokyo",
+      "media_id": "tokyo",
+      "project_url": "/work/tokyo",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/04-contact.jpg",
+        "timestamps": [
+          0.58,
+          2.25,
+          3.92,
+          5.58,
+          7.25,
+          8.92,
+          10.58,
+          12.25,
+          13.92,
+          15.58,
+          17.25,
+          18.92
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "7 (1).mp4",
+      "bytes": 15430436,
+      "mtime_ns": 1789497755667437900,
+      "sha256": "46d28e27df36e9fcadbe2dfb43f11d957d2e515584e91ffdd0521312cc06570a",
+      "width": 1920,
+      "height": 1080,
+      "frame_rate": "25/1",
+      "duration": 7.32,
+      "audio_streams": [],
+      "work_slug": "passages",
+      "media_id": "passages",
+      "project_url": "/work/passages",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/05-contact.jpg",
+        "timestamps": [
+          0.3,
+          0.82,
+          1.43,
+          2.04,
+          2.65,
+          3.26,
+          3.87,
+          4.48,
+          5.09,
+          5.7,
+          6.31,
+          6.92
+        ]
+      },
+      "classification": "single supplied travel shot grouped as Japan"
+    },
+    {
+      "source": "8.mp4",
+      "bytes": 12512907,
+      "mtime_ns": 1789497764522679500,
+      "sha256": "9f8da9f1031d2940ba721ae6f00e995f630fe5087977b2eb9c6f75b28ab64f78",
+      "width": 1920,
+      "height": 1080,
+      "frame_rate": "25/1",
+      "duration": 5.8,
+      "audio_streams": [],
+      "work_slug": "passages",
+      "media_id": "passages",
+      "project_url": "/work/passages",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/06-contact.jpg",
+        "timestamps": [
+          0.3,
+          0.65,
+          1.14,
+          1.62,
+          2.1,
+          2.59,
+          3.07,
+          3.55,
+          4.04,
+          4.52,
+          5.0,
+          5.49
+        ]
+      },
+      "classification": "single supplied travel shot grouped as Japan"
+    },
+    {
+      "source": "brødre_5.mp4",
+      "bytes": 104120628,
+      "mtime_ns": 1789497777992697700,
+      "sha256": "761f76c2e299f349a108b64eb6728c32d3cf9ff1700f4255d13af8e1b07faa7a",
+      "width": 1564,
+      "height": 1080,
+      "frame_rate": "24000/1001",
+      "duration": 53.720333,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "brodre",
+      "media_id": "brodre",
+      "project_url": "/work/brodre",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/07-contact.jpg",
+        "timestamps": [
+          1.18,
+          4.53,
+          7.89,
+          11.25,
+          14.61,
+          17.96,
+          21.32,
+          24.68,
+          28.04,
+          31.39,
+          34.75,
+          38.11,
+          41.47,
+          44.82,
+          48.18,
+          51.54
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "dårlig taper finale 1.mp4",
+      "bytes": 98925644,
+      "mtime_ns": 1789497834779760400,
+      "sha256": "dd027ca355ad0077ae40b79f096ecf2e08e10029d842c303bde440b58a86e465",
+      "width": 1350,
+      "height": 1080,
+      "frame_rate": "24000/1001",
+      "duration": 53.386667,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "darlig-taper",
+      "media_id": "darlig-taper",
+      "project_url": "/work/darlig-taper",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/08-contact.jpg",
+        "timestamps": [
+          1.17,
+          4.5,
+          7.84,
+          11.18,
+          14.52,
+          17.85,
+          21.19,
+          24.53,
+          27.86,
+          31.2,
+          34.54,
+          37.87,
+          41.21,
+          44.55,
+          47.88,
+          51.22
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "finnale oslo'.mp4",
+      "bytes": 46706031,
+      "mtime_ns": 1789485292004345900,
+      "sha256": "ff901364f32662bcca47396dd29a93d0bebcc17f69f2168f1232f8f86068f2ec",
+      "width": 1564,
+      "height": 1080,
+      "frame_rate": "24000/1001",
+      "duration": 23.356667,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "oslo",
+      "media_id": "oslo",
+      "project_url": "/work/oslo",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/09-contact.jpg",
+        "timestamps": [
+          0.68,
+          2.63,
+          4.57,
+          6.52,
+          8.47,
+          10.41,
+          12.36,
+          14.31,
+          16.25,
+          18.2,
+          20.15,
+          22.09
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "helt texyy 1.mp4",
+      "bytes": 30535983,
+      "mtime_ns": 1789484897469494400,
+      "sha256": "7e1532215a8f39213d662ef975331ffa1e109b30b482916462e8d7a7bc82306c",
+      "width": 2160,
+      "height": 3840,
+      "frame_rate": "25/1",
+      "duration": 17.6,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "texyy",
+      "media_id": "texyy",
+      "project_url": "/work/texyy",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/10-contact.jpg",
+        "timestamps": [
+          0.51,
+          1.98,
+          3.45,
+          4.91,
+          6.38,
+          7.85,
+          9.31,
+          10.78,
+          12.25,
+          13.71,
+          15.18,
+          16.65
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "hoang.mp4",
+      "bytes": 30812011,
+      "mtime_ns": 1789497341592434400,
+      "sha256": "3d14d16f486428aaa4f58314b1db9b2ef486af56436945b711c2893764b054f9",
+      "width": 1564,
+      "height": 1080,
+      "frame_rate": "25/1",
+      "duration": 20.44,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "hoang",
+      "media_id": "hoang",
+      "project_url": "/work/hoang",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/11-contact.jpg",
+        "timestamps": [
+          0.6,
+          2.3,
+          4.0,
+          5.71,
+          7.41,
+          9.11,
+          10.82,
+          12.52,
+          14.22,
+          15.93,
+          17.63,
+          19.33
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "ILDENPUSTERLIV.mp4",
+      "bytes": 165491506,
+      "mtime_ns": 1789484749952736000,
+      "sha256": "47587f0c93a708beabe67825d66a3dfc13663961f1d9cf41c2c591e81008dc53",
+      "width": 3840,
+      "height": 2160,
+      "frame_rate": "24000/1001",
+      "duration": 96.221125,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "ilden",
+      "media_id": "ilden",
+      "project_url": "/work/ilden",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/12-contact.jpg",
+        "timestamps": [
+          2.1,
+          8.12,
+          14.13,
+          20.15,
+          26.16,
+          32.17,
+          38.19,
+          44.2,
+          50.21,
+          56.23,
+          62.24,
+          68.26,
+          74.27,
+          80.28,
+          86.3,
+          92.31
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "megamo megamo4.mp4",
+      "bytes": 51589183,
+      "mtime_ns": 1789485071642667500,
+      "sha256": "72c498ee052fc0d595bef6cfee20c0f0ef3dc6cead8ea746cb9b5c9350d1ce91",
+      "width": 1564,
+      "height": 1080,
+      "frame_rate": "24000/1001",
+      "duration": 30.864167,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "megamo",
+      "media_id": "megamo",
+      "project_url": "/work/megamo",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/13-contact.jpg",
+        "timestamps": [
+          0.9,
+          3.47,
+          6.04,
+          8.62,
+          11.19,
+          13.76,
+          16.33,
+          18.9,
+          21.47,
+          24.05,
+          26.62,
+          29.19
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "shadows of evil 1.0.mp4",
+      "bytes": 32945204,
+      "mtime_ns": 1789503559009311400,
+      "sha256": "2a0b8c70d0900f15f35a2e0870fc1b55ce6cde46c4bbd92e91040f10094abf0e",
+      "width": 3840,
+      "height": 2160,
+      "frame_rate": "24000/1001",
+      "duration": 16.683333,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "solstreif",
+      "media_id": "shadows-of-evil",
+      "project_url": "/work/solstreif",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/18-contact.jpg",
+        "timestamps": [
+          0.49,
+          1.88,
+          3.27,
+          4.66,
+          6.05,
+          7.44,
+          8.83,
+          10.22,
+          11.61,
+          13.0,
+          14.39,
+          15.78
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "spiller for å vinne.mp4",
+      "bytes": 96120689,
+      "mtime_ns": 1789497885653471100,
+      "sha256": "fec0f8e3d53ec229f1803b5848fbf11319119ada0b889db77c19b40b867705c3",
+      "width": 1920,
+      "height": 1080,
+      "frame_rate": "24000/1001",
+      "duration": 60.06,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "spillervinne",
+      "media_id": "spillervinne",
+      "project_url": "/work/spillervinne",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/14-contact.jpg",
+        "timestamps": [
+          1.31,
+          5.07,
+          8.82,
+          12.58,
+          16.33,
+          20.08,
+          23.84,
+          27.59,
+          31.34,
+          35.1,
+          38.85,
+          42.61,
+          46.36,
+          50.11,
+          53.87,
+          57.62
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "the team.mp4",
+      "bytes": 66672651,
+      "mtime_ns": 1789497892469282300,
+      "sha256": "cad5ad19476d7de88c41619f0df308ce72154039c1058119dee3aa3e202acaa4",
+      "width": 1350,
+      "height": 1080,
+      "frame_rate": "24000/1001",
+      "duration": 37.78775,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "the-team",
+      "media_id": "the-team",
+      "project_url": "/work/the-team",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/15-contact.jpg",
+        "timestamps": [
+          0.83,
+          3.19,
+          5.55,
+          7.91,
+          10.27,
+          12.64,
+          15.0,
+          17.36,
+          19.72,
+          22.08,
+          24.45,
+          26.81,
+          29.17,
+          31.53,
+          33.89,
+          36.25
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "Timeline 1.mp4",
+      "bytes": 307946911,
+      "mtime_ns": 1789400366690775700,
+      "sha256": "d0f68723aa55b8a34b4047ababa4bb3976e86636095fef1524dde3f83281ac30",
+      "width": 3840,
+      "height": 2160,
+      "frame_rate": "30000/1001",
+      "duration": 20.074667,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "jewels",
+      "media_id": "jewels",
+      "project_url": "/work/jewels",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/16-contact.jpg",
+        "timestamps": [
+          0.59,
+          2.26,
+          3.93,
+          5.6,
+          7.28,
+          8.95,
+          10.62,
+          12.29,
+          13.97,
+          15.64,
+          17.31,
+          18.98
+        ]
+      },
+      "classification": "complete supplied edit"
+    },
+    {
+      "source": "uten tekst pr.mp4",
+      "bytes": 148975839,
+      "mtime_ns": 1789497369108050800,
+      "sha256": "733ec7226ccd866aeae4bcec9d16e12df5b6c1b1cc5825515cc70322aba24573",
+      "width": 3840,
+      "height": 2160,
+      "frame_rate": "24/1",
+      "duration": 74.541667,
+      "audio_streams": [
+        {
+          "codec": "aac",
+          "channels": 2,
+          "sample_rate": "48000"
+        }
+      ],
+      "work_slug": "pauserommet",
+      "media_id": "pauserommet",
+      "project_url": "/work/pauserommet",
+      "missing_existing_outputs": [],
+      "visual_review": {
+        "method": "All existing 12- or 16-frame source contact sheets re-inspected on 2026-09-17; new edit-point sheets inspected separately.",
+        "sheet": "assets/footage-audit/17-contact.jpg",
+        "timestamps": [
+          1.63,
+          6.29,
+          10.95,
+          15.61,
+          20.27,
+          24.92,
+          29.58,
+          34.24,
+          38.9,
+          43.56,
+          48.22,
+          52.88,
+          57.54,
+          62.19,
+          66.85,
+          71.51
+        ]
+      },
+      "classification": "complete supplied edit"
+    }
+  ]
+}

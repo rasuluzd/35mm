@@ -10,7 +10,7 @@ function subscribe(callback: () => void) {
   query.addEventListener("change", callback); network?.addEventListener("change", callback);
   return () => { query.removeEventListener("change", callback); network?.removeEventListener("change", callback); };
 }
-const MotionContext = createContext({ playing: false, reduced: true, toggle: () => {}, setPlayerOpen: (() => {}) as (open: boolean) => void });
+const MotionContext = createContext({ playing: false, paused: false, reduced: true, toggle: () => {}, setPlayerOpen: (() => {}) as (open: boolean) => void });
 export function MotionProvider({ children }: { children: ReactNode }) {
   const reduced = useSyncExternalStore(subscribe, preference, () => true); const [paused, setPaused] = useState(false);
   const [playerOpen, setPlayerOpen] = useState(false);
@@ -19,14 +19,21 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     const root = document.documentElement;
     root.dataset.motion = playing ? "running" : "paused";
     root.dataset.motionPreference = reduced ? "reduced" : "full";
-  }, [playing, reduced]);
+    root.dataset.motionUserPaused = paused ? "true" : "false";
+  }, [playing, reduced, paused]);
   useEffect(() => () => {
     delete document.documentElement.dataset.motion;
     delete document.documentElement.dataset.motionPreference;
+    delete document.documentElement.dataset.motionUserPaused;
   }, []);
-  return <MotionContext.Provider value={{ playing, reduced, toggle: () => setPaused((value) => !value), setPlayerOpen }}>{children}</MotionContext.Provider>;
+  return <MotionContext.Provider value={{ playing, paused, reduced, toggle: () => setPaused((value) => !value), setPlayerOpen }}>{children}</MotionContext.Provider>;
 }
 export function useMotion() { return useContext(MotionContext); }
+export function MotionPreference() {
+  const { paused, reduced, toggle } = useMotion();
+  const { t } = useLanguage();
+  return <label className="dc-motion-preference"><input type="checkbox" checked={paused || reduced} disabled={reduced} onChange={toggle} /><span>{t("Reduce motion", "Reduser bevegelse")}</span></label>;
+}
 export function MotionToggle({ className = "" }: { className?: string }) {
   const { playing, reduced, toggle } = useMotion();
   const { t } = useLanguage();
