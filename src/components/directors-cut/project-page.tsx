@@ -1,3 +1,3 @@
 "use client";
-import { ProjectContent } from "./site-content";
-export function ProjectExperience({ id }: { id: string }) { return <ProjectContent id={id} />; }
+import { ProjectFilm } from "./project-film";
+export function ProjectExperience({ id }: { id: string }) { return <ProjectFilm id={id} />; }

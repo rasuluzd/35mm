@@ -1,0 +1,36 @@
+/* Shared 35mm shell: tokens, header, focus and browser surfaces for every public page. */
+.kf-site { scrollbar-color:#506365 #101b1e; }
+html:has(.kf-site) { scrollbar-color:#506365 #101b1e; scrollbar-width:thin; scroll-behavior:auto; scroll-padding-top:0; }
+.kf-site.dc-root { --kf-ink:#101b1e; --kf-petrol:#243739; --kf-paper:#dce2df; --kf-muted:#aab9b9; --kf-header:72px; background:var(--kf-ink); color:var(--kf-paper); font-family:var(--font-instrument),sans-serif; }
+.kf-site * { box-sizing:border-box; }
+.kf-site :is(a,button):focus-visible { outline:2px solid var(--kf-paper); outline-offset:5px; }
+.kf-site ::selection { background:var(--kf-paper); color:var(--kf-ink); }
+.kf-site .nv-splitt .nv-header { height:var(--kf-header); padding:12px 22px; align-items:center; gap:22px; background:var(--kf-ink); }
+.kf-site .nv-header-statement { display:none; }
+.kf-site .nv-splitt .nv-brand { width:76px; }
+.kf-site .nv-header-contact { margin:0 0 0 auto; font-size:12px; }
+.kf-site .nv-header-contact::after { display:none; }
+.kf-site .nv-splitt .nv-trigger { padding:0; min-height:44px; font-family:var(--font-instrument),sans-serif; font-size:12px; font-weight:500; text-transform:none; gap:12px; }
+.kf-site .nv-trigger-word { gap:0; }
+.kf-site .nv-trigger-symbol { width:25px; height:20px; }
+.kf-site .nv-trigger-symbol i { top:3px; }
+.kf-site .nv-trigger-symbol i:nth-child(2) { top:10px; }
+.kf-site .nv-trigger-symbol i:last-child { top:17px; }
+.kf-site .nv-menu-top>p,.kf-site .nv-destination-detail,.kf-site .nv-film-title { display:none; }
+.kf-site .nv-scene { overflow-x:hidden; }
+.kf-site .nv-splitt .nv-word { font-family:var(--font-display),sans-serif; font-weight:600; letter-spacing:-.025em; }
+.kf-site .nv-splitt .nv-picture { opacity:.22; }
+.kf-site .nv-splitt .is-active .nv-picture { opacity:.7; }
+@media(min-width:701px) {
+ .kf-site.dc-root { --kf-header:88px; }
+ .kf-site .nv-splitt .nv-header { padding:17px 4vw; gap:38px; }
+ .kf-site .nv-splitt .nv-brand { width:94px; }
+ .kf-site .nv-header-contact,.kf-site .nv-splitt .nv-trigger { font-size:13px; }
+}
+.kf-site .kf-page { position: relative; background: var(--kf-ink); color: var(--kf-paper); font-family: var(--font-instrument), sans-serif; font-size: 16px; line-height: 1.5; overflow: clip; }
+.kf-site .kf-page a { color: inherit; }
+.kf-site .kf-page img { max-width: 100%; }
+/* Studio keeps its content but joins the petrol world: no pale legacy slab. */
+.kf-site.dy-system.ss-system .ss-studio-page .ss-collaboration { --ss-paper:#243739; --ss-ink:#dce2df; --ss-moss:#243739; background:#243739; color:#dce2df; }
+.kf-site.dy-system.ss-system .ss-studio-page .ss-collaboration :is(a, p, h2, h3) { color:#dce2df; }
+.kf-site.dy-system.ss-system .ss-studio-page .ss-studio-agreement { background:#101b1e; border-top:1px solid #243739; }

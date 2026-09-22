@@ -1,4 +1,5 @@
 import { originalProjects } from "./original-films";
+import { homeDirectory } from "./home-program";
 
 export type MediaAsset = {
   src?: string; poster: string; mobileSrc?: string; mobilePoster?: string;
@@ -104,6 +105,8 @@ export function getRelatedProjects(project: Project, limit = 2, catalog: Project
 }
 
 export const ARCHIVE_PAGE_SIZE = 24;
+// One editorial sequence can grow without excluding newly published work.
+const archiveEditorialRank = new Map<string, number>(homeDirectory.map((slug, index) => [slug, index]));
 export type ArchiveQuery = { q: string; category: string; year: string; director: string; format: string; client: string; view: "grid" | "index"; page: number };
 export type ArchiveParams = Record<string, string | string[] | undefined>;
 export type ArchiveFacet = { value: string; count: number };
@@ -135,7 +138,8 @@ export function queryArchive(query: ArchiveQuery, catalog: Project[] = projects)
   });
   const keys = ["category", "year", "director", "format", "client"] as const;
   const matches = (project: Project, except?: string) => keys.every((key) => key === except || !query[key] || values(project, key).includes(query[key]));
-  const matched = searchable.filter((project) => matches(project)).sort((a, b) => (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title));
+  const rank = (project: Project) => archiveEditorialRank.get(project.slug) ?? Number.MAX_SAFE_INTEGER;
+  const matched = searchable.filter((project) => matches(project)).sort((a, b) => rank(a) - rank(b) || (b.year ?? 0) - (a.year ?? 0) || a.title.localeCompare(b.title) || a.slug.localeCompare(b.slug));
   const facets = Object.fromEntries(keys.map((key) => {
     const counts = new Map<string, number>();
     searchable.filter((project) => matches(project, key)).forEach((project) => [...new Set(values(project, key))].forEach((value) => counts.set(value, (counts.get(value) || 0) + 1)));

@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import { DirectorsSurface } from "@/components/directors-cut/page";
-import { ServicePage } from "@/components/directors-cut/site-content";
+import { ServicePage } from "@/components/directors-cut/services-pages";
 import { services, serviceBySlug } from "@/lib/services";
 import { getLanguage } from "@/lib/server-language";
 import { pageMetadata } from "@/lib/site";

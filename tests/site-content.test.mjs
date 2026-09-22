@@ -11,8 +11,12 @@ test("public editorial pages never duplicate a film, and placements refer to sup
     assert.equal(new Set(ids).size, ids.length, `Repeated material on ${route}`);
     for (const id of ids) assert.ok(known.has(id), `Unknown work ${id} on ${route}`);
   }
-  assert.deepEqual(sitePlacements["/"], ["ilden", "the-team", "texyy"]);
-  for (const route of ["/services", "/studio", "/contact"]) assert.deepEqual(sitePlacements[route], []);
+  // Three cinematic chapters and three service examples, separate from the three opening films.
+  assert.deepEqual(sitePlacements["/"].slice(0, 3), ["pauserommet", "megamo", "hoang"]);
+  assert.ok(sitePlacements["/"].every(id => !["ilden", "the-team", "solstreif"].includes(id)));
+  assert.deepEqual(sitePlacements["/services"], services.map(service => service.examples[0]));
+  assert.deepEqual(sitePlacements["/studio"], ["hoang"]);
+  assert.deepEqual(sitePlacements["/contact"], []);
 });
 test("each service has complete content and distinct, recorded examples", () => {
   const examples = [];

@@ -3,19 +3,20 @@
 import { useRef, useState, type FormEvent } from "react";
 import { Arrow } from "./icons";
 import { useLanguage } from "./language-provider";
+import { isStartingPoint, startingPoints, type StartingPoint } from "@/lib/starting-points";
 import "@/app/commercial.css";
 
-type PreparedBrief = { name: string; company: string; email: string; type: string; budget: string; timing: string; idea: string; references: string };
-const projectTypes = ["Film production", "Campaign delivery", "Ongoing content", "Something else"];
+type PreparedBrief = { name: string; company: string; email: string; type: string; budget: string; timing: string; idea: string; references: string; startingPoint: string };
+const projectTypes = ["Film production", "Campaign delivery", "Ongoing content", "3D modelling", "VFX & post", "Something else"];
 
-export function BriefForm({ email, initialType }: { email?: string; initialType?: string }) {
-  const { t } = useLanguage();
+export function BriefForm({ email, initialType, initialStartingPoint }: { email?: string; initialType?: string; initialStartingPoint?: StartingPoint }) {
+  const { locale, t } = useLanguage();
   const [prepared, setPrepared] = useState<PreparedBrief | null>(null);
   const [copyStatus, setCopyStatus] = useState<"idle" | "copied" | "failed">("idle");
   const result = useRef<HTMLElement>(null);
   const preview = useRef<HTMLTextAreaElement>(null);
-  const typeLabel = (value: string) => ({ "Full production": t("Full production", "Hele produksjonen"), "Creative & direction": t("Concept & creative", "Idé og konsept"), "Film production": t("Film production", "Filmproduksjon"), "VFX & post": "VFX & post", "Campaign delivery": t("Campaign content", "Kampanjeinnhold"), "Ongoing content": t("Social content", "Innhold til sosiale kanaler"), "Music video": t("Music video", "Musikkvideo"), "Fashion & culture": t("Fashion & culture", "Mote og kultur"), "Something else": t("Something else", "Noe annet") }[value] || value);
-  const brief = prepared ? [t("35MM / Project brief", "35MM / Prosjektbrief"), "", `${t("Name", "Navn")}: ${prepared.name}`, `${t("Company / artist", "Bedrift / artist")}: ${prepared.company || "—"}`, `${t("Email", "E-post")}: ${prepared.email}`, `${t("Project", "Prosjekt")}: ${typeLabel(prepared.type) || t("Let’s discuss", "La oss snakke om det")}`, `${t("Budget", "Budsjett")}: ${prepared.budget || t("To be discussed", "Avtales")}`, `${t("Timing", "Tidspunkt")}: ${prepared.timing || t("To be discussed", "Avtales")}`, "", t("The idea", "Ideen"), prepared.idea, ...(prepared.references ? ["", t("References", "Referanser"), prepared.references] : [])].join("\n") : "";
+  const typeLabel = (value: string) => ({ "Full production": t("Full production", "Hele produksjonen"), "Creative & direction": t("Concept & creative", "Idé og konsept"), "Film production": t("Film production", "Filmproduksjon"), "3D modelling": t("3D and CGI", "3D og CGI"), "VFX & post": "VFX & post", "Campaign delivery": t("Campaign content", "Kampanjeinnhold"), "Ongoing content": t("Social content", "Innhold til sosiale kanaler"), "Music video": t("Music video", "Musikkvideo"), "Fashion & culture": t("Fashion & culture", "Mote og kultur"), "Something else": t("Something else", "Noe annet") }[value] || value);
+  const brief = prepared ? [t("35MM / Project brief", "35MM / Prosjektbrief"), "", `${t("Name", "Navn")}: ${prepared.name}`, `${t("Company / artist", "Bedrift / artist")}: ${prepared.company || "—"}`, `${t("Email", "E-post")}: ${prepared.email}`, `${t("Project", "Prosjekt")}: ${typeLabel(prepared.type) || t("Let’s discuss", "La oss snakke om det")}`, `${t("Starting point", "Utgangspunkt")}: ${isStartingPoint(prepared.startingPoint) ? startingPoints[prepared.startingPoint][locale] : t("To be discussed", "Avtales")}`, `${t("Budget", "Budsjett")}: ${prepared.budget || t("To be discussed", "Avtales")}`, `${t("Timing", "Tidspunkt")}: ${prepared.timing || t("To be discussed", "Avtales")}`, "", t("The idea", "Ideen"), prepared.idea, ...(prepared.references ? ["", t("References", "Referanser"), prepared.references] : [])].join("\n") : "";
 
   function prepare(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -24,7 +25,7 @@ export function BriefForm({ email, initialType }: { email?: string; initialType?
     const value = (key: string) => String(values.get(key) || "").trim();
     const idea = form.elements.namedItem("brief") as HTMLTextAreaElement;
     if (value("brief").length < 10) { idea.setCustomValidity(t("Tell us a little more about the idea (at least 10 characters).", "Fortell litt mer om ideen (minst 10 tegn).")); idea.reportValidity(); return; }
-    setPrepared({ name: value("name"), company: value("company"), email: value("email"), type: value("type"), budget: value("budget"), timing: value("timing"), idea: value("brief"), references: value("references") });
+    setPrepared({ name: value("name"), company: value("company"), email: value("email"), type: value("type"), budget: value("budget"), timing: value("timing"), idea: value("brief"), references: value("references"), startingPoint: value("startingPoint") });
     setCopyStatus("idle");
     requestAnimationFrame(() => { result.current?.focus({ preventScroll: true }); result.current?.scrollIntoView({ behavior: "instant", block: "nearest" }); });
   }
@@ -41,6 +42,7 @@ export function BriefForm({ email, initialType }: { email?: string; initialType?
         <label>{t("Your name", "Navnet ditt")}<input name="name" autoComplete="name" required pattern=".*\S.*" maxLength={100} placeholder={t("Full name", "Fullt navn")} /></label>
         <label>{t("Your email", "E-posten din")}<input name="email" autoComplete="email" type="email" required maxLength={200} placeholder={t("you@company.com", "deg@bedrift.no")} /></label>
       </div>
+      <label>{t("Your starting point", "Utgangspunktet deres")}<select name="startingPoint" defaultValue={initialStartingPoint || ""}><option value="">{t("Not decided yet", "Ikke avklart ennå")}</option>{(Object.keys(startingPoints) as StartingPoint[]).map(value => <option key={value} value={value}>{startingPoints[value][locale]}</option>)}</select>{initialStartingPoint && <span className="production-brief-hint">{t("Your choice from the homepage. Change it here if needed.", "Valget fra forsiden. Du kan endre det her.")}</span>}</label>
       <label>{t("What are we making?", "Hva skal vi lage?")}<textarea name="brief" required minLength={10} maxLength={4000} rows={4} onInput={event => event.currentTarget.setCustomValidity("")} placeholder={t("What do you want to make, who is it for, and where will it be used?", "Hva vil dere lage, hvem er det for, og hvor skal det brukes?")} /><span className="production-brief-hint">{t("A few sentences is enough.", "Noen setninger er nok.")}</span></label>
       <details className="production-brief-details" open={Boolean(initialType)}>
         <summary><span>{t("Add some context", "Gi oss litt kontekst")}</span><span>{t("Optional", "Valgfritt")}<Arrow /></span></summary>

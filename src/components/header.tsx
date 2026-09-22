@@ -22,7 +22,7 @@ export function Header() {
   const close = () => { if (menu.current) menu.current.open = false; };
   const links = [{ href: "/work", title: t("Work", "Prosjekter") }, { href: "/services", title: t("Services", "Tjenester") }, { href: "/studio", title: "Studio" }];
   const showMotionToggle = ["/work", "/studio", "/capabilities"].includes(pathname);
-  if (["/", "/work", "/studio", "/contact", "/capabilities"].includes(pathname) || pathname.startsWith("/services") || pathname.startsWith("/retninger") || pathname.startsWith("/utforsk")) return null;
+  if (["/", "/work", "/studio", "/contact", "/capabilities"].includes(pathname) || pathname.startsWith("/work/") || pathname.startsWith("/services") || pathname.startsWith("/retninger") || pathname.startsWith("/utforsk")) return null;
   return <><header className="site-header">
     <Link href="/" onClick={close} className="brand-link" aria-label={t("35MM home", "35MM forside")}><Image src="/brand/35mm.svg" alt="35MM" width={112} height={36} preload /></Link>
     <p className="header-identity">{t("Creative production", "Kreativ produksjon")}<span>{t("A Syntax production company", "Et produksjonsselskap fra Syntax")}</span></p>

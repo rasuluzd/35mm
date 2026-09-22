@@ -1,0 +1,162 @@
+[
+  {
+    "height": 800,
+    "overflow": false,
+    "panes": [
+      {
+        "height": 349,
+        "width": 323
+      },
+      {
+        "height": 383,
+        "width": 323
+      },
+      {
+        "height": 319,
+        "width": 323
+      }
+    ],
+    "width": 360,
+    "workTop": 88
+  },
+  {
+    "height": 844,
+    "overflow": false,
+    "panes": [
+      {
+        "height": 377,
+        "width": 353
+      },
+      {
+        "height": 414,
+        "width": 353
+      },
+      {
+        "height": 344,
+        "width": 353
+      }
+    ],
+    "width": 390,
+    "workTop": 88
+  },
+  {
+    "height": 932,
+    "overflow": false,
+    "panes": [
+      {
+        "height": 414,
+        "width": 393
+      },
+      {
+        "height": 455,
+        "width": 393
+      },
+      {
+        "height": 377,
+        "width": 393
+      }
+    ],
+    "width": 430,
+    "workTop": 88
+  },
+  {
+    "height": 900,
+    "overflow": false,
+    "panes": [
+      {
+        "height": 664,
+        "width": 663
+      },
+      {
+        "height": 733,
+        "width": 663
+      },
+      {
+        "height": 602,
+        "width": 663
+      }
+    ],
+    "width": 700,
+    "workTop": 88
+  },
+  {
+    "height": 1024,
+    "overflow": false,
+    "panes": [
+      {
+        "height": 717,
+        "width": 168
+      },
+      {
+        "height": 717,
+        "width": 168
+      },
+      {
+        "height": 717,
+        "width": 397
+      }
+    ],
+    "width": 768,
+    "workTop": 100
+  },
+  {
+    "height": 768,
+    "overflow": false,
+    "panes": [
+      {
+        "height": 538,
+        "width": 227
+      },
+      {
+        "height": 538,
+        "width": 227
+      },
+      {
+        "height": 538,
+        "width": 536
+      }
+    ],
+    "width": 1024,
+    "workTop": 100
+  },
+  {
+    "height": 900,
+    "overflow": false,
+    "panes": [
+      {
+        "height": 630,
+        "width": 322
+      },
+      {
+        "height": 630,
+        "width": 761
+      },
+      {
+        "height": 630,
+        "width": 322
+      }
+    ],
+    "width": 1440,
+    "workTop": 558
+  },
+  {
+    "height": 1080,
+    "overflow": false,
+    "panes": [
+      {
+        "height": 756,
+        "width": 432
+      },
+      {
+        "height": 756,
+        "width": 1021
+      },
+      {
+        "height": 756,
+        "width": 432
+      }
+    ],
+    "width": 1920,
+    "workTop": 649
+  }
+]

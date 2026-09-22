@@ -1,0 +1,96 @@
+/* The archive as an edited sequence: native ratios, changing scale, one preview at a time. */
+.kf-site .ar-reel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 12px;
+  row-gap: 52px;
+}
+.kf-site .ar-item { position: relative; min-width: 0; grid-column: 1 / -1; }
+.kf-site .ar-link { display: block; color: inherit; text-decoration: none; }
+.kf-site .ar-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--ar-ratio);
+  overflow: hidden;
+  background: #172226;
+}
+.kf-site .ar-item[data-portrait="true"] .ar-frame { width: min(100%, 64svh * var(--ar-aspect)); }
+.kf-site .ar-media.motion-media,
+.kf-site .ar-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.kf-site .ar-media.motion-media :is(img, video) { transition: transform 1100ms cubic-bezier(.16, 1, .3, 1); }
+/* A playhead crosses the bottom of the frame while a preview runs. */
+.kf-site .ar-frame::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: #dce2df;
+  transform: scaleX(0);
+  transform-origin: left;
+  opacity: 0;
+}
+.kf-site .ar-item[data-live="true"] .ar-frame::after { opacity: .85; animation: ar-playhead 7s linear infinite; }
+@keyframes ar-playhead { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+html[data-motion="paused"] .kf-site .ar-frame::after { animation: none; opacity: 0; }
+
+.kf-site .ar-caption { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 16px; flex-wrap: wrap; margin-top: 12px; }
+.kf-site .ar-caption h3 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(26px, 7vw, 34px);
+  font-weight: 600;
+  line-height: .95;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  transition: color 160ms;
+}
+.kf-site .ar-caption p { display: flex; gap: 12px; margin: 0; font-size: 12px; color: #aab9b9; }
+.kf-site .ar-caption p span { font-variant-numeric: tabular-nums; }
+.kf-site .ar-item[data-live="true"] .ar-caption h3 { color: #fff; }
+
+/* The lead: a screening, the title laid over the picture like the homepage programme. */
+.kf-site .ar-lead { margin-inline: calc(-1 * var(--ar-gutter, 22px)); }
+.kf-site .ar-lead .ar-frame { width: 100%; }
+.kf-site .ar-lead .ar-frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 50%, #101b1e1f 68%, #101b1ecc 100%);
+}
+.kf-site .ar-lead .ar-caption { position: absolute; z-index: 2; inset: auto var(--ar-gutter, 22px) 18px; margin: 0; }
+.kf-site .ar-lead .ar-caption h3 { font-size: clamp(46px, 13vw, 176px); line-height: .84; color: #dce2df; }
+.kf-site .ar-lead .ar-caption p { color: #dce2df; }
+
+.kf-site .ar-pair-b { margin-left: 18%; }
+.kf-site .ar-single { margin-right: 10%; }
+.kf-site .ar-trio-1 { grid-column: 1; }
+.kf-site .ar-trio-2 { grid-column: 2; margin-top: 36px; }
+.kf-site .ar-trio-3 { margin-left: 26%; }
+.kf-site :is(.ar-trio-1, .ar-trio-2) .ar-caption h3 { font-size: 22px; }
+
+@media (hover: hover) {
+  .kf-site .ar-link:hover .ar-media.motion-media :is(img, video) { transform: scale(1.025); }
+}
+.kf-site .ar-link:focus-visible { outline: 2px solid #dce2df; outline-offset: 6px; }
+
+@media (min-width: 1000px) {
+  .kf-site .ar-reel { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: clamp(18px, 2vw, 32px); row-gap: clamp(72px, 8vw, 132px); }
+  .kf-site .ar-lead { grid-column: 1 / -1; }
+  .kf-site .ar-lead .ar-frame { width: min(100%, 86svh * var(--ar-aspect)); margin-inline: auto; }
+  .kf-site .ar-lead .ar-caption { inset: auto var(--ar-gutter, 4vw) 32px; }
+  .kf-site .ar-pair-a { grid-column: 1 / 8; margin: 0; }
+  .kf-site .ar-pair-b { grid-column: 9 / 13; margin: 14vw 0 0; align-self: start; }
+  .kf-site .ar-single { grid-column: 3 / 11; margin: 0; }
+  .kf-site .ar-trio-1 { grid-column: 1 / 5; align-self: end; margin: 0; }
+  .kf-site .ar-trio-2 { grid-column: 5 / 9; align-self: end; margin: 0; }
+  .kf-site .ar-trio-3 { grid-column: 9 / 13; align-self: end; margin: 0; }
+  .kf-site .ar-caption h3 { font-size: clamp(28px, 2.6vw, 44px); }
+  .kf-site :is(.ar-trio-1, .ar-trio-2, .ar-trio-3) .ar-caption h3 { font-size: clamp(22px, 1.8vw, 30px); }
+  .kf-site .ar-item[data-portrait="true"] .ar-frame { width: min(100%, 70svh * var(--ar-aspect)); }
+  .kf-site .ar-single[data-portrait="true"] .ar-frame, .kf-site .ar-pair-a[data-portrait="true"] .ar-frame { margin-inline: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kf-site .ar-reel * { transition: none !important; animation: none !important; }
+}

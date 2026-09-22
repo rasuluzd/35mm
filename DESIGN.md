@@ -1,217 +1,135 @@
 ---
 name: 35MM
-description: Dybde across the public 35MM site. Midnight, pale blue, cobalt, architectural frames and purposeful native-format films. Earlier directions remain historical references.
+description: Retained Kryssfelt hero and Klippet film programme, extended with an editing-grammar system: Film → CGI breakdown, services board, editorial archive, film-like project pages and a shared shell with diagonal page cuts. Petrol/silver, Barlow Condensed and Instrument Sans.
 colors:
-  utsnitt-screen: "#10181d"
-  utsnitt-light: "#e8efea"
-  utsnitt-projection: "#264451"
-  utsnitt-paper: "#e0e8e1"
-  utsnitt-gold: "#d8bb95"
-  anslag-ink: "#15151a"
-  anslag-paper: "#e8deb5"
-  anslag-claret: "#542739"
-  dybde-midnight: "#0b1325"
-  dybde-light: "#d8e5f1"
-  dybde-cobalt: "#294bdf"
-  dybde-line: "#52617d"
-  dybde-muted: "#b0bfd3"
-  dybde-field: "#111e35"
-  dybde-field-line: "#61718c"
-  ramme-screen: "#0d171c"
-  ramme-projection: "#253c47"
-  ramme-light: "#edf0e9"
-  ramme-muted: "#a9c1c8"
-  ramme-focus: "#d6b58c"
-  monolith-ink: "#151819"
-  monolith-opening: "#191d1f"
-  monolith-blue: "#28363e"
-  monolith-white: "#ecebe3"
-  monolith-muted: "#bbc7cb"
-  # Retained light-surface tokens belong to historical prototypes only.
-  prototype-silver: "#c7cbc9"
-  monolith-detail-ink: "#1c2225"
-  chalk: "#deded8"
-  marine: "#222321"
-  steel: "#b6b6b0"
-  burgundy: "#722637"
-  white: "#fff"
-  line: "#aeaea7"
-  brief-paper: "#c9cec4"
-  field-hover: "#e9ebe4"
+  carbon: "#101b1e"
+  silver: "#dce2df"
+  muted: "#aab9b9"
+  rule: "#506365"
+  warm-accent: "#d4aa75"
+  secondary-plane: "#243739"
 typography:
-  site-heading:
-    fontFamily: "Unbounded, sans-serif"
-    fontSize: "clamp(38px,4.7vw,78px)"
-    fontWeight: 350
-    lineHeight: 1.14
-    letterSpacing: "-0.04em"
-  site-body:
-    fontFamily: "Instrument Sans, sans-serif"
-    fontSize: "17px"
-    fontWeight: 400
-    lineHeight: 1.6
-  site-link:
-    fontFamily: "Instrument Sans, sans-serif"
-    fontSize: "16px"
-    lineHeight: 1.4
-  second-cut-sequence:
-    fontFamily: "Barlow Condensed, sans-serif"
-    fontSize: "21vw"
-    fontWeight: 600
-    lineHeight: 0.84
-    letterSpacing: "-0.025em"
-  second-cut-introduction:
-    fontFamily: "Unbounded, sans-serif"
-    fontSize: "clamp(23px,3.2vw,55px)"
-    fontWeight: 300
-    lineHeight: 1.06
-    letterSpacing: "-0.035em"
-  display:
-    fontFamily: "Unbounded, sans-serif"
-    fontSize: "10.8vw"
-    fontWeight: 650
-    lineHeight: 1.06
-    letterSpacing: "-0.04em"
-  display-light:
-    fontFamily: "Unbounded, sans-serif"
-    fontSize: "10.8vw"
-    fontWeight: 250
-    lineHeight: 1.06
-    letterSpacing: "-0.04em"
-  monolith-headline:
-    fontFamily: "Unbounded, sans-serif"
-    fontSize: "clamp(42px,5.2vw,92px)"
-    fontWeight: 300
-    lineHeight: 1.12
-    letterSpacing: "-0.04em"
-  film-caption:
-    fontFamily: "Instrument Sans, sans-serif"
-    fontSize: "23px"
-    fontWeight: 500
-    lineHeight: 1.15
-    letterSpacing: "-0.035em"
-  headline:
-    fontFamily: "Barlow Condensed, Impact, sans-serif"
-    fontSize: "clamp(52px,7.5vw,120px)"
-    fontWeight: 600
-    lineHeight: 0.94
-    letterSpacing: "-0.025em"
-  title:
-    fontFamily: "Barlow Condensed, Impact, sans-serif"
-    fontSize: "32px"
-    fontWeight: 600
-    lineHeight: 0.94
-    letterSpacing: "-0.025em"
-  body:
-    fontFamily: "Instrument Sans, sans-serif"
-    fontSize: "16px"
-    fontWeight: 400
-    lineHeight: 1.5
-  navigation:
-    fontFamily: "Instrument Sans, sans-serif"
-    fontSize: "12px"
-    fontWeight: 400
-  field:
-    fontFamily: "Instrument Sans, sans-serif"
-    fontSize: "16px"
-    lineHeight: 1.4
-  action:
-    fontFamily: "Barlow Condensed, sans-serif"
-    fontSize: "27px"
-    fontWeight: 600
-    lineHeight: 1
-  text-link:
-    fontFamily: "Instrument Sans, sans-serif"
-    fontSize: "13px"
-    fontWeight: 500
-rounded:
-  site-action: "6px"
-  site-field: "3px"
-  square: "0"
-  comparison-handle: "50%"
+  display: "Barlow Condensed 600, uppercase, -.025em"
+  body: "Instrument Sans 400–500"
+  split-menu: "Existing Unbounded 900 uppercase bands"
+  studio-statement: "Inner studio route: Dybde Unbounded 350"
 spacing:
-  site-gutter: "clamp(24px,5vw,100px)"
-  site-gutter-mobile: "24px"
-  monolith-gutter: "clamp(22px,3.4vw,72px)"
-  gutter: "clamp(22px,3.4vw,68px)"
-  gutter-mobile: "22px"
-components:
-  site-primary:
-    backgroundColor: "{colors.dybde-light}"
-    textColor: "{colors.dybde-midnight}"
-    typography: "{typography.site-link}"
-    rounded: "{rounded.site-action}"
-    padding: "16px 24px"
-  site-field:
-    backgroundColor: "{colors.dybde-field}"
-    textColor: "{colors.dybde-light}"
-    typography: "{typography.field}"
-    rounded: "{rounded.site-field}"
-    padding: "15px"
-  monolith-play:
-    backgroundColor: "transparent"
-    textColor: "inherit"
-    rounded: "{rounded.square}"
-    padding: "9px 0"
-  monolith-caption:
-    backgroundColor: "transparent"
-    textColor: "inherit"
-    typography: "{typography.film-caption}"
-    padding: "19px 0 0"
-  button-primary:
-    backgroundColor: "{colors.burgundy}"
-    textColor: "{colors.chalk}"
-    typography: "{typography.action}"
-    rounded: "{rounded.square}"
-    padding: "15px 20px"
-  button-primary-hover:
-    backgroundColor: "{colors.marine}"
-    textColor: "{colors.chalk}"
-  button-header:
-    backgroundColor: "{colors.burgundy}"
-    textColor: "{colors.white}"
-    typography: "{typography.navigation}"
-    rounded: "{rounded.square}"
-    padding: "10px 18px"
-  button-play:
-    backgroundColor: "transparent"
-    textColor: "inherit"
-    rounded: "{rounded.square}"
-    padding: "10px 16px"
-  text-link:
-    backgroundColor: "transparent"
-    textColor: "inherit"
-    typography: "{typography.text-link}"
-  field:
-    backgroundColor: "{colors.chalk}"
-    textColor: "{colors.marine}"
-    typography: "{typography.field}"
-    rounded: "{rounded.square}"
-    padding: "12px 11px"
-  field-focus:
-    backgroundColor: "{colors.field-hover}"
-    textColor: "{colors.marine}"
-  composition-stage:
-    backgroundColor: "transparent"
-    textColor: "inherit"
-    padding: "11px 17px"
-  composition-stage-selected:
-    backgroundColor: "{colors.chalk}"
-    textColor: "{colors.marine}"
-    padding: "11px 17px"
-  capability-tab:
-    backgroundColor: "transparent"
-    textColor: "{colors.marine}"
-    padding: "18px 17px"
-  capability-tab-selected:
-    backgroundColor: "{colors.burgundy}"
-    textColor: "{colors.chalk}"
-    padding: "18px 17px"
+  gutter: "clamp(22px,4vw,76px); 22px mobile"
 ---
 
-# Design System: 35MM
+# Design System: 35mm
 
-## Current selected direction — Dybde across the site, September 17
+## Current surface — refinement, 22 September 2026
+
+The Kryssfelt hero and Klippet programme are unchanged in character. The system around them is **editing grammar**: diagonal wipes (the seam), hard cuts (monitor, mixer), frame advance (stepped reveals), playheads, letterbox bars and reframing. Motion belongs to the medium it shows: film cuts, CGI renders along the seam, archive frames travel into their screening.
+
+- **Palette:** ink `#101b1e`, petrol `#243739`, paper `#dce2df`, muted `#aab9b9`, rule `#506365`, warm tally `#d4aa75`. Supporting tones: secondary text `#c7d2cf`, rules on petrol `#34494c`/`#405356`, media placeholder `#172226`, screening black `#0b1416`, `#fff` only for hover/live emphasis. Petrol sections alternate with ink to change rhythm.
+- **Type:** Barlow Condensed 600 uppercase for display (patched Ø/ø metrics), Instrument Sans for text. Scale varies deliberately: giant page titles and KONTAKT; dense credit roll; 11–12px uppercase labels; outline type for 3D (fills when rendered); vertical type for Social.
+- **Film → CGI (`cgi-breakdown`):** one 64:27 frame (4:5 on phones), four stages separated by the seam with a hairline edge; 225svh sticky scrub on desktop, self-playing with stage buttons elsewhere; stage legend with a timeline bar.
+- **Services board (`services-board`):** 12-column asymmetric spread; letterbox Film, 3D tile wire → render, 9:16 Social with vertical title, Campaign format family (16:9 / 4:5 / 9:16) drawn from one video; tally dot marks the live tile.
+- **Archive (`archive-reel`):** seven-beat rhythm, native ratios, one preview at a time, playhead on the live frame.
+- **Project (`project-film`):** native-ratio screening capped at 84svh, context at display size, production type, four frames with timecodes, next-film teaser.
+- **Services (`services-pages`):** chapter index, chapters with their own grammar, pipeline with progressive rules; service pages hero → caption → scope → process with real frames → second example.
+- **Shell:** shared header (`site-header` view-transition anchor) and close on every page; page cut `cut-in`/`cut-out`; `film-*` morph pairs. Reduced motion and manual pause turn all of it off.
+
+Source authority: the files named above under `src/components/directors-cut/`, `site-shell.css`, `klippet-tail.tsx` (`SiteClose`), `src/lib/film-frames.ts`. Record: [REFINEMENT-2026-09-22.md](docs/REFINEMENT-2026-09-22.md).
+
+## Historical surface — Kryssfelt hero with Klippet, 22 September 2026
+
+The current user selection keeps the Kryssfelt hero as the emotional and visual anchor and replaces the complete continuation with **Klippet**. The supplied master logo, Barlow Condensed, Instrument Sans and frontmatter palette remain authoritative. The hero still joins two real photographic planes at a diagonal seam and autonomously changes one field every eight seconds. It has no layout controls, title, play, pause or next action. Simplified Splitt navigation remains. Only its outward scroll choreography supports the new clean boundary: the mark withdraws inside the hero, and the following work never intrudes into the hero composition.
+
+**The signature is a reversible film-to-film transition with changing scale and composition.** After a short petrol gap, Pauserommet establishes a wide scene and Overhand (`megamo`) introduces a displaced athletic composition. Operation Deichman (`hoang`) replaces Helt texyy with an architectural portrait in its full 391:270 landscape frame. Its researched public title is consistent in the display helper and original-film registry. Short bilingual descriptions, direct playback and an explicit project link ground each composition. Desktop uses native sticky positioning inside `calc(280svh - var(--kf-header))`, below the header. Diagonal wipe windows .23–.43 and .60–.80 overlap the incoming and outgoing films; GSAP scrub .45 makes the transition reversible. There is no wheel interception or snapping. The stage releases into the archive link and services. At 900px or narrower, short viewports, reduced motion or manual pause, all films use normal linear flow. Full-film playback retains the original delivery and proportions.
+
+The silent previews use real source masters without synthetic imagery, retiming or recolouring: street ensemble, sport, then architectural portrait. They are not claimed to be exact match cuts. [KLIPPET-MEDIA.md](docs/KLIPPET-MEDIA.md) records selection, source times, title provenance and encoding. Desktop permits at most two body previews during the overlapping transition and one at a settled hold; the linear layout retains shared attention. Existing player and motion preferences remain active.
+
+Oversized Film gives way to **3D-modellering**, then campaign/social entries and contact. The 3D heading appears before the model on mobile and remains sticky beside it on desktop. The model keeps a fixed three-quarter angle and builds through scroll: empty 0–6%, traced outline 6–33%, volume 32–62%, blue-silver material 61–88%, then a finished hold. A real document-flow spacer of 80svh desktop / 65svh mobile keeps the sticky stage visible through that progression. Three.js extrudes the exact master SVG; the outline, depth and material depict a studio form study, not a Blender-authored asset or a client CGI case. Reduced motion or unavailable rendering retains a static master-mark fallback. The factual Blender service and `/services/3d-modellering` enquiry remain connected through the existing SiteFrame and editable, unsent draft workflow.
+
+Current source authority: `kryssfelt-home`, `klippet-work`, `klippet-tail`, `klippet-model` and `modelling-service` TSX/CSS files, the static service route and service index, plus the public title helper and original-film registry. The old `kryssfelt-body` and first Klippet hard-cut/Texyy presentation are historical. [The implementation contract](docs/KLIPPET-DIRECTION-2026-09-22.md) records the final 105-page production build, scoped ESLint and 3/3 content tests passing after all fixes. Current 1280×720 desktop and 390×844 mobile evidence in `docs/klippet-refinement-evidence` verifies continuous handoffs, native Deichman framing, visible model construction/finished holds and no horizontal overflow. Captures 05 and 08 include the final brighter blue-silver surface. Prior player/service/language checks remain historical evidence, not fresh certification. No deployment or physical-device certification is claimed.
+
+Final independent review returned **ship**, with no material findings. Fresh browser verification of manual Reduce motion confirmed linear work, paused videos, SVG fallback and no model construction spacer.
+
+## Historical surface — selected Kryssfelt before Klippet, 22 September 2026
+
+The user selected Kryssfelt and authorized a cleaner homepage and complete flow below it, preserving the original 35mm identity. Two real photographic planes meet at one diagonal seam with the supplied master logo crossing it. The logo is now white, smaller and more centered, without the additional layout tilt. Ilden, The team and Solstreif provide an autonomous hero programme: both planes play in one attention slot; one field changes every eight seconds, alternating sides through an 850 ms diagonal reveal. Only the changing field temporarily retains its outgoing film, limiting the hero to three video elements during the handover. The hero contains no title, film link, pause, next or layout controls. Native scrolling creates depth without a pinned runway. The existing Splitt menu has a simplified homepage-only treatment and retains Reduce motion; original inner pages retain their design and behavior.
+
+Pauserommet opens the work sequence as a wide frame, followed by Overhand (`megamo`) and portrait Helt texyy. Hoang anchors a unified petrol production composition, then direct contact closes the page. Film, campaign and social links retain their service routes. A single 3D/VFX capability description mentions Blender and leads to `/contact?type=VFX%20%26%20post`; the selected type continues through the existing local, explicitly unsent email draft. Do not infer CGI credits from the displayed films. No generic bridges, duration/category clusters, light service wall or extra studio/starting-point section.
+
+The existing frontmatter colors and type families remain normative; petrol `#101b1e` / `#243739`, pale `#dce2df` and muted `#aab9b9` carry this surface, with white reserved for the clearer master mark. The diagonal belongs principally to the opening. Native full-film ratios, direct playback through the work below and language support remain intact. Attention still chooses one visible region: its hero region permits both planes, while body regions play one preview. Motion/data preferences and menu/player suspension stop automatic playback and film changes; hidden tabs also stop playback and the rotation timer. Current sources are `kryssfelt-home.tsx`/`.css` and `kryssfelt-body.tsx`/`.css` under `src/components/directors-cut/`, scoped under `.kf-site` and mounted by `src/app/page.tsx`. [The direction and verification record](docs/KRYSSFELT-HOMEPAGE-2026-09-22.md) distinguishes initial homepage checks from the autonomous refinement; invalid stitched captures are excluded. The initial homepage passed build, TypeScript, scoped ESLint and three site-content tests; the refinement also passes production build, TypeScript and scoped ESLint. Current mobile/desktop captures and browser checks confirm the simpler composition, both planes playing and switching, no overflow or hero controls, and stable reduced-motion/offscreen/menu suspension. Independent scoped review found no blocking visual or lifecycle defect. No deployment or physical-device certification is claimed.
+
+## Historical exploration — six hero studies, 21 September 2026
+
+`/utforsk/heroer` contains six alternatives for comparison: **Negativ** uses the real mark as a film aperture; **Kontaktark** promotes a selected film within an uneven image sheet; **Sidespor** pairs a narrow logo spine with a portrait frame; **Kryssfelt** joins two film planes at a diagonal cut; **Panorering** follows a native horizontal film strip; **Forskyvning** aligns three displaced bands of the supplied Hoang still. Each has its own responsive composition and working controls. The studies inherit the supplied SVG mark, Barlow Condensed, Instrument Sans and petrol/silver identity, with real film names and compact service labels.
+
+These studies were unselected at their original review; the user subsequently selected Kryssfelt for the current homepage above. All six remain historical comparisons, and their shell and browser-local ranking belong only to the exploration. [The exploration record](docs/HERO-EXPLORATIONS-2026-09-21.md) preserves source files, mobile/desktop evidence, shared playback and motion behavior, and that review closure. Gallery order does not define design authority.
+
+## Historical surface — selected Kryssklipp homepage, 21 September 2026
+
+Kryssklipp is the user's selected continuation beneath the approved Bildefelt hero, shared by `/` and `/utforsk/etter-hero?variant=kryssklipp`. The hero and actual Splitt navigation are unchanged. The aim is a coherent, imaginative 35mm identity with direct film access and a complete mobile composition. Nyfane is a reference for coherence, not its palette or typography. This surface extends the existing carbon/silver, Barlow Condensed and Instrument Sans world rather than establishing another visual identity.
+
+The signature is a displaced cut derived from the supplied mark: three offset work frames, notched image edges, uneven service scales and a short offset studio statement. The work triptych gives Ilden puster liv, The team and Pauserommet different starting heights. Pointer or keyboard attention expands a desktop field; the image is already a direct film action. Titles sit on opaque carbon strips, while category and case links stay outside the picture. At 700px and below, three complete alternating frames replace the flex composition; every film is open and directly playable without selecting or expanding it first.
+
+The silver service field pairs a large Hoang still with smaller Overhand and portrait Helt texyy examples. Each service title links to its detail page and each still plays the real film. Clip image contents inside the frame, leaving the parent link's focus outline visible. A secondary carbon plane holds the Grillz still and “Et eget blikk.” studio passage. A short starting sentence leads into the existing footer. The seven distinct nonhero works and their roles are recorded in `src/lib/home-program.ts`; compositional preview crops do not change full-film ratios or source color.
+
+Attention is bounded to one ambient preview. Local pause freezes the work previews and their transitions; global pause/reduced motion also govern automatic motion. Desktop attention is an enhancement, never a prerequisite for a title, case link or playback. Service stills stay still until the explicit film action; their small hover enlargement is disabled with reduced motion. Keep native scrolling, existing language support and the shared player/menu behavior.
+
+Current source authority is `kryssklipp.tsx` and `kryssklipp.css` under `src/components/directors-cut/`. `somesuch-home.tsx` mounts this body by default; `work-studies.tsx` retains the other studies. [The revision report](docs/KRYSSKLIPP-REVISION.md) records viewport, interaction and code checks, including the resolved focus-clipping and redundant studio-label findings. Evidence is in `docs/kryssklipp-evidence/`; it contains viewport captures, not a full-page certification. Physical devices and OS motion-preference switching were not tested.
+
+## Retained authority — corrected Dybde / Splitt direction, 19 September 2026
+
+This record governs the retained visual identity and unchanged inner routes. Its homepage hero, navigation treatment and work allocation are historical; the selected Kryssfelt surface above now governs the homepage. Historical sections below do not override that selection.
+
+The user explicitly corrected the previous interpretation: use Somesuch for how the site is built up, **not its colors, fonts or visual style**. Build on the earlier Dybde version with Splitt header/menu. This instruction supersedes the earlier literal Somesuch visual-transfer contract and its moss/lilac/expanded-heavy treatment.
+
+The actual prior Splitt component has been extracted from the navigation lab into `navigation.tsx`. The public site uses it with review controls omitted. The comparison routes retain their functionality. Do not replace Splitt with a Somesuch top sheet. Its asymmetric header, four image bands, condensed spacing, original menu type and motion are the approved starting point from the user's correction.
+
+## Historical homepage hero and retained visual language
+
+The approved Bildefelt depth hero remains: same Barlow title, composition, stills, silent selection video and timing. In-picture playback/fullscreen controls remain; the separate Se video CTA does not return. The only targeted wide-screen correction moves the small film caption away from the onward link at widths >=1700px/heights <=1000px.
+
+Body, archive and inner pages use Dybde/Bildefelt carbon, silver, muted photographic planes, Barlow Condensed headings and Instrument Sans explanations. Unbounded remains in the selected Splitt menu and in the inner studio route's statement at its original light Dybde weight; the Kryssklipp homepage studio heading uses Barlow Condensed. Bronze is a restrained existing accent. No moss/lilac theme, orange brand wall or cobalt service wall. Film images retain their own colors.
+
+The theme is isolated under `.dy-system.ss-system` in `dybde-system.css`; `.ss-content` is the structural boundary and excludes the hero. The `somesuch-*` source names now describe retained editorial scaffolding, not current visual authority.
+
+## Retained functionality and historical homepage structure
+
+- Work immediately after the retained hero, with direct archive access. The earlier Pauserommet/The team/Overhand allocation is superseded on the homepage by Kryssklipp above.
+- Titles follow films closely; unequal widths and original ratios give the archive a useful rhythm.
+- Real services: Film, Campaign, Social content. Index, service details, studio and case pages share the identity.
+- Contact retains editable starting context. Kryssklipp presents idea, brief and footage as one short sentence before the footer rather than three homepage choices.
+- Server-rendered archive, meaningful filters/search/list and 24-item pagination. No video source is loaded per archived item.
+- Context-aware archive return, real fullscreen, pause/audio/seek, focus/scroll restoration, accessible image fallbacks and honest email drafts are retained.
+
+Native Splitt dialog supports Escape, visible close, focus wrapping and scroll lock. Opening suspends background video; only the active menu preview plays. Reduced motion disables menu choreography and automatic preview playback. All destinations and useful information remain available without hover.
+
+## Evidence
+
+[Somesuch observations](docs/SOMESUCH-REFERENCE.md) remain research evidence. Their earlier visual proposals are superseded. [Dybde/Splitt correction and QA](docs/DYBDE-SPLITT-REVISION.md) and the Kryssklipp report preserve those stages; the Kryssfelt record above covers the current homepage. Historical sections are context only, even where older wording says current or selected.
+
+## Historical Montasje contract — September 18
+
+Montasje previously placed brass, copper and petrol service/evidence compositions below this same approved hero, with a lateral menu and changing starting-point recommendation. Those body, shell, palette and interaction decisions are superseded. [MONTASJE-DIRECTION.md](docs/MONTASJE-DIRECTION.md) and [MONTASJE-QA.md](docs/MONTASJE-QA.md) preserve that implementation and its scoped evidence; its old check results do not certify Somesuch.
+
+## Historical design contract — earlier Bildefelt body, September 18
+
+This earlier record describes the monochrome body retained in the review alternatives. Its references to a recommendation, current authority or a separate video action describe that earlier state only. The approved hero remains the baseline; the Somesuch contract above supersedes this body and shell, as well as the later Montasje iteration.
+
+The baseline is the normal Dybde experience at `http://localhost:3000/`, as clarified by the user. Ramme is a historical direction, not the baseline. The root now implements the recommended Bildefelt continuation. The current authority is [BILDEFELT-DIRECTION-2026-09-18.md](docs/BILDEFELT-DIRECTION-2026-09-18.md); prior records below do not override it.
+
+One visual idea connects the site: a picture finds its place within a frame and a larger sequence. The short depth opening uses native scroll and photographed planes; its company typography, practical positioning and video action stay stationary. A real 15.25-second silent montage spans four productions. Mobile has a separate vertical composition and smaller perspective change, with short-screen and static motion-preference layouts. Do not restore the former single-project Ilden opening or empty architectural planes as the brand presentation.
+
+Barlow Condensed 600 carries uppercase display, project and menu typography; Instrument Sans 400/500 carries practical copy and controls. Carbon, green-black and silver form the site palette, with a restrained warm accent for focus. Square image frames, offset fine rules and unequal native formats establish rhythm. The carbon Hoang production wall is the recommended treatment. Silver and warm alternatives, the aperture opening and the previous Dybde remain available through `/utforsk/bildefelt` as comparable local previews.
+
+The homepage assigns a distinct job to each source: the four-production montage in the opening; Hoang for Creative production; The team, Helt texyy/JØNK and Overhand for selected work; Pauserommet for the collaboration explanation; Lokern for the menu. Keep the authored colour of works where it carries character. Grayscale belongs to specific photographic surfaces, not an automatic treatment of every project. Archive, project frames and full-film playback preserve native aspect ratios.
+
+«Hva har dere å starte med?» has three interactive entry points: an idea or need, a clear brief, or existing material. Labels and frame offsets explain development into agreed film, campaign content and reels. The real Pauserommet still is explicitly finished-work evidence, not fabricated process documentation. Services explain use and scope with relevant work; cases separate overview, project context and explicit playback. The menu provides four direct main links: Work, Services, Studio and Contact, with a calm still and separate language/motion preferences.
+
+Current implementation authority: `bildefelt.tsx`, `bildefelt.css`, `bildefelt-inner.css`, `bildefelt-shell.css`, `site-content.tsx` and `shared.tsx` under `src/components/directors-cut/`. `src/app/layout.tsx` loads the public typefaces. The frontmatter above documents current tokens; retained former tokens appear at the end as a historical record. This contract describes implemented design rules, not final user approval, verified build/QA or deployment.
+
+## Historical design records — September 17 and earlier
+
+The following sections preserve prior decisions and verification claims in their original context. Their references to “current”, “selected”, source authority or earlier palettes apply to those historical stages only.
+
+## Historical selected direction — Dybde across the site, September 17
 
 The user chose Dybde and authorized extending it across the site. Its midnight / pale blue / cobalt world now governs home, archive, all fifteen project pages, services and three service pages, studio, contact and the shared shell. The fixed hero film is **Ilden puster liv**, the only filmed plane; surrounding empty frames supply the architecture. No film selector, extra hero navigation, vertical nav strip or floating motion icon. The motion preference remains a quiet labelled checkbox in the menu. Utsnitt and earlier experiments remain historical references.
 
@@ -425,3 +343,219 @@ The earlier commercial pass selected Monument for review, introduced customer po
 The user's later choice makes Editorial (`spread`) the root and review default. The original hero gradient continues into dark blue-grey work, positioning, collaboration, culture, studio and contact passages. Mobile starts with one dominant native 5:4 image in normal flow; desktop retains the layered three-image composition. Solstreif joins The team and Helt texyy naturally within selected work, with a complete 16:9 frame and ordinary caption. The archive contains all fifteen entries. See docs/EDITORIAL-MOBILE-DIRECTION.md and docs/MONOLITH-DIRECTION.md.
 
 The user-supplied interim address remains film@35mm.no. It appears in contact and both footers and receives prepared email drafts; no backend delivery is introduced. This document records the current source and the selected direction, not an independent browser signoff.
+
+
+## Historical token record — before September 18
+
+These former frontmatter tokens are retained for the older direction previews. They do not define the current public Bildefelt interface.
+
+```yaml
+name: 35MM
+description: Dybde across the public 35MM site. Midnight, pale blue, cobalt, architectural frames and purposeful native-format films. Earlier directions remain historical references.
+colors:
+  utsnitt-screen: "#10181d"
+  utsnitt-light: "#e8efea"
+  utsnitt-projection: "#264451"
+  utsnitt-paper: "#e0e8e1"
+  utsnitt-gold: "#d8bb95"
+  anslag-ink: "#15151a"
+  anslag-paper: "#e8deb5"
+  anslag-claret: "#542739"
+  dybde-midnight: "#0b1325"
+  dybde-light: "#d8e5f1"
+  dybde-cobalt: "#294bdf"
+  dybde-line: "#52617d"
+  dybde-muted: "#b0bfd3"
+  dybde-field: "#111e35"
+  dybde-field-line: "#61718c"
+  ramme-screen: "#0d171c"
+  ramme-projection: "#253c47"
+  ramme-light: "#edf0e9"
+  ramme-muted: "#a9c1c8"
+  ramme-focus: "#d6b58c"
+  monolith-ink: "#151819"
+  monolith-opening: "#191d1f"
+  monolith-blue: "#28363e"
+  monolith-white: "#ecebe3"
+  monolith-muted: "#bbc7cb"
+  # Retained light-surface tokens belong to historical prototypes only.
+  prototype-silver: "#c7cbc9"
+  monolith-detail-ink: "#1c2225"
+  chalk: "#deded8"
+  marine: "#222321"
+  steel: "#b6b6b0"
+  burgundy: "#722637"
+  white: "#fff"
+  line: "#aeaea7"
+  brief-paper: "#c9cec4"
+  field-hover: "#e9ebe4"
+typography:
+  site-heading:
+    fontFamily: "Unbounded, sans-serif"
+    fontSize: "clamp(38px,4.7vw,78px)"
+    fontWeight: 350
+    lineHeight: 1.14
+    letterSpacing: "-0.04em"
+  site-body:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "17px"
+    fontWeight: 400
+    lineHeight: 1.6
+  site-link:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.4
+  second-cut-sequence:
+    fontFamily: "Barlow Condensed, sans-serif"
+    fontSize: "21vw"
+    fontWeight: 600
+    lineHeight: 0.84
+    letterSpacing: "-0.025em"
+  second-cut-introduction:
+    fontFamily: "Unbounded, sans-serif"
+    fontSize: "clamp(23px,3.2vw,55px)"
+    fontWeight: 300
+    lineHeight: 1.06
+    letterSpacing: "-0.035em"
+  display:
+    fontFamily: "Unbounded, sans-serif"
+    fontSize: "10.8vw"
+    fontWeight: 650
+    lineHeight: 1.06
+    letterSpacing: "-0.04em"
+  display-light:
+    fontFamily: "Unbounded, sans-serif"
+    fontSize: "10.8vw"
+    fontWeight: 250
+    lineHeight: 1.06
+    letterSpacing: "-0.04em"
+  monolith-headline:
+    fontFamily: "Unbounded, sans-serif"
+    fontSize: "clamp(42px,5.2vw,92px)"
+    fontWeight: 300
+    lineHeight: 1.12
+    letterSpacing: "-0.04em"
+  film-caption:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "23px"
+    fontWeight: 500
+    lineHeight: 1.15
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "Barlow Condensed, Impact, sans-serif"
+    fontSize: "clamp(52px,7.5vw,120px)"
+    fontWeight: 600
+    lineHeight: 0.94
+    letterSpacing: "-0.025em"
+  title:
+    fontFamily: "Barlow Condensed, Impact, sans-serif"
+    fontSize: "32px"
+    fontWeight: 600
+    lineHeight: 0.94
+    letterSpacing: "-0.025em"
+  body:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "16px"
+    fontWeight: 400
+    lineHeight: 1.5
+  navigation:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "12px"
+    fontWeight: 400
+  field:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "16px"
+    lineHeight: 1.4
+  action:
+    fontFamily: "Barlow Condensed, sans-serif"
+    fontSize: "27px"
+    fontWeight: 600
+    lineHeight: 1
+  text-link:
+    fontFamily: "Instrument Sans, sans-serif"
+    fontSize: "13px"
+    fontWeight: 500
+rounded:
+  site-action: "6px"
+  site-field: "3px"
+  square: "0"
+  comparison-handle: "50%"
+spacing:
+  site-gutter: "clamp(24px,5vw,100px)"
+  site-gutter-mobile: "24px"
+  monolith-gutter: "clamp(22px,3.4vw,72px)"
+  gutter: "clamp(22px,3.4vw,68px)"
+  gutter-mobile: "22px"
+components:
+  site-primary:
+    backgroundColor: "{colors.dybde-light}"
+    textColor: "{colors.dybde-midnight}"
+    typography: "{typography.site-link}"
+    rounded: "{rounded.site-action}"
+    padding: "16px 24px"
+  site-field:
+    backgroundColor: "{colors.dybde-field}"
+    textColor: "{colors.dybde-light}"
+    typography: "{typography.field}"
+    rounded: "{rounded.site-field}"
+    padding: "15px"
+  monolith-play:
+    backgroundColor: "transparent"
+    textColor: "inherit"
+    rounded: "{rounded.square}"
+    padding: "9px 0"
+  monolith-caption:
+    backgroundColor: "transparent"
+    textColor: "inherit"
+    typography: "{typography.film-caption}"
+    padding: "19px 0 0"
+  button-primary:
+    backgroundColor: "{colors.burgundy}"
+    textColor: "{colors.chalk}"
+    typography: "{typography.action}"
+    rounded: "{rounded.square}"
+    padding: "15px 20px"
+  button-primary-hover:
+    backgroundColor: "{colors.marine}"
+    textColor: "{colors.chalk}"
+  button-header:
+    backgroundColor: "{colors.burgundy}"
+    textColor: "{colors.white}"
+    typography: "{typography.navigation}"
+    rounded: "{rounded.square}"
+    padding: "10px 18px"
+  button-play:
+    backgroundColor: "transparent"
+    textColor: "inherit"
+    rounded: "{rounded.square}"
+    padding: "10px 16px"
+  text-link:
+    backgroundColor: "transparent"
+    textColor: "inherit"
+    typography: "{typography.text-link}"
+  field:
+    backgroundColor: "{colors.chalk}"
+    textColor: "{colors.marine}"
+    typography: "{typography.field}"
+    rounded: "{rounded.square}"
+    padding: "12px 11px"
+  field-focus:
+    backgroundColor: "{colors.field-hover}"
+    textColor: "{colors.marine}"
+  composition-stage:
+    backgroundColor: "transparent"
+    textColor: "inherit"
+    padding: "11px 17px"
+  composition-stage-selected:
+    backgroundColor: "{colors.chalk}"
+    textColor: "{colors.marine}"
+    padding: "11px 17px"
+  capability-tab:
+    backgroundColor: "transparent"
+    textColor: "{colors.marine}"
+    padding: "18px 17px"
+  capability-tab-selected:
+    backgroundColor: "{colors.burgundy}"
+    textColor: "{colors.chalk}"
+    padding: "18px 17px"
+```

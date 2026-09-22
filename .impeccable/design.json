@@ -1,8 +1,125 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-09-17T21:37:36.255Z",
+  "generatedAt": "2026-09-22T19:50:11Z",
   "title": "Design System: 35MM",
   "extensions": {
+    "klippetHomepage": {
+      "recordedOn": "2026-09-22",
+      "status": "user-selected; refinement implemented and verified; independent scoped review ship with no material findings",
+      "scope": "Preserve approved Kryssfelt hero; refine Klippet transitions, replace Texyy with Operation Deichman and add staged construction of the real master-logo model.",
+      "source": "src/components/directors-cut/kryssfelt-home.tsx, klippet-work.tsx, klippet-tail.tsx, klippet-model.tsx and modelling-service.tsx, with scoped CSS; src/app/services/3d-modellering/page.tsx",
+      "record": "docs/KLIPPET-DIRECTION-2026-09-22.md",
+      "mediaRecord": "docs/KLIPPET-MEDIA.md",
+      "identity": "Supplied master logo, Barlow Condensed, Instrument Sans and petrol/silver palette retained. Controlled diagonal transitions connect the hero language to the work sequence.",
+      "heroFilms": [
+        "ilden",
+        "the-team",
+        "solstreif"
+      ],
+      "bodyFilms": [
+        "pauserommet",
+        "megamo",
+        "hoang"
+      ],
+      "composition": "Clean hero boundary; wide Pauserommet, displaced Overhand and full 391:270 Operation Deichman; short bilingual descriptions and human project names; archive exit; oversized Film, staged model construction, campaign/social and contact.",
+      "desktopScroll": "At >=901px width and >=600px height, reduced motion/manual pause off: native sticky inside calc(280svh - var(--kf-header)); reversible overlapping diagonal wipes at .23-.43 and .60-.80 with GSAP scrub .45. No wheel interception or snapping.",
+      "linearFallback": "Mobile, short viewports, reduced motion and manual pause show all three works in ordinary vertical flow with direct playback and project links.",
+      "mediaTruth": "Pauserommet, Overhand and Operation Deichman use silent edits of supplied original masters, with unchanged full-film assets. Deichman retains native 391:270 framing. Helt texyy is superseded for this sequence.",
+      "modelTruth": "Three.js extrudes the exact master SVG at a fixed three-quarter angle. Empty 0-6%, outline 6-33%, volume 32-62%, blue-silver material 61-88%, completed hold 88-100%. This is an actual 3D logo study, not a Blender-authored asset or client CGI case.",
+      "serviceTruth": "Explicit 3D modelling in Blender, materials, lighting and animation. Homepage and /services expose /services/3d-modellering; enquiry opens /contact?type=3D%20modelling in the editable, explicitly unsent local draft workflow.",
+      "validation": "Final production build passed with 105 generated pages; scoped ESLint and 3/3 site-content tests passed after final fixes. Browser checks at 1280x720 desktop and 390x844 mobile confirmed continuous diagonal film handoffs, native Operation Deichman framing, visible empty/outline/full-colour model phases through the sticky runway, and no horizontal overflow. Current evidence: docs/klippet-refinement-evidence; captures 05 and 08 include the final brighter blue-silver material. Earlier player/service/language checks remain separately recorded. No deployment or physical-device certification. Final independent review returned ship with no material findings. Fresh manual Reduce motion browser check: paused=true, cinema=false, all videos paused, canvas opacity 0, SVG fallback opacity .9 and flow spacer removed; temporary QA preference restored. Operation Deichman full-film dialog verified with the correct title and /media/films/hoang-full.mp4 at readyState 4, playing at 6.46 seconds of approximately 20 seconds. QA motion preference, viewport and temporary tab restored/closed.",
+      "projectNaming": "Operation Deichman is used by display-film-title.ts and original-films.ts; media/route id remains hoang. Captions identify actual content without invented client or crew credits. Title provenance is in KLIPPET-MEDIA.md.",
+      "previewPolicy": "At most two body previews during an overlapping transition and one during a settled hold; offscreen/menu/player/motion suspension retained. Linear fallback uses shared attention.",
+      "modelFlow": "A real 80svh desktop / 65svh mobile flow spacer keeps the sticky stage visible. The 3D heading precedes the model on mobile and is sticky beside it on desktop. Static fallback removes the construction runway."
+    },
+    "kryssfeltHomepage": {
+      "recordedOn": "2026-09-22",
+      "status": "historical body; Kryssfelt hero retained in current Klippet homepage",
+      "scope": "Historical homepage record before Klippet. Its hero identity remains authoritative; see extensions.klippetHomepage for current body, service discovery and verification. Historical studies remain available.",
+      "source": "src/components/directors-cut/kryssfelt-home.tsx and kryssfelt-body.tsx, with their scoped CSS; mounted by src/app/page.tsx",
+      "record": "docs/KRYSSFELT-HOMEPAGE-2026-09-22.md",
+      "identity": "Supplied master logo now white, smaller and more centered without the additional layout tilt; Barlow Condensed, Instrument Sans and retained petrol/silver colors; simplified homepage-only Splitt menu.",
+      "heroFilms": [
+        "ilden",
+        "the-team",
+        "solstreif"
+      ],
+      "bodyFilms": [
+        "pauserommet",
+        "megamo",
+        "texyy",
+        "hoang"
+      ],
+      "composition": "Diagonal photographic hero planes and native-scroll depth lead to unequal work formats, a petrol production composition and direct contact; generic filler and extra studio/starting-point sections are removed.",
+      "heroMotion": "Both planes play in the same attention slot. One field changes every 8000ms, alternating sides through an 850ms diagonal reveal. Only the changing field retains its outgoing film during the handover: at most three hero video elements. Motion/data preferences, inactive attention and menu/player suspension stop playback and rotation; hidden tabs stop playback and the timer.",
+      "heroControls": "No hero title, film link, play, pause, next or layout controls. Direct film playback remains in the work below; Reduce motion remains in the menu.",
+      "capabilityTruth": "One Blender/3D/VFX description links to /contact?type=VFX%20%26%20post and the editable, explicitly unsent local email draft. No undocumented CGI credits are assigned to supplied films.",
+      "validation": "Initial homepage build, TypeScript, scoped ESLint and three site-content tests passed; its manual hero-control checks are historical. The autonomous refinement passes production build (104 pages), TypeScript and scoped ESLint. Current hero-autoplay-mobile.png and hero-autoplay-desktop.png in docs/kryssfelt-home-evidence/ show the refinement. Browser checks confirm both planes playing and programme changes, no hero controls/overflow/console errors, and stable reduced-motion, offscreen and menu suspension. Independent scoped source/visual review found no blocking defect. Invalid stitched captures are excluded. No deployment or physical-device certification."
+    },
+    "heroExplorations": {
+      "recordedOn": "2026-09-21",
+      "status": "historical six-study comparison; Kryssfelt subsequently selected and implemented on /",
+      "scope": "Only /utforsk/heroer and its six child routes. This record does not establish canonical brand tokens or replace the homepage design authority.",
+      "galleryRoute": "/utforsk/heroer",
+      "homepageAuthority": "The retained Kryssfelt hero with selected Klippet continuation is authoritative; see extensions.klippetHomepage. extensions.kryssfeltHomepage records the preceding body; Bildefelt/Kryssklipp describe an earlier stage.",
+      "identity": "Supplied public/brand/35mm.svg mark, Barlow Condensed headings, Instrument Sans supporting text, retained petrol/silver palette and existing 35mm films. Factual film names and compact service labels; no new slogan.",
+      "source": "src/components/hero-explorations/",
+      "record": "docs/HERO-EXPLORATIONS-2026-09-21.md",
+      "alternatives": [
+        {
+          "name": "Negativ",
+          "route": "/utforsk/heroer/negativ",
+          "composition": "The supplied logo forms an aperture into a selected film.",
+          "interaction": "Open or close the image frame, advance the film, or play the selected film."
+        },
+        {
+          "name": "Kontaktark",
+          "route": "/utforsk/heroer/kontaktark",
+          "composition": "One large selected film and two smaller angled frames form an uneven contact sheet.",
+          "interaction": "Promote an alternative film and update its title, duration and category; play the selected film."
+        },
+        {
+          "name": "Sidespor",
+          "route": "/utforsk/heroer/sidespor",
+          "composition": "A narrow spine with the rotated mark sits beside a portrait film frame.",
+          "interaction": "Choose among Solstreif, Hoang and Overhand, then play the selected film."
+        },
+        {
+          "name": "Kryssfelt",
+          "route": "/utforsk/heroer/kryssfelt",
+          "composition": "Two film planes meet at a diagonal cut with the mark spanning their join.",
+          "interaction": "Advance the selected film and its companion image, or open full playback."
+        },
+        {
+          "name": "Panorering",
+          "route": "/utforsk/heroer/panorering",
+          "composition": "An oversized mark overlaps a horizontal strip with the adjacent film visible.",
+          "interaction": "Swipe, scroll or use arrows; the title and playback action follow the nearest frame."
+        },
+        {
+          "name": "Forskyvning",
+          "route": "/utforsk/heroer/forskyvning",
+          "composition": "The supplied Hoang escalator still is split into three displaced image bands.",
+          "interaction": "Align or displace the bands and open the Hoang film."
+        }
+      ],
+      "sharedBehavior": [
+        "Existing shared film dialog and direct work/contact links.",
+        "Silent previews honor shared pause and reduced-motion preferences; full playback retains original film ratios.",
+        "Gallery previews are captures of the implemented mobile layouts.",
+        "Ranking can be reordered, persists locally in the browser and can be copied; it sends nothing to a server."
+      ],
+      "validation": {
+        "evidence": "docs/hero-exploration-evidence/",
+        "viewports": [
+          "390x844 mobile",
+          "1280x800 desktop"
+        ],
+        "checks": "Production build including TypeScript, scoped ESLint, three site-content tests and recorded browser interactions passed.",
+        "reviewDisposition": "ship for the six exploration surfaces after removing Panorering's redundant label and empty desktop caption column",
+        "limits": "Historical exploration review: browser viewport evidence only and no deployment. Selection occurred afterward and is recorded in extensions.kryssfeltHomepage. The Impeccable executable could not run on this Windows host."
+      }
+    },
     "colorMeta": {
       "monolith-ink": {
         "role": "neutral",
@@ -449,7 +566,40 @@
         "name": "historical-monolith-wide-min",
         "value": "1800px"
       }
-    ]
+    ],
+    "refinement": {
+      "recordedOn": "2026-09-22",
+      "status": "implemented; current authority",
+      "scope": "Keep Kryssfelt hero and Klippet programme; rebuild Film/3D as a four-stage CGI breakdown, services as a four-grammar board, /work as an editorial reel, project pages as short films, services index and pages, shared shell and page cuts.",
+      "record": "docs/REFINEMENT-2026-09-22.md",
+      "source": "src/components/directors-cut/cgi-breakdown, services-board, archive-credits, archive-reel, project-film, services-pages, work-archive.css, site-shell.css, klippet-tail (SiteClose)",
+      "media": {
+        "cgiStudy": "assets/cgi-study (Blender 5.2.1 Cycles; plate: Pauserommet 64.1 s); public/media/cgi-study",
+        "frames": "public/media/frames via scripts/extract-film-frames.py"
+      },
+      "motionGrammar": [
+        "diagonal wipe",
+        "hard cut",
+        "frame advance",
+        "playhead",
+        "letterbox",
+        "reframing",
+        "shared-element morph"
+      ],
+      "supportingTones": {
+        "secondaryText": "#c7d2cf",
+        "petrolRule": "#34494c",
+        "rule": "#405356",
+        "placeholder": "#172226",
+        "screen": "#0b1416",
+        "live": "#fff"
+      },
+      "retired": [
+        "klippet-model on public pages (Three.js)",
+        "uniform archive grid",
+        "legacy inner header/footer"
+      ]
+    }
   },
   "components": [
     {
@@ -540,37 +690,38 @@
     }
   ],
   "narrative": {
-    "northStar": "Dybde",
-    "overview": "The selected Dybde opening extends across the public 35MM site. Midnight, pale blue, cobalt, the supplied mark and empty architectural frames connect purposeful native-format films with clear service and contact routes. Historical specimens retained in this sidecar do not govern the current site.",
+    "northStar": "Kryssfelt hero / Klippet continuation / original 35mm identity",
+    "overview": "The retained Kryssfelt hero leads into refined Klippet: three real films connected by reversible diagonal transitions, then staged construction of the exact 35mm mark and clear production/contact routes. Existing petrol/silver identity, typography and inner-page design remain.",
     "keyCharacteristics": [
-      "One filmed hero plane: Ilden puster liv.",
-      "Unbounded headings, Instrument Sans prose and Barlow Condensed film titles.",
-      "Three unique homepage films; two distinct examples per service.",
-      "No footage on services index, studio, contact or footer.",
-      "Native ratios, stationary play controls and complete static motion alternatives."
+      "Ilden, The team and Solstreif remain the autonomous two-plane diagonal hero; one field changes every eight seconds through an 850ms reveal.",
+      "Pauserommet, Overhand and Operation Deichman form the work selection. Deichman keeps its full 391:270 frame and public project title; each work has a short bilingual description.",
+      "Native desktop sticky inside 280svh minus header supports overlapping diagonal transitions at .23-.43 and .60-.80 with scrub .45; mobile, reduced motion and manual pause use linear flow.",
+      "A real master-logo extrusion builds from an empty stage through outline, volume and blue-silver material at a fixed three-quarter angle; 80svh desktop / 65svh mobile flow spacers keep its sticky stage visible.",
+      "The 3D heading precedes the model on mobile and stays beside it on desktop. Blender is named as a service; the Three.js logo study is not claimed to be a Blender asset or client CGI case.",
+      "At most two body previews play during transition and one when held. Hero/player/menu/motion suspension and direct project/service/contact routes remain connected."
     ],
     "rules": [
       {
         "name": "Purposeful footage",
-        "body": "Use the allocation in docs/SITE-CONTENT-MAP.md; repeated exports are the same editorial work.",
+        "body": "The current nonhero selection is pauserommet, megamo and hoang, recorded in src/lib/home-program.ts. KLIPPET-MEDIA.md documents source cuts, natural project names and title provenance. Preserve Deichman's native landscape architecture and all full-film ratios. Do not infer client or CGI credits.",
         "section": "layout"
       },
       {
-        "name": "Spatial structure",
-        "body": "Use fine rules and empty perspective frames to extend Dybde beyond the hero.",
+        "name": "Diagonal film planes",
+        "body": "The retained hero's two photographic planes meet at a diagonal seam. Reversible overlapping diagonal work transitions extend that language within their own section, without overlapping the hero. The dimensional model uses the exact master geometry.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "Do preserve native aspect ratios and supplied SVG paths.",
+      "Do preserve native full-film aspect ratios and supplied SVG paths.",
       "Do let essential headings wrap on narrow screens.",
       "Do keep all fifteen works discoverable through the archive.",
       "Do distinguish visible film evidence from possible agreed service scope.",
       "Do preserve the explicitly unsent local email-draft workflow."
     ],
     "donts": [
-      "Do not restore multiple hero film planes or a hero selector.",
-      "Do not add decorative footage to studio, contact or the services index.",
+      "Do not restore displaced Bildefelt/Kryssklipp homepage compositions, generic filler, a light service wall or extra studio/starting-point sections.",
+      "Do not require hover, expansion or a selection click before film access.",
       "Do not restore historical chalk/burgundy inner-route styling.",
       "Do not invent client, crew, year, award or results claims."
     ]

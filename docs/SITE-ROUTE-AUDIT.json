@@ -1,5 +1,5 @@
 {
-  "checked": "2026-09-17T21:32:04.992Z",
+  "checked": "2026-09-21T18:28:31.047Z",
   "origin": "http://127.0.0.1:3000",
   "routes": [
     {
@@ -10,7 +10,11 @@
       "films": [
         "ilden",
         "the-team",
-        "texyy"
+        "pauserommet",
+        "hoang",
+        "megamo",
+        "texyy",
+        "jewels"
       ],
       "works": [],
       "errors": []
@@ -20,7 +24,11 @@
       "status": 200,
       "destination": "/services",
       "title": "Tjenester — 35MM",
-      "films": [],
+      "films": [
+        "pauserommet",
+        "megamo",
+        "texyy"
+      ],
       "works": [],
       "errors": []
     },
@@ -37,7 +45,55 @@
       "errors": []
     },
     {
+      "route": "/capabilities?service=film",
+      "status": 200,
+      "destination": "/services/film",
+      "title": "Filmproduksjon — 35MM",
+      "films": [
+        "pauserommet",
+        "spillervinne"
+      ],
+      "works": [],
+      "errors": []
+    },
+    {
       "route": "/contact",
+      "status": 200,
+      "destination": "/contact",
+      "title": "Kontakt — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/contact?start=brief",
+      "status": 200,
+      "destination": "/contact",
+      "title": "Kontakt — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/contact?start=footage",
+      "status": 200,
+      "destination": "/contact",
+      "title": "Kontakt — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/contact?start=idea",
+      "status": 200,
+      "destination": "/contact",
+      "title": "Kontakt — 35MM",
+      "films": [],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/contact?start=unknown",
       "status": 200,
       "destination": "/contact",
       "title": "Kontakt — 35MM",
@@ -50,7 +106,11 @@
       "status": 200,
       "destination": "/services",
       "title": "Tjenester — 35MM",
-      "films": [],
+      "films": [
+        "pauserommet",
+        "megamo",
+        "texyy"
+      ],
       "works": [],
       "errors": []
     },
@@ -104,7 +164,9 @@
       "status": 200,
       "destination": "/studio",
       "title": "Studio — 35MM",
-      "films": [],
+      "films": [
+        "hoang"
+      ],
       "works": [],
       "errors": []
     },
@@ -124,21 +186,44 @@
       "title": "Arbeid — 35MM",
       "films": [],
       "works": [
-        "tokyo",
-        "brodre",
-        "darlig-taper",
-        "jewels",
+        "the-team",
         "texyy",
-        "hoang",
-        "ilden",
-        "passages",
-        "lokern",
-        "oslo",
-        "megamo",
-        "pauserommet",
         "solstreif",
+        "ilden",
+        "jewels",
+        "megamo",
         "spillervinne",
-        "the-team"
+        "brodre",
+        "pauserommet",
+        "darlig-taper",
+        "hoang",
+        "oslo",
+        "tokyo",
+        "lokern",
+        "passages"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/work?category=Campaign",
+      "status": 200,
+      "destination": "/work",
+      "title": "Arbeid — 35MM",
+      "films": [],
+      "works": [
+        "the-team",
+        "texyy"
+      ],
+      "errors": []
+    },
+    {
+      "route": "/work?format=Portrait",
+      "status": 200,
+      "destination": "/work",
+      "title": "Arbeid — 35MM",
+      "films": [],
+      "works": [
+        "texyy"
       ],
       "errors": []
     },
@@ -149,21 +234,21 @@
       "title": "Arbeid — 35MM",
       "films": [],
       "works": [
-        "tokyo",
-        "brodre",
-        "darlig-taper",
-        "jewels",
+        "the-team",
         "texyy",
-        "hoang",
-        "ilden",
-        "passages",
-        "lokern",
-        "oslo",
-        "megamo",
-        "pauserommet",
         "solstreif",
+        "ilden",
+        "jewels",
+        "megamo",
         "spillervinne",
-        "the-team"
+        "brodre",
+        "pauserommet",
+        "darlig-taper",
+        "hoang",
+        "oslo",
+        "tokyo",
+        "lokern",
+        "passages"
       ],
       "errors": []
     },
@@ -194,21 +279,21 @@
       "title": "Arbeid — 35MM",
       "films": [],
       "works": [
-        "tokyo",
-        "brodre",
-        "darlig-taper",
-        "jewels",
+        "the-team",
         "texyy",
-        "hoang",
-        "ilden",
-        "passages",
-        "lokern",
-        "oslo",
-        "megamo",
-        "pauserommet",
         "solstreif",
+        "ilden",
+        "jewels",
+        "megamo",
         "spillervinne",
-        "the-team"
+        "brodre",
+        "pauserommet",
+        "darlig-taper",
+        "hoang",
+        "oslo",
+        "tokyo",
+        "lokern",
+        "passages"
       ],
       "errors": []
     },
@@ -286,6 +371,15 @@
       "films": [
         "megamo"
       ],
+      "works": [],
+      "errors": []
+    },
+    {
+      "route": "/work/missing-work",
+      "status": 404,
+      "destination": "/work/missing-work",
+      "title": "35MM — Kreativ produksjon",
+      "films": [],
       "works": [],
       "errors": []
     },

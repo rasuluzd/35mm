@@ -1,0 +1,457 @@
+{
+  "ilden": {
+    "source": "/media/films/ilden-full.mp4",
+    "duration": 96.23,
+    "frames": [
+      {
+        "src": "/media/frames/ilden-1.webp",
+        "time": 24.08,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/ilden-2.webp",
+        "time": 38.89,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/ilden-3.webp",
+        "time": 63.5,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/ilden-4.webp",
+        "time": 78.59,
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "curated": true
+  },
+  "tokyo": {
+    "source": "/media/films/tokyo-full.mp4",
+    "duration": 20.01,
+    "frames": [
+      {
+        "src": "/media/frames/tokyo-1.webp",
+        "time": 4.04,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/tokyo-2.webp",
+        "time": 7.6,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/tokyo-3.webp",
+        "time": 12.72,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/tokyo-4.webp",
+        "time": 16.76,
+        "width": 1564,
+        "height": 1080
+      }
+    ]
+  },
+  "oslo": {
+    "source": "/media/films/oslo-full.mp4",
+    "duration": 23.36,
+    "frames": [
+      {
+        "src": "/media/frames/oslo-1.webp",
+        "time": 4.2,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/oslo-2.webp",
+        "time": 10.03,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/oslo-3.webp",
+        "time": 13.55,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/oslo-4.webp",
+        "time": 18.28,
+        "width": 1564,
+        "height": 1080
+      }
+    ]
+  },
+  "jewels": {
+    "source": "/media/films/jewels-full.mp4",
+    "duration": 20.07,
+    "frames": [
+      {
+        "src": "/media/frames/jewels-1.webp",
+        "time": 3.61,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/jewels-2.webp",
+        "time": 8.91,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/jewels-3.webp",
+        "time": 13.68,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/jewels-4.webp",
+        "time": 18.38,
+        "width": 1600,
+        "height": 900
+      }
+    ]
+  },
+  "megamo": {
+    "source": "/media/films/megamo-full.mp4",
+    "duration": 30.87,
+    "frames": [
+      {
+        "src": "/media/frames/megamo-1.webp",
+        "time": 6.61,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/megamo-2.webp",
+        "time": 12.99,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/megamo-3.webp",
+        "time": 19.62,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/megamo-4.webp",
+        "time": 24.08,
+        "width": 1564,
+        "height": 1080
+      }
+    ]
+  },
+  "texyy": {
+    "source": "/media/films/texyy-full.mp4",
+    "duration": 17.6,
+    "frames": [
+      {
+        "src": "/media/frames/texyy-1.webp",
+        "time": 2.2,
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/media/frames/texyy-2.webp",
+        "time": 3.52,
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/media/frames/texyy-3.webp",
+        "time": 7.92,
+        "width": 720,
+        "height": 1280
+      },
+      {
+        "src": "/media/frames/texyy-4.webp",
+        "time": 11.84,
+        "width": 720,
+        "height": 1280
+      }
+    ],
+    "curated": true
+  },
+  "the-team": {
+    "source": "/media/films/the-team-full.mp4",
+    "duration": 37.8,
+    "frames": [
+      {
+        "src": "/media/frames/the-team-1.webp",
+        "time": 5.9,
+        "width": 1350,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/the-team-2.webp",
+        "time": 15.66,
+        "width": 1350,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/the-team-3.webp",
+        "time": 24.17,
+        "width": 1350,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/the-team-4.webp",
+        "time": 29.48,
+        "width": 1350,
+        "height": 1080
+      }
+    ]
+  },
+  "hoang": {
+    "source": "/media/films/hoang-full.mp4",
+    "duration": 20.46,
+    "frames": [
+      {
+        "src": "/media/frames/hoang-1.webp",
+        "time": 3.68,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/hoang-2.webp",
+        "time": 6.6,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/hoang-3.webp",
+        "time": 9.16,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/hoang-4.webp",
+        "time": 11.87,
+        "width": 1564,
+        "height": 1080
+      }
+    ]
+  },
+  "brodre": {
+    "source": "/media/films/brodre-full.mp4",
+    "duration": 53.74,
+    "frames": [
+      {
+        "src": "/media/frames/brodre-1.webp",
+        "time": 9.67,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/brodre-2.webp",
+        "time": 25.17,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/brodre-3.webp",
+        "time": 33.63,
+        "width": 1564,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/brodre-4.webp",
+        "time": 41.92,
+        "width": 1564,
+        "height": 1080
+      }
+    ]
+  },
+  "darlig-taper": {
+    "source": "/media/films/darlig-taper-full.mp4",
+    "duration": 53.4,
+    "frames": [
+      {
+        "src": "/media/frames/darlig-taper-1.webp",
+        "time": 10.69,
+        "width": 1350,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/darlig-taper-2.webp",
+        "time": 20.58,
+        "width": 1350,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/darlig-taper-3.webp",
+        "time": 37.18,
+        "width": 1350,
+        "height": 1080
+      },
+      {
+        "src": "/media/frames/darlig-taper-4.webp",
+        "time": 45.02,
+        "width": 1350,
+        "height": 1080
+      }
+    ]
+  },
+  "spillervinne": {
+    "source": "/media/films/spillervinne-full.mp4",
+    "duration": 60.07,
+    "frames": [
+      {
+        "src": "/media/frames/spillervinne-1.webp",
+        "time": 10.15,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/spillervinne-2.webp",
+        "time": 24.58,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/spillervinne-3.webp",
+        "time": 33.84,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/spillervinne-4.webp",
+        "time": 39.51,
+        "width": 1600,
+        "height": 900
+      }
+    ]
+  },
+  "lokern": {
+    "source": "/media/films/lokern-full.mp4",
+    "duration": 20.03,
+    "frames": [
+      {
+        "src": "/media/frames/lokern-1.webp",
+        "time": 1.2,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/lokern-2.webp",
+        "time": 3.2,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/lokern-3.webp",
+        "time": 9.0,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/lokern-4.webp",
+        "time": 12.0,
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "curated": true
+  },
+  "pauserommet": {
+    "source": "/media/films/pauserommet-full.mp4",
+    "duration": 74.56,
+    "frames": [
+      {
+        "src": "/media/frames/pauserommet-1.webp",
+        "time": 15.56,
+        "width": 1600,
+        "height": 676
+      },
+      {
+        "src": "/media/frames/pauserommet-2.webp",
+        "time": 24.6,
+        "width": 1600,
+        "height": 676
+      },
+      {
+        "src": "/media/frames/pauserommet-3.webp",
+        "time": 46.31,
+        "width": 1600,
+        "height": 676
+      },
+      {
+        "src": "/media/frames/pauserommet-4.webp",
+        "time": 58.16,
+        "width": 1600,
+        "height": 676
+      }
+    ],
+    "curated": true
+  },
+  "passages": {
+    "source": "/media/films/passages-full.mp4",
+    "duration": 14.38,
+    "frames": [
+      {
+        "src": "/media/frames/passages-1.webp",
+        "time": 2.59,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/passages-2.webp",
+        "time": 5.46,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/passages-3.webp",
+        "time": 7.5,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/passages-4.webp",
+        "time": 9.39,
+        "width": 1600,
+        "height": 900
+      }
+    ],
+    "curated": true
+  },
+  "solstreif": {
+    "source": "/media/films/shadows-of-evil-full.mp4",
+    "duration": 16.7,
+    "frames": [
+      {
+        "src": "/media/frames/solstreif-1.webp",
+        "time": 3.06,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/solstreif-2.webp",
+        "time": 6.35,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/solstreif-3.webp",
+        "time": 9.82,
+        "width": 1600,
+        "height": 900
+      },
+      {
+        "src": "/media/frames/solstreif-4.webp",
+        "time": 13.03,
+        "width": 1600,
+        "height": 900
+      }
+    ]
+  }
+}

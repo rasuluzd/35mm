@@ -1,0 +1,26 @@
+{
+  "tool": "Built-in image_gen",
+  "kind": "Illustrative concept art for separate 35mm section studies. Not client work.",
+  "assets": [
+    {
+      "path": "world.jpg",
+      "source": "exec-6f608985-0178-4829-a407-a71ba406ac64.png",
+      "prompt": "Use case: ads-marketing. Create an ultra-high-end cinematic film production concept photograph, landscape 16:9. Asset for Norwegian production studio 35mm website section 'Beyond the Frame'. A single small human performer in a black coat stands at 62 percent horizontal position, seen from behind in a vast monumental brutalist freight-elevator threshold opening onto a deep blue rainy industrial night. Elegant massive concrete planes, beautifully detailed wet graphite floor reflecting a single saturated ice-blue overhead light and long slit of daylight-blue glow, deep layered industrial architecture and receding columns. Human should be convincingly photographed, restrained pose, not superhero. Image is a premium VFX set-extension pitch frame, photorealistic, subtle film texture and atmospheric depth, 35mm lens, precise symmetry with asymmetrical human. Dark navy/petrol #101b1e shadow areas and steel blue; silver highlights. Left third has dark richly textured negative space allowing silver typography over it later. Great tonal separation, breathtaking but believable architectural space, understated wet material reflections. No text, no typography, no logos, no red/orange neon, no cyberpunk clutter, no floating objects, no lamp. Full finished movie still with fine cinematic detail and generous wide composition. Do not draw website or UI."
+    },
+    {
+      "path": "shot.jpg",
+      "source": "exec-e7c55571-ce2e-4016-a79c-c27f45beffc9.png",
+      "prompt": "Use case: ads-marketing. Create a photographic ultra-premium automotive cinematic VFX concept shot, landscape 16:9. A sculptural silver classic sports coupe with unbranded smooth surfaces, no logos and no visible license plate lettering, parked in front three-quarter view facing left at night on wet asphalt in a dramatic contemporary concrete underpass. Entire car fully in frame, occupying middle 50% width and lower half of image, centered at 52% horizontal, wheels visible. Blue illuminated urban architectural arches recede behind it, deep petrol/nightsky #101b1e shadows, steel and midnight blue environment, long reflections in wet roadway. Soft headlamps and realistic bright blue rim light on metal surfaces, subtle fog behind the car, smoke-free foreground, careful specular and windshield reflections. Expensive cinema advertising photograph, detailed tires, realistic geometry, low camera, 50mm lens. Strong separation of car from background to enable later compositing. Background and road consistent 3D perspective. No typography or labels, no logo, no people, no other vehicles, no orange or pink neon, no sci-fi arbitrary shapes. This is an original visual study for a film/CGI studio, not a real client ad. Do not draw website/UI."
+    },
+    {
+      "path": "shot-environment.jpg",
+      "source": "exec-4a09644b-c498-4807-a6c5-a4a3e2cd239d.png",
+      "prompt": "Edit target: the provided car photograph. Produce the clean environment plate for compositing. REMOVE ONLY the silver car, its immediate contact shadow and its headlamp pools/car reflection from the roadway. Reconstruct the wet road and background areas hidden behind it convincingly. Preserve EXACT camera position, lens, perspective, blue underpass pillars and arches, far city, all lighting, all visible surrounding environment, full original framing and original landscape canvas dimensions. No new subject. This must match the original shot when overlaid, not a new composition. No text, no borders."
+    },
+    {
+      "path": "shot-subject.png",
+      "source": "exec-6d4fabaf-f65f-403e-ab83-a849552439f3.png",
+      "prompt": "Edit target: the provided car photograph. Background extraction for compositing: isolate ONLY the entire silver car with all wheels, windows, body, mirrors and headlamps on genuine transparent alpha background. Remove all road, city, concrete architecture, fog, headlamp pools on the ground and cast shadows. Keep original car pixels/appearance, exact original scale, exact original position inside the ORIGINAL full landscape canvas, original camera and all details. Do NOT recenter or enlarge car. Retain the full original image canvas with transparent empty margin. Clean natural detailed contours and transparent surroundings. No checkerboard painted into image; actual PNG transparency. This cutout must align over the original shot at the same dimensions."
+    }
+  ]
+}

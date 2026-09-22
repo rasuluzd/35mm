@@ -1,0 +1,68 @@
+.kf-site .klp-tail { position: relative; color: #dce2df; background: #101b1e; }
+.kf-site .klp-footer {
+  --klp-gutter: clamp(22px, 4.2vw, 80px);
+  position: relative;
+  padding: 64px var(--klp-gutter) 24px;
+  background: #101b1e;
+  color: #dce2df;
+  scroll-margin-top: calc(var(--kf-header) + 18px);
+}
+.kf-site .klp-footer :is(h2, p) { margin: 0; }
+.kf-site .klp-footer-lead { max-width: 34ch; margin-bottom: 18px; font-size: 16px; line-height: 1.45; color: #c7d2cf; text-wrap: pretty; }
+.kf-site .klp-footer > h2 {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(84px, 23.2vw, 384px);
+  font-weight: 600;
+  line-height: .86;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+}
+.kf-site .klp-footer > h2 > a { display: inline-block; transition: color 200ms; }
+.kf-site .klp-email {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  min-height: 48px;
+  margin-top: 22px;
+  font-size: clamp(20px, 4.7vw, 36px);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.kf-site .klp-footer-base {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 18px 24px;
+  margin-top: 68px;
+  padding-top: 24px;
+  border-top: 1px solid #405356;
+}
+.kf-site .klp-footer-mark { display: flex; align-items: center; min-height: 44px; width: 85px; }
+.kf-site .klp-footer-mark img { width: 100%; height: auto; filter: brightness(0) invert(.91); }
+.kf-site .klp-footer-family { grid-column: 1 / -1; grid-row: 3; font-size: 12px; color: #aab9b9; }
+.kf-site .klp-footer-base nav { display: flex; justify-content: space-between; gap: 12px; grid-column: 1 / -1; grid-row: 2; font-size: 13px; }
+.kf-site .klp-footer-base nav a { display: flex; align-items: center; min-height: 44px; }
+.kf-site .klp-footer-base .language-switch { display: flex; align-items: center; gap: 3px; font-size: 12px; }
+.kf-site .klp-footer-base .language-switch button { min-height: 44px; min-width: 36px; }
+.kf-site .klp-footer-base .language-switch button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 5px; }
+.kf-site .klp-footer :is(a, button):focus-visible { outline: 2px solid #dce2df; outline-offset: 8px; }
+
+@media (hover: hover) {
+  .kf-site .klp-footer > h2 a:hover { color: #fff; }
+  .kf-site .klp-footer-base nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+  .kf-site .klp-email:hover { color: #fff; }
+}
+
+@media (min-width: 701px) {
+  .kf-site .klp-footer { padding-top: 110px; padding-bottom: 30px; }
+  .kf-site .klp-footer-lead { font-size: 18px; margin-bottom: 26px; }
+  .kf-site .klp-footer > h2 { font-size: 23.2vw; }
+  .kf-site .klp-email { margin-top: 36px; }
+  .kf-site .klp-footer-base { display: flex; justify-content: space-between; gap: 36px; margin-top: 105px; }
+  .kf-site .klp-footer-mark { width: 104px; }
+  .kf-site .klp-footer-family { margin-right: auto; }
+  .kf-site .klp-footer-base nav { gap: 32px; }
+}
+.kf-site .klp-footer-compact { padding-top: 8px; }
+.kf-site .klp-footer-compact .klp-footer-base { margin-top: 24px; }

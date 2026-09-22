@@ -17,3 +17,11 @@ assets/footage-audit/*-contact.jpg
 .impeccable/review/
 tmp/
 *.log
+assets/mobile-directions/*-frames/
+assets/mobile-directions/*.blend1
+# CGI study: rendered frame sequences are reproducible from assets/cgi-study/cgi_study.py
+assets/cgi-study/render/
+assets/cgi-study/*.blend1
+# Render intermediates from the retired Beyond the Frame study (reproducible, not served)
+assets/beyond-frame/frames/
+*.blend1

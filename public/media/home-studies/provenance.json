@@ -1,0 +1,147 @@
+{
+  "source": "../bildefelt/selection.mp4",
+  "sourceProvenance": "../bildefelt/provenance.json",
+  "purpose": "Contact sheet: 35 frames of a real 15.25 second editorial montage, not production documents.",
+  "frames": [
+    {
+      "file": "frame-01.webp",
+      "seconds": 0.2
+    },
+    {
+      "file": "frame-02.webp",
+      "seconds": 0.42
+    },
+    {
+      "file": "frame-03.webp",
+      "seconds": 0.64
+    },
+    {
+      "file": "frame-04.webp",
+      "seconds": 0.86
+    },
+    {
+      "file": "frame-05.webp",
+      "seconds": 1.08
+    },
+    {
+      "file": "frame-06.webp",
+      "seconds": 1.3
+    },
+    {
+      "file": "frame-07.webp",
+      "seconds": 1.52
+    },
+    {
+      "file": "frame-08.webp",
+      "seconds": 1.74
+    },
+    {
+      "file": "frame-09.webp",
+      "seconds": 2.8
+    },
+    {
+      "file": "frame-10.webp",
+      "seconds": 3.11
+    },
+    {
+      "file": "frame-11.webp",
+      "seconds": 3.42
+    },
+    {
+      "file": "frame-12.webp",
+      "seconds": 3.73
+    },
+    {
+      "file": "frame-13.webp",
+      "seconds": 4.04
+    },
+    {
+      "file": "frame-14.webp",
+      "seconds": 4.35
+    },
+    {
+      "file": "frame-15.webp",
+      "seconds": 4.66
+    },
+    {
+      "file": "frame-16.webp",
+      "seconds": 4.97
+    },
+    {
+      "file": "frame-17.webp",
+      "seconds": 5.28
+    },
+    {
+      "file": "frame-18.webp",
+      "seconds": 6.15
+    },
+    {
+      "file": "frame-19.webp",
+      "seconds": 6.44
+    },
+    {
+      "file": "frame-20.webp",
+      "seconds": 6.73
+    },
+    {
+      "file": "frame-21.webp",
+      "seconds": 7.02
+    },
+    {
+      "file": "frame-22.webp",
+      "seconds": 7.31
+    },
+    {
+      "file": "frame-23.webp",
+      "seconds": 7.6
+    },
+    {
+      "file": "frame-24.webp",
+      "seconds": 7.89
+    },
+    {
+      "file": "frame-25.webp",
+      "seconds": 8.18
+    },
+    {
+      "file": "frame-26.webp",
+      "seconds": 8.47
+    },
+    {
+      "file": "frame-27.webp",
+      "seconds": 10.0
+    },
+    {
+      "file": "frame-28.webp",
+      "seconds": 10.55
+    },
+    {
+      "file": "frame-29.webp",
+      "seconds": 11.1
+    },
+    {
+      "file": "frame-30.webp",
+      "seconds": 11.65
+    },
+    {
+      "file": "frame-31.webp",
+      "seconds": 12.2
+    },
+    {
+      "file": "frame-32.webp",
+      "seconds": 12.75
+    },
+    {
+      "file": "frame-33.webp",
+      "seconds": 13.3
+    },
+    {
+      "file": "frame-34.webp",
+      "seconds": 13.85
+    },
+    {
+      "file": "frame-35.webp",
+      "seconds": 14.4
+    }
+  ]
+}

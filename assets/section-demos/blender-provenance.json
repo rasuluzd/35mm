@@ -1,0 +1,18 @@
+{
+  "title": "35mm — Threshold / architectural production study",
+  "purpose": "Original CGI study for isolated website concept demos; not a client project or existing portfolio production.",
+  "createdWith": "Blender MCP, Blender 5.2.1 LTS, EEVEE",
+  "scene": "35mm - Threshold production study",
+  "preservedScene": "Original default Scene retained, no original objects removed",
+  "resolution": [1600, 1000],
+  "camera": "25 mm perspective architectural camera",
+  "passes": {
+    "blender-final.png": "Combined beauty: complete tunnel geometry, practical source geometry, lights and volumetric atmosphere.",
+    "blender-environment.png": "Environment with first portal/near structural column and luminous source geometry hidden. Physical area lighting remains.",
+    "blender-foreground.png": "Isolated first structural portal and near upright on a transparent background.",
+    "blender-light.png": "Isolated luminous practical source geometry on a transparent background. This is a source geometry layer, not an additive light-energy or reflection pass. Hidden environment does not occlude it."
+  },
+  "compositingNote": "Layers illustrate construction and can separate in the interface. Crossfade to the combined beauty for the accurate resolved image; these convenience layers are not a linear-light exact reconstruction.",
+  "reproduction": "Run blender-threshold-study.py in Blender, then blender-render-passes.py. Existing scenes remain untouched. The saved blend contains final render settings and object render-group metadata.",
+  "externalAssets": "None. All meshes, materials, lights, camera, and atmosphere were authored for this study."
+}

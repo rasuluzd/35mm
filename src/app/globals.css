@@ -22,3 +22,26 @@ html[data-motion='paused']{scroll-behavior:auto}html[data-motion='paused'] *,htm
 .composition-entered .composition-finished{animation:frame-build 1.6s cubic-bezier(.76,0,.24,1) both}
 @keyframes frame-build{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @media(max-width:700px){.reality-heading h2{font-size:clamp(55px,15vw,90px);line-height:.94}.street-title{font-size:clamp(88px,23vw,150px);top:92px}}
+
+/* Route changes are edited like a cut: the new page wipes in on the 35mm diagonal, the header holds. */
+::view-transition { pointer-events: none; }
+::view-transition-old(.cut-out) { animation: 520ms cubic-bezier(.55, 0, .3, 1) both cut-hold; }
+::view-transition-new(.cut-in) { animation: 560ms cubic-bezier(.7, 0, .18, 1) both cut-wipe; }
+@keyframes cut-wipe {
+  from { clip-path: polygon(112% 0, 140% 0, 140% 100%, 100% 100%); }
+  to { clip-path: polygon(-40% 0, 140% 0, 140% 100%, -60% 100%); }
+}
+@keyframes cut-hold { to { filter: brightness(.5); transform: translateX(-2%); } }
+::view-transition-group(site-header) { animation: none; z-index: 100; }
+::view-transition-old(site-header) { display: none; }
+::view-transition-new(site-header) { animation: none; }
+/* A film frame travels into its screening. */
+::view-transition-group(.morph) { animation-duration: 560ms; animation-timing-function: cubic-bezier(.7, 0, .18, 1); z-index: 50; }
+::view-transition-image-pair(.morph) { animation-name: film-morph; }
+@keyframes film-morph { 40% { filter: brightness(1.12) contrast(1.05); } }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+:root[data-motion-user-paused="true"]::view-transition-old(*),
+:root[data-motion-user-paused="true"]::view-transition-new(*),
+:root[data-motion-user-paused="true"]::view-transition-group(*) { animation-duration: 0s !important; }
