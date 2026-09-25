@@ -2,6 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode, type RefObject } from "react";
 import { useMotion } from "../../motion-provider";
+import { onUserGesture } from "@/lib/user-gesture";
 import "./base.css";
 
 /* Process figures: each service's production drawn as the tools it happens in, with the studio's own footage playing in
@@ -53,6 +54,9 @@ export function StageVideo({ src, poster, className = "", videoRef, loop = true 
     if (!video.dataset.sound) video.muted = true;
     if (running) video.play().catch(() => { /* The poster stays until the browser allows playback. */ });
     else video.pause();
+    // A phone that refused to start it (Low Power Mode) starts it on the visitor's next tap.
+    if (!running) return;
+    return onUserGesture(() => { if (videoRef.current?.paused) videoRef.current.play().catch(() => {}); });
   }, [running, armed, videoRef]);
   return <video ref={videoRef} className={className} src={armed ? src : undefined} poster={near ? poster : undefined} muted loop={loop} playsInline preload={armed ? "auto" : "none"} aria-hidden="true" tabIndex={-1} />;
 }
