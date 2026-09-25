@@ -1,0 +1,161 @@
+{
+ "title": "35mm CGI studies",
+ "kind": "Original studio CGI studies authored in Blender 5.2.1 (Cycles/OptiX). Not client productions.",
+ "scripts": [
+  "assets/cgi-cases/common.py",
+  "product.py",
+  "logo.py",
+  "space.py",
+  "hero_cameras.py",
+  "render_case.py",
+  "render_shot.py",
+  "package.py"
+ ],
+ "breakdown": {
+  "frames": 192,
+  "fps": 24,
+  "cuts": [
+   [
+    1,
+    53,
+    "wire"
+   ],
+   [
+    54,
+    95,
+    "clay"
+   ],
+   [
+    96,
+    173,
+    "final"
+   ],
+   [
+    174,
+    192,
+    "wire"
+   ]
+  ]
+ },
+ "reel": {
+  "shot_frames": 96,
+  "shots": [
+   [
+    "product",
+    "final",
+    97
+   ],
+   [
+    "space",
+    "hero",
+    97
+   ],
+   [
+    "logo",
+    "final",
+    97
+   ],
+   [
+    "product",
+    "hero",
+    81
+   ],
+   [
+    "space",
+    "final",
+    97
+   ],
+   [
+    "logo",
+    "hero",
+    97
+   ]
+  ]
+ },
+ "sizes": {
+  "full": [
+   1080,
+   1350
+  ],
+  "-720": [
+   720,
+   900
+  ]
+ },
+ "poster_frame0_difference": {
+  "product": 2.26,
+  "product-720": 2.37,
+  "logo": 1.97,
+  "logo-720": 2.1,
+  "space": 2.01,
+  "space-720": 2.06,
+  "reel": 1.9,
+  "reel-720": 2.07
+ },
+ "files": {
+  "logo-720.mp4": {
+   "bytes": 592980,
+   "sha256": "b3080ef027fa631dc2b442af4e49cd49e95d144d09b7d0f53f2049f59b6a5eea"
+  },
+  "logo-720.webp": {
+   "bytes": 40018,
+   "sha256": "d500649c9dfa1ec7b643d469915b58008793d2a4263ca57ac094a12caa14f9e1"
+  },
+  "logo.mp4": {
+   "bytes": 1747043,
+   "sha256": "2ed7d539779305d7405d9bd212a0ddad500c06e587ce58e41956edef12cfd9b4"
+  },
+  "logo.webp": {
+   "bytes": 74794,
+   "sha256": "9c4eb1a27b0703c00fa368921be5ad38fcb68181a74cf88cc158d24accf12233"
+  },
+  "product-720.mp4": {
+   "bytes": 862828,
+   "sha256": "5465e1a031b8d8ebce9523da8b141dfb4665cd34855437aba093c37b3cb19d4a"
+  },
+  "product-720.webp": {
+   "bytes": 34658,
+   "sha256": "527e980311e65f18fc6f533179962fb1ea1b9a791ae0b8e6d7823e3c39ecf760"
+  },
+  "product.mp4": {
+   "bytes": 2768173,
+   "sha256": "2a3bc51e30445f3ddd11fba78af6ffe63f9edbf4fec2b7c0aab371c4c1c4bcee"
+  },
+  "product.webp": {
+   "bytes": 75872,
+   "sha256": "b05dc253545aeab7c2ce88775df2aadea4e6bdffe2bbbb1584fc2a56482007cd"
+  },
+  "reel-720.mp4": {
+   "bytes": 2719439,
+   "sha256": "ca5619986b3f7d4582f4285d1ecc98c7dfe62159f83c51e3f96e281e36a9ea1f"
+  },
+  "reel-720.webp": {
+   "bytes": 33740,
+   "sha256": "cded973292a5f0a569eb4ee279440591342556b94584418ce2c26c9849077a71"
+  },
+  "reel.mp4": {
+   "bytes": 7405388,
+   "sha256": "96ab20eff65480ed3d4700e6ccf188432c9c7f629a045e8895e6135e6965b9c7"
+  },
+  "reel.webp": {
+   "bytes": 58098,
+   "sha256": "05409e170526f223b0ca7f67928029e0f8791cab65fc16d9044376c60d85940e"
+  },
+  "space-720.mp4": {
+   "bytes": 502406,
+   "sha256": "457babc21b07ce7f75d0a24162767b14f5438f6c644112597e0c366f784c3eb2"
+  },
+  "space-720.webp": {
+   "bytes": 62494,
+   "sha256": "1e8d6f64842fd56ea1f56970fe12d3c997a2ee5ea54de5b237c63e97d24f5d52"
+  },
+  "space.mp4": {
+   "bytes": 1288499,
+   "sha256": "34f006ca2c749fcc2aeafa88cca3749c1e32737a051c5499b5897060a784964f"
+  },
+  "space.webp": {
+   "bytes": 121040,
+   "sha256": "fcda18f964172142353efff526d1dd1062c56ccf8cc8fe04d137d2724fd2bf6d"
+  }
+ }
+}

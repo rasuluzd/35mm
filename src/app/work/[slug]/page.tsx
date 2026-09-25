@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { Footer } from "@/components/footer";
 import { FilmPlayer } from "@/components/film-player";
 import { MotionMedia } from "@/components/motion-media";
-import { MotionToggle } from "@/components/motion-provider";
 import { FrameComparison } from "@/components/frame-comparison";
 import { ProjectLink } from "@/components/project-link";
 import { Arrow } from "@/components/icons";
@@ -14,6 +13,7 @@ import { getLanguage } from "@/lib/server-language";
 import { categoryLabel, localizedMedia, localizedProject, localizedText, type Locale } from "@/lib/language";
 import { workNotes } from "@/lib/work-notes";
 import { originalFilms } from "@/lib/original-films";
+import { displayFilmTitle } from "@/lib/display-film-title";
 import { DirectorsSurface } from "@/components/directors-cut/page";
 import { ProjectExperience } from "@/components/directors-cut/project-page";
 import "../../archive.css";
@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: Props) {
   const locale = await getLanguage(); const source = getProject((await params).slug);
   if (!source) return { title: locale === "nb" ? "Fant ikke prosjektet" : "Project not found" };
   const project = localizedProject(source, locale);
-  const metadata = pageMetadata(project.title, `/work/${project.slug}`, workNotes[source.slug]?.[locale] || `${project.description} ${project.study ? locale === "nb" ? "En midlertidig filmstudie med lisensierte opptak." : "A temporary motion study using licensed footage." : project.note}`, `/work/${project.slug}/opengraph-image`, locale);
+  const metadata = pageMetadata(displayFilmTitle(source.slug, project.title), `/work/${project.slug}`, workNotes[source.slug]?.[locale] || `${project.description} ${project.study ? locale === "nb" ? "En midlertidig filmstudie med lisensierte opptak." : "A temporary motion study using licensed footage." : project.note}`, `/work/${project.slug}/opengraph-image`, locale);
   return source.archiveStatus === "unlisted" ? { ...metadata, robots: { index: false, follow: false } } : metadata;
 }
 
@@ -59,7 +59,7 @@ export default async function ProjectPage({ params }: Props) {
     <section className={`project-screen${portrait ? " project-screen--portrait" : ""}`} aria-label={t(`${project.title}, moving image`, `${project.title}, levende bilde`)}>
       <div className="project-screen-media" style={{ aspectRatio: project.hero.aspectRatio }}><MotionMedia media={project.hero} priority /></div>
       <header className="project-heading"><Link href="/work#archive" className="project-back"><Arrow />{t("Back to work", "Tilbake til prosjektene")}</Link><h1>{project.title}</h1><p><span className="project-meta-value">{categoryLabel(project.category, locale)}</span>{project.year !== undefined && <span className="project-meta-value">{project.year}</span>}{project.study && <span>{t("Licensed motion study", "Lisensiert filmstudie")}</span>}</p></header>
-      <div className="project-screen-controls">{project.film?.src ? <FilmPlayer film={project.film} title={project.title} study={project.study} /> : <span>{t("Selected frame", "Utvalgt stillbilde")}</span>}<MotionToggle /></div>
+      <div className="project-screen-controls">{project.film?.src ? <FilmPlayer film={project.film} title={project.title} study={project.study} /> : <span>{t("Selected frame", "Utvalgt stillbilde")}</span>}</div>
     </section>
     {(project.description !== project.title || project.note || principalCredits.length > 0 || project.study) && <section className="project-summary"><div className="project-summary-copy"><h2>{project.description}</h2>{!project.modules.some((module) => module.type === "context") && <p>{project.note}</p>}{project.study && <p className="project-disclosure">{t("Licensed footage study. Not a 35MM commission. Original footage and licence credited here.", "Studie med lisensierte opptak. Ikke en 35MM-produksjon. Originalopptak og lisens er kreditert her.")}</p>}</div>{principalCredits.length > 0 && <Credits items={principalCredits} locale={locale} />}</section>}
     {project.stills.length > 0 && <section className="project-stills" aria-label={t("Selected frames", "Utvalgte stillbilder")}>{project.stills.map((still, index) => <Still still={still} number={index + 1} locale={locale} key={`${still.src}-${index}`} />)}</section>}

@@ -1,5 +1,5 @@
 import { DirectorsSurface } from "@/components/directors-cut/page";
-import { ModellingPage } from "@/components/directors-cut/services-pages";
+import { ModellingPage } from "@/components/directors-cut/cgi-page";
 import { getLanguage } from "@/lib/server-language";
 import { pageMetadata } from "@/lib/site";
 

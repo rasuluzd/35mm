@@ -124,16 +124,22 @@ export function archiveHref(query: ArchiveQuery, patch: Partial<ArchiveQuery> = 
   for (const key of ["q", "category", "year", "director", "format", "client"] as const) if (next[key]) params.set(key, next[key]);
   if (next.view === "index") params.set("view", next.view);
   if (next.page > 1) params.set("page", String(next.page));
-  return `/work${params.size ? `?${params.toString()}` : ""}#archive`;
+  // No fragment: a #hash entry makes the router jump to the anchor on browser Back,
+  // which loses the visitor's place in the list.
+  return `/work${params.size ? `?${params.toString()}` : ""}`;
 }
+// Search ignores case and Norwegian letters, so "dor" finds "Dør" and "dognapent" finds "Døgnåpent".
+const fold = (value: string) => value.toLocaleLowerCase("nb-NO").replace(/æ/g, "ae").replace(/[øö]/g, "o").replace(/å/g, "a").normalize("NFD").replace(/[̀-ͯ]/g, "");
 // Filtering and pagination run in the server component. Only this page of posters is rendered.
 // Swap the catalog for a CMS/database query at this boundary when publishing volume requires it.
-export function queryArchive(query: ArchiveQuery, catalog: Project[] = projects): ArchiveResult {
+// `describe` adds the words a visitor can see on the page (localized category names, captions).
+export function queryArchive(query: ArchiveQuery, catalog: Project[] = projects, describe?: (project: Project) => string): ArchiveResult {
   const published = catalog.filter((project) => project.archiveStatus === "published");
   const values = (project: Project, key: keyof ArchiveResult["facets"]) => key === "director" ? [...project.directors.map((director) => director.name), ...(project.director ? [project.director] : [])] : key === "format" ? project.formats : key === "client" ? project.client ? [project.client] : [] : project[key] === undefined ? [] : [String(project[key])];
-  const terms = query.q.toLocaleLowerCase().split(/\s+/).filter(Boolean);
+  const terms = fold(query.q).split(/\s+/).filter(Boolean);
   const searchable = published.filter((project) => {
-    const text = [project.title, project.translations?.nb?.title, project.description, project.note, project.client, project.category, project.year, project.director, ...project.directors.map((director) => director.name), ...project.authorship.map((author) => author.name), ...project.production, ...project.tags, ...project.formats].filter(Boolean).join(" ").toLocaleLowerCase();
+    if (!terms.length) return true;
+    const text = fold([project.title, project.translations?.nb?.title, project.description, project.note, project.client, project.category, project.year, project.director, ...project.directors.map((director) => director.name), ...project.authorship.map((author) => author.name), ...project.production, ...project.tags, ...project.formats, describe?.(project)].filter(Boolean).join(" "));
     return terms.every((term) => text.includes(term));
   });
   const keys = ["category", "year", "director", "format", "client"] as const;

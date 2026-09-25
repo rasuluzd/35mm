@@ -1,0 +1,82 @@
+/* One play language across the site.
+   .play-disc: a glass disc that sits on a picture. .play-pill: the solid action with runtime and sound.
+   Both are spans inside the trigger (a link or button), so the page's own link and button resets never reach them;
+   the trigger's hover and focus drive them. The glyph is drawn centred, so nothing here offsets it. */
+:root .play-glyph { display: block; width: 1em; height: 1em; flex: none; }
+
+:root .play-disc {
+  --disc: 64px;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--disc);
+  height: var(--disc);
+  border-radius: 50%;
+  color: #fff;
+  background: rgb(8 14 16 / .32);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / .6), 0 12px 32px -10px rgb(0 0 0 / .6);
+  transition: background 240ms cubic-bezier(.16, 1, .3, 1), color 240ms, transform 380ms cubic-bezier(.16, 1, .3, 1), box-shadow 240ms;
+}
+:root .play-disc .play-glyph { width: calc(var(--disc) * .36); height: calc(var(--disc) * .36); }
+:root .play-disc-large { --disc: 84px; }
+:root .play-disc-small { --disc: 52px; }
+:root :is(a, button):hover > .play-disc, :root :is(a, button):hover .play-disc-hover, :root :is(a, button):focus-visible > .play-disc {
+  color: #101b1e;
+  background: #dce2df;
+  box-shadow: inset 0 0 0 1px #dce2df, 0 14px 36px -10px rgb(0 0 0 / .65);
+  transform: scale(1.06);
+}
+:root :is(a, button):active > .play-disc { transform: scale(.97); }
+
+:root .play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+  padding: 0 18px 0 9px;
+  color: #101b1e;
+  background: #dce2df;
+  font-family: var(--font-instrument), system-ui, sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.005em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 200ms, transform 200ms;
+}
+:root .play-pill-disc {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #dce2df;
+  background: #101b1e;
+  transition: transform 380ms cubic-bezier(.16, 1, .3, 1);
+}
+:root .play-pill-disc .play-glyph { width: 15px; height: 15px; }
+:root .play-pill-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-left: 12px;
+  border-left: 1px solid rgb(16 27 30 / .22);
+  color: rgb(16 27 30 / .74);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+:root .play-pill-meta .play-glyph { width: 16px; height: 16px; }
+:root :is(a, button):hover > .play-pill { background: #fff; }
+:root :is(a, button):hover > .play-pill .play-pill-disc { transform: scale(1.08); }
+:root :is(a, button):active > .play-pill { transform: translateY(1px); }
+/* The trigger around a pill is only a frame for it. */
+:root .play-trigger { display: inline-flex; max-width: 100%; text-decoration: none; }
+:root .play-trigger:focus-visible { outline: 2px solid #dce2df; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  :root .play-disc, :root .play-pill, :root .play-pill-disc { transition: none; }
+}

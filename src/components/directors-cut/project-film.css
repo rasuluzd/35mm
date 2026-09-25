@@ -41,8 +41,8 @@
   color: #fff;
   background: linear-gradient(180deg, transparent 58%, #0b141699 100%);
 }
-.kf-site .pf-play-icon { display: grid; place-items: center; flex-shrink: 0; width: 58px; height: 58px; border: 1px solid #dce2dfcc; border-radius: 50%; background: #101b1e59; transition: background 200ms, color 200ms, transform 320ms cubic-bezier(.16, 1, .3, 1); }
-.kf-site .pf-play-icon svg { width: 22px; height: 22px; margin-left: 3px; }
+/* The disc is the shared play disc (player/play.css), which also carries its hover and focus. */
+.kf-site .pf-play .pf-play-icon { --disc: 58px; }
 .kf-site .pf-play-text { display: grid; gap: 4px; padding-bottom: 4px; }
 .kf-site .pf-play-text strong { font-family: var(--font-display), sans-serif; font-size: 26px; font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: -.01em; }
 .kf-site .pf-play-text span { font-size: 12px; color: #dce2df; font-variant-numeric: tabular-nums; }
@@ -55,26 +55,6 @@
 .kf-site .pf-service a { display: inline-flex; align-items: center; gap: 12px; width: fit-content; min-height: 44px; font-family: var(--font-display), sans-serif; font-size: 34px; font-weight: 600; line-height: 1; text-transform: uppercase; letter-spacing: -.015em; }
 .kf-site .pf-service a svg { width: 22px; height: 22px; transition: transform 240ms cubic-bezier(.16, 1, .3, 1); }
 .kf-site .pf-service p { max-width: 36ch; font-size: 14px; line-height: 1.45; color: #aab9b9; }
-
-/* Frames: pulled from the film itself, placed like a contact sheet with an editor's rhythm. */
-.kf-site .pf-frames { padding: 0 var(--pf-gutter) 88px; }
-.kf-site .pf-frames h2 { margin-bottom: 22px; font-family: var(--font-display), sans-serif; font-size: 30px; font-weight: 600; text-transform: uppercase; letter-spacing: -.01em; }
-.kf-site .pf-frame-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
-.kf-site .pf-frame { display: grid; gap: 8px; min-width: 0; }
-.kf-site .pf-frame-1 { grid-column: 1 / -1; }
-.kf-site .pf-frame-4 { grid-column: 1 / -1; margin-left: 22%; }
-.kf-site .pf-frame-picture { position: relative; aspect-ratio: var(--pf-frame-ratio); overflow: hidden; background: #172226; }
-.kf-site .pf-frame-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.kf-site .pf-frame figcaption { font-size: 12px; color: #aab9b9; font-variant-numeric: tabular-nums; }
-.kf-site .pf-frames[data-portrait="true"] .pf-frame-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.kf-site .pf-frames[data-portrait="true"] :is(.pf-frame-1, .pf-frame-4) { grid-column: auto; margin: 0; }
-/* Frame advance: each picture opens in twelve steps, like a gate pulling down the next frame. */
-.kf-site .pf-frames[data-motion="advance"] .pf-frame .pf-frame-picture { clip-path: inset(0 0 100% 0); }
-.kf-site .pf-frames[data-motion="advance"] .pf-frame[data-seen="true"] .pf-frame-picture { animation: pf-advance 520ms steps(12, end) forwards; }
-.kf-site .pf-frames[data-motion="advance"] .pf-frame-2[data-seen="true"] .pf-frame-picture { animation-delay: 90ms; }
-.kf-site .pf-frames[data-motion="advance"] .pf-frame-3[data-seen="true"] .pf-frame-picture { animation-delay: 180ms; }
-@keyframes pf-advance { to { clip-path: inset(0 0 0 0); } }
-html[data-motion="paused"] .kf-site .pf-frames .pf-frame .pf-frame-picture { clip-path: none; animation: none; }
 
 /* Next film: a teaser that behaves like the next reel on the projector. */
 .kf-site .pf-next { padding: 0 0 12px; }
@@ -96,7 +76,6 @@ html[data-motion="paused"] .kf-site .pf-frames .pf-frame .pf-frame-picture { cli
 .kf-site .pf-next-meta { padding: 14px var(--pf-gutter) 26px; font-size: 13px; }
 
 @media (hover: hover) {
-  .kf-site .pf-play:hover .pf-play-icon { background: #dce2df; color: #101b1e; transform: scale(1.06); }
   .kf-site .pf-service a:hover svg { transform: translate(4px, -4px); }
   .kf-site .pf-next-link:hover .pf-next-picture img { filter: saturate(1) brightness(.78); transform: scale(1.05); }
 }
@@ -106,21 +85,23 @@ html[data-motion="paused"] .kf-site .pf-frames .pf-frame .pf-frame-picture { cli
   .kf-site .pf-head .ss-back { grid-column: 1 / -1; }
   .kf-site .pf-facts { flex-direction: column; gap: 14px; padding-bottom: 12px; }
   .kf-site .pf-play { padding: 30px var(--pf-gutter); }
-  .kf-site .pf-play-icon { width: 72px; height: 72px; }
+  .kf-site .pf-play .pf-play-icon { --disc: 72px; }
   .kf-site .pf-play-text strong { font-size: 34px; }
   .kf-site .pf-context { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 6vw; padding-top: 96px; padding-bottom: 110px; }
-  .kf-site .pf-frames { padding-bottom: 130px; }
-  .kf-site .pf-frame-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 28px clamp(16px, 2vw, 32px); align-items: start; }
-  .kf-site .pf-frame-1 { grid-column: 1 / 9; }
-  .kf-site .pf-frame-2 { grid-column: 9 / 13; margin-top: 18vw; }
-  .kf-site .pf-frame-3 { grid-column: 2 / 6; }
-  .kf-site .pf-frame-4 { grid-column: 7 / 13; margin: -6vw 0 0; }
-  .kf-site .pf-frames[data-portrait="true"] .pf-frame-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
-  .kf-site .pf-frames[data-portrait="true"] :is(.pf-frame-1, .pf-frame-2, .pf-frame-3, .pf-frame-4) { grid-column: auto; margin: 0; }
-  .kf-site .pf-frames[data-portrait="true"] :is(.pf-frame-2, .pf-frame-4) { margin-top: 64px; }
   .kf-site .pf-next-link { min-height: 78svh; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kf-site .pf-page * { transition: none !important; animation: none !important; }
-  .kf-site .pf-frames .pf-frame .pf-frame-picture { clip-path: none !important; }
 }
+
+/* The ask after the film: one clear action, the email as the quick alternative. */
+.kf-site .pf-cta { display: grid; gap: 18px; padding: 64px var(--pf-gutter, clamp(16px, 4vw, 76px)); background: #243739; color: #dce2df; }
+.kf-site .pf-cta :is(h2, p) { margin: 0; }
+.kf-site .pf-cta h2 { font-family: var(--font-display), sans-serif; font-size: clamp(44px, 11vw, 104px); font-weight: 600; line-height: .86; letter-spacing: -.02em; text-transform: uppercase; max-width: 12ch; }
+.kf-site .pf-cta p { max-width: 42ch; font-size: 16px; line-height: 1.5; color: #c7d2cf; }
+.kf-site .pf-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 6px; }
+.kf-site .kf-page a.pf-cta-primary, .kf-site .pf-cta-primary { display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 54px; padding: 0 22px; background: #dce2df; color: #101b1e; font-size: 16px; font-weight: 500; text-decoration: none; }
+.kf-site .pf-cta-primary svg { width: 16px; height: 16px; }
+.kf-site .pf-cta-primary:hover { background: #fff; }
+.kf-site .pf-cta-mail { display: inline-flex; align-items: center; min-height: 44px; color: #dce2df; font-size: 15px; text-underline-offset: 4px; }
+@media (max-width: 520px) { .kf-site .pf-cta-primary { width: 100%; } }

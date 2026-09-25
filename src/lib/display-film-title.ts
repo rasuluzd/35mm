@@ -1,21 +1,22 @@
-// Restore the supplied titles' natural casing on the public editorial surfaces.
-// The original registry stays unchanged for retained historical direction previews.
+// Display titles in natural casing for the public editorial surfaces.
+// Ids, slugs and media paths keep their original working names (solstreif, jewels, passages …),
+// so links and files stay stable while the visible title changes.
 const titles: Record<string, string> = {
   ilden: "Ilden puster liv",
-  tokyo: "54 / Tokyo",
-  oslo: "Oslo",
-  jewels: "Grillz",
+  tokyo: "Døgnåpent",
+  oslo: "Øyekontakt",
+  jewels: "Iskaldt",
   megamo: "Overhand",
-  texyy: "Helt texyy",
-  "the-team": "The team",
+  texyy: "Svarte hansker",
+  "the-team": "Dør til dør",
   hoang: "Operation Deichman",
   brodre: "Brødre",
   "darlig-taper": "Dårlig taper",
   spillervinne: "Spiller for å vinne",
   lokern: "Lokern",
   pauserommet: "Pauserommet",
-  passages: "Japan",
-  solstreif: "Solstreif",
+  passages: "Stille passasjer",
+  solstreif: "Avreise",
 };
 
 export function displayFilmTitle(id: string, fallback?: string): string {

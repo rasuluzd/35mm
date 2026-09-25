@@ -1,70 +1,60 @@
 # 35MM
 
-Creative production for brands, agencies and artists. The homepage follows the user-selected **Monolith** world: Editorial composition, monumental lettering, native-format work and clear ways of collaborating. Mobile leads with one large campaign image. Inner routes retain the existing commercial and archive system. Built with Next.js 16.3.4, React 19.3.0 and TypeScript. Work stays local for the user's later deployment.
+Website for 35mm, a film and VFX studio in the Syntax family. Next.js 16 (App Router), React 19, TypeScript, GSAP (loaded on demand).
 
 ## Run locally
 
-Requires Node.js 22 or later.
+Requires Node.js 24 (see `.nvmrc`).
 
 ```sh
 npm ci
-npm run dev
-```
-
-Open [127.0.0.1:3000](http://127.0.0.1:3000). Use `npm run dev -- --port 3010` for another port. The scripts bind to `127.0.0.1`.
-
-```sh
-npm run check
+npm run dev          # http://127.0.0.1:3000
+npm run check        # typecheck + lint
+node --test tests/site-content.test.mjs
 npm run build
-npm run start -- --port 3010
 ```
 
-Before changing Next.js code, read the relevant bundled guide in `node_modules/next/dist/docs/`, as required by `AGENTS.md`.
+Before changing Next.js code, read the relevant guide in `node_modules/next/dist/docs/` (see `AGENTS.md`).
 
-## Implementation
+## Routes
 
-- `/`: Editorial opening, campaign/social work with a naturally integrated wide Solstreif edit, positioning, dark collaboration accordion, Ilden, studio note with Japan and contact. Original cool hero colours flow through the sections.
-- `/retninger/monolith`: Editorial by default; `?concept=spread` is selected, with `?concept=billboard` and `?concept=wordmark` retained for comparison. Ilden supports `?showcase=sequence|editorial|diptych`.
-- `/work`: server-rendered search, categories/facets, Frames/Index views and 24 results per page. URL state survives sharing and Back; entries use stills.
-- `/work/[slug]`: film screening, approved credits, stills, editorial modules, optional extras and related work.
-- `/capabilities`, `/studio`, `/contact`: visual service explanations, production approach and a useful local brief.
+- `/` — Kryssfelt hero, Klippet film programme, credit roll of all films, the services mixer (Film, Kampanje, Sosialt, 3D og CGI), contact.
+- `/work`, `/work/[slug]` — editorial archive (filters, search, list view, pagination) and project pages.
+- `/services`, `/services/[slug]`, `/services/3d-modellering` — service index, service pages, 3D and CGI (hero reel, three studies, process).
+- `/studio`, `/contact` — studio and the email-draft enquiry form (nothing is sent by the site).
 
-English and Norwegian are supported. Monolith uses self-hosted Unbounded and Instrument Sans; inner routes retain Barlow Condensed. The original SVG logo is preserved. Ambient media has complete posters, responsive sources and shared pause/motion/data preferences. Mobile animates only the campaign hero plane and uses ordinary flow instead of the desktop sticky scenes. Full films use native controls and responsive sources, retaining source audio where present. The historical compositing study is no longer displayed on the active capabilities route.
+Norwegian and English are supported.
 
-`src/components/monolith/monolith.css` supplies shared styles; `editorial.css` follows it for the selected homepage. `src/app/globals.css` imports `surface.css`; work/project routes load `archive.css`, and commercial routes/components load `commercial.css`. Check mounted components before changing retained historical styles.
+## Where things live
 
-## Content and launch dependencies
+- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `archive-credits`, `services-mixer` (homepage services), `format-family`, `cgi-media` (CGI reel and studies), `illustrations/` (service process scenes), `archive-reel`, `project-film`, `services-parts` + one module per services route (`services-index`, `services-pages`, `cgi-page`), `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
+- Content: `src/lib/original-films.ts` (film registry), `services.ts`, `cgi.ts` (CGI studies, stages and reel shots), `work-notes.ts`, `home-program.ts` (placements, checked by the tests).
+- Media: `public/media/films` (previews and full films), `klippet` (homepage clips), `frames` (stills decoded from the films, used as posters), `cgi-cases` (the three breakdown loops and the hero reel, each full size and 720 px, with frame-0 posters), `process` (the service figures' footage, storyboard panels and thumbnail sprites).
 
-The fifteen published work entries come from `src/lib/original-films.ts` and all eighteen supplied `Downloads/35mm_material` sources; four Japanese travel shots form one editorial montage. Titles remain working labels, with limited context supported by visible end cards. Production years and client/crew credits are omitted until confirmed. The four licensed Pexels studies remain unlisted and attributed. See [adding films](docs/MONOLITH-MEDIA.md) for encoding, poster selection and catalog updates.
+## Media pipelines
 
-Project stories live in the catalog's bilingual modules, not project-specific route copy. Featured order and archive publication are separate. Optional genuine breakdowns, alternate cuts, BTS, captions, deliverables and credit groups render only when supplied. The archive query has been exercised with 1,000 in-memory records; pagination bounds browser output rather than creating a thousand media players. See [content model and query verification](docs/content-model.md).
+- Films: `scripts/encode-monolith.py` from the supplied source folder; audit in `assets/footage-audit/`.
+- Project stills: `scripts/extract-film-frames.py`.
+- CGI: `assets/cgi-cases/` (`product.py`, `logo.py`, `space.py` run inside Blender 5.2, e.g. over the Blender MCP socket; `hero_cameras.py` adds three extra camera moves, saved to `cgi-hero.blend`; `render-all.cmd` renders the loop passes and `render-hero.cmd` the moves, headless; `package.py` cuts the breakdown loops (model → light → final, straight cuts) and the six-shot reel into `public/media/cgi-cases/`). Rendered frames are git-ignored. The retired cartridge study remains in `assets/cgi-study/` as source only.
+- Service figures: `scripts/encode-process-media.py` cuts the Pauserommet scene, its last take, the Overhand open-gate take and key visual and the Svarte hansker reel from the source masters, measures the cut points, draws the storyboard panels, packs the thumbnails and writes `src/lib/process-media.ts` (cuts, waveform peaks) and `public/media/process/provenance.json` (hashes, checked by the tests).
+- Optional `NEXT_PUBLIC_CONTACT_PHONE` shows a tap-to-call number on the contact page and in the close.
 
-Active studio and capability routes use supplied footage. Historical compositing code and study assets remain in the repository but do not define those routes. No approved client records, crew roster, awards, results or genuine production breakdowns have been supplied. Visible end-card names are project context, not evidence of client contracts or outcomes.
+## Performance
+
+Measure Lighthouse on a production build (`npm run build`, then `npm start`), not on `next dev`: the dev server ships unminified code and its own tooling, and scores tens of points lower. Keep what helped: no font preload that the first screen does not use (the studio statement's Unbounded is a 23 KB subset preloaded by /studio only), below-the-fold posters that wait for hydration (`MotionMedia deferPoster`), GSAP behind `loadScrollMotion()`, one page module per services route so the process illustrations stay on the service pages, and no CSS for classes that no longer exist.
+
+## Configuration
 
 Copy `.env.example` to `.env.local`:
 
-- `NEXT_PUBLIC_SITE_URL`: confirmed canonical origin.
-- `NEXT_PUBLIC_CONTACT_EMAIL`: public recipient for email drafts; defaults to the user-supplied interim address `film@35mm.no`.
-- `SITE_INDEXABLE`: keep `false` until launch approval. Indexing also requires a valid origin and no published study entries.
+- `NEXT_PUBLIC_SITE_URL` — canonical origin.
+- `NEXT_PUBLIC_CONTACT_EMAIL` — enquiry recipient, defaults to `film@35mm.no`.
+- `SITE_INDEXABLE` — keep `false` until launch.
 
-Brief preparation is local: copy, download and an email draft addressed to the user-supplied interim recipient `film@35mm.no`. Nothing is sent or persisted by a backend. Direct delivery needs a configured submission service and tested success/error states before it can be claimed. The existing indexing guard remains in place.
+## Documentation
 
-## Current documentation
-
-- [Product commitments](PRODUCT.md)
-- [Monolith direction and alternatives](docs/MONOLITH-DIRECTION.md)
-- [Current commercial research, alternatives and verification](docs/COMMERCIAL-REVIEW-2026-09-15.md) — Feelm.no is the principal reference; Feelming is excluded.
-- [Earlier Monolith build, browser and review evidence](docs/MONOLITH-VERIFICATION.md)
-- [Adding supplied films](docs/MONOLITH-MEDIA.md)
-- [Implemented design system](DESIGN.md) and [compact Impeccable sidecar](.impeccable/design.json)
-- [Project content model and archive verification](docs/content-model.md)
-- [Creative research and commercial review](docs/creative-research.md)
-- [Technical source review](docs/creative-technical-review.md)
-- [Media provenance](docs/TEMP-MEDIA-SOURCES.md) and [source-frame manifest](assets/rebuild-media.json)
-
-The current Monolith commercial contract supersedes earlier homepage recommendations. Earlier direction/delivery documents remain historical evidence for inner routes and past proposals. Screenshot evidence stays in ignored `.impeccable/review/`; temporary probes stay in `tmp/`, and the retained source contact sheets are in `assets/footage-audit/`.
-
-
-Earlier inner-route implementation evidence: [Street Cut delivery](docs/CREATIVE-RESET-DELIVERY.md) and its [finish review](docs/creative-finish-review.md).
-
-Current mobile/Editorial decisions and verification: [Editorial update](docs/EDITORIAL-MOBILE-DIRECTION.md). Solstreif uses the newly supplied file through its recorded media ID; originals remain unchanged.
+- [PRODUCT.md](PRODUCT.md) and [DESIGN.md](DESIGN.md) — product commitments and the current design system.
+- [docs/REFINEMENT-2026-09-22.md](docs/REFINEMENT-2026-09-22.md) — current direction, media provenance, open inputs.
+- [docs/KLIPPET-MEDIA.md](docs/KLIPPET-MEDIA.md) — homepage clip edits; [docs/DDV-VIEWING-LOG.md](docs/DDV-VIEWING-LOG.md) — title provenance.
+- [docs/TEMP-MEDIA-SOURCES.md](docs/TEMP-MEDIA-SOURCES.md) — licences for the unlisted stock studies.
+- [docs/VERCEL-DEPLOYMENT.md](docs/VERCEL-DEPLOYMENT.md) — pushes to `codex/initial-site` deploy to production.

@@ -3,7 +3,7 @@ import { originalFilms } from "../src/lib/original-films.ts";
 import { sitePlacements } from "../src/lib/home-program.ts";
 
 const origin = process.env.AUDIT_ORIGIN || "http://127.0.0.1:3000";
-const routes = [...Object.keys(sitePlacements), ...["idea", "brief", "footage", "unknown"].map(start => `/contact?start=${start}`), "/work", "/work?page=2", "/work?view=index", "/work?q=OVERHAND", "/work?q=nomatchingwork35mm", "/work?category=Campaign", "/work?format=Portrait", ...originalFilms.map(film => `/work/${film.id}`), "/capabilities", "/capabilities?service=film", "/capabilities?service=campaign", "/services/missing-service", "/work/missing-work", "/utforsk/innhold"];
+const routes = [...Object.keys(sitePlacements), ...["idea", "brief", "footage", "unknown"].map(start => `/contact?start=${start}`), "/work", "/work?page=2", "/work?view=index", "/work?q=OVERHAND", "/work?q=nomatchingwork35mm", "/work?category=Campaign", "/work?format=Portrait", ...originalFilms.map(film => `/work/${film.id}`), "/capabilities", "/capabilities?service=film", "/capabilities?service=campaign", "/services/missing-service", "/work/missing-work"];
 const knownFilms = new Set(originalFilms.map(film => film.id));
 const notFoundRoutes = new Set(["/services/missing-service", "/work/missing-work"]);
 const aliases = { "/capabilities": "/services", "/capabilities?service=film": "/services/film", "/capabilities?service=campaign": "/services/kampanje" };

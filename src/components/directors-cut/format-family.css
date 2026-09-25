@@ -1,0 +1,14 @@
+/* One campaign source, reframed for three placements. */
+.kf-site .sb-formats { display: flex; align-items: flex-end; gap: 10px; }
+.kf-site .sb-format { flex: 1 1 0; min-width: 0; display: grid; gap: 8px; margin: 0; }
+.kf-site .sb-format-wide { flex-grow: 1.778; }
+.kf-site .sb-format-feed { flex-grow: .8; }
+.kf-site .sb-format-story { flex-grow: .5625; }
+.kf-site .sb-format-frame { position: relative; aspect-ratio: var(--sb-ratio); overflow: hidden; background: #172226; }
+.kf-site .sb-format-frame :is(img, canvas) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.kf-site .sb-format-frame canvas { opacity: 0; transition: opacity 240ms; }
+.kf-site .sb-formats[data-live="true"][data-drawing="true"] canvas { opacity: 1; }
+.kf-site .sb-format figcaption { font-size: 12px; color: #aab9b9; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.kf-site .sb-media.motion-media,
+.kf-site .sb-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+@media (min-width: 1000px) { .kf-site .sb-formats { gap: 14px; } }

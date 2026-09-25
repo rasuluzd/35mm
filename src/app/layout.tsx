@@ -9,9 +9,10 @@ import { indexable, siteUrl } from "@/lib/site";
 import "./globals.css";
 import "@/components/directors-cut/inner-routes.css";
 
-const instrument = localFont({ src: [{ path: "./fonts/instrument-sans.woff", weight: "400", style: "normal" }, { path: "./fonts/instrument-sans-medium.woff", weight: "500", style: "normal" }], variable: "--font-instrument", display: "swap" });
-// Patched subset: the supplied file gave Ø/ø oversized advances (visible gaps in "Brødre").
-const display = localFont({ src: "./fonts/barlow-condensed-latin-600-fixed.woff", weight: "600", variable: "--font-display", display: "swap" });
+const instrument = localFont({ src: [{ path: "./fonts/instrument-sans.woff2", weight: "400", style: "normal" }, { path: "./fonts/instrument-sans-medium.woff2", weight: "500", style: "normal" }], variable: "--font-instrument", display: "swap" });
+// Patched subset: the supplied file gave Ø/ø oversized advances (visible gaps in "Brødre"). The .woff2 files are the
+// same fonts recompressed (identical outlines and metrics); social-image.tsx keeps reading the .woff, which next/og needs.
+const display = localFont({ src: "./fonts/barlow-condensed-latin-600-fixed.woff2", weight: "600", variable: "--font-display", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLanguage();

@@ -1,9 +1,11 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { originalFilms } from "../src/lib/original-films.ts";
 import { services } from "../src/lib/services.ts";
 import { workNotes } from "../src/lib/work-notes.ts";
-import { sitePlacements } from "../src/lib/home-program.ts";
+import { openingEdits, openingFilms, programmeFilms, programmeMedia, sitePlacements } from "../src/lib/home-program.ts";
 
 test("public editorial pages never duplicate a film, and placements refer to supplied work", () => {
   const known = new Set(originalFilms.map(film => film.id));
@@ -11,12 +13,59 @@ test("public editorial pages never duplicate a film, and placements refer to sup
     assert.equal(new Set(ids).size, ids.length, `Repeated material on ${route}`);
     for (const id of ids) assert.ok(known.has(id), `Unknown work ${id} on ${route}`);
   }
-  // Three cinematic chapters and three service examples, separate from the three opening films.
-  assert.deepEqual(sitePlacements["/"].slice(0, 3), ["pauserommet", "megamo", "hoang"]);
-  assert.ok(sitePlacements["/"].every(id => !["ilden", "the-team", "solstreif"].includes(id)));
+  // Three programme films and three service examples, separate from the five opening films.
+  assert.deepEqual([...programmeFilms], ["pauserommet", "megamo", "ilden"]);
+  assert.deepEqual(sitePlacements["/"].slice(0, 3), [...programmeFilms]);
+  assert.deepEqual([...openingFilms], ["tokyo", "the-team", "solstreif", "hoang", "darlig-taper"]);
+  for (const id of openingFilms) assert.ok(openingEdits[id], `${id} has no hero edit cut for the half-screen planes`);
+  for (const id of openingFilms) assert.ok(known.has(id), `Unknown opening film ${id}`);
+  for (const id of sitePlacements["/"]) assert.ok(!openingFilms.includes(id), `${id} repeats a hero film on the homepage`);
   assert.deepEqual(sitePlacements["/services"], services.map(service => service.examples[0]));
   assert.deepEqual(sitePlacements["/studio"], ["hoang"]);
   assert.deepEqual(sitePlacements["/contact"], []);
+});
+const publicFile = file => new URL(`../public${file}`, import.meta.url);
+const sha256 = file => createHash("sha256").update(readFileSync(publicFile(file))).digest("hex");
+// Display size from the MP4 track header (16.16 fixed point after the matrix).
+function videoSize(file) {
+  const data = readFileSync(publicFile(file));
+  const box = data.indexOf("tkhd") - 4;
+  assert.ok(box > 0, `No track header in ${file}`);
+  const at = box + (data[box + 8] === 1 ? 96 : 84);
+  return [data.readUInt32BE(at) >>> 16, data.readUInt32BE(at + 4) >>> 16];
+}
+// Canvas size from the WebP header, for lossy, lossless and extended files.
+function posterSize(file) {
+  const data = readFileSync(publicFile(file));
+  const kind = data.toString("latin1", 12, 16);
+  if (kind === "VP8 ") return [data.readUInt16LE(26) & 0x3fff, data.readUInt16LE(28) & 0x3fff];
+  if (kind === "VP8L") return [1 + (((data[22] & 0x3f) << 8) | data[21]), 1 + (((data[24] & 0x0f) << 10) | (data[23] << 2) | ((data[22] & 0xc0) >> 6))];
+  if (kind === "VP8X") return [1 + data.readUIntLE(24, 3), 1 + data.readUIntLE(27, 3)];
+  assert.fail(`${file} is not a WebP image`);
+}
+test("every programme loop and hero edit opens on its poster", () => {
+  // scripts/encode-klippet.py cuts each poster from its loop's frame 0, checks it against the decoded frame
+  // and records both hashes. A loop re-cut without its poster (or the reverse) no longer matches the record.
+  const records = Object.values(JSON.parse(readFileSync(publicFile("/media/klippet/provenance.json"), "utf8")));
+  const pairs = [];
+  for (const [id, edit] of Object.entries(openingEdits)) {
+    assert.ok(openingFilms.includes(id), `Hero edit for a film outside the hero: ${id}`);
+    pairs.push([`${id} hero`, edit.src, edit.poster], [`${id} hero, phone`, edit.mobileSrc, edit.mobilePoster]);
+  }
+  for (const id of programmeFilms) {
+    for (const frame of ["landscape", "portrait"]) pairs.push([`${id} ${frame}`, programmeMedia[id][frame].src, programmeMedia[id][frame].poster]);
+  }
+  for (const [name, src, poster] of pairs) {
+    for (const file of [src, poster]) assert.ok(existsSync(publicFile(file)), `Missing media for ${name}: ${file}`);
+    const record = records.find(item => item.video.path === src);
+    assert.ok(record, `${name}: ${src} has no provenance record; cut it with scripts/encode-klippet.py`);
+    assert.equal(record.poster.path, poster, `${name}: the poster is not the one cut from this loop`);
+    assert.equal(sha256(src), record.video.sha256, `${name}: ${src} changed after its poster was cut; re-run scripts/encode-klippet.py`);
+    assert.equal(sha256(poster), record.poster.sha256, `${name}: ${poster} changed without its loop; re-run scripts/encode-klippet.py`);
+    assert.ok(record.frame0_difference < 6, `${name}: the poster differs from frame 0`);
+    assert.deepEqual(posterSize(poster), [record.width, record.height], `${name}: poster size`);
+    assert.deepEqual(videoSize(src), [record.width, record.height], `${name}: loop size`);
+  }
 });
 test("each service has complete content and distinct, recorded examples", () => {
   const examples = [];
@@ -37,5 +86,26 @@ test("every work page has a distinct description in both languages", () => {
     const descriptions = originalFilms.map(film => workNotes[film.id]?.[locale]);
     assert.ok(descriptions.every(text => typeof text === "string" && text.length > 45));
     assert.equal(new Set(descriptions).size, originalFilms.length);
+  }
+});
+test("the service figures play media cut and recorded by scripts/encode-process-media.py", () => {
+  // Each video's poster is its frame 0; the cut lists drive the editors' timelines, so they must match the videos.
+  const record = JSON.parse(readFileSync(publicFile("/media/process/provenance.json"), "utf8"));
+  for (const item of [record.film.scene, record.film.take, record.kampanje.master, record.kampanje.keyvisual, record.sosialt.reel]) {
+    for (const file of [item.video, item.poster]) {
+      assert.ok(existsSync(publicFile(file.path)), `Missing ${file.path}`);
+      assert.equal(sha256(file.path), file.sha256, `${file.path} changed; re-run scripts/encode-process-media.py`);
+    }
+    assert.ok(item.frame0_difference < 6, `${item.video.path}: the poster differs from frame 0`);
+    assert.deepEqual(posterSize(item.poster.path), [item.width, item.height], `${item.poster.path}: poster size`);
+    assert.deepEqual(videoSize(item.video.path), [item.width, item.height], `${item.video.path}: video size`);
+  }
+  for (const [cuts, item] of [[record.film.cuts, record.film.scene], [record.sosialt.cuts, record.sosialt.reel]]) {
+    assert.equal(cuts[0], 0);
+    assert.ok(Math.abs(cuts.at(-1) - item.duration) < .1, `${item.video.path}: the last cut is not the end of the video`);
+    for (let index = 1; index < cuts.length; index++) assert.ok(cuts[index] > cuts[index - 1], `${item.video.path}: cuts out of order`);
+  }
+  for (const file of [...record.film.boards, record.film.clips, record.sosialt.clips, record.sosialt.posts, ...record.kampanje.versions, record.kampanje.still]) {
+    assert.equal(sha256(file.path), file.sha256, `${file.path} changed; re-run scripts/encode-process-media.py`);
   }
 });

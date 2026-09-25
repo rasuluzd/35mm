@@ -2,58 +2,142 @@
 .kf-site .kp-work { position:relative; scroll-margin-top:var(--kf-header); }
 .kf-site .kp-stage { position:relative; background:#101b1e; }
 .kf-site .kp-shot { position:relative; margin:0; background:#101b1e; }
-.kf-site .kp-shot-attention { position:relative; min-height:560px; height:calc(88svh - var(--kf-header)); overflow:hidden; isolation:isolate; }
+.kf-site .kp-shot-attention { position:relative; overflow:hidden; isolation:isolate; }
 .kf-site .kp-screen { position:absolute; inset:0; display:block; overflow:hidden; background:#243739; }
 .kf-site .kp-footage.motion-media { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; }
 .kf-site .kp-footage.motion-media :is(picture,img,video) { width:100%; height:100%; object-fit:cover; }
 .kf-site .kp-screen-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 45%,#101b1e18 65%,#101b1ed9 100%); }
+.kf-site .kp-screen-trigger { position:absolute; inset:0; z-index:1; display:block; }
+.kf-site .kp-screen-trigger:focus-visible { outline-offset:-6px; }
 .kf-site .kp-caption { position:absolute; z-index:2; inset:auto var(--kp-gutter) 24px; pointer-events:none; }
 .kf-site .kp-caption h3 { margin:0; max-width:100%; font-family:var(--font-display),sans-serif; font-size:clamp(52px,12.4vw,112px); font-weight:600; line-height:.88; letter-spacing:-.025em; text-transform:uppercase; text-wrap:balance; }
 .kf-site .kp-caption p { max-width:34ch; margin:14px 0 0; font-size:14px; line-height:1.4; color:#dce2df; text-wrap:pretty; }
-.kf-site .kp-caption a { display:inline-flex; align-items:center; min-height:44px; margin-top:14px; font-size:13px; pointer-events:auto; text-decoration:underline; text-underline-offset:5px; }
-.kf-site .kp-play { position:absolute; z-index:1; right:var(--kp-gutter); top:26px; display:grid; place-items:center; width:52px; height:52px; border:1px solid #dce2dfb3; border-radius:50%; background:#101b1e35; color:#fff; transition:background 180ms; }
-.kf-site .kp-play svg { width:22px; height:22px; margin-left:3px; }
-.kf-site .kp-screen:hover .kp-play,.kf-site .kp-screen:focus-visible .kp-play { background:#dce2df; color:#101b1e; }
-.kf-site .kp-screen:focus-visible { outline-offset:-6px; }
-.kf-site .kp-shot-pauserommet .kp-shot-attention { min-height:430px; height:70svh; }
+.kf-site .kp-about { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:14px; font-size:13px; pointer-events:auto; text-decoration:underline; text-underline-offset:5px; }
+.kf-site .kp-about svg { width:14px; height:14px; flex-shrink:0; }
+/* The shared play disc (player/play.css) with its own hover and focus; only its place is set here. */
+.kf-site .kp-play { position:absolute; z-index:1; right:var(--kp-gutter); top:26px; }
 .kf-site .kp-shot-pauserommet .kp-footage.motion-media :is(img,video) { object-position:54% center; }
-.kf-site .kp-shot-megamo { margin-top:18px; }
-.kf-site .kp-shot-megamo .kp-screen { inset:0 0 0 7%; }
-.kf-site .kp-shot-megamo .kp-caption { left:var(--kp-gutter); }
-.kf-site .kp-shot-hoang { margin-top:44px; }
-.kf-site .kp-shot-hoang .kp-shot-attention { height:calc(62vw + 270px); min-height:470px; max-height:1000px; }
-.kf-site .kp-shot-hoang .kp-screen { top:32px; bottom:auto; left:auto; right:0; width:90%; aspect-ratio:391/270; background:#243739; }
-.kf-site .kp-shot-hoang .kp-footage.motion-media :is(img,video) { object-fit:contain; }
-.kf-site .kp-shot-hoang .kp-screen-shade { display:none; }
-.kf-site .kp-type-scenery { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:0 0 190px; font-family:var(--font-display),sans-serif; font-size:21vw; font-weight:600; line-height:.75; letter-spacing:-.035em; color:#506365; }
-.kf-site .kp-type-scenery span:last-child { text-align:right; }
-.kf-site .kp-shot-hoang .kp-caption h3 { max-width:9ch; font-size:clamp(52px,13.2vw,112px); }
-.kf-site .kp-archive { padding:36px var(--kp-gutter) 68px; }
-.kf-site .kp-archive a { display:flex; justify-content:space-between; align-items:center; gap:24px; min-height:80px; font-family:var(--font-display),sans-serif; font-size:clamp(40px,6vw,88px); font-weight:600; letter-spacing:-.025em; line-height:1; }
-.kf-site .kp-archive svg { width:42px; height:42px; flex-shrink:0; }
-.kf-site .kp-archive a:hover span { text-decoration:underline; text-decoration-thickness:2px; text-underline-offset:8px; }
+.kf-site .kp-sensor { position:absolute; left:0; width:100%; pointer-events:none; }
+.kf-site .kp-dim { position:absolute; inset:0; z-index:3; background:#0a1214; opacity:0; pointer-events:none; }
+
+/* Screenings: phones, tablets, short screens, reduced motion and the manual pause.
+   Each film fills the frame under the header and holds there before the next one arrives over it.
+   --kp-lift is how much taller the screen gets when a mobile toolbar retracts: the picture bleeds into it,
+   the caption stays on the small viewport, and the hold keeps the next film out of that strip. */
+.kf-site .kp-work:not([data-cinema="true"]) { --kp-sv:100vh; --kp-lv:100vh; --kp-h:calc(var(--kp-sv) - var(--kf-header)); --kp-lift:calc(var(--kp-lv) - var(--kp-sv)); --kp-hold:calc(var(--kp-sv) * .46); --kp-slant:min(36vw,24svh); }
+@supports (height:100svh) { .kf-site .kp-work:not([data-cinema="true"]) { --kp-sv:100svh; --kp-lv:100lvh; } }
+/* Phones and short screens: the first film follows the hero directly, with no band of ink between them. */
+@media (max-width:900px), (max-height:599px) { .kf-site .kp-body[data-cinema="false"] { padding-top:0; } }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-shot { position:sticky; top:var(--kf-header); height:var(--kp-h); }
+/* The hold sits above the incoming film: a sticky box is released by its margin box, so a bottom margin would let the pinned films go early. */
+.kf-site .kp-work:not([data-cinema="true"]) .kp-shot:not(:first-of-type) { margin-top:var(--kp-hold); }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-shot:focus-within { z-index:1; }
+/* Attention reads these in-flow sensors: a film keeps the frame through its hold and hands over halfway through the cut. */
+.kf-site .kp-work:not([data-cinema="true"]) .kp-sensor { top:calc(var(--i) * (var(--kp-h) + var(--kp-hold))); height:calc(var(--kp-h) + var(--kp-hold)); }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-sensor:last-child { height:var(--kp-h); }
+.kf-site .kp-work[data-quiet="true"]:not([data-cinema="true"]) .kp-shot { position:relative; top:auto; margin-top:0; }
+.kf-site .kp-work[data-quiet="true"]:not([data-cinema="true"]) .kp-sensor { top:calc(var(--i) * var(--kp-h)); height:var(--kp-h); }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-shot-attention { height:100%; overflow:visible; }
+.kf-site .kp-work:not([data-cinema="true"]) :is(.kp-screen,.kp-dim) { bottom:calc(-1 * var(--kp-lift)); }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-shot:last-of-type :is(.kp-screen,.kp-dim),
+.kf-site .kp-work[data-quiet="true"]:not([data-cinema="true"]) :is(.kp-screen,.kp-dim) { bottom:0; }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-screen { overflow:clip; }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-footage.motion-media :is(img,video) { object-position:var(--kp-focus,50% 50%); }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-shot-pauserommet[data-frame="landscape"] { --kp-focus:54% 50%; }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-shot-megamo[data-frame="portrait"] { --kp-focus:50% 30%; }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-screen-shade { background:linear-gradient(180deg,#0a121473 0,#0a121400 min(120px,18%)),linear-gradient(0deg,#0a1214f2 0,#0a1214ea var(--kp-lift),#0a1214c4 calc(var(--kp-lift) + 21%),#0a121452 calc(var(--kp-lift) + 41%),#0a121400 calc(var(--kp-lift) + 60%)); }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-play { display:none; }
+.kf-site .kp-slate { position:absolute; z-index:2; top:18px; left:var(--kp-gutter); right:var(--kp-gutter); display:flex; justify-content:space-between; gap:16px; margin:0; pointer-events:none; font:600 12px/1 var(--font-display),sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#dce2dfd9; text-shadow:0 1px 10px #0a121499; }
+.kf-site .kp-slate b { font-weight:inherit; color:#d4aa75; }
+.kf-site .kp-slate-rule { display:none; }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-caption { bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px)); }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-caption h3 { font-size:clamp(46px,min(17.5vw,15svh),150px); line-height:.86; letter-spacing:-.02em; color:#eef2f0; }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-caption p { max-width:36ch; margin-top:12px; font-size:15px; color:#dce2dfe0; }
+.kf-site .kp-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin-top:20px; }
+.kf-site .kf-page a.kp-watch,.kf-site a.kp-watch { display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:0 18px 0 9px; background:#dce2df; color:#101b1e; font-size:15px; font-weight:500; line-height:1; text-decoration:none; pointer-events:auto; transition:background 200ms; }
+/* The play mark sits in the pill's own disc (player/play.css), inset evenly on three sides. */
+.kf-site .kp-watch:hover { background:#fff; }
+.kf-site .kp-watch:hover .play-pill-disc { transform:scale(1.08); }
+.kf-site .kp-watch:focus-visible { outline-offset:3px; }
+.kf-site .kp-runtime { margin-left:2px; padding-left:12px; border-left:1px solid #101b1e40; font-variant-numeric:tabular-nums; color:#101b1eb3; line-height:18px; }
+.kf-site .kp-work:not([data-cinema="true"]) .kp-about { min-height:52px; margin:0; font-size:15px; color:#dce2df; text-decoration-thickness:1px; text-underline-offset:5px; }
+
+/* The next screening arrives on the site's diagonal seam, flattens as it lands, and its caption rises last;
+   its slate appears only once the seam is flat. Beneath it the previous film dims under its title: the description
+   and the actions leave before the seam reaches them, the title and slate stay until the picture is wiped over them.
+   The first film follows the hero on a straight edge; the seam is kept for the cuts between films. */
+@keyframes kp-seam {
+ 0%,45% { clip-path:polygon(0 var(--kp-slant),100% 0,100% calc(100% + var(--kp-lift)),0 calc(100% + var(--kp-lift))); }
+ 90%,100% { clip-path:polygon(0 0,100% 0,100% calc(100% + var(--kp-lift)),0 calc(100% + var(--kp-lift))); }
+}
+@keyframes kp-settle { from { transform:scale(1.08); } 90%,to { transform:none; } }
+@keyframes kp-arrive { 0%,50% { opacity:0; transform:translateY(16px); } 88%,to { opacity:1; transform:none; } }
+@keyframes kp-slate-in { 0%,92% { opacity:0; } to { opacity:1; } }
+@keyframes kp-leave { to { opacity:0; transform:translateY(-12px); } }
+@keyframes kp-fade-out { to { opacity:0; } }
+@keyframes kp-dim { to { opacity:.7; } }
+@keyframes kp-reel { from { transform:scaleX(0); } }
+@supports (animation-timeline:view()) {
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot { view-timeline:--kp-card block; animation:kp-seam linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-footage { animation:kp-settle linear both; animation-timeline:--kp-card; animation-range:entry 0% entry 100%; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:first-of-type { animation:none; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-caption>* { animation:kp-arrive linear both; animation-timeline:--kp-card; animation-range:entry 0% entry 100%; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-slate>* { animation:kp-slate-in linear both; animation-timeline:--kp-card; animation-range:entry 0% entry 100%; }
+}
+@supports (animation-timeline:view()) and (timeline-scope:--kp) {
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-stage { timeline-scope:--kp-2,--kp-3,--kp-s1,--kp-s2; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-sensor:nth-of-type(1) { view-timeline:--kp-s1 block; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-sensor:nth-of-type(2) { view-timeline:--kp-s2 block; }
+ /* The slate rule measures the hold: empty as the film lands, full as the next one starts to arrive. */
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-slate-rule { display:block; position:relative; flex:1; align-self:center; height:1px; overflow:hidden; background:#dce2df2b; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-slate-rule::after { content:""; position:absolute; inset:0; background:#d4aa75; transform-origin:0 50%; animation:kp-reel linear both; animation-range:exit-crossing calc(-1 * var(--kf-header)) exit-crossing calc(var(--kp-hold) - var(--kf-header)); }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(1) .kp-slate-rule::after { animation-timeline:--kp-s1; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) .kp-slate-rule::after { animation-timeline:--kp-s2; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) { view-timeline:--kp-card block,--kp-2 block; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(3) { view-timeline:--kp-card block,--kp-3 block; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) :is(.kp-caption p,.kp-actions>*) { animation:kp-leave linear both; animation-range:entry -72px entry 24px; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-slate { animation:kp-fade-out linear both; animation-range:entry 70% entry 92%; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-dim { animation:kp-dim linear both; animation-range:entry 0% entry 100%; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(1) :is(.kp-dim,.kp-caption p,.kp-actions>*,.kp-slate) { animation-timeline:--kp-2; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) :is(.kp-dim,.kp-caption p,.kp-actions>*,.kp-slate) { animation-timeline:--kp-3; }
+}
+
+@media (max-width:380px) {
+ .kf-site .kp-actions { column-gap:16px; }
+ .kf-site .kp-work:not([data-cinema="true"]) :is(.kp-watch,.kp-about) { font-size:14px; }
+ .kf-site a.kp-watch { padding:0 15px 0 9px; }
+}
+
+/* Landscape phones and very short windows: the same screening, compressed. */
+@media (max-height:520px) {
+ .kf-site .kp-work:not([data-cinema="true"]) .kp-slate { top:12px; }
+ .kf-site .kp-work:not([data-cinema="true"]) .kp-caption p { display:none; }
+ .kf-site .kp-work:not([data-cinema="true"]) .kp-actions { margin-top:12px; }
+ .kf-site .kp-work:not([data-cinema="true"]) :is(.kp-watch,.kp-about) { min-height:44px; }
+ .kf-site .kp-work:not([data-cinema="true"]) a.kp-watch { padding-left:7px; }
+ .kf-site .kp-work:not([data-cinema="true"]) .kp-watch .play-pill-disc { width:30px; height:30px; }
+ .kf-site .kp-work:not([data-cinema="true"]) .kp-caption { bottom:14px; }
+}
+
+/* Desktop cinema: one sticky stage, scrubbed diagonal cuts between the three films. */
 @media(min-width:901px) and (min-height:600px) {
  .kf-site .kp-work[data-cinema="true"] { height:calc(280svh - var(--kf-header)); }
  .kf-site .kp-work[data-cinema="true"] .kp-stage { position:sticky; top:var(--kf-header); height:calc(100svh - var(--kf-header)); }
  .kf-site .kp-work[data-cinema="true"] .kp-shot { visibility:hidden; position:absolute; inset:0; margin:0; pointer-events:none; }
  .kf-site .kp-work[data-cinema="true"] .kp-shot:first-child { visibility:visible; }
  .kf-site .kp-work[data-cinema="true"] .kp-shot[data-current="true"] { pointer-events:auto; }
+ .kf-site .kp-work[data-cinema="true"] .kp-sensor { inset:0; }
+ .kf-site .kp-work[data-cinema="true"] :is(.kp-slate,.kp-watch,.kp-dim,.kp-about svg) { display:none; }
  .kf-site .kp-stage[data-transitioning="true"] .kp-shot { will-change:clip-path; }
  .kf-site .kp-stage[data-transitioning="true"] .kp-footage { will-change:transform; }
  .kf-site .kp-work[data-cinema="true"] .kp-shot-attention { height:100%; min-height:0; }
  .kf-site .kp-work[data-cinema="true"] .kp-caption { bottom:40px; display:flex; align-items:flex-end; justify-content:space-between; gap:32px; }
  .kf-site .kp-work[data-cinema="true"] .kp-caption h3 { font-size:clamp(78px,10vw,176px); white-space:nowrap; }
  .kf-site .kp-work[data-cinema="true"] .kp-caption p { max-width:none; font-size:16px; }
- .kf-site .kp-work[data-cinema="true"] .kp-caption a { flex-shrink:0; margin:0 0 5px; }
- .kf-site .kp-work[data-cinema="true"] .kp-play { top:36px; width:64px; height:64px; }
+ .kf-site .kp-work[data-cinema="true"] .kp-actions { flex-shrink:0; margin:0; }
+ .kf-site .kp-work[data-cinema="true"] .kp-about { margin:0 0 5px; }
+ .kf-site .kp-work[data-cinema="true"] .kp-play { top:36px; }
  .kf-site .kp-work[data-cinema="true"] .kp-shot-megamo .kp-screen { inset:0 0 0 18%; }
  .kf-site .kp-work[data-cinema="true"] .kp-shot-megamo .kp-caption h3 { font-size:clamp(110px,15vw,244px); }
- .kf-site .kp-work[data-cinema="true"] .kp-shot-hoang .kp-screen { top:5%; bottom:19%; right:6%; width:auto; aspect-ratio:391/270; }
- .kf-site .kp-work[data-cinema="true"] .kp-shot-hoang .kp-caption h3 { max-width:9ch; font-size:clamp(68px,8vw,132px); white-space:normal; }
- .kf-site .kp-work[data-cinema="true"] .kp-type-scenery { font-size:21vw; justify-content:center; padding:0; gap:8vh; color:#344b4f; }
- .kf-site .kp-work[data-cinema="true"] .kp-type-scenery span:first-child { margin-left:-1%; }
- .kf-site .kp-work[data-cinema="true"] .kp-type-scenery span:last-child { margin-right:-1%; }
- .kf-site .kp-archive { padding-top:45px; padding-bottom:96px; }
- .kf-site .kp-archive svg { width:60px; height:60px; }
 }
 @media(prefers-reduced-motion:reduce) { .kf-site .kp-body * { transition:none!important; animation:none!important; } }

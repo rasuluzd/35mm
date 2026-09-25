@@ -66,3 +66,11 @@
 }
 .kf-site .klp-footer-compact { padding-top: 8px; }
 .kf-site .klp-footer-compact .klp-footer-base { margin-top: 24px; }
+
+/* The close ends on one clear action; email and phone are the quick alternatives. */
+.kf-site .klp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; margin-top: 26px; }
+.kf-site .klp-actions .klp-email { margin-top: 0; }
+.kf-site .klp-cta { display: inline-flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 54px; padding: 0 22px; background: #dce2df; color: #101b1e; font-size: 16px; font-weight: 500; text-decoration: none; transition: background 200ms; }
+.kf-site .klp-cta svg { width: 16px; height: 16px; }
+.kf-site .klp-cta:hover { background: #fff; }
+@media (max-width: 520px) { .kf-site .klp-cta { width: 100%; } }

@@ -17,6 +17,9 @@ export const indexable = Boolean(siteUrl && process.env.SITE_INDEXABLE === "true
 const configuredContactEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL || "film@35mm.no";
 export const contactEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(configuredContactEmail)
   ? configuredContactEmail : undefined;
+// Optional direct line, shown on contact surfaces only when configured in the environment.
+const configuredPhone = (process.env.NEXT_PUBLIC_CONTACT_PHONE || "").trim();
+export const contactPhone = /^\+?[\d\s()-]{6,20}$/.test(configuredPhone) ? configuredPhone : undefined;
 export const description = "Creative production for brands, agencies and artists. Campaigns and content, from a single release to an ongoing collaboration. A Syntax production company.";
 
 export function pageMetadata(title: string, path: string, summary = siteDescription.nb, image = "/opengraph-image", locale: Locale = "nb"): Metadata {

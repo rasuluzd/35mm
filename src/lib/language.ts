@@ -86,7 +86,7 @@ export function localizedProject(project: Project, locale: Locale): Project {
   };
 }
 export function categoryLabel(category: string, locale: Locale): string {
-  return locale === "en" ? category : ({ All: "Alle", Fashion: "Mote", Movement: "Bevegelse", Atmosphere: "Stemning", Portrait: "Portrett", Commercial: "Reklame", "Music video": "Musikkvideo", Culture: "Kultur", Documentary: "Dokumentar", "Post-production": "Etterarbeid", Experiment: "Eksperiment", Campaign: "Kampanje", Content: "Innhold", Product: "Produkt", "Social content": "Sosialt innhold" }[category] || localizedText(category, locale));
+  return locale === "en" ? ({ Atmosphere: "Travel" }[category] || category) : ({ All: "Alle", Fashion: "Mote", Movement: "Bevegelse", Atmosphere: "Reise", Portrait: "Portrett", Commercial: "Reklame", "Music video": "Musikkvideo", Culture: "Kultur", Documentary: "Dokumentar", "Post-production": "Etterarbeid", Experiment: "Eksperiment", Campaign: "Kampanje", Content: "Innhold", Product: "Produkt", "Social content": "Sosialt innhold" }[category] || localizedText(category, locale));
 }
 export function label(project: Project, locale: Locale): string {
   return project.study ? locale === "nb" ? "Filmstudie / Lisensierte opptak" : "Motion study / Stock footage" : project.client || categoryLabel(project.category, locale);

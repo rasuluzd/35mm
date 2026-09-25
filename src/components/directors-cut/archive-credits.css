@@ -71,3 +71,6 @@
   .kf-site .ac-roll a { padding-right: 26px; padding-bottom: 10px; }
   .kf-site .ac-meta { font-size: 12px; padding-top: 6px; }
 }
+
+/* Longer titles may meet their category on narrow phones: let the category drop under the title instead of overflowing. */
+@media (max-width: 999px) { .kf-site .ac-roll a { flex-wrap: wrap; row-gap: 2px; } }

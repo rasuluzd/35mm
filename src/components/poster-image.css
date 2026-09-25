@@ -17,11 +17,3 @@
 .poster-image-fallback > span,
 .ss-system .poster-image-fallback > span { padding: 12px; max-width: 30ch; margin: 0; }
 .poster-image-fallback[data-fill=true] { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
-.archive-table-project > .poster-image-fallback { width: 108px; height: 72px; flex: none; aspect-ratio: auto; font-size: 10px; }
-.archive-table-project > .poster-image-fallback > span { padding: 6px; }
-.ss-production-wide > .poster-image-fallback { width: 100%; aspect-ratio: 1.8; }
-.ss-production-portrait > .poster-image-fallback { width: 100%; aspect-ratio: 9 / 16; }
-@media (max-width: 700px) {
-  .archive-table-project > .poster-image-fallback { width: 85px; height: 58px; }
-  .ss-production-wide > .poster-image-fallback { aspect-ratio: 1.1; }
-}

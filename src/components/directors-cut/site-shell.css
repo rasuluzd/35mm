@@ -34,3 +34,22 @@ html:has(.kf-site) { scrollbar-color:#506365 #101b1e; scrollbar-width:thin; scro
 .kf-site.dy-system.ss-system .ss-studio-page .ss-collaboration { --ss-paper:#243739; --ss-ink:#dce2df; --ss-moss:#243739; background:#243739; color:#dce2df; }
 .kf-site.dy-system.ss-system .ss-studio-page .ss-collaboration :is(a, p, h2, h3) { color:#dce2df; }
 .kf-site.dy-system.ss-system .ss-studio-page .ss-studio-agreement { background:#101b1e; border-top:1px solid #243739; }
+/* Menu: the active destination owns the picture; without hover it rotates, marked by a progress line. */
+.kf-site .nv-splitt .nv-destination[data-rotating="true"].is-active::after { content:""; position:absolute; z-index:3; left:0; right:0; bottom:0; height:2px; background:#d4aa75; transform-origin:left; animation:nv-rotate 3.6s linear both; }
+@keyframes nv-rotate { from { transform:scaleX(0); } to { transform:scaleX(1); } }
+.kf-site .nv-menu-bottom { justify-content:space-between; }
+@media (max-width:700px) {
+ .kf-site .nv-splitt .nv-destinations { grid-template-rows:repeat(4,minmax(0,1fr)) !important; }
+ .kf-site .nv-splitt .nv-picture { width:100%; clip-path:inset(0 0 0 74%); opacity:.3; }
+ .kf-site .nv-splitt .is-active .nv-picture { clip-path:inset(0 0 0 0); opacity:.78; }
+ .kf-site .nv-splitt .nv-picture:after { background:linear-gradient(90deg,#090e12e6 0%,#090e1280 45%,#090e1210 100%); }
+ .kf-site .nv-splitt .is-active .nv-word { transform:none; }
+}
+@media (prefers-reduced-motion:reduce) { .kf-site .nv-splitt .nv-destination.is-active::after { display:none; } }
+.kf-site .production-brief-optional { font-size: 12px; font-weight: 400; color: #aab9b9; letter-spacing: 0; text-transform: none; }
+
+/* Header action: always visible, the one filled control in the bar. */
+.kf-site .nv-header-contact { min-height: 36px; padding: 0 14px; background: #dce2df; color: #101b1e; font-weight: 500; letter-spacing: .01em; white-space: nowrap; transition: background 200ms; }
+.kf-site .nv-header-contact:hover { background: #fff; }
+.kf-site .nv-header-contact:focus-visible { outline: 2px solid #dce2df; outline-offset: 3px; }
+@media (max-width: 700px) { .kf-site .nv-header-contact { min-height: 40px; padding: 0 12px; font-size: 12px; margin-right: 4px; } }

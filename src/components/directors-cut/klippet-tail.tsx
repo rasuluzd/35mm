@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { contactEmail } from "@/lib/site";
+import { contactEmail, contactPhone } from "@/lib/site";
 import { LanguageSwitch, useLanguage } from "../language-provider";
 import { Mark } from "./shared";
-import { ServicesBoard } from "./services-board";
+import { ServicesMixer } from "./services-mixer";
 import "./klippet-tail.css";
 
 export function SiteClose({ type, compact = false }: { type?: string; compact?: boolean }) {
@@ -12,9 +12,13 @@ export function SiteClose({ type, compact = false }: { type?: string; compact?: 
   const href = type ? `/contact?type=${encodeURIComponent(type)}` : "/contact";
   return <footer className={`klp-footer${compact ? " klp-footer-compact" : ""}`} id="contact">
     {!compact && <>
-      <p className="klp-footer-lead">{t("An idea, a brief or footage to work with. Tell us what you want to make.", "En idé, en brief eller opptak å jobbe videre med. Fortell hva dere vil lage.")}</p>
+      <p className="klp-footer-lead">{t("A launch, a campaign or content on the way? Tell us briefly what you want to make, and we'll take it from there in a conversation with no obligation.", "En lansering, en kampanje eller innhold på gang? Fortell kort hva dere vil lage, så tar vi en uforpliktende prat.")}</p>
       <h2><Link href={href}>{t("Contact", "Kontakt")}</Link></h2>
-      {contactEmail && <a className="klp-email" href={`mailto:${contactEmail}`}>{contactEmail}</a>}
+      <div className="klp-actions">
+        <Link className="klp-cta" href={href}>{t("Start a project", "Start et prosjekt")}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg></Link>
+        {contactEmail && <a className="klp-email" href={`mailto:${contactEmail}`}>{contactEmail}</a>}
+        {contactPhone && <a className="klp-email" href={`tel:${contactPhone.replace(/[^\d+]/g, "")}`}>{contactPhone}</a>}
+      </div>
     </>}
     <div className="klp-footer-base">
       <Link href="/" className="klp-footer-mark" aria-label={t("35mm home", "35mm forside")}><Mark /></Link>
@@ -32,7 +36,7 @@ export function SiteClose({ type, compact = false }: { type?: string; compact?: 
 
 export function KlippetTail() {
   return <div className="klp-tail">
-    <ServicesBoard />
+    <ServicesMixer />
     <SiteClose />
   </div>;
 }

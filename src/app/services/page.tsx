@@ -1,5 +1,5 @@
 import { DirectorsSurface } from "@/components/directors-cut/page";
-import { ServicesIndex } from "@/components/directors-cut/services-pages";
+import { ServicesIndex } from "@/components/directors-cut/services-index";
 import { pageMetadata } from "@/lib/site";
 import { getLanguage } from "@/lib/server-language";
 export async function generateMetadata() {

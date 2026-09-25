@@ -1,32 +1,50 @@
 "use client";
 
 import Link from "next/link";
-import { useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useContext, useEffect, useId, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
+import type { MediaAsset } from "@/lib/projects";
 import { originalFilm } from "@/lib/original-films";
+import { programmeFilms as films, programmeMedia, type ProgrammeFilm } from "@/lib/home-program";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { useLanguage } from "../language-provider";
 import { useMotion } from "../motion-provider";
 import { MotionMedia } from "../motion-media";
 import { Attention } from "./film-field";
-import { FilmTrigger, PlayIcon } from "./shared";
+import { FilmTrigger } from "./shared";
+import { PlayDisc, PlayGlyph } from "../player/play-glyph";
 import { KlippetTail } from "./klippet-tail";
+import { loadScrollMotion } from "./scroll-motion";
 import { ArchiveCredits } from "./archive-credits";
-import { CgiBreakdown } from "./cgi-breakdown";
 import "./klippet-work.css";
 
-const films = ["pauserommet", "megamo", "hoang"] as const;
 const descriptions = [
   { nb: "Kortfilm gjennom skog og byrom.", en: "A short film through woodland and city spaces." },
   { nb: "Sport og bekledning, fra innsiden av bokseringen.", en: "Sport and apparel, from inside the boxing ring." },
-  { nb: "Portrettfilm på Deichman.", en: "Portrait film at Deichman." },
+  { nb: "Nære ansikter og en brennende basketballbane.", en: "Close faces and a burning basketball court." },
 ];
-const media = films.map(id => ({
-  ...originalFilm(id).media,
-  src: `/media/klippet/${id}.mp4`, mobileSrc: `/media/klippet/${id}.mp4`,
-  poster: `/media/klippet/${id}.webp`, mobilePoster: `/media/klippet/${id}.webp`,
-}));
+
+/** Which edit fills the frame. Before hydration: landscape for wide screens, the portrait reframe for phones. */
+type Frame = "portrait" | "landscape";
+function mediaFor(id: ProgrammeFilm, frame: Frame | null): MediaAsset {
+  const { landscape, portrait } = programmeMedia[id];
+  const wide = frame === "portrait" ? portrait : landscape;
+  const narrow = frame === "landscape" ? landscape : portrait;
+  return { ...originalFilm(id).media, src: wide.src, poster: wide.poster, mobileSrc: narrow.src, mobilePoster: narrow.poster };
+}
+const media = {
+  initial: films.map(id => mediaFor(id, null)),
+  portrait: films.map(id => mediaFor(id, "portrait")),
+  landscape: films.map(id => mediaFor(id, "landscape")),
+};
+const tallQuery = "(max-aspect-ratio: 1/1)";
+function subscribeFrame(callback: () => void) {
+  const query = window.matchMedia(tallQuery);
+  query.addEventListener("change", callback);
+  return () => query.removeEventListener("change", callback);
+}
+const clientFrame = (): Frame | null => window.matchMedia(tallQuery).matches ? "portrait" : "landscape";
+const serverFrame = (): Frame | null => null;
+
 const desktopQuery = "(min-width: 901px) and (min-height: 600px)";
 function subscribeDesktop(callback: () => void) {
   const query = window.matchMedia(desktopQuery);
@@ -35,34 +53,53 @@ function subscribeDesktop(callback: () => void) {
 }
 const isDesktop = () => window.matchMedia(desktopQuery).matches;
 const serverDesktop = () => false;
+const pad = (value: number) => String(value).padStart(2, "0");
 
-function CutFilm({ index, current, cinema, onScreen }: { index: number; current: boolean; cinema: boolean; onScreen: boolean }) {
+function Arrow() { return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg>; }
+
+function CutFilm({ index, current, cinema, onScreen, frame }: { index: number; current: boolean; cinema: boolean; onScreen: boolean; frame: Frame | null }) {
   const id = films[index];
+  const film = originalFilm(id);
   const slot = useId();
   const active = useContext(Attention) === slot;
   const { t } = useLanguage();
   const title = displayFilmTitle(id);
-  return <article className={`kp-shot kp-shot-${id}`} data-film-id={id} data-current={current}
-    inert={cinema && !current} aria-hidden={cinema && !current ? true : undefined}>
-    <div className="kp-shot-attention" data-preview-slot={slot}>
-      {id === "hoang" && <div className="kp-type-scenery" aria-hidden="true"><span>OPERATION</span><span>DEICHMAN</span></div>}
-      <FilmTrigger id={id} className="kp-screen" label={t(`Play ${title}`, `Spill ${title}`)}>
-        <MotionMedia media={media[index]} active={cinema ? onScreen : active} priority={cinema} className="kp-footage" sizes={id === "hoang" ? "(max-width: 900px) 90vw, 62vw" : "100vw"} />
-        <span className="kp-screen-shade" aria-hidden="true" />
-        <span className="kp-play"><PlayIcon /><span className="sr-only">{t("Play film", "Spill film")}</span></span>
-      </FilmTrigger>
-      <div className="kp-caption">
-        <div><h3>{title}</h3><p>{t(descriptions[index].en, descriptions[index].nb)}</p></div>
-        <Link href={`/work/${id}`} aria-label={t(`About ${title}`, `Om ${title}`)}>{t("About the project", "Om prosjektet")}</Link>
+  const hidden = cinema && !current;
+  return <>
+    <article className={`kp-shot kp-shot-${id}`} data-film-id={id} data-current={current} data-frame={frame ?? undefined}
+      inert={hidden} aria-hidden={hidden ? true : undefined} aria-labelledby={`${slot}-title`}>
+      <div className="kp-shot-attention">
+        <div className="kp-screen">
+          <MotionMedia media={media[frame ?? "initial"][index]} active={cinema ? onScreen : active} priority={cinema} deferPoster={!cinema} className="kp-footage" />
+          <span className="kp-screen-shade" aria-hidden="true" />
+          <FilmTrigger id={id} className="kp-screen-trigger" label={t(`Play ${title}`, `Spill ${title}`)}>
+            <PlayDisc className="kp-play" />
+          </FilmTrigger>
+        </div>
+        {/* On phones the rule fills while the film holds, then the next one arrives. */}
+        <div className="kp-slate"><span aria-hidden="true"><b>{pad(index + 1)}</b> / {pad(films.length)}</span><span className="kp-slate-rule" aria-hidden="true" /><span>{t(film.category, film.categoryNb)}</span></div>
+        <div className="kp-caption">
+          <div><h3 id={`${slot}-title`}>{title}</h3><p>{t(descriptions[index].en, descriptions[index].nb)}</p></div>
+          <div className="kp-actions">
+            <FilmTrigger id={id} className="kp-watch" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
+              <span className="play-pill-disc"><PlayGlyph /></span><span>{t("Play film", "Spill filmen")}</span><span className="kp-runtime">{film.duration}</span>
+            </FilmTrigger>
+            <Link className="kp-about" href={`/work/${id}`} aria-label={t(`About ${title}`, `Om ${title}`)}>{t("About the project", "Om prosjektet")}<Arrow /></Link>
+          </div>
+        </div>
+        <span className="kp-dim" aria-hidden="true" />
       </div>
-    </div>
-  </article>;
+    </article>
+    {/* Attention reads this in-flow span: stacked screenings overlap, their turns in the scroll do not. */}
+    <span className="kp-sensor" data-preview-slot={slot} style={{ "--i": index } as CSSProperties} aria-hidden="true" />
+  </>;
 }
 
 export function KlippetWork() {
   const { t } = useLanguage();
   const { reduced, paused } = useMotion();
   const wide = useSyncExternalStore(subscribeDesktop, isDesktop, serverDesktop);
+  const frame = useSyncExternalStore(subscribeFrame, clientFrame, serverFrame);
   const cinema = wide && !reduced && !paused;
   const [shot, setShot] = useState({ current: 0, back: 0, front: 0 });
   const [inView, setInView] = useState(false);
@@ -78,7 +115,6 @@ export function KlippetWork() {
 
   useEffect(() => {
     if (!cinema || !root.current || !stage.current) return;
-    gsap.registerPlugin(ScrollTrigger);
     const element = root.current;
     const screen = stage.current;
     const header = () => parseFloat(getComputedStyle(element).getPropertyValue("--kf-header")) || 88;
@@ -109,34 +145,41 @@ export function KlippetWork() {
       });
       setShot(previous => previous.current === current && previous.back === back && previous.front === front ? previous : { current, back, front });
     };
-    const sequence = gsap.to(cursor, {
-      value: 1, ease: "none", onUpdate: paint,
-      scrollTrigger: {
-        trigger: element,
-        start: () => `top top+=${header()}`,
-        end: () => `+=${Math.max(1, element.offsetHeight - screen.offsetHeight)}`,
-        scrub: .45,
-        onRefresh: self => { cursor.value = self.progress; paint(); },
-      },
+    let sequence: gsap.core.Tween | undefined;
+    let cancelled = false;
+    void loadScrollMotion().then(gsap => {
+      if (cancelled) return;
+      sequence = gsap.to(cursor, {
+        value: 1, ease: "none", onUpdate: paint,
+        scrollTrigger: {
+          trigger: element,
+          start: () => `top top+=${header()}`,
+          end: () => `+=${Math.max(1, element.offsetHeight - screen.offsetHeight)}`,
+          scrub: .45,
+          onRefresh: self => { cursor.value = self.progress; paint(); },
+        },
+      });
     });
     // The next composition opens over the previous one; both remain present through the cut.
     return () => {
-      sequence.scrollTrigger?.kill(); sequence.kill();
+      cancelled = true;
+      sequence?.scrollTrigger?.kill(); sequence?.kill();
       panels.forEach(panel => { panel.style.removeProperty("visibility"); panel.style.removeProperty("clip-path"); });
       [...captions, ...pictures].forEach(node => { node.style.removeProperty("transform"); node.style.removeProperty("opacity"); });
       delete screen.dataset.transitioning; delete screen.dataset.progress;
     };
   }, [cinema]);
 
-  return <div className="kp-body">
-    <section className="kp-work" id="work" ref={root} data-cinema={cinema} aria-labelledby="kp-work-title">
+  // Wide, tall screens scrub one stage; everywhere else each film is a screening that stacks over the last.
+  // Reduced motion and the manual pause keep the same screenings as a still, linear sequence.
+  return <div className="kp-body" data-cinema={cinema}>
+    <section className="kp-work" id="work" ref={root} data-cinema={cinema} data-quiet={reduced || paused} aria-labelledby="kp-work-title">
       <h2 id="kp-work-title" className="sr-only">{t("Selected films", "Utvalgte filmer")}</h2>
       <div className="kp-stage" ref={stage}>
-        {films.map((id, index) => <CutFilm key={id} index={index} current={index === shot.current} cinema={cinema} onScreen={inView && (index === shot.back || index === shot.front)} />)}
+        {films.map((id, index) => <CutFilm key={id} index={index} current={index === shot.current} cinema={cinema} frame={frame} onScreen={inView && (index === shot.back || index === shot.front)} />)}
       </div>
     </section>
     <ArchiveCredits />
-    <CgiBreakdown />
     <KlippetTail />
   </div>;
 }
