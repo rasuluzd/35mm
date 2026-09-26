@@ -4,7 +4,6 @@ import type { MediaAsset } from "@/lib/projects";
 import { useMotion } from "./motion-provider";
 import { useLanguage } from "./language-provider";
 import { localizedText } from "@/lib/language";
-import { onUserGesture } from "@/lib/user-gesture";
 const noSubscription = () => () => {};
 /** `loop={false}` plays a film once and holds its last frame; it is never restarted from there.
  *  `cue` loads an inactive film and holds its first frame, so it starts the moment it is made active. */
@@ -45,9 +44,7 @@ export function MotionMedia({ media, active = true, cue = false, loop = true, pr
     };
     const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }, { threshold: 0.08 });
     observer.observe(element); document.addEventListener("visibilitychange", sync); mobile.addEventListener("change", sync);
-    // Where the phone refused to start the preview on its own, the visitor's next tap starts it.
-    const stopGesture = onUserGesture(sync);
-    return () => { stopGesture(); observer.disconnect(); clearTimeout(releaseTimer); document.removeEventListener("visibilitychange", sync); mobile.removeEventListener("change", sync); player.pause(); };
+    return () => { observer.disconnect(); clearTimeout(releaseTimer); document.removeEventListener("visibilitychange", sync); mobile.removeEventListener("change", sync); player.pause(); };
   }, [media, active, cue, loop, playing, mobilePlayback]);
   return <div ref={root} className={`motion-media ${className} ${ready && !failed ? "media-ready" : ""}`} style={{ "--media-position": media.position, "--mobile-position": media.mobilePosition, "--media-ratio": media.aspectRatio } as CSSProperties}>
     <picture>{media.mobilePoster && <source media="(max-width: 700px)" srcSet={poster ? media.mobilePoster : undefined} />}

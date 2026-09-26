@@ -1,6 +1,5 @@
 "use client";
 
-import { onUserGesture } from "@/lib/user-gesture";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -40,8 +39,7 @@ function MenuFootage({ media, active, quiet }: { media: MenuMedia; active: boole
       void player.play().catch(() => {});
     };
     sync(); mobile.addEventListener("change", sync); document.addEventListener("visibilitychange", sync);
-    const stopGesture = onUserGesture(sync); // a phone that refused autoplay starts it on the next tap
-    return () => { stopGesture(); mobile.removeEventListener("change", sync); document.removeEventListener("visibilitychange", sync); player.pause(); player.removeAttribute("src"); player.load(); };
+    return () => { mobile.removeEventListener("change", sync); document.removeEventListener("visibilitychange", sync); player.pause(); player.removeAttribute("src"); player.load(); };
   }, [active, quiet, media]);
   return <div className={`nv-footage${active && ready && !quiet ? " is-playing" : ""}`} aria-hidden="true"><Image src={poster} alt="" fill sizes="(max-width: 700px) 90vw, 70vw" /><video ref={video} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" onPlaying={() => setReady(true)} onEmptied={() => setReady(false)} /></div>;
 }
