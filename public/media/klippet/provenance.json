@@ -27,14 +27,14 @@
     1
    ]
   ],
-  "duration": "00:00:06.92",
+  "duration": "00:00:06.97",
   "width": 1350,
   "height": 1080,
   "frame0_difference": 2.91,
   "video": {
    "path": "/media/klippet/darlig-taper-hero.mp4",
-   "bytes": 1476081,
-   "sha256": "1fc8fc078e48b70405d45154916670ed906462d7841a4d4b73c6d9e00404c0da"
+   "bytes": 1475762,
+   "sha256": "180a6084995e31735a874b919c2bddcec2a90071f6700adc2f8ac4a2915a73cc"
   },
   "poster": {
    "path": "/media/klippet/darlig-taper-hero.webp",
@@ -70,14 +70,14 @@
     1
    ]
   ],
-  "duration": "00:00:06.92",
+  "duration": "00:00:06.97",
   "width": 720,
   "height": 1080,
   "frame0_difference": 2.96,
   "video": {
    "path": "/media/klippet/darlig-taper-hero-mobile.mp4",
-   "bytes": 1028890,
-   "sha256": "20cd8403a043b60ad2ba3e5920a34146c5bb3caf0d17b03d2dc7b6801f52064f"
+   "bytes": 1033084,
+   "sha256": "5d2bd9f418e5d9fc305c2b9c5fb0a7d44de56b81250c3d9b850c5b428e383ac1"
   },
   "poster": {
    "path": "/media/klippet/darlig-taper-hero-mobile.webp",
@@ -113,14 +113,14 @@
     1
    ]
   ],
-  "duration": "00:00:07.24",
+  "duration": "00:00:07.28",
   "width": 1440,
   "height": 994,
   "frame0_difference": 2.18,
   "video": {
    "path": "/media/klippet/hoang-hero.mp4",
-   "bytes": 1321703,
-   "sha256": "46d45791e3a2a8b950baa4d75b7f4a380a10e0728f388a9d57518c817fa51bc1"
+   "bytes": 1319111,
+   "sha256": "0ab69e014171e16c9a76dfe8c4912b3fd9b4239c13b1cda474a124f9e01351b5"
   },
   "poster": {
    "path": "/media/klippet/hoang-hero.webp",
@@ -156,14 +156,14 @@
     1
    ]
   ],
-  "duration": "00:00:07.24",
+  "duration": "00:00:07.28",
   "width": 720,
   "height": 1080,
   "frame0_difference": 2.13,
   "video": {
    "path": "/media/klippet/hoang-hero-mobile.mp4",
-   "bytes": 839864,
-   "sha256": "d8da3b3899158a1b57c92254b10c294986cf6b36f8c25c2d304a0dc8c4b916a7"
+   "bytes": 839737,
+   "sha256": "f43e8e10238ddc601bc0db98a69d6faf2b4617d52c09d5115bb33e19a7ef5d09"
   },
   "poster": {
    "path": "/media/klippet/hoang-hero-mobile.webp",
@@ -193,14 +193,14 @@
     1
    ]
   ],
-  "duration": "00:00:04.84",
+  "duration": "00:00:04.88",
   "width": 1920,
   "height": 1080,
   "frame0_difference": 1.25,
   "video": {
    "path": "/media/klippet/ilden.mp4",
-   "bytes": 764177,
-   "sha256": "a7da972a465e45c32169276ce703c0a543632ffc7e4981c5b2906ad005f2808b"
+   "bytes": 764410,
+   "sha256": "a4b8ccc4d39b4798c966f5099dc3f267dc9cc30375870b7db5b900f71faf7a9f"
   },
   "poster": {
    "path": "/media/klippet/ilden.webp",
@@ -230,14 +230,14 @@
     1
    ]
   ],
-  "duration": "00:00:04.84",
+  "duration": "00:00:04.88",
   "width": 720,
   "height": 1280,
   "frame0_difference": 1.07,
   "video": {
    "path": "/media/klippet/ilden-portrait.mp4",
-   "bytes": 679960,
-   "sha256": "fb315a07b69d4c6ab54337ac3d7749d36074ede6cceb2a0bf154365e6ce8fb72"
+   "bytes": 677075,
+   "sha256": "5fc0a9def041a70541dc67683d891a92154c1511fe19033415ea3dbbfccd8e15"
   },
   "poster": {
    "path": "/media/klippet/ilden-portrait.webp",
@@ -267,14 +267,14 @@
     1
    ]
   ],
-  "duration": "00:00:04.80",
+  "duration": "00:00:04.84",
   "width": 1280,
   "height": 884,
   "frame0_difference": 1.49,
   "video": {
    "path": "/media/klippet/megamo.mp4",
-   "bytes": 1381782,
-   "sha256": "f1c60288b03cd029ca707ae13b07a6b332729ac10667ade3a964ea2dd85e7a00"
+   "bytes": 1380358,
+   "sha256": "4c3959ebe4596c6d79e42ce71f16b24267db871f3ca5dbc0eaf6cc985a042b20"
   },
   "poster": {
    "path": "/media/klippet/megamo.webp",
@@ -310,14 +310,14 @@
     1
    ]
   ],
-  "duration": "00:00:03.96",
+  "duration": "00:00:04.00",
   "width": 608,
   "height": 1080,
   "frame0_difference": 1.81,
   "video": {
    "path": "/media/klippet/megamo-portrait.mp4",
-   "bytes": 863290,
-   "sha256": "2ebb8585aaacec0b3beb11e9b0ed639ccb9836c3a4d115557f6236925f69c759"
+   "bytes": 863535,
+   "sha256": "ba7ff9f5f2fb24d5ec24f894b8fb8ceddb48d8a5909c825c9e2e11c23c45b3fb"
   },
   "poster": {
    "path": "/media/klippet/megamo-portrait.webp",
@@ -347,14 +347,14 @@
     1
    ]
   ],
-  "duration": "00:00:05.21",
+  "duration": "00:00:05.25",
   "width": 1920,
   "height": 810,
   "frame0_difference": 2.77,
   "video": {
    "path": "/media/klippet/pauserommet.mp4",
-   "bytes": 1364658,
-   "sha256": "02a3d3a6459f97208af41932d8e1cc649adb82b95245ae0406c1abde95bc6666"
+   "bytes": 1361885,
+   "sha256": "d25327f0582e7fcb42a42b9b323863f8357043707de721167c42dbb6afc3f0df"
   },
   "poster": {
    "path": "/media/klippet/pauserommet.webp",
@@ -384,14 +384,14 @@
     1
    ]
   ],
-  "duration": "00:00:04.00",
+  "duration": "00:00:04.04",
   "width": 720,
   "height": 1280,
   "frame0_difference": 2.6,
   "video": {
    "path": "/media/klippet/pauserommet-portrait.mp4",
-   "bytes": 1188583,
-   "sha256": "d35fb0a1c6293a5ad2d613876df44a76964f8b5954d9985fd6a95b5bf7a2a721"
+   "bytes": 1189466,
+   "sha256": "bb42ee8f940320b44476b252cdced59a65f6bb7e124b18a65b2d8a49fb3d4b56"
   },
   "poster": {
    "path": "/media/klippet/pauserommet-portrait.webp",
@@ -421,14 +421,14 @@
     1
    ]
   ],
-  "duration": "00:00:07.01",
+  "duration": "00:00:07.05",
   "width": 1600,
   "height": 900,
   "frame0_difference": 2.99,
   "video": {
    "path": "/media/klippet/solstreif-hero.mp4",
-   "bytes": 1166191,
-   "sha256": "753edac8d1ecbddaf582efd7fd822bb5c67e59a9ab5202b8c50cc20e2e17a315"
+   "bytes": 1166117,
+   "sha256": "6ba315dbf6ac68ca806c4a6084da784d9b80026a2d2bada4913c8dc8c638e219"
   },
   "poster": {
    "path": "/media/klippet/solstreif-hero.webp",
@@ -458,14 +458,14 @@
     1
    ]
   ],
-  "duration": "00:00:07.01",
+  "duration": "00:00:07.05",
   "width": 720,
   "height": 1080,
   "frame0_difference": 3.07,
   "video": {
    "path": "/media/klippet/solstreif-hero-mobile.mp4",
-   "bytes": 843137,
-   "sha256": "fd0c2edf570a0c8ba2dc9c4d700f12a2c997bc6603a7e541467bef0ea142e654"
+   "bytes": 844159,
+   "sha256": "ab2b8aa4f25834afb98042fdc45822abb84311fe808dfb9ab677ced428ec9881"
   },
   "poster": {
    "path": "/media/klippet/solstreif-hero-mobile.webp",
@@ -507,14 +507,14 @@
     1
    ]
   ],
-  "duration": "00:00:05.38",
+  "duration": "00:00:05.42",
   "width": 1350,
   "height": 1080,
   "frame0_difference": 1.81,
   "video": {
    "path": "/media/klippet/the-team-hero.mp4",
-   "bytes": 1473352,
-   "sha256": "a1ce85875572ec0398afd90e177d742e044f79a7962b82fd42ee9c1e8e7483d1"
+   "bytes": 1488337,
+   "sha256": "c80f6807d5db7236a5b2a7fb4badf50fa9df1b2e528341ca0c641cde51707c42"
   },
   "poster": {
    "path": "/media/klippet/the-team-hero.webp",
@@ -556,14 +556,14 @@
     1
    ]
   ],
-  "duration": "00:00:05.38",
+  "duration": "00:00:05.42",
   "width": 720,
   "height": 1080,
   "frame0_difference": 1.89,
   "video": {
    "path": "/media/klippet/the-team-hero-mobile.mp4",
-   "bytes": 945633,
-   "sha256": "e649d501579f5124f6001c79741b597febcb86657eca5a9bf49e0064c17da192"
+   "bytes": 950287,
+   "sha256": "e93cc331ab9b7d1e2cd34e1030d3a39aa74b15be8432a969e52b67553b14ca7b"
   },
   "poster": {
    "path": "/media/klippet/the-team-hero-mobile.webp",
@@ -593,14 +593,14 @@
     0.13
    ]
   ],
-  "duration": "00:00:07.36",
+  "duration": "00:00:07.40",
   "width": 1440,
   "height": 994,
   "frame0_difference": 3.4,
   "video": {
    "path": "/media/klippet/tokyo-hero.mp4",
-   "bytes": 1938249,
-   "sha256": "4847834c4be16d2c7b62f54c813c9efa001dc6bdce630ed0b58a67fc27555c8e"
+   "bytes": 1937488,
+   "sha256": "39537857b94f133d0637adc80e939368a75c3d13d520be09d339ab1ccc615c98"
   },
   "poster": {
    "path": "/media/klippet/tokyo-hero.webp",
@@ -630,14 +630,14 @@
     0.13
    ]
   ],
-  "duration": "00:00:07.36",
+  "duration": "00:00:07.40",
   "width": 720,
   "height": 1080,
   "frame0_difference": 3.15,
   "video": {
    "path": "/media/klippet/tokyo-hero-mobile.mp4",
-   "bytes": 1281563,
-   "sha256": "ced537c59090dcd7a38d6da25053cd98e4f0d7c20f6657adb234baeb57127fec"
+   "bytes": 1280140,
+   "sha256": "b3aac8d6c6d66201b7f9d3ae2f469f2ff5f1f6145052538f652ad66b1a6589cf"
   },
   "poster": {
    "path": "/media/klippet/tokyo-hero-mobile.webp",

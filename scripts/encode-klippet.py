@@ -10,6 +10,10 @@ the other hero films. Every hero film has a portrait phone cut.
 Every poster is cut from the same source frame and filter chain as its loop's frame 0 and is
 checked against the decoded frame 0 before it is recorded. public/media/klippet/provenance.json
 keeps both hashes; tests/site-content.test.mjs fails when a loop changes without its poster.
+
+Every loop is written at its source's constant frame rate as H.264 High level 4.0, which iPhones
+decode. Without a stated rate x264 reads the filter graph's microsecond time base as a million
+frames a second and labels the stream level 6.2: Chrome plays that, iPhones show only the poster.
 """
 from pathlib import Path
 import argparse
@@ -33,6 +37,10 @@ args = parser.parse_args()
 # Pauserommet walker track (fraction of width, cubic in seconds after 57.0), 2% lead in his walking direction.
 WALK = [-0.08016432271560266, 0.4852322765658083, -1.073459782447154, 1.238012274370495]
 PAUSE_PRE = 'crop=3840:1620:0:270'  # the film is letterboxed 2.37:1 inside UHD
+# Each master's frame rate, kept by its loops (Tokyo's slowed shots are interpolated to its own 25).
+RATES = {'uten tekst pr.mp4': '24', 'ILDENPUSTERLIV.mp4': '24000/1001', 'megamo megamo4.mp4': '24000/1001',
+         '54.mp4': '25', 'the team.mp4': '24000/1001', 'shadows of evil 1.0.mp4': '24000/1001', 'hoang.mp4': '25',
+         'dårlig taper finale 1.mp4': '24000/1001'}
 
 # Segments: (start, end, horizontal crop centre or "walk", speed). Speed 1 is real time.
 EDITS = {
@@ -128,9 +136,9 @@ def encode(name, edit):
     graph += ';' + ''.join(f'[v{i}]' for i in range(len(edit['segs']))) + f"concat=n={len(edit['segs'])}:v=1:a=0[out]"
     rate = ['-maxrate', f"{edit['maxrate']}M", '-bufsize', f"{2 * edit['maxrate']}M"] if 'maxrate' in edit else []
     mp4, webp = OUT / f'{name}.mp4', OUT / f'{name}.webp'
-    subprocess.run(command + ['-filter_complex', graph, '-map', '[out]', '-an', '-c:v', 'libx264', '-preset', 'slow',
-                              '-crf', str(edit['crf']), *rate, '-profile:v', 'high', '-pix_fmt', 'yuv420p',
-                              '-movflags', '+faststart', str(mp4)], check=True)
+    subprocess.run(command + ['-filter_complex', graph, '-map', '[out]', '-an', '-r', RATES[edit['file']], '-fps_mode', 'cfr',
+                              '-c:v', 'libx264', '-preset', 'slow', '-crf', str(edit['crf']), *rate, '-profile:v', 'high',
+                              '-level:v', '4.0', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(mp4)], check=True)
     start, _, how, _ = edit['segs'][0]
     subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{start:.3f}', '-i', str(src), '-frames:v', '1',
                     '-vf', chain(edit, start, how), '-c:v', 'libwebp', '-quality', '84', str(webp)], check=True)

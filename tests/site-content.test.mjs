@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, readFileSync } from "node:fs";
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { originalFilms } from "../src/lib/original-films.ts";
 import { services } from "../src/lib/services.ts";
@@ -65,6 +65,35 @@ test("every programme loop and hero edit opens on its poster", () => {
     assert.ok(record.frame0_difference < 6, `${name}: the poster differs from frame 0`);
     assert.deepEqual(posterSize(poster), [record.width, record.height], `${name}: poster size`);
     assert.deepEqual(videoSize(src), [record.width, record.height], `${name}: loop size`);
+  }
+});
+// The movie box of an MP4, read from the front of the file (every video on the site is fast-start).
+function movieBox(file) {
+  const handle = openSync(publicFile(file), "r"); const head = Buffer.alloc(16);
+  try {
+    for (let at = 0; ; ) {
+      assert.equal(readSync(handle, head, 0, 16, at), 16, `No movie box in ${file}`);
+      const size = head.readUInt32BE(0) === 1 ? Number(head.readBigUInt64BE(8)) : head.readUInt32BE(0);
+      assert.ok(size >= 8, `${file}: unreadable box at ${at}`);
+      if (head.toString("latin1", 4, 8) === "moov") { const box = Buffer.alloc(size); readSync(handle, box, 0, size, at); return box; }
+      at += size;
+    }
+  } finally { closeSync(handle); }
+}
+test("every video on the site is one an iPhone decodes", () => {
+  // Chrome plays H.264 above an iPhone decoder's level, so only a phone shows the fault: it keeps the poster.
+  // The site stays at level 4.1 or lower. A frame without a duration comes from a stream written without a frame rate.
+  const videos = readdirSync(publicFile("/media"), { recursive: true }).filter(name => name.endsWith(".mp4"));
+  assert.ok(videos.length > 50, "the site's videos were not found");
+  for (const name of videos) {
+    const file = `/media/${name.replaceAll("\\", "/")}`; const box = movieBox(file);
+    const config = box.indexOf("avcC");
+    assert.ok(config > 0, `${file} is not H.264`);
+    assert.ok([66, 77, 100].includes(box[config + 5]), `${file}: H.264 profile ${box[config + 5]}, not Baseline, Main or High`);
+    assert.ok(box[config + 7] <= 41, `${file}: H.264 level ${box[config + 7] / 10}; encode it with a frame rate and -level:v 4.0`);
+    for (let at = box.indexOf("stts"); at > 0; at = box.indexOf("stts", at + 4)) {
+      for (let entry = 0; entry < box.readUInt32BE(at + 8); entry++) assert.ok(box.readUInt32BE(at + 16 + entry * 8) > 0, `${file}: a frame has no duration`);
+    }
   }
 });
 test("each service has complete content and distinct, recorded examples", () => {

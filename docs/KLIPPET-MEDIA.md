@@ -42,6 +42,8 @@ The full-film player should continue using the existing full-film assets. These 
 
 ## Encoding and framing
 
+2026-09-26: `scripts/encode-klippet.py` writes every loop at its master's constant frame rate (24, 24000/1001 or 25) as H.264 High level 4.0. The earlier cuts carried no frame rate. x264 read their microsecond time base as a million frames a second and labelled them level 6.2, and the last frame had no duration. Chrome played them, but iPhones could not decode them, so the hero stepped through its posters and the programme stayed on stills. `tests/site-content.test.mjs` now checks every MP4 on the site for level 4.1 or lower and for frames that have a duration.
+
 H.264 (`libx264`, slow preset, CRF 23), 24 fps, `yuv420p`, no audio stream, fast-start MP4. Longest edge at most 1280 px, with even output dimensions. WebP posters use quality 86. Current video payloads are approximately 0.95 MB, 1.56 MB and 1.48 MB respectively (decimal MB).
 
 Only Pauserommet's already verified, fixed black bars are removed using the existing pipeline crop `3840:1620:0:270`. Its active composition is unchanged. Overhand and Operation Deichman retain the full original image. Their minor ratio rounding is required for even H.264 dimensions.
