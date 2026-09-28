@@ -6,14 +6,13 @@ import { originalFilm } from "@/lib/original-films";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { homeDirectory } from "@/lib/home-program";
 import { serviceForWork } from "@/lib/services";
-import { workNotes } from "@/lib/work-notes";
 import { useLanguage } from "../language-provider";
 import { MotionMedia } from "../motion-media";
 import { Attention } from "./film-field";
 import { FilmTrigger } from "./shared";
 import { PlayDisc } from "../player/play-glyph";
 import { BackLink, SiteFrame } from "./site-content";
-import { contactEmail } from "@/lib/site";
+import { contactEmail, contactPhone, contactPhoneHref } from "@/lib/site";
 import "./project-film.css";
 
 function Screen({ id }: { id: string }) {
@@ -31,7 +30,7 @@ function Screen({ id }: { id: string }) {
 }
 
 export function ProjectFilm({ id }: { id: string }) {
-  const { locale, t } = useLanguage();
+  const { t } = useLanguage();
   const film = originalFilm(id); const title = displayFilmTitle(id); const service = serviceForWork(id);
   const order = homeDirectory as readonly string[];
   const position = order.indexOf(id);
@@ -39,7 +38,8 @@ export function ProjectFilm({ id }: { id: string }) {
   const next = originalFilm(nextId);
   // The teaser only claims the morph once the visitor reaches for it, so arrivals from the archive never pair with it off-screen.
   const [armed, setArmed] = useState(false);
-  return <SiteFrame className={`pf-page${film.ratio === "9 / 16" ? " pf-portrait" : ""}`} type={service.type}>
+  // The ask follows the film itself, so the page closes on the next film and a compact footer.
+  return <SiteFrame className={`pf-page${film.ratio === "9 / 16" ? " pf-portrait" : ""}`} type={service.type} invite={false}>
     <header className="pf-head">
       <BackLink href="/work" archive>{t("All work", "Alt arbeid")}</BackLink>
       <h1>{title}</h1>
@@ -50,20 +50,12 @@ export function ProjectFilm({ id }: { id: string }) {
       </dl>
     </header>
     <Screen id={id} />
-    <section className="pf-context" aria-label={t("About the film", "Om filmen")}>
-      <p className="pf-note">{workNotes[id][locale]}</p>
-      <div className="pf-service">
-        <h2>{t("A similar production?", "En lignende produksjon?")}</h2>
-        <Link href={`/services/${service.slug}`}>{service.title[locale]}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg></Link>
-        <p>{service.summary[locale]}</p>
-      </div>
-    </section>
     <section className="pf-cta" aria-labelledby="pf-cta-title">
       <h2 id="pf-cta-title">{t("Want something like this?", "Vil dere ha noe lignende?")}</h2>
-      <p>{t("Tell us briefly what you want to make. We'll come back with how we'd approach it and what it takes.", "Fortell kort hva dere vil lage. Vi kommer tilbake med hvordan vi ville løst det, og hva som skal til.")}</p>
       <div className="pf-cta-actions">
-        <Link className="pf-cta-primary" href={`/contact?type=${encodeURIComponent(service.type)}&ref=${id}`}>{t("Start a project", "Start et prosjekt")}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg></Link>
-        {contactEmail && <a className="pf-cta-mail" href={`mailto:${contactEmail}?subject=${encodeURIComponent(t(`Like ${title}`, `Noe som ${title}`))}`}>{contactEmail}</a>}
+        <Link className="pf-cta-primary" href={`/contact?type=${encodeURIComponent(service.type)}&ref=${id}`}>{t("Get a quote", "Få et tilbud")}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg></Link>
+        <a className="pf-cta-mail" href={contactPhoneHref}>{contactPhone}</a>
+        <a className="pf-cta-mail" href={`mailto:${contactEmail}?subject=${encodeURIComponent(t(`Like ${title}`, `Noe som ${title}`))}`}>{contactEmail}</a>
       </div>
     </section>
     <section className="pf-next" aria-label={t("Next film", "Neste film")}>

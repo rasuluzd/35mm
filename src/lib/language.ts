@@ -3,8 +3,8 @@ import type { MediaAsset, Project } from "./projects";
 export type Locale = "nb" | "en";
 export const LANGUAGE_COOKIE = "35mm-language";
 export const siteDescription = {
-  en: "Creative production for brands, agencies and artists. Campaigns, content and visual work, from a single release to an ongoing collaboration. A Syntax production company.",
-  nb: "Kreativ produksjon for merkevarer, byråer og artister. Kampanjer og visuelt innhold, fra én lansering til et langsiktig samarbeid. Et produksjonsselskap fra Syntax.",
+  en: "Film and VFX studio. Commercials, social content and 3D for businesses in every industry.",
+  nb: "Film- og VFX-studio. Reklamefilm, innhold til sosiale medier og 3D for bedrifter i alle bransjer.",
 };
 
 const strings: Record<string, string> = {
@@ -45,28 +45,6 @@ const strings: Record<string, string> = {
   "City portrait": "Byportrett", "Product": "Produkt", "Culture": "Kultur", "Portrait": "Portrett", "Landscape": "Liggende",
   "Sport / Apparel": "Sport / Bekledning", "Food / Social": "Mat / Social", "Fashion / Campaign": "Mote / Kampanje",
   "Short-form": "Kortformat", "Music / Culture": "Musikk / Kultur", "Visual essay": "Visuelt essay",
-  "Off duty": "Fri", "Full court": "Hele banen", "Night shift": "Nattskift", "Between rounds": "Mellom rundene",
-  "The street is the set.": "Gata er settet.",
-  "A yellow beanie, a brick stoop, a look into the lens. An outdoor casting and streetwear study.": "En gul lue, en murtrapp, et blikk inn i kameraet. En studie i casting og gatemote.",
-  "Close enough to feel the bounce.": "Nært nok til å kjenne spretten.",
-  "Ball, hands, footwork. A low camera turns an outdoor court into a performance space.": "Ball, hender, fotarbeid. Et lavt kamera gjør utebanen til en scene.",
-  "Stay out a little longer.": "Bli ute litt til.",
-  "A railway bridge. Passing headlights. The last blue of the day. A location study built around practical light.": "En jernbanebro. Frontlys som passerer. Dagens siste blåtime. En stedsstudie med lyset som allerede finnes.",
-  "The moment after the effort.": "Øyeblikket etter innsatsen.",
-  "A boxer rests in the corner. The camera stays close. A portrait study in breath, concentration and the pause before going again.": "En bokser hviler i hjørnet. Kameraet holder seg tett på. En portrettstudie i pust, konsentrasjon og pausen før neste runde.",
-  "A man in a yellow beanie and denim overalls moves on a brick stoop.": "En mann i gul lue og snekkerbukse av denim beveger seg på en murtrapp.",
-  "A male basketball player in a white T-shirt dribbles towards the camera on an outdoor court.": "En mannlig basketballspiller i hvit T-skjorte dribler mot kameraet på en utebane.",
-  "Cars pass under a Japanese railway bridge at blue hour.": "Biler passerer under en japansk jernbanebro i blåtimen.",
-  "A young male boxer catches his breath against the red corner of a boxing ring.": "En ung mannlig bokser får igjen pusten i det røde hjørnet av en boksering.",
-  "The model changes his pose on the brick stoop.": "Modellen skifter positur på murtrappen.",
-  "Yellow knitwear and pale denim against a dark doorway.": "Gult strikk og lys denim foran en mørk døråpning.",
-  "The basketball player moves low over the ball.": "Basketballspilleren beveger seg lavt over ballen.",
-  "The player faces the camera between dribbles.": "Spilleren ser mot kameraet mellom driblingene.",
-  "Headlights illuminate the road beneath a railway bridge.": "Frontlys lyser opp veien under en jernbanebro.",
-  "Traffic passes through the blue-hour Japanese cityscape.": "Trafikken passerer gjennom den japanske byen i blåtimen.",
-  "The boxer leans against the red corner padding.": "Bokseren lener seg mot den røde hjørneputen.",
-  "A close view of the boxer resting between rounds.": "Et nærbilde av bokseren som hviler mellom rundene.",
-  "Source footage": "Originalopptak", "Licence": "Lisens", "Status": "Status", "Temporary motion study": "Midlertidig filmstudie",
 };
 const englishStrings = Object.fromEntries(Object.entries(strings).map(([en, nb]) => [nb, en]));
 export function localizedText(value: string, locale: Locale) {
@@ -87,7 +65,4 @@ export function localizedProject(project: Project, locale: Locale): Project {
 }
 export function categoryLabel(category: string, locale: Locale): string {
   return locale === "en" ? ({ Atmosphere: "Travel" }[category] || category) : ({ All: "Alle", Fashion: "Mote", Movement: "Bevegelse", Atmosphere: "Reise", Portrait: "Portrett", Commercial: "Reklame", "Music video": "Musikkvideo", Culture: "Kultur", Documentary: "Dokumentar", "Post-production": "Etterarbeid", Experiment: "Eksperiment", Campaign: "Kampanje", Content: "Innhold", Product: "Produkt", "Social content": "Sosialt innhold" }[category] || localizedText(category, locale));
-}
-export function label(project: Project, locale: Locale): string {
-  return project.study ? locale === "nb" ? "Filmstudie / Lisensierte opptak" : "Motion study / Stock footage" : project.client || categoryLabel(project.category, locale);
 }

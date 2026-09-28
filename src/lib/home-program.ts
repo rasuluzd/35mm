@@ -45,12 +45,14 @@ export const programmeMedia: Record<ProgrammeFilm, { landscape: { src: string; p
 // are separate presentation roles, not additional principal placements here.
 export const sitePlacements = {
   // The films programme, then the services mixer (Film, Campaign, Social; its 3D source is the studio's own CGI reel).
-  "/": [...programmeFilms, "spillervinne", "jewels", "texyy"],
+  // The campaign card shows Dør til dør's campaign shots, which the hero edit leaves out, so it is not listed again here.
+  "/": [...programmeFilms, "passages", "texyy"],
   "/services": ["pauserommet", "megamo", "texyy"],
   "/services/film": ["pauserommet", "spillervinne"],
   "/services/kampanje": ["megamo", "jewels"],
   "/services/sosialt": ["texyy", "brodre"],
   "/services/3d-modellering": [],
-  "/studio": ["hoang"],
+  // The studio page shows the people behind 35MM, not a film.
+  "/studio": [],
   "/contact": [],
 } as const;

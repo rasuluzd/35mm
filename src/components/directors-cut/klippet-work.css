@@ -11,7 +11,6 @@
 .kf-site .kp-screen-trigger:focus-visible { outline-offset:-6px; }
 .kf-site .kp-caption { position:absolute; z-index:2; inset:auto var(--kp-gutter) 24px; pointer-events:none; }
 .kf-site .kp-caption h3 { margin:0; max-width:100%; font-family:var(--font-display),sans-serif; font-size:clamp(52px,12.4vw,112px); font-weight:600; line-height:.88; letter-spacing:-.025em; text-transform:uppercase; text-wrap:balance; }
-.kf-site .kp-caption p { max-width:34ch; margin:14px 0 0; font-size:14px; line-height:1.4; color:#dce2df; text-wrap:pretty; }
 .kf-site .kp-about { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:14px; font-size:13px; pointer-events:auto; text-decoration:underline; text-underline-offset:5px; }
 .kf-site .kp-about svg { width:14px; height:14px; flex-shrink:0; }
 /* The shared play disc (player/play.css) with its own hover and focus; only its place is set here. */
@@ -52,7 +51,6 @@
 .kf-site .kp-slate-rule { display:none; }
 .kf-site .kp-work:not([data-cinema="true"]) .kp-caption { bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px)); }
 .kf-site .kp-work:not([data-cinema="true"]) .kp-caption h3 { font-size:clamp(46px,min(17.5vw,15svh),150px); line-height:.86; letter-spacing:-.02em; color:#eef2f0; }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-caption p { max-width:36ch; margin-top:12px; font-size:15px; color:#dce2dfe0; }
 .kf-site .kp-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin-top:20px; }
 .kf-site .kf-page a.kp-watch,.kf-site a.kp-watch { display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:0 18px 0 9px; background:#dce2df; color:#101b1e; font-size:15px; font-weight:500; line-height:1; text-decoration:none; pointer-events:auto; transition:background 200ms; }
 /* The play mark sits in the pill's own disc (player/play.css), inset evenly on three sides. */
@@ -95,11 +93,11 @@
  .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) .kp-slate-rule::after { animation-timeline:--kp-s2; }
  .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) { view-timeline:--kp-card block,--kp-2 block; }
  .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(3) { view-timeline:--kp-card block,--kp-3 block; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) :is(.kp-caption p,.kp-actions>*) { animation:kp-leave linear both; animation-range:entry -72px entry 24px; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-actions>* { animation:kp-leave linear both; animation-range:entry -72px entry 24px; }
  .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-slate { animation:kp-fade-out linear both; animation-range:entry 70% entry 92%; }
  .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-dim { animation:kp-dim linear both; animation-range:entry 0% entry 100%; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(1) :is(.kp-dim,.kp-caption p,.kp-actions>*,.kp-slate) { animation-timeline:--kp-2; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) :is(.kp-dim,.kp-caption p,.kp-actions>*,.kp-slate) { animation-timeline:--kp-3; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(1) :is(.kp-dim,.kp-actions>*,.kp-slate) { animation-timeline:--kp-2; }
+ .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) :is(.kp-dim,.kp-actions>*,.kp-slate) { animation-timeline:--kp-3; }
 }
 
 @media (max-width:380px) {
@@ -111,7 +109,6 @@
 /* Landscape phones and very short windows: the same screening, compressed. */
 @media (max-height:520px) {
  .kf-site .kp-work:not([data-cinema="true"]) .kp-slate { top:12px; }
- .kf-site .kp-work:not([data-cinema="true"]) .kp-caption p { display:none; }
  .kf-site .kp-work:not([data-cinema="true"]) .kp-actions { margin-top:12px; }
  .kf-site .kp-work:not([data-cinema="true"]) :is(.kp-watch,.kp-about) { min-height:44px; }
  .kf-site .kp-work:not([data-cinema="true"]) a.kp-watch { padding-left:7px; }
@@ -133,7 +130,6 @@
  .kf-site .kp-work[data-cinema="true"] .kp-shot-attention { height:100%; min-height:0; }
  .kf-site .kp-work[data-cinema="true"] .kp-caption { bottom:40px; display:flex; align-items:flex-end; justify-content:space-between; gap:32px; }
  .kf-site .kp-work[data-cinema="true"] .kp-caption h3 { font-size:clamp(78px,10vw,176px); white-space:nowrap; }
- .kf-site .kp-work[data-cinema="true"] .kp-caption p { max-width:none; font-size:16px; }
  .kf-site .kp-work[data-cinema="true"] .kp-actions { flex-shrink:0; margin:0; }
  .kf-site .kp-work[data-cinema="true"] .kp-about { margin:0 0 5px; }
  .kf-site .kp-work[data-cinema="true"] .kp-play { top:36px; }

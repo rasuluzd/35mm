@@ -1,4 +1,6 @@
 # Temporary media sources
+
+**Retired 2026-09-26.** The four studies below are no longer part of the site: no page renders them and `/work/<slug>` no longer resolves for them. The encodes stay in `public/media` and this record stays for provenance; delete both together if the files are ever removed.
 Selected and licence-checked in the ChatGPT integrated browser, 11–12 September 2026. These are website motion studies, not 35MM commissions.
 
 ## Licence

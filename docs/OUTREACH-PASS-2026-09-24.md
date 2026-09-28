@@ -152,9 +152,19 @@ Owner request: a more premium, clean player that works well on phones, real full
 - Service pages: the lead film has a "Spill filmen · runtime · sound" pill, and the second example is a live preview instead of a still. The service previews on `/`, `/services` and the service pages carry `data-film-id` again, so `scripts/site-content-audit.mjs` matches the content register on those routes (the audit's `/work` checks still predate the current archive and fail there).
 - Lighthouse, production build, mobile, median of three: /services/film 90 (86 before the figures' pictures were deferred), /services/kampanje 93, /services/sosialt 95, / 90, /services 92.
 
+## Pass 7 (2026-09-26): copy, disclaimers and the studio page
+
+Owner request: remove all signs of AI-written and explanatory text, remove every test disclaimer, make the site cool and selling with little text, clean up the studio page (out of place, did not show who is behind 35MM, statement not readable) and stop leaning on Syntax.
+
+- Copy cut to a heading, one line and an action per block across the homepage, services, service pages, 3D, project pages, contact and the close. The removed and rewritten lines are listed in PRODUCT.md (Current implementation, September 26).
+- Disclaimers removed; the unlisted Pexels studies retired; Syntax only in the structured data.
+- Studio page rebuilt in the service pages' system: title and one lead line, "Folka bak 35MM" (Khamzat Dudaev, Rasul Uzdijev, Gunder Rollufson; initials until portraits arrive), "Det vi lager". The Unbounded statement and its preload are gone. The menu's Studio tile shows the CGI reel instead of a film subject.
+- Contact: post@trettifem.no (film@35mm.no pointed at another company's domain with no mail server) and 944 43 355 everywhere the site asks for contact.
+- Film link previews answered 500 on the live site (next/og cannot draw WebP posters). They now use JPEGs from `scripts/social-images.mjs`, and the preview route bundles 15 small pictures instead of all of `public/`.
+
 ## Not done / needs input
 
-- A phone number for `NEXT_PUBLIC_CONTACT_PHONE` would give cold-call follow-ups a direct line.
+- Portraits for the studio page (Khamzat Dudaev, Rasul Uzdijev, Gunder Rollufson) and, if wanted, their roles.
 - Enquiries still go through the visitor's email app. Server-side delivery (e.g. a form service) would remove that step but needs an account and a key.
 - Client credits remain unsupplied and are not shown.
 - Every route renders dynamically because the language comes from a cookie. On Vercel that means a server render per request, in one region, for every visitor. Serving static pages per language (a proxy rewrite to a `[lang]` segment) or pinning the function region near Norway would cut time to first byte for real visitors. It is not done: it changes the routing and deployment.

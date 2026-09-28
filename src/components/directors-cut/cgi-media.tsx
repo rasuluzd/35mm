@@ -112,9 +112,6 @@ export function CgiStudyCase({ study, index, count }: { study: CgiStudy; index: 
       <p className="cg-study-number" aria-hidden="true">{pad(index + 1)}</p>
       <h3 id={`cg-${study.id}`}>{title}</h3>
       <p className="cg-study-lead">{study.lead[locale]}</p>
-      <p>{study.body[locale]}</p>
-      <dl className="cg-build">{study.build.map(item => <div key={item.label.en}><dt>{item.label[locale]}</dt><dd>{item.text[locale]}</dd></div>)}</dl>
-      <p className="cg-uses"><span>{t("Used for", "Brukes til")}</span>{study.uses[locale]}</p>
     </div>
   </article>;
 }

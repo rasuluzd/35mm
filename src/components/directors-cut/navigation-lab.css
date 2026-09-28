@@ -14,7 +14,7 @@
 .nv-menu-top{height:88px;flex:none;display:flex;align-items:center;justify-content:space-between;gap:25px;padding:15px 4vw;position:relative;z-index:4}.nv-menu-top>p{font-size:12px;margin:0 auto 0 30px}.dc-root .nv-close{min-height:48px;display:flex;align-items:center;gap:24px;padding:9px 0 9px 20px;font-size:14px}.nv-close svg{transition:transform .35s}.nv-close:hover svg{transform:rotate(90deg)}
 .nv-scene{position:relative;flex:1;min-height:0;isolation:isolate;overflow:auto;--nv-x:0;--nv-y:0;scrollbar-width:thin}
 .nv-destinations{position:relative;z-index:2;min-height:100%;height:100%}.nv-destination{position:relative;display:block;isolation:isolate;min-width:0;overflow:hidden;transform-origin:left center}.nv-word{display:block;position:relative;z-index:2}.nv-word>span{display:block}.nv-destination-detail{position:relative;z-index:2;display:block;font-size:12px;line-height:1.4}.dc-root .nv-destination-arrow{position:absolute;z-index:2;width:35px;height:35px}
-.nv-footage{position:absolute;inset:0;overflow:hidden;background:#111d24}.nv-footage img,.nv-footage video{width:100%;height:100%;object-fit:cover;object-position:50% 50%}.nv-footage video{position:absolute;inset:0;opacity:0;transition:opacity .35s}.nv-footage.is-playing video{opacity:1}.nv-picture{position:absolute;overflow:hidden}.nv-film-title{position:absolute;z-index:2;font-size:9px;letter-spacing:.08em;bottom:15px;right:18px;color:white;text-shadow:0 1px 8px #000}
+.nv-footage{position:absolute;inset:0;overflow:hidden;background:#111d24}.nv-footage img,.nv-footage video{width:100%;height:100%;object-fit:cover;object-position:var(--nv-position,50% 50%)}.nv-footage video{position:absolute;inset:0;opacity:0;transition:opacity .35s}.nv-footage.is-playing video{opacity:1}.nv-picture{position:absolute;overflow:hidden}.nv-film-title{position:absolute;z-index:2;font-size:9px;letter-spacing:.08em;bottom:15px;right:18px;color:white;text-shadow:0 1px 8px #000}
 .nv-menu-bottom{position:relative;z-index:4;flex:none;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:7px 4vw;font-size:12px;min-height:58px}.nv-menu-bottom>a{min-height:44px;display:flex;align-items:center}.nv-menu-bottom .dc-motion-preference{font-size:11px;color:inherit}.nv-menu-bottom .dc-motion-preference input{accent-color:var(--nv-light)}.nv-menu-bottom .language-switch{display:flex;align-items:center}.nv-menu-bottom .language-switch button{min-height:44px;min-width:35px;color:inherit}.nv-menu-bottom .language-switch button[aria-pressed=true]{text-decoration:underline;text-underline-offset:5px}
 /* The comparison strip is review UI, repeated inside the modal so comparisons stay open. */
 .nv-review,.nv-menu-review{display:flex;align-items:center;justify-content:center;gap:25px;font-size:11px;font-family:var(--font-instrument),sans-serif}
@@ -78,3 +78,6 @@
 
 .nv-sekvens :is(.nv-header,.nv-review,.nv-menu-review){--nv-focus:#c8ecfa}
 
+
+/* A destination with its own phone cut shows the matching still until its video plays. */
+.nv-poster-narrow{display:none}@media(max-width:700px){.nv-poster-wide{display:none}.nv-poster-narrow{display:block}}

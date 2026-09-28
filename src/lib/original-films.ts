@@ -39,13 +39,13 @@ export function originalFilm(id: string): OriginalFilm {
 }
 export const originalProjects: Project[] = originalFilms.map((item) => ({
   slug: item.id, title: item.title, category: item.archiveCategory,
-  description: item.title, note: "", palette: "#171a1b", study: false,
+  description: item.title, note: "", palette: "#171a1b",
   directors: [], production: [], authorship: [], tags: [item.category],
   formats: [item.ratio === "9 / 16" ? "Portrait" : "Landscape"],
   featured: true, featuredOrder: ["ilden", "the-team", "solstreif", "megamo", "jewels", "texyy", "spillervinne", "pauserommet", "hoang", "tokyo", "brodre", "darlig-taper", "oslo", "lokern", "passages"].indexOf(item.id), archiveStatus: "published", relatedSlugs: item.related || [],
   modules: [], hero: item.media, film: item.film,
   stills: [{ src: item.detail, alt: item.detailAlt, aspectRatio: item.ratio }],
-  alternateCuts: [], bts: [], credits: [], vfxCredits: [], postCredits: [], socialImage: item.media.poster,
+  alternateCuts: [], bts: [], credits: [], vfxCredits: [], postCredits: [], socialImage: `/media/social/${item.id}.jpg`,
 }));
 
 

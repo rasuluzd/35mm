@@ -32,3 +32,9 @@
   .production-process-panel p{font-size:20px;max-width:34ch}
   .production-process-panel .commercial-link{margin-top:20px;font-size:13px}
 }
+/* Contact: what the visitor needs, as one row of choices. */
+.enquiry-needs{margin:0 0 6px;padding:0;border:0;min-width:0}.enquiry-needs legend{padding:0;margin-bottom:12px}.enquiry-needs>div{display:flex;flex-wrap:wrap;gap:8px}.enquiry-needs label{position:relative;display:block;margin:0}.enquiry-needs input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}.enquiry-needs span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1px solid currentColor;border-radius:999px;font-size:15px;transition:background .2s,color .2s}.enquiry-needs input:checked+span{background:#dce2df;color:#101b1e;border-color:#dce2df}.enquiry-needs input:focus-visible+span{outline:2px solid currentColor;outline-offset:3px}
+/* Sending: the honeypot stays off screen, the privacy link reads as a link, the button holds while it sends. */
+.production-brief-trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.production-brief-bottom p a{text-decoration:underline;text-underline-offset:3px;color:inherit}
+.production-brief-bottom button:disabled{opacity:.6;cursor:progress}

@@ -1,5 +1,5 @@
 /* CGI reel and studies: 4:5 renders that change by straight cuts, with an index that shows where the picture is. */
-.kf-site :is(.cg-reel, .cg-study) :is(h3, p, figure, figcaption, dl, dd) { margin: 0; }
+.kf-site :is(.cg-reel, .cg-study) :is(h3, p, figure, figcaption) { margin: 0; }
 .kf-site .cg-media.motion-media,
 .kf-site .cg-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 
@@ -50,12 +50,6 @@
 .kf-site .cg-study-number { font: 600 13px/1 var(--font-display), sans-serif; letter-spacing: .14em; color: #d4aa75; }
 .kf-site .cg-study h3 { font-family: var(--font-display), sans-serif; font-size: clamp(58px, 15vw, 120px); font-weight: 600; line-height: .82; letter-spacing: -.025em; text-transform: uppercase; }
 .kf-site .cg-study-lead { font-size: clamp(22px, 5.4vw, 32px) !important; line-height: 1.2 !important; color: #dce2df !important; letter-spacing: -.01em; max-width: 22ch; }
-.kf-site .cg-build { display: grid; margin-top: 6px; border-top: 1px solid #34494c; }
-.kf-site .cg-build > div { display: grid; grid-template-columns: minmax(84px, 7.5em) minmax(0, 1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #34494c; }
-.kf-site .cg-build dt { padding-top: 3px; font: 600 12px/1.2 var(--font-display), sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #aab9b9; }
-.kf-site .cg-build dd { font-size: 15px; line-height: 1.45; color: #dce2df; }
-.kf-site .cg-uses { display: grid; gap: 4px; font-size: 15px !important; }
-.kf-site .cg-uses span { font: 600 12px/1.2 var(--font-display), sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #d4aa75; }
 
 @media (min-width: 900px) {
   .kf-site .cg-study { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(32px, 6vw, 110px); }

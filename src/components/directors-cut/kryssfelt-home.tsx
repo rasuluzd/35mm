@@ -128,15 +128,15 @@ function KryssfeltOpening() {
     </div>);
   }
 
-  return <section className="kf-opening" ref={root} aria-label={t("35mm — film and creative production", "35mm — film og kreativ produksjon")}>
+  return <section className="kf-opening" ref={root} aria-label={t("35MM, film and VFX studio", "35MM, film- og VFX-studio")}>
     <div className="kf-opening-frame" data-preview-slot={slot}>
       <div className="kf-opening-pictures" aria-hidden="true">
         <div className="kf-plane-main">{planeMedia("main")}</div>
         <div className="kf-plane-companion">{planeMedia("companion")}</div>
       </div>
       <div className="kf-opening-shade" aria-hidden="true" />
-      <h1 className="kf-opening-mark"><Mark /><span className="sr-only">{t("Film and creative production", "Film og kreativ produksjon")}</span></h1>
-      <div className="kf-opening-caption"><p>{t("Film, commercials and CGI for brands, agencies and artists.", "Film, reklame og CGI for merkevarer, byråer og artister.")}</p><a href="#work">{t("Watch the work", "Se arbeidet")}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" /></svg></a></div>
+      <h1 className="kf-opening-mark"><Mark /><span className="sr-only">{t("Film and VFX studio", "Film- og VFX-studio")}</span></h1>
+      <div className="kf-opening-caption"><p>{t("Commercials, social content and 3D. For every industry.", "Reklamefilm, sosiale medier og 3D. For alle bransjer.")}</p><a href="#work">{t("Watch the work", "Se arbeidet")}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6" stroke="currentColor" strokeWidth="1.5" /></svg></a></div>
     </div>
   </section>;
 }

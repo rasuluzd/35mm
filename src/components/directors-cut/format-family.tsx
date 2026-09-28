@@ -7,7 +7,7 @@ import { MotionMedia } from "../motion-media";
 import "./format-family.css";
 
 /** The films the homepage services section shows for Film, Campaign and Social. */
-export const serviceFilms = { film: "spillervinne", kampanje: "jewels", sosialt: "texyy" } as const;
+export const serviceFilms = { film: "passages", kampanje: "jewels", sosialt: "texyy" } as const;
 
 /** One campaign source reframed for three placements; canvases follow the single playing video. */
 export function FormatFamily({ live, id = serviceFilms.kampanje, sizes = "(max-width: 999px) 50vw, 30vw", priority = false }: { live: boolean; id?: string; sizes?: string; priority?: boolean }) {

@@ -473,6 +473,55 @@
    "sha256": "1efa8cae0957009b00f886be08767f47eb92c95fb92de1a95e704c0b016f68e5"
   }
  },
+ "the-team-campaign": {
+  "source": "the team.mp4",
+  "segments": [
+   [
+    0.0,
+    1.4,
+    null,
+    1
+   ],
+   [
+    2.4,
+    3.4,
+    null,
+    1
+   ],
+   [
+    16.25,
+    17.45,
+    null,
+    1
+   ],
+   [
+    17.5,
+    19.0,
+    null,
+    1
+   ],
+   [
+    19.0,
+    20.9,
+    null,
+    1
+   ]
+  ],
+  "duration": "00:00:07.05",
+  "width": 1350,
+  "height": 1080,
+  "frame0_difference": 2.17,
+  "video": {
+   "path": "/media/klippet/the-team-campaign.mp4",
+   "bytes": 2244788,
+   "sha256": "d2db109258161c9fed5bb5d4dc86e35c5af2d14e98ad05d668c819f6834dc415"
+  },
+  "poster": {
+   "path": "/media/klippet/the-team-campaign.webp",
+   "bytes": 80754,
+   "sha256": "544aa041ed18f1edcde61af0dc5e7fb80dffc8510e57115796c8b8c20ff9bed4"
+  }
+ },
  "the-team-hero": {
   "source": "the team.mp4",
   "segments": [

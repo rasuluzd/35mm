@@ -9,8 +9,8 @@ export async function generateMetadata() {
     locale === "nb" ? "3D og CGI" : "3D and CGI",
     "/services/3d-modellering",
     locale === "nb"
-      ? "3D og CGI fra 35mm: modellering i Blender, materialer, lys, animasjon og kompositt i opptak."
-      : "3D and CGI by 35mm: modelling in Blender, materials, light, animation and compositing into footage.",
+      ? "Produkter, logoer og miljøer i 3D fra 35MM."
+      : "Products, logos and sets in 3D by 35MM.",
     undefined,
     locale,
   );

@@ -20,26 +20,23 @@
 .dy-system.ss-system .poster-image-fallback{background:#243739;color:#dce2df}
 
 /* Silver is the existing Dybde counter-surface. No moss/lilac identity. */
-.dy-system.ss-system :is(.ss-production,.ss-discipline-kampanje,.ss-service-scope,.ss-collaboration,.ss-project-related){--ss-paper:#dce2df;--ss-ink:#172628;--ss-moss:#c4ceca;background:#dce2df;color:#172628}
-.dy-system.ss-system :is(.ss-start,.ss-scope-note,.ss-studio-agreement){background:#243739;color:#dce2df}
+.dy-system.ss-system :is(.ss-production,.ss-discipline-kampanje,.ss-service-scope,.ss-project-related){--ss-paper:#dce2df;--ss-ink:#172628;--ss-moss:#c4ceca;background:#dce2df;color:#172628}
+.dy-system.ss-system :is(.ss-start,.ss-scope-note){background:#243739;color:#dce2df}
 
 /* Inner pages keep the structure, with Dybde's condensed hierarchy. */
 .dy-system.ss-system .ss-page-heading{padding-top:140px}
-/* The studio statement is the only Unbounded text: a static 350 Latin subset of the variable file, preloaded by /studio alone. */
-@font-face{font-family:"35MM Studio Wide";src:url("/fonts/unbounded-350-latin.woff2") format("woff2");font-weight:350;font-style:normal;font-display:swap}
-/* Same fallback metrics next/font derived for the variable file. */
-@font-face{font-family:"35MM Studio Wide Fallback";src:local("Arial");ascent-override:73.13%;descent-override:18.01%;line-gap-override:0%;size-adjust:136.07%}
-.dy-system.ss-system .ss-studio-statement{font-family:"35MM Studio Wide","35MM Studio Wide Fallback",sans-serif;font-weight:350;font-size:clamp(27px,3.4vw,50px);line-height:1.22!important;letter-spacing:-.04em;max-width:40ch!important}
 
-/* Archive/search and the real e-mail draft flow remain functional. */
+/* Contact: the phone and the address first, then the e-mail draft form. */
 .dy-system.ss-system .ss-contact-page{padding-top:145px}
 .dy-system.ss-system .ss-contact-opening h1{font-size:clamp(75px,9vw,145px)}
+.dy-system.ss-system .ss-contact-lines{display:grid;gap:8px;justify-items:start;align-content:end}
 .dy-system.ss-system .ss-contact-email{font-family:var(--font-instrument),sans-serif;font-weight:400;font-size:clamp(25px,3vw,44px);color:#d4aa75;letter-spacing:-.03em}
+.dy-system.ss-system .ss-contact-phone{color:#dce2df;font-variant-numeric:tabular-nums}
+.dy-system.ss-system .ss-contact-book{display:inline-flex;align-items:center;gap:22px;min-height:54px;margin-top:14px;padding:0 22px;background:#dce2df;color:#101b1e;font-size:16px;font-weight:500;text-decoration:none;transition:background 200ms}.dy-system.ss-system .ss-contact-book svg{width:16px;height:16px}.dy-system.ss-system .ss-contact-book:hover{background:#fff}.dy-system.ss-system .ss-contact-book:focus-visible{outline:2px solid #dce2df;outline-offset:4px}
 .dy-system.ss-system .ss-contact-aside h2{font-size:clamp(38px,4vw,62px)}
-.dy-system.ss-system .production-brief-intro{font-family:var(--font-instrument),sans-serif;font-weight:500;font-size:23px;letter-spacing:-.02em}
 .dy-system.ss-system .production-brief :is(input,textarea,select){background:#1c2b2e;color:#dce2df;border-color:#627573}
 .dy-system.ss-system .production-brief :is(input,textarea)::placeholder{color:#aab9b9}
-.dy-system.ss-system .production-brief :is(p,.production-brief-hint){color:#aab9b9}
+.dy-system.ss-system .production-brief p{color:#aab9b9}
 .dy-system.ss-system .production-brief-result{background:#dce2df;color:#172628;--ss-ink:#172628;--ss-paper:#dce2df}
 .dy-system.ss-system .production-brief-result p{color:#172628}
 .dy-system.ss-system .production-brief-preview{background:#edf0ec;color:#172628}
@@ -49,7 +46,6 @@
  .dy-system.ss-system .ss-content h2{font-size:clamp(43px,11.8vw,70px)}
  .dy-system.ss-system .ss-content h3{font-size:32px}
  .dy-system.ss-system .ss-page-heading{padding-top:116px}
- .dy-system.ss-system .ss-studio-statement{font-size:27px;line-height:1.23!important}
  .dy-system.ss-system .ss-contact-page{padding-top:110px}
  .dy-system.ss-system .ss-contact-opening h1{font-size:clamp(60px,16vw,92px)}
  .dy-system.ss-system .ss-contact-aside h2{font-size:41px}

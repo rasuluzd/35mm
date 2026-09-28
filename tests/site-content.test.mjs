@@ -21,7 +21,7 @@ test("public editorial pages never duplicate a film, and placements refer to sup
   for (const id of openingFilms) assert.ok(known.has(id), `Unknown opening film ${id}`);
   for (const id of sitePlacements["/"]) assert.ok(!openingFilms.includes(id), `${id} repeats a hero film on the homepage`);
   assert.deepEqual(sitePlacements["/services"], services.map(service => service.examples[0]));
-  assert.deepEqual(sitePlacements["/studio"], ["hoang"]);
+  assert.deepEqual(sitePlacements["/studio"], []);
   assert.deepEqual(sitePlacements["/contact"], []);
 });
 const publicFile = file => new URL(`../public${file}`, import.meta.url);
@@ -91,6 +91,9 @@ test("every video on the site is one an iPhone decodes", () => {
     assert.ok(config > 0, `${file} is not H.264`);
     assert.ok([66, 77, 100].includes(box[config + 5]), `${file}: H.264 profile ${box[config + 5]}, not Baseline, Main or High`);
     assert.ok(box[config + 7] <= 41, `${file}: H.264 level ${box[config + 7] / 10}; encode it with a frame rate and -level:v 4.0`);
+    // Non-square pixels (a scale filter adjusting the aspect) stretch the picture sideways in the browser.
+    const aspect = box.indexOf("pasp");
+    if (aspect > 0) assert.equal(box.readUInt32BE(aspect + 4), box.readUInt32BE(aspect + 8), `${file}: pixels are not square; add setsar=1`);
     for (let at = box.indexOf("stts"); at > 0; at = box.indexOf("stts", at + 4)) {
       for (let entry = 0; entry < box.readUInt32BE(at + 8); entry++) assert.ok(box.readUInt32BE(at + 16 + entry * 8) > 0, `${file}: a frame has no duration`);
     }
@@ -100,15 +103,54 @@ test("each service has complete content and distinct, recorded examples", () => 
   const examples = [];
   for (const service of services) {
     assert.deepEqual(sitePlacements[`/services/${service.slug}`], service.examples);
-    assert.equal(service.examples.length, service.evidence.length);
-    assert.ok(service.type && service.delivery.length && service.process.length);
+    assert.equal(service.examples.length, 2, `${service.slug}: a lead film and one more example`);
+    assert.ok(service.type && service.delivery.length, `${service.slug}: type and deliveries`);
+    assert.equal(service.process.length, 3, `${service.slug}: one line per process figure`);
     for (const locale of ["nb", "en"]) {
-      for (const field of ["title", "lead", "intro", "summary", "occasion", "occasionBody", "contact"]) assert.ok(service[field][locale].length > 5);
-      for (const item of [...service.delivery, ...service.process, ...service.evidence]) assert.ok(item[locale].length > 5);
+      for (const field of ["title", "short", "lead", "summary"]) assert.ok(service[field][locale].length > 3, `${service.slug}: ${field} (${locale})`);
+      for (const item of [...service.delivery, ...service.process]) assert.ok(item[locale].length > 5);
     }
     examples.push(...service.examples);
   }
   assert.equal(new Set(examples).size, examples.length);
+});
+test("public copy carries no test disclaimers, retired addresses or Syntax taglines", () => {
+  // The site is a portfolio for outreach: short copy, no notes about studies or stock, and 35mm.no is not ours.
+  const retired = [/film@35mm\.no/, /Syntax-familien|Syntax family|produksjonsselskap fra Syntax|Syntax production company|\/ Syntax/, /ikke kundeprosjekter|Not client projects/i, /Midlertidig filmstudie|Temporary motion study|Lisensierte opptak|Licensed footage|Lisensiert filmstudie/i];
+  const files = readdirSync(new URL("../src", import.meta.url), { recursive: true }).filter(name => /\.(tsx?|css)$/.test(name));
+  assert.ok(files.length > 40, "the site's source was not found");
+  for (const name of files) {
+    const text = readFileSync(new URL(`../src/${name.replaceAll("\\", "/")}`, import.meta.url), "utf8");
+    for (const phrase of retired) assert.ok(!phrase.test(text), `${name} still says ${phrase}`);
+  }
+});
+test("every page names the company, and nothing tracks visitors without consent", () => {
+  // ehandelsloven § 8: company name, org. number and address on every page; every page ends in the site close.
+  const source = file => readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8");
+  const close = source("components/directors-cut/klippet-tail.tsx");
+  for (const field of ["company.name", "company.orgNumber", "company.street", 'href="/privacy"']) assert.ok(close.includes(field), `The site close lacks ${field}`);
+  const privacy = source("app/privacy/page.tsx");
+  for (const name of ["Vercel", "Formspree", "Cal.com", "Informasjonskapsler", "Datatilsynet"]) assert.ok(privacy.includes(name), `The privacy notice does not mention ${name}`);
+  // The site has no consent banner, so it may only store what a visitor's own actions need (ekomloven § 3-15).
+  // Adding analytics, pixels or a third-party script that loads on its own needs a banner and a new privacy notice.
+  const trackers = /googletagmanager|google-analytics|gtag\(|fbq\(|connect\.facebook|@vercel\/analytics|@vercel\/speed-insights|hotjar|plausible|clarity\.ms|posthog|fonts\.googleapis/;
+  for (const name of readdirSync(new URL("../src", import.meta.url), { recursive: true }).filter(file => /\.(tsx?|css)$/.test(file))) {
+    assert.ok(!trackers.test(source(name.replaceAll("\\", "/"))), `${name} loads a tracker or third-party font`);
+  }
+});
+// Size of a JPEG from its start-of-frame header.
+function jpegSize(file) {
+  const data = readFileSync(publicFile(file));
+  assert.ok(data[0] === 0xff && data[1] === 0xd8, `${file} is not a JPEG`);
+  for (let at = 2; at + 9 < data.length; at += 2 + data.readUInt16BE(at + 2)) {
+    const marker = data[at + 1];
+    if (marker >= 0xc0 && marker <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(marker)) return [data.readUInt16BE(at + 7), data.readUInt16BE(at + 5)];
+  }
+  assert.fail(`${file}: no frame header`);
+}
+test("every film has a JPEG link preview, cut by scripts/social-images.mjs", () => {
+  // next/og cannot draw the WebP posters; without these, a shared film link previews with no picture.
+  for (const film of originalFilms) assert.deepEqual(jpegSize(`/media/social/${film.id}.jpg`), [1200, 630], film.id);
 });
 test("every work page has a distinct description in both languages", () => {
   for (const locale of ["nb", "en"]) {

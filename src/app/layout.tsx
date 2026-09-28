@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import { Header } from "@/components/header";
 import { MotionProvider } from "@/components/motion-provider";
 import { LanguageProvider } from "@/components/language-provider";
 import { getLanguage } from "@/lib/server-language";
 import { siteDescription } from "@/lib/language";
-import { indexable, siteUrl } from "@/lib/site";
+import { company, indexable, siteUrl } from "@/lib/site";
 import "./globals.css";
 import "@/components/directors-cut/inner-routes.css";
 
@@ -16,7 +15,7 @@ const display = localFont({ src: "./fonts/barlow-condensed-latin-600-fixed.woff2
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLanguage();
-  const title = locale === "nb" ? "Kreativ produksjon" : "Creative production";
+  const title = locale === "nb" ? "Film- og VFX-studio" : "Film and VFX studio";
   return {
   metadataBase: new URL(siteUrl || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")),
   title: { default: `35MM — ${title}`, template: "%s — 35MM" }, description: siteDescription[locale],
@@ -29,7 +28,7 @@ export const viewport: Viewport = { themeColor: "#101b1e", width: "device-width"
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLanguage(); const description = siteDescription[locale];
-  const organization = { "@context": "https://schema.org", "@type": "Organization", name: "35MM", description, ...(siteUrl ? { url: siteUrl, logo: `${siteUrl}/brand/35mm.svg` } : {}), parentOrganization: { "@type": "Organization", name: "Syntax" } };
-  return <html lang={locale} className={`${instrument.variable} ${display.variable}`} data-scroll-behavior="smooth"><body><LanguageProvider initialLocale={locale}><MotionProvider><a href="#main" className="skip-link">{locale === "nb" ? "Hopp til innholdet" : "Skip to content"}</a><Header />{children}</MotionProvider></LanguageProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} /></body></html>;
+  const organization = { "@context": "https://schema.org", "@type": "Organization", name: "35MM", legalName: company.name, description, address: { "@type": "PostalAddress", streetAddress: company.street, postalCode: company.postalCode, addressLocality: company.city, addressCountry: "NO" }, ...(siteUrl ? { url: siteUrl, logo: `${siteUrl}/brand/35mm.svg` } : {}), parentOrganization: { "@type": "Organization", name: "Syntax" } };
+  return <html lang={locale} className={`${instrument.variable} ${display.variable}`} data-scroll-behavior="smooth"><body><LanguageProvider initialLocale={locale}><MotionProvider><a href="#main" className="skip-link">{locale === "nb" ? "Hopp til innholdet" : "Skip to content"}</a>{children}</MotionProvider></LanguageProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} /></body></html>;
 }
 

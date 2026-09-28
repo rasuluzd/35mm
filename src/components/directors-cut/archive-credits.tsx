@@ -20,7 +20,7 @@ export function ArchiveCredits() {
   return <section className="ac" aria-labelledby="ac-title">
     <div className="ac-side">
       <h2 id="ac-title">{t("All work", "Alt arbeid")}</h2>
-      <p>{t(`${homeDirectory.length} films. Campaigns, music videos, short films and portraits.`, `${homeDirectory.length} filmer. Kampanjer, musikkvideoer, kortfilmer og portretter.`)}</p>
+      <p>{t(`${homeDirectory.length} films`, `${homeDirectory.length} filmer`)}</p>
       <Link href="/work" className="ac-all">{t("See all films", "Se alle filmene")}<svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg></Link>
       <figure className="ac-monitor" aria-hidden="true" style={{ "--ac-ratio": film.ratio } as CSSProperties}>
         <div className="ac-monitor-frame">

@@ -2,13 +2,13 @@
 .kf-site .klp-footer {
   --klp-gutter: clamp(22px, 4.2vw, 80px);
   position: relative;
-  padding: 64px var(--klp-gutter) 24px;
+  padding: 44px var(--klp-gutter) 24px;
   background: #101b1e;
   color: #dce2df;
   scroll-margin-top: calc(var(--kf-header) + 18px);
 }
 .kf-site .klp-footer :is(h2, p) { margin: 0; }
-.kf-site .klp-footer-lead { max-width: 34ch; margin-bottom: 18px; font-size: 16px; line-height: 1.45; color: #c7d2cf; text-wrap: pretty; }
+.kf-site .klp-footer-lead { max-width: 24ch; margin-bottom: 16px; font-size: clamp(22px, 5.6vw, 34px); line-height: 1.15; letter-spacing: -.01em; color: #dce2df; text-wrap: balance; }
 .kf-site .klp-footer > h2 {
   font-family: var(--font-display), sans-serif;
   font-size: clamp(84px, 23.2vw, 384px);
@@ -55,8 +55,8 @@
 }
 
 @media (min-width: 701px) {
-  .kf-site .klp-footer { padding-top: 110px; padding-bottom: 30px; }
-  .kf-site .klp-footer-lead { font-size: 18px; margin-bottom: 26px; }
+  .kf-site .klp-footer { padding-top: 72px; padding-bottom: 30px; }
+  .kf-site .klp-footer-lead { margin-bottom: 24px; }
   .kf-site .klp-footer > h2 { font-size: 23.2vw; }
   .kf-site .klp-email { margin-top: 36px; }
   .kf-site .klp-footer-base { display: flex; justify-content: space-between; gap: 36px; margin-top: 105px; }
@@ -74,3 +74,7 @@
 .kf-site .klp-cta svg { width: 16px; height: 16px; }
 .kf-site .klp-cta:hover { background: #fff; }
 @media (max-width: 520px) { .kf-site .klp-cta { width: 100%; } }
+
+/* The company line the law asks for on every page, with the privacy notice beside it. */
+.kf-site .klp-footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 0 18px; margin-top: 10px; font-size: 12px; line-height: 1.5; color: #aab9b9; }
+.kf-site .klp-footer-legal a { display: inline-flex; align-items: center; min-height: 44px; color: #dce2df; text-decoration: underline; text-underline-offset: 4px; }

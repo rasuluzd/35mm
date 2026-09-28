@@ -78,6 +78,10 @@ EDITS = {
     'the-team-hero-mobile': dict(file='the team.mp4', size=(720, 1080), pre=None, crf=26, maxrate=2, crop=(720, 1080, 1350),
                                  segs=[(13.95, 15.04, 0.50, 1), (21.10, 21.88, 0.50, 1), (22.46, 23.55, 0.55, 1),
                                        (23.62, 24.88, 0.50, 1), (15.14, 16.20, 0.50, 1)]),
+    # The homepage's campaign card: Dør til dør's campaign itself, none of it in the hero edit. The walk with the
+    # magazine, its pages, the STHU cover, the pages flying, the product board and the Motionview title. Full frame.
+    'the-team-campaign': dict(file='the team.mp4', size=(1350, 1080), pre=None, crf=24, maxrate=3.2,
+                              segs=[(0.00, 1.40, None, 1), (2.40, 3.40, None, 1), (16.25, 17.45, None, 1), (17.50, 19.00, None, 1), (19.00, 20.90, None, 1)]),
     # Avreise: the walk down the avenue, the low-angle portrait, the window portrait. The car-wide is left out:
     # at half width it loses either the car or the man.
     'solstreif-hero': dict(file='shadows of evil 1.0.mp4', size=(1600, 900), pre=None, crf=27, maxrate=3.2,

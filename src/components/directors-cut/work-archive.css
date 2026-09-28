@@ -28,18 +28,9 @@
   white-space: nowrap;
 }
 .kf-site .wk-head .wk-count span { font-variant-numeric: tabular-nums; color: #dce2df; }
-.kf-site .wk-head .wk-lede {
-  grid-column: 1 / -1;
-  max-width: 44ch;
-  margin: 10px 0 0;
-  font-size: 15px;
-  line-height: 1.45;
-  color: #c7d2cf;
-  text-wrap: pretty;
-}
 
 /* Archive section */
-.kf-site .wk { padding: 0 var(--wk-gutter) 72px; background: #101b1e; color: #dce2df; scroll-margin-top: var(--kf-header); }
+.kf-site .wk { padding: 0 var(--wk-gutter) 52px; background: #101b1e; color: #dce2df; scroll-margin-top: var(--kf-header); }
 .kf-site .wk :is(a, button, input, select, summary):focus-visible { outline: 2px solid #dce2df; outline-offset: 3px; }
 
 .kf-site .wk-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 12px; border-top: 1px solid var(--wk-line); }
@@ -240,11 +231,10 @@
 }
 @media (min-width: 760px) {
   /* A compact heading: on a laptop the first row of films and their titles sit in the first screen.
-     The intro's last line sits on the title's baseline, in the same column as the search below. */
+     The count sits on the title's baseline, in the same column as the search below. */
   .kf-site .wk-head { grid-template-columns: minmax(0, 1fr) var(--wk-aside); column-gap: 24px; padding-top: calc(var(--kf-header) + 32px); padding-bottom: 28px; }
   .kf-site .wk-head h1 { font-size: clamp(104px, 8.6vw, 172px); }
   .kf-site .wk-intro { display: grid; gap: 10px; }
-  .kf-site .wk-head .wk-lede { margin: 0; font-size: 16px; }
   .kf-site .wk-bar { grid-template-columns: minmax(0, 1fr) var(--wk-aside); align-items: center; column-gap: 24px; padding-top: 16px; }
   .kf-site .wk-rail { margin-right: 0; }
   .kf-site .wk-chips { padding-right: 0; scroll-padding-inline: 0; }
@@ -258,7 +248,7 @@
   .kf-site .wk-row h3 { font-size: clamp(28px, 2.6vw, 44px); }
   .kf-site .wk-row small { font-size: 13px; }
   .kf-site .wk-row-duration { justify-self: end; font-size: 13px; }
-  .kf-site .wk-empty { padding-top: 64px; }
+  .kf-site .wk-empty { padding-top: 44px; }
   .kf-site .wk-close { margin-top: clamp(64px, 7vw, 104px); }
   .kf-site .wk-pages { flex-wrap: nowrap; }
   .kf-site .wk-pages > div { order: 0; flex-basis: auto; }

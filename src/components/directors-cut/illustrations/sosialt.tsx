@@ -112,7 +112,7 @@ function SafeZoneScene() {
           {/* No counts: the figure shows where the buttons sit, not how a post performed. */}
           <span><Glyph d={glyph.heart} /><i /></span><span><Glyph d={glyph.comment} /><i /></span><span><Glyph d={glyph.send} /><i /></span><span><Glyph d={glyph.save} /></span>
         </div>
-        <div className="ils-meta"><span className="ils-user"><i className="ils-avatar" /><b>{t("yourbrand", "dinbedrift")}</b><em>{t("Follow", "Følg")}</em></span><span className="ils-line">{t("Black gloves, one burger, 18 seconds.", "Svarte hansker, én burger, 18 sekunder.")}</span><span className="ils-soundrow"><i />{t("Original sound", "Original lyd")}</span></div>
+        <div className="ils-meta"><span className="ils-user"><i className="ils-avatar" /><b>35mm</b><em>{t("Follow", "Følg")}</em></span><span className="ils-line">{t("Black gloves, one burger, 18 seconds.", "Svarte hansker, én burger, 18 sekunder.")}</span><span className="ils-soundrow"><i />{t("Original sound", "Original lyd")}</span></div>
         <i ref={progress} className="ils-progress" />
         <div className="ils-nav"><Glyph d={glyph.home} /><Glyph d={glyph.search} /><Glyph d={glyph.plus} /><Glyph d={glyph.reels} /><i className="ils-me" /></div>
         <span className="ils-zone" aria-hidden="true"><i /><i /><i /><i /></span>

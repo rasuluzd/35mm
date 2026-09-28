@@ -491,7 +491,7 @@ export function Screening({ ref, next, onClose, onNext, onFullscreenChange, labe
         </div>
         {film.askHref && <div className="sc-end-ask">
           <p>{t("Want something like this?", "Vil dere ha noe lignende?")}</p>
-          <Link href={film.askHref} className="sc-end-cta" prefetch={false}>{t("Start a project", "Start et prosjekt")}<Icon d={ARROW} /></Link>
+          <Link href={film.askHref} className="sc-end-cta" prefetch={false}>{t("Get a quote", "Få et tilbud")}<Icon d={ARROW} /></Link>
         </div>}
       </div>}
 

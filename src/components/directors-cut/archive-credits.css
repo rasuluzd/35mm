@@ -3,7 +3,7 @@
   --ac-gutter: clamp(22px, 4vw, 76px);
   display: grid;
   gap: 36px;
-  padding: 72px var(--ac-gutter) 88px;
+  padding: 52px var(--ac-gutter) 60px;
   background: #101b1e;
   color: #dce2df;
   border-top: 1px solid #243739;
@@ -50,7 +50,7 @@
 }
 
 @media (min-width: 1000px) {
-  .kf-site .ac { grid-template-columns: minmax(300px, 4fr) minmax(0, 8fr); gap: 5vw; padding-top: 104px; padding-bottom: 116px; }
+  .kf-site .ac { grid-template-columns: minmax(300px, 4fr) minmax(0, 8fr); gap: 5vw; padding-top: 72px; padding-bottom: 80px; }
   .kf-site .ac-side { position: sticky; top: calc(var(--kf-header) + 32px); align-self: start; }
   .kf-site .ac-monitor { display: grid; gap: 10px; margin-top: 26px; }
   .kf-site .ac-monitor-frame { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: #172226; }

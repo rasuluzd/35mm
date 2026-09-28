@@ -17,12 +17,6 @@ import { loadScrollMotion } from "./scroll-motion";
 import { ArchiveCredits } from "./archive-credits";
 import "./klippet-work.css";
 
-const descriptions = [
-  { nb: "Kortfilm gjennom skog og byrom.", en: "A short film through woodland and city spaces." },
-  { nb: "Sport og bekledning, fra innsiden av bokseringen.", en: "Sport and apparel, from inside the boxing ring." },
-  { nb: "Nære ansikter og en brennende basketballbane.", en: "Close faces and a burning basketball court." },
-];
-
 /** Which edit fills the frame. Before hydration: landscape for wide screens, the portrait reframe for phones. */
 type Frame = "portrait" | "landscape";
 function mediaFor(id: ProgrammeFilm, frame: Frame | null): MediaAsset {
@@ -79,7 +73,7 @@ function CutFilm({ index, current, cinema, onScreen, frame }: { index: number; c
         {/* On phones the rule fills while the film holds, then the next one arrives. */}
         <div className="kp-slate"><span aria-hidden="true"><b>{pad(index + 1)}</b> / {pad(films.length)}</span><span className="kp-slate-rule" aria-hidden="true" /><span>{t(film.category, film.categoryNb)}</span></div>
         <div className="kp-caption">
-          <div><h3 id={`${slot}-title`}>{title}</h3><p>{t(descriptions[index].en, descriptions[index].nb)}</p></div>
+          <div><h3 id={`${slot}-title`}>{title}</h3></div>
           <div className="kp-actions">
             <FilmTrigger id={id} className="kp-watch" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
               <span className="play-pill-disc"><PlayGlyph /></span><span>{t("Play film", "Spill filmen")}</span><span className="kp-runtime">{film.duration}</span>
