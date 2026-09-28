@@ -10,8 +10,12 @@ function configuredOrigin() {
   } catch { return undefined; }
 }
 
-export const siteUrl = configuredOrigin();
-export const indexable = Boolean(siteUrl && process.env.SITE_INDEXABLE === "true");
+// The live address; NEXT_PUBLIC_SITE_URL overrides it. Canonical links, the sitemap and structured data all point here.
+export const productionOrigin = "https://www.trettifem.no";
+export const siteUrl = configuredOrigin() || productionOrigin;
+// Open to search engines and AI crawlers unless SITE_INDEXABLE=false. Other hosts (previews, *.vercel.app) get a
+// noindex header from next.config.ts, so only the live address is indexed.
+export const indexable = process.env.SITE_INDEXABLE !== "false";
 // The studio's own mailbox; deployments can override it in their environment. 35mm.no is another company's
 // domain and takes no mail, so an old value pointing there falls back to the studio's address.
 const configuredContactEmail = (process.env.NEXT_PUBLIC_CONTACT_EMAIL || "").trim();
@@ -48,8 +52,8 @@ export const booking = calBooking();
 export function pageMetadata(title: string, path: string, summary = siteDescription.nb, image = "/opengraph-image", locale: Locale = "nb"): Metadata {
   return {
     title: { absolute: `${title} — 35MM` }, description: summary,
-    alternates: siteUrl ? { canonical: new URL(path, siteUrl).href } : undefined,
-    openGraph: { title: `${title} — 35MM`, description: summary, locale: locale === "nb" ? "nb_NO" : "en_GB", type: "website", siteName: "35MM", ...(siteUrl ? { url: new URL(path, siteUrl).href } : {}), images: [{ url: image, width: 1200, height: 630, alt: `${title} — 35MM` }] },
+    alternates: { canonical: new URL(path, siteUrl).href },
+    openGraph: { title: `${title} — 35MM`, description: summary, locale: locale === "nb" ? "nb_NO" : "en_GB", type: "website", siteName: "35MM", url: new URL(path, siteUrl).href, images: [{ url: image, width: 1200, height: 630, alt: `${title} — 35MM` }] },
     twitter: { card: "summary_large_image", title: `${title} — 35MM`, description: summary, images: [image] },
   };
 }

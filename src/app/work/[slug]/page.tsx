@@ -7,6 +7,7 @@ import { workNotes } from "@/lib/work-notes";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { DirectorsSurface } from "@/components/directors-cut/page";
 import { ProjectExperience } from "@/components/directors-cut/project-page";
+import { JsonLd, workPageData } from "@/lib/structured-data";
 
 type Props = { params: Promise<{ slug: string }> };
 export function generateStaticParams() { return projects.filter((project) => project.archiveStatus === "published").map(({ slug }) => ({ slug })); }
@@ -19,5 +20,7 @@ export async function generateMetadata({ params }: Props) {
 
 export default async function ProjectPage({ params }: Props) {
   const source = getProject((await params).slug); if (!source) notFound();
-  return <DirectorsSurface><ProjectExperience id={source.slug} /></DirectorsSurface>;
+  const locale = await getLanguage(); const project = localizedProject(source, locale);
+  const data = workPageData({ slug: source.slug, title: displayFilmTitle(source.slug, project.title), description: workNotes[source.slug]?.[locale] || project.description, image: source.socialImage, year: source.year, genre: project.category }, locale);
+  return <DirectorsSurface><ProjectExperience id={source.slug} /><JsonLd data={data} /></DirectorsSurface>;
 }

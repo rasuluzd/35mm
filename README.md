@@ -49,12 +49,14 @@ Measure Lighthouse on a production build (`npm run build`, then `npm start`), no
 
 Copy `.env.example` to `.env.local`:
 
-- `NEXT_PUBLIC_SITE_URL` — canonical origin.
+- `NEXT_PUBLIC_SITE_URL` — canonical origin; defaults to `https://www.trettifem.no`. Any other host gets an `X-Robots-Tag: noindex` header (`next.config.ts`), so previews and `*.vercel.app` stay out of search.
 - `NEXT_PUBLIC_CONTACT_EMAIL` — enquiry recipient, defaults to `post@trettifem.no`. (35mm.no is another company's domain; a value there is ignored.)
 - `NEXT_PUBLIC_CONTACT_PHONE` — the direct line, defaults to `944 43 355` (dialled as +47).
 - `NEXT_PUBLIC_FORMSPREE_FORM` — Formspree form ID (or `https://formspree.io/f/<id>`); defaults to the studio's form `xljdovwq`. Turn reCAPTCHA off for the form in Formspree; the site sends with `fetch` and a `_gotcha` honeypot. If sending fails, the visitor gets the email draft and the phone number.
 - `NEXT_PUBLIC_CAL_URL` — the Cal.com booking page, defaults to `https://cal.com/syntaxstudio/35mm` (a cal.eu address works too). Behind "Book et møte" to the contact page and the close. Cal's script loads only when a visitor presses it, so the site sets no third-party cookies before that; keep it that way, or the site needs a consent banner.
-- `SITE_INDEXABLE` — keep `false` until launch.
+- `SITE_INDEXABLE` — the site is open to search engines and AI crawlers; set `false` to close it.
+- `GOOGLE_SITE_VERIFICATION` / `BING_SITE_VERIFICATION` — ownership codes for Google Search Console and Bing Webmaster Tools (optional; DNS verification works too).
+- `/llms.txt` summarises the studio, services and work for AI assistants; `/robots.txt`, `/sitemap.xml` and the schema.org data (`src/lib/structured-data.tsx`) are built from the same content. `public/2eecc576fc5c63b8f2b4e2b81a404ea3.txt` is the IndexNow key (Bing, Yandex, Seznam).
 
 ## Documentation
 

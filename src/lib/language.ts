@@ -3,8 +3,8 @@ import type { MediaAsset, Project } from "./projects";
 export type Locale = "nb" | "en";
 export const LANGUAGE_COOKIE = "35mm-language";
 export const siteDescription = {
-  en: "Film and VFX studio. Commercials, social content and 3D for businesses in every industry.",
-  nb: "Film- og VFX-studio. Reklamefilm, innhold til sosiale medier og 3D for bedrifter i alle bransjer.",
+  en: "Film and VFX studio in Oslo. Commercials, social content and 3D for businesses in every industry.",
+  nb: "Film- og VFX-studio i Oslo. Reklamefilm, innhold til sosiale medier og 3D for bedrifter i alle bransjer.",
 };
 
 const strings: Record<string, string> = {

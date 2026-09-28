@@ -4,7 +4,8 @@ import { MotionProvider } from "@/components/motion-provider";
 import { LanguageProvider } from "@/components/language-provider";
 import { getLanguage } from "@/lib/server-language";
 import { siteDescription } from "@/lib/language";
-import { company, indexable, siteUrl } from "@/lib/site";
+import { indexable, siteUrl } from "@/lib/site";
+import { JsonLd, siteGraph } from "@/lib/structured-data";
 import "./globals.css";
 import "@/components/directors-cut/inner-routes.css";
 
@@ -15,20 +16,21 @@ const display = localFont({ src: "./fonts/barlow-condensed-latin-600-fixed.woff2
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLanguage();
-  const title = locale === "nb" ? "Film- og VFX-studio" : "Film and VFX studio";
+  const title = locale === "nb" ? "Reklamefilm, VFX og 3D i Oslo" : "Commercials, VFX and 3D in Oslo";
   return {
-  metadataBase: new URL(siteUrl || (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : "http://localhost:3000")),
+  metadataBase: new URL(siteUrl),
   title: { default: `35MM — ${title}`, template: "%s — 35MM" }, description: siteDescription[locale],
   robots: { index: indexable, follow: indexable },
-  applicationName: "35MM", category: title,
+  applicationName: "35MM", category: locale === "nb" ? "Filmproduksjon" : "Film production",
   icons: { icon: "/icon.svg" },
+  // Search Console / Bing Webmaster ownership, when the owner sets the codes in Vercel.
+  verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined, other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined },
   };
 }
 export const viewport: Viewport = { themeColor: "#101b1e", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const locale = await getLanguage(); const description = siteDescription[locale];
-  const organization = { "@context": "https://schema.org", "@type": "Organization", name: "35MM", legalName: company.name, description, address: { "@type": "PostalAddress", streetAddress: company.street, postalCode: company.postalCode, addressLocality: company.city, addressCountry: "NO" }, ...(siteUrl ? { url: siteUrl, logo: `${siteUrl}/brand/35mm.svg` } : {}), parentOrganization: { "@type": "Organization", name: "Syntax" } };
-  return <html lang={locale} className={`${instrument.variable} ${display.variable}`} data-scroll-behavior="smooth"><body><LanguageProvider initialLocale={locale}><MotionProvider><a href="#main" className="skip-link">{locale === "nb" ? "Hopp til innholdet" : "Skip to content"}</a>{children}</MotionProvider></LanguageProvider><script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization).replace(/</g, "\\u003c") }} /></body></html>;
+  const locale = await getLanguage();
+  return <html lang={locale} className={`${instrument.variable} ${display.variable}`} data-scroll-behavior="smooth"><body><LanguageProvider initialLocale={locale}><MotionProvider><a href="#main" className="skip-link">{locale === "nb" ? "Hopp til innholdet" : "Skip to content"}</a>{children}</MotionProvider></LanguageProvider><JsonLd data={siteGraph(locale)} /></body></html>;
 }
 
