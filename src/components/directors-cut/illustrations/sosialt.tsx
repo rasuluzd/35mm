@@ -6,7 +6,7 @@ import { useLanguage } from "../../language-provider";
 import { Illustration, SoundToggle, StageVideo, Waveform, timecode, useVideoClock } from "./base";
 import "./sosialt.css";
 
-/* Sosialt: one short-form film followed through three tools, all Svarte hansker (the 18-second vertical film).
+/* Sosialt: one short-form film followed through three tools, all Helt Texas (the 18-second vertical film).
    The plan fills a week from one shoot day, the phone plays the film under a short-video interface with its safe area
    measured, and the editor plays the real cut: nine clips at their real lengths, the poster at the end, the real sound. */
 const media = processMedia.sosialt;
@@ -112,7 +112,7 @@ function SafeZoneScene() {
           {/* No counts: the figure shows where the buttons sit, not how a post performed. */}
           <span><Glyph d={glyph.heart} /><i /></span><span><Glyph d={glyph.comment} /><i /></span><span><Glyph d={glyph.send} /><i /></span><span><Glyph d={glyph.save} /></span>
         </div>
-        <div className="ils-meta"><span className="ils-user"><i className="ils-avatar" /><b>35mm</b><em>{t("Follow", "Følg")}</em></span><span className="ils-line">{t("Black gloves, one burger, 18 seconds.", "Svarte hansker, én burger, 18 sekunder.")}</span><span className="ils-soundrow"><i />{t("Original sound", "Original lyd")}</span></div>
+        <div className="ils-meta"><span className="ils-user"><i className="ils-avatar" /><b>35mm</b><em>{t("Follow", "Følg")}</em></span><span className="ils-line">{t("Helt Texas. One burger, 18 seconds.", "Helt Texas. Én burger, 18 sekunder.")}</span><span className="ils-soundrow"><i />{t("Original sound", "Original lyd")}</span></div>
         <i ref={progress} className="ils-progress" />
         <div className="ils-nav"><Glyph d={glyph.home} /><Glyph d={glyph.search} /><Glyph d={glyph.plus} /><Glyph d={glyph.reels} /><i className="ils-me" /></div>
         <span className="ils-zone" aria-hidden="true"><i /><i /><i /><i /></span>
@@ -167,7 +167,7 @@ function VerticalEditScene() {
   // One edit, the three placements in the week's plan.
   const exportsList = [{ name: "Reels", spec: "9:16 · 0:18", done: true }, { name: "Stories", spec: "9:16 · 0:15", done: true }, { name: "Feed", spec: "4:5 · 0:15", done: false }];
   return <div ref={root} className="ils-editor il-window" data-clip="0">
-    <div className="il-titlebar" aria-hidden="true"><span className="il-lights"><i /><i /><i /></span><span>{t("Edit", "Klipp")}</span><span className="il-mono ils-file">svarte_hansker_9x16_v4</span></div>
+    <div className="il-titlebar" aria-hidden="true"><span className="il-lights"><i /><i /><i /></span><span>{t("Edit", "Klipp")}</span><span className="il-mono ils-file">helt_texas_9x16_v4</span></div>
     <div className="ils-work">
       <div className="ils-preview">
         <StageVideo videoRef={video} src={media.reel.src} poster={media.reel.poster} className="ils-preview-video" />

@@ -15,7 +15,7 @@ import "./services-mixer.css";
 const text = (en: string, nb: string): Copy => ({ nb, en });
 // Each card keeps its footage's own shape, so nothing is cropped. The full-size encode also serves phones here.
 const film = (id: string): MediaAsset => ({ ...originalFilm(id).media, mobileSrc: undefined, mobilePoster: undefined, alt: "" });
-// Dør til dør's own campaign: the magazine, the product board and the Motionview title (none of it is in the hero).
+// Motionview's own campaign: the magazine, the product board and the Motionview title (none of it is in the hero).
 const campaign: MediaAsset = { src: "/media/klippet/the-team-campaign.mp4", poster: "/media/klippet/the-team-campaign.webp", aspectRatio: "5 / 4", position: "50% 50%", mobilePosition: "50% 50%", alt: "", status: "final" };
 const can: MediaAsset = { src: "/media/cgi-cases/product-metal.mp4", mobileSrc: "/media/cgi-cases/product-metal-720.mp4", poster: "/media/cgi-cases/product-metal.webp", mobilePoster: "/media/cgi-cases/product-metal-720.webp", aspectRatio: "4 / 5", position: "50% 50%", mobilePosition: "50% 50%", alt: "", status: "final" };
 

@@ -3,7 +3,7 @@ export const homeDirectory = ["the-team", "texyy", "solstreif", "ilden", "jewels
 
 // The hero's split screen rotates these five; none of them is placed again on the homepage.
 // Each takes both half-screen planes in turn, so every hero edit is cut from shots whose subject sits mid-frame:
-// Døgnåpent (night neon), Dør til dør (streetwear portraits), Avreise (summer avenue and car),
+// Døgnåpent (night neon), Motionview (streetwear portraits), Avreise (summer avenue and car),
 // Operation Deichman (the library escalators) and Dårlig taper (the court). Changes of film are straight cuts.
 export const openingFilms = ["tokyo", "the-team", "solstreif", "hoang", "darlig-taper"] as const;
 // Hero-only loops cut by scripts/encode-klippet.py. Each poster is its loop's first frame; phones get a portrait reframe
@@ -45,7 +45,7 @@ export const programmeMedia: Record<ProgrammeFilm, { landscape: { src: string; p
 // are separate presentation roles, not additional principal placements here.
 export const sitePlacements = {
   // The films programme, then the services mixer (Film, Campaign, Social; its 3D source is the studio's own CGI reel).
-  // The campaign card shows Dør til dør's campaign shots, which the hero edit leaves out, so it is not listed again here.
+  // The campaign card shows Motionview's campaign shots, which the hero edit leaves out, so it is not listed again here.
   "/": [...programmeFilms, "passages", "texyy"],
   "/services": ["pauserommet", "megamo", "texyy"],
   "/services/film": ["pauserommet", "spillervinne"],
