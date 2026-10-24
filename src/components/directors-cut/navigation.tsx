@@ -24,7 +24,7 @@ const destinations = [
   { href: "/work", nb: "Arbeid", en: "Work", detailNb: "Alle filmene", detailEn: "All the films", media: reel("work", "35MM") },
   { href: "/services", nb: "Tjenester", en: "Services", detailNb: "Film, kampanje, sosialt og 3D", detailEn: "Film, campaign, social and 3D", media: reel("services", "Film · Kampanje · Sosialt") },
   { href: "/studio", nb: "Studio", en: "Studio", detailNb: "Folka bak 35MM", detailEn: "The people behind 35MM", media: studioReel },
-  { href: "/contact", nb: "Kontakt", en: "Contact", detailNb: "Få et tilbud", detailEn: "Get a quote", media: single("oslo") },
+  { href: "/contact", nb: "Kontakt", en: "Contact", detailNb: "Få et tilbud", detailEn: "Get a quote", media: single("tokyo") },
 ];
 const ROTATE_MS = 3600;
 

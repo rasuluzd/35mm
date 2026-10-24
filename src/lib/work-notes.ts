@@ -14,6 +14,5 @@ export const workNotes: Record<string, { nb: string; en: string }> = {
   solstreif: { nb: "Kremfarget dress, veteranbil og turkis himmel. Et kort, iscenesatt møte.", en: "A cream suit, a vintage car and a turquoise sky. A short, staged encounter." },
   hoang: { nb: "Et portrett blant rulletrapper og bokhyller, der linjene i bygget blir en del av bildet.", en: "A portrait among escalators and bookshelves, where the building's lines become part of the frame." },
   tokyo: { nb: "Gater, stasjoner, neon og mennesker i Tokyo. Et kort byportrett.", en: "Streets, stations, neon and people in Tokyo. A short city portrait." },
-  oslo: { nb: "Trikker, gateliv og mennesker som møter kameraet. Et kort byportrett fra Oslo.", en: "Trams, street life and people meeting the camera. A short city portrait of Oslo." },
   passages: { nb: "Grønne åser, en rickshaw, neon og et tog ved kysten. Et visuelt essay fra Japan.", en: "Green hills, a rickshaw, neon and a train by the coast. A visual essay from Japan." },
 };

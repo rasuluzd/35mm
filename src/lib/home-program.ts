@@ -1,5 +1,5 @@
 // These are placements, not claims that separate edits belong to one campaign.
-export const homeDirectory = ["the-team", "texyy", "solstreif", "ilden", "jewels", "megamo", "spillervinne", "brodre", "pauserommet", "darlig-taper", "hoang", "oslo", "tokyo", "lokern", "passages"] as const;
+export const homeDirectory = ["the-team", "texyy", "solstreif", "ilden", "jewels", "megamo", "spillervinne", "brodre", "pauserommet", "darlig-taper", "hoang", "tokyo", "lokern", "passages"] as const;
 
 // The hero's split screen rotates these five; none of them is placed again on the homepage.
 // Each takes both half-screen planes in turn, so every hero edit is cut from shots whose subject sits mid-frame:

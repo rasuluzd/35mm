@@ -4,7 +4,6 @@
 const titles: Record<string, string> = {
   ilden: "Ilden puster liv",
   tokyo: "Døgnåpent",
-  oslo: "Øyekontakt",
   jewels: "Iskaldt",
   megamo: "Overhand",
   texyy: "Helt Texas",
