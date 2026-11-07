@@ -22,7 +22,6 @@ export async function generateMetadata(): Promise<Metadata> {
   title: { default: `35MM — ${title}`, template: "%s — 35MM" }, description: siteDescription[locale],
   robots: { index: indexable, follow: indexable },
   applicationName: "35MM", category: locale === "nb" ? "Filmproduksjon" : "Film production",
-  icons: { icon: "/icon.svg" },
   // Search Console / Bing Webmaster ownership, when the owner sets the codes in Vercel.
   verification: { google: process.env.GOOGLE_SITE_VERIFICATION || undefined, other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined },
   };

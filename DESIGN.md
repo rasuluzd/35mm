@@ -26,6 +26,7 @@ spacing:
 - **Contact lines:** the phone (paper) and the address (amber) in Instrument Sans at 25–44 px on the contact page; the same pair follows "Start et prosjekt" in the close, under a film's ask and at the foot of the menu.
 - **Page order:** a project page is the title and facts, the screening, "Vil dere ha noe lignende?" with the three contact actions, the next film and the compact footer. The services index is the chapter index and four chapters (title, one line, link); the pipeline is gone. A service page is the title and lead, the lead film, "Det dere får", "Bak kulissene" (three figures), "Se også" and the other services, then the close.
 - **Share cards:** the default card reads FILM. / REKLAME. / CGI. with the mark; a film's card is its own JPEG picture (public/media/social) under a dark gradient with the title, "Film- og VFX-studio" and the film's category and length.
+- **Favicon:** "35" from the mark with no plate behind it: the mark is a clapperboard, so the top is opened 7° around its own hinge, and the hinge is amber. Ink on light tabs, paper on dark (`app/icon.svg`). Raster files can't switch scheme, so `favicon.ico` sits on an ink disc; `apple-icon.png` is full-bleed ink for iOS to mask.
 
 ## Current surface — 25 September 2026
 
