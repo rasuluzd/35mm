@@ -11,7 +11,7 @@ OUT = os.path.join(ROOT, "public", "media", "menu")
 os.makedirs(OUT, exist_ok=True)
 reels = {
   # (media file, start seconds, length)
-  "work": [("ilden", 12.2, 1.25), ("the-team", 24.0, 1.25), ("megamo", 19.4, 1.25), ("pauserommet", 46.2, 1.25), ("shadows-of-evil", 9.6, 1.25), ("hoang", 3.6, 1.25), ("darlig-taper", 37.0, 1.25), ("tokyo", 12.6, 1.25)],
+  "work": [("ilden", 12.2, 1.25), ("the-team", 24.0, 1.25), ("megamo", 19.4, 1.25), ("pauserommet", 46.2, 1.25), ("fairlane", 30.6, 1.25), ("hoang", 3.6, 1.25), ("darlig-taper", 37.0, 1.25), ("tokyo", 12.6, 1.25)],
   "services": [("pauserommet", 58.2, 2.1), ("megamo", 12.9, 2.1), ("texyy", 7.9, 2.1), ("jewels", 13.6, 2.1)],
 }
 manifest = {}

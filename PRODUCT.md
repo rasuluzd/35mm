@@ -1,6 +1,15 @@
 # 35MM
 <!-- impeccable:product-schema 1 -->
 
+## Current implementation — new films, November 10
+
+The owner supplied 25 new videos (Downloads/nye videoer) and asked for them on the site, sorted and shown creatively rather than as 25 identical film pages, with the new car film replacing the old one.
+
+- **Six films join the archive** with their own pages: Fairlane (ford.mp4, the car's name is on its body), Pakken (the PUMA film; it opens on a PUMA parcel notice and ends on the PUMA logo), Savastan (the name is on the jackets and the end card), Grasrota (title card in the film; the 8 s of black at the end are trimmed), Glans (jewellery) and Gatelys (night portrait). The titles come from what is visible; no clients or credits are claimed.
+- **Fairlane replaces Avreise** everywhere Avreise was: the hero rotation (new edit: headlight, Fairlane script, steering-wheel hub, the driver's smile), the archive and the menu. Avreise's media is deleted; the id `solstreif` is gone.
+- **The JØNK wall** (`/work/jonk`, `src/lib/jonk.ts`, `jonk-wall.tsx`): 19 vertical JØNK clips plus Helt Texas in four chapters (Oskar mot Mathea, Vinner Norge vinner du, Åpninger og events, Menyen). Each clip is a phone that loops silently while on screen with a story-style bar; a press plays it whole with sound, and the player runs on through the wall. The archive shows the wall as one card with a montage of one-second cuts. The clips are unlisted (not in the archive or sitemap) but playable.
+- Media is cut by `scripts/encode-films.py` (previews, posters as frame 0, full films capped near the existing rates) and recorded in `public/media/films/provenance.json`.
+
 ## Current implementation — copy and studio pass, September 26
 
 Owner request: remove everything that reads as AI-written or as explanation, remove all test disclaimers, keep the site short, cool and selling, rebuild the studio page (it looked out of place, the statement was hard to read, and it did not show who is behind 35MM), and stop leaning on Syntax.

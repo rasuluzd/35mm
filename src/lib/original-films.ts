@@ -3,7 +3,9 @@ import type { MediaAsset, Project, ProjectCategory } from "./projects";
 type WorkEntry = {
   id: string; title: string; category: string; categoryNb: string;
   archiveCategory: ProjectCategory; duration: string; ratio: string; silent?: boolean;
-  alt: string; detailAlt: string; related?: string[]; mediaId?: string;
+  alt: string; detailAlt?: string; related?: string[]; mediaId?: string;
+  // `wall`: a page of short clips with no film of its own. `partOf`: a clip on that wall, unlisted in the archive.
+  wall?: true; partOf?: string;
 };
 
 // Display names describe supplied edits, without inferring clients, credits or years.
@@ -22,13 +24,44 @@ const entries: WorkEntry[] = [
   { id: "lokern", title: "Lokern", category: "Short-form", categoryNb: "Kortformat", archiveCategory: "Culture", duration: "0:20", ratio: "16 / 9", alt: "A man waits by a lamp-lit footpath and a blue doorway at night.", detailAlt: "A close-up of a diamond bracelet under blue and red light.", related: ["brodre", "spillervinne"] },
   { id: "pauserommet", title: "Pauserommet", category: "Culture", categoryNb: "Kultur", archiveCategory: "Culture", duration: "1:15", ratio: "64 / 27", alt: "People cross the frame in front of a tall wall covered with climbing plants.", detailAlt: "An overhead view of a man on a paved path beside outdoor steps.", related: ["ilden", "spillervinne"] },
   { id: "passages", silent: true, title: "Stille passasjer", category: "Visual essay / Japan", categoryNb: "Visuelt essay / Japan", archiveCategory: "Atmosphere", duration: "0:14", ratio: "16 / 9", alt: "Green hills, a rickshaw, Tokyo neon and a train crossing beside the sea.", detailAlt: "A train passes a coastal crossing in the blue light of dusk.", related: ["tokyo", "hoang"] },
-  { id: "solstreif", mediaId: "shadows-of-evil", title: "Avreise", category: "Short-form", categoryNb: "Kortformat", archiveCategory: "Culture", duration: "0:17", ratio: "16 / 9", alt: "A man in a cream suit beside a vintage car under a turquoise sky.", detailAlt: "A man looks through the open window of a cream-coloured vintage car.", related: ["ilden", "pauserommet"] },
+  { id: "fairlane", title: "Fairlane", category: "Car / Portrait", categoryNb: "Bil / Portrett", archiveCategory: "Portrait", duration: "0:34", ratio: "16 / 9", alt: "A two-tone vintage Ford Fairlane on a tree-lined country road.", detailAlt: "The driver smiles through the window of the Fairlane.", related: ["savastan", "pauserommet"] },
+  { id: "pakken", title: "Pakken", category: "Sport / PUMA", categoryNb: "Sport / PUMA", archiveCategory: "Commercial", duration: "1:11", ratio: "16 / 9", alt: "Friends in dark tracksuits move through a courtyard between Oslo apartment blocks.", detailAlt: "A suede sneaker steps out of its box on the asphalt.", related: ["megamo", "savastan"] },
+  { id: "savastan", title: "Savastan", category: "Fashion / Apparel", categoryNb: "Mote / Klær", archiveCategory: "Fashion", duration: "0:58", ratio: "4 / 3", alt: "A man in a chain and hoodie smiles on an Oslo street.", detailAlt: "A navy track jacket with a red stripe and the Savastan script.", related: ["pakken", "the-team"] },
+  { id: "grasrota", title: "Grasrota", category: "Football", categoryNb: "Fotball", archiveCategory: "Culture", duration: "1:29", ratio: "16 / 9", alt: "Young footballers jog across a pitch in blue kit.", detailAlt: "A coach draws up the plan on a whiteboard in the changing room.", related: ["darlig-taper", "brodre"] },
+  { id: "glans", title: "Glans", category: "Product / Jewellery", categoryNb: "Produkt / Smykker", archiveCategory: "Commercial", duration: "0:17", ratio: "16 / 9", alt: "An iced-out pendant on a chain catches the light in a dark room.", detailAlt: "Diamond-set rings on a hand in low light.", related: ["jewels", "lokern"] },
+  { id: "gatelys", title: "Gatelys", category: "Portrait / Night", categoryNb: "Portrett / Natt", archiveCategory: "Portrait", duration: "0:09", ratio: "16 / 9", alt: "A man stands alone under a streetlight in a dark garden.", detailAlt: "A close face looks up into the night.", related: ["lokern", "ilden"] },
+  { id: "jonk", wall: true, title: "JØNK", category: "JØNK / Social content", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", duration: "20 × 9:16", ratio: "9 / 16", alt: "Burgers, milkshakes, a gold suit and Norway shirts: quick cuts from JØNK's social videos.", related: ["texyy"] },
+  // The JØNK wall's clips (src/lib/jonk.ts sets their order on the page).
+  ...([
+    ["jonk-oskar-mathea", "Oskar × Mathea", "0:50", "Two hosts present a new burger in front of a JØNK restaurant."],
+    ["jonk-sheriff", "Ny sheriff i byen", "0:12", "A burger and fries, then a yellow card announcing a new sheriff in town."],
+    ["jonk-oskar", "Oskars burger", "0:09", "Mustard, ketchup and a glossy bun land on a stacked burger."],
+    ["jonk-mathea", "Matheas burger", "0:11", "Sauce, crispy chicken and cheese are built into a burger."],
+    ["jonk-smakstest", "Smakstesten", "0:52", "Two people taste burgers at a table under a large portrait."],
+    ["jonk-intervju", "Intervjuet", "0:53", "A man in a gold suit is interviewed with a microphone in a kitchen."],
+    ["jonk-gulldressen", "Gulldressen", "0:49", "A man in a gold suit walks through a crowd at an event."],
+    ["jonk-brasil", "Norge mot Brasil", "0:22", "A host in a red Norway shirt with a microphone outside JØNK."],
+    ["jonk-mal", "Mål", "0:15", "A goal on a phone screen, then a burger box opens."],
+    ["jonk-premien", "Premien", "0:36", "An animated football flies into a goal and a burger appears."],
+    ["jonk-apent", "Åpent til 02", "0:17", "A host in a red football shirt announces late opening hours in a kitchen."],
+    ["jonk-grorud", "Åpnet på Grorud", "0:37", "A new JØNK restaurant with yellow walls, a lit sign and fries in the kitchen."],
+    ["jonk-10kr", "Burger for 10 kr", "0:15", "A host in sunglasses holds up a cheeseburger outside JØNK."],
+    ["jonk-bjorvika", "Bjørvika", "0:35", "Pink balloons and stacks of green JØNK boxes at a waterfront event."],
+    ["jonk-wingman", "Fried Wingman", "0:04", "An animated fried chicken burger lands on a yellow background."],
+    ["jonk-appen", "Bestill i appen", "0:14", "A tray with a burger, onion rings and a cola, labelled by a cursor."],
+    ["jonk-kombo", "Kombo", "0:10", "A burger, a milkshake and chicken fries swap places on a tray."],
+    ["jonk-milkshake", "Milkshakes", "0:16", "Three milkshakes in a row on a counter."],
+    ["jonk-chicken", "Chicken & fries", "0:07", "A gloved hand holds a box of loaded chicken fries."],
+  ] as const).map(([id, title, duration, alt]): WorkEntry => ({ id, partOf: "jonk", title, duration, alt, silent: id === "jonk-wingman" || undefined,
+    category: "JØNK / Social", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", ratio: ["jonk-milkshake", "jonk-chicken"].includes(id) ? "135 / 256" : "9 / 16" })),
 ];
 
 export const originalFilms = entries.map((item) => {
   const base = `/media/films/${item.mediaId || item.id}`;
-  const media: MediaAsset = { src: `${base}.mp4`, mobileSrc: `${base}-mobile.mp4`, poster: `${base}.webp`, mobilePoster: `${base}-mobile.webp`, aspectRatio: item.ratio, position: "50% 50%", mobilePosition: "50% 50%", alt: item.alt, status: "final" };
-  return { ...item, title: item.title.toLocaleUpperCase("nb-NO"), media, film: { ...media, src: `${base}-full.mp4`, mobileSrc: `${base}-full-mobile.mp4` }, detail: `${base}-detail.webp` };
+  // A wall clip only ever shows as a small phone, so its preview is the small cut on every screen.
+  const media: MediaAsset = { src: item.partOf ? `${base}-mobile.mp4` : `${base}.mp4`, mobileSrc: `${base}-mobile.mp4`, poster: `${base}.webp`, mobilePoster: `${base}-mobile.webp`, aspectRatio: item.ratio, position: "50% 50%", mobilePosition: "50% 50%", alt: item.alt, status: "final" };
+  const film: MediaAsset | undefined = item.wall ? undefined : { ...media, src: `${base}-full.mp4`, mobileSrc: `${base}-full-mobile.mp4` };
+  return { ...item, title: item.title.toLocaleUpperCase("nb-NO"), media, film, detail: `${base}-detail.webp` };
 });
 export type OriginalFilm = (typeof originalFilms)[number];
 export function originalFilm(id: string): OriginalFilm {
@@ -41,9 +74,9 @@ export const originalProjects: Project[] = originalFilms.map((item) => ({
   description: item.title, note: "", palette: "#171a1b",
   directors: [], production: [], authorship: [], tags: [item.category],
   formats: [item.ratio === "9 / 16" ? "Portrait" : "Landscape"],
-  featured: true, featuredOrder: ["ilden", "the-team", "solstreif", "megamo", "jewels", "texyy", "spillervinne", "pauserommet", "hoang", "tokyo", "brodre", "darlig-taper", "lokern", "passages"].indexOf(item.id), archiveStatus: "published", relatedSlugs: item.related || [],
+  featured: true, featuredOrder: ["ilden", "the-team", "fairlane", "megamo", "jewels", "texyy", "spillervinne", "pauserommet", "hoang", "tokyo", "brodre", "darlig-taper", "lokern", "passages"].indexOf(item.id), archiveStatus: item.partOf ? "unlisted" : "published", relatedSlugs: item.related || [],
   modules: [], hero: item.media, film: item.film,
-  stills: [{ src: item.detail, alt: item.detailAlt, aspectRatio: item.ratio }],
+  stills: [{ src: item.detail, alt: item.detailAlt ?? item.alt, aspectRatio: item.ratio }],
   alternateCuts: [], bts: [], credits: [], vfxCredits: [], postCredits: [], socialImage: `/media/social/${item.id}.jpg`,
 }));
 

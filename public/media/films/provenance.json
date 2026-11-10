@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-09-15T20:31:07.451285+00:00",
+  "updated_utc": "2026-11-10T14:38:25.651462+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -1627,6 +1627,954 @@
           "duration_seconds": 16.7,
           "fps": 23.98,
           "has_audio": true
+        }
+      }
+    },
+    "fairlane": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "ford.mp4",
+        "sha256": "4927c013ace61b686608a7afebc4be00ae03fc92fef9a9dc6a3d85b1de3d79c4",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 33.53
+      },
+      "preview": {
+        "start": 0.0,
+        "length": 10.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "fairlane.mp4": {
+          "bytes": 1260627,
+          "sha256": "fca9a4604edcd3a2ebce7b7bed6cff646534ed2c30b1a12443dc226e9b76b69f"
+        },
+        "fairlane.webp": {
+          "bytes": 128856,
+          "sha256": "80ca897df63029b4897548a096301da285ee446b2cc223724e9c33ed58c30861"
+        },
+        "fairlane-mobile.mp4": {
+          "bytes": 390980,
+          "sha256": "bbc5c2e2c02f80797269cd16115417fb6126bdb2d240ec7933554eb30687e2e2"
+        },
+        "fairlane-mobile.webp": {
+          "bytes": 48078,
+          "sha256": "1692e30ea0b2cb81ff2d7d7d95776ae852db88d6c1482661c70e0bb5d2b19a44"
+        },
+        "fairlane-full.mp4": {
+          "bytes": 7195722,
+          "sha256": "db8d70401c46007ed1c54b471eec849301cc7d2d30de525099906993db97af60"
+        }
+      }
+    },
+    "pakken": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "PUMA utkast 6.mp4",
+        "sha256": "34397ea1bb6469ac3d72fd96011bcdc80fb4eb79e606309792c0c6f8059950e4",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 70.95
+      },
+      "preview": {
+        "start": 44.0,
+        "length": 10.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "pakken.mp4": {
+          "bytes": 3327467,
+          "sha256": "842474e0e24c1d9f86dfa1d722387e29accde80b6a300d1732064dc2bd2d01f4"
+        },
+        "pakken.webp": {
+          "bytes": 120100,
+          "sha256": "56c93f6c55eaf71db0bdb4d85f52b0d1a4a0e390384fd9a5df64f26329848c4f"
+        },
+        "pakken-mobile.mp4": {
+          "bytes": 1021979,
+          "sha256": "4a78c771923b3deaf041860fe68618e6a1ded805a314f9b6f4821021dec91043"
+        },
+        "pakken-mobile.webp": {
+          "bytes": 46890,
+          "sha256": "1e20e1fcedd6980d07e63072f6ed4aa9252d7e9117bca7e29b5282001e795821"
+        },
+        "pakken-full.mp4": {
+          "bytes": 27637128,
+          "sha256": "85c5ed3393f2ac706274dbd0e3e26ba605b4084217d92597fc71c368151a5cde"
+        }
+      }
+    },
+    "savastan": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "savastan.mp4",
+        "sha256": "4819d73a80408df5e3f8ba4fcc3fe60ffe618569b8b4dc3327909f17eb7a28fd",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 57.81
+      },
+      "preview": {
+        "start": 6.0,
+        "length": 10.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "savastan.mp4": {
+          "bytes": 3269861,
+          "sha256": "c5e5a9608cb6ba3c4a3ab326d6bf88293ef0d45ca69b6c5e11b92bd11580b478"
+        },
+        "savastan.webp": {
+          "bytes": 49884,
+          "sha256": "a941e5aee487571a4fad81b57fd2abc0033c9eddd5db8958878f88eb645a5b49"
+        },
+        "savastan-mobile.mp4": {
+          "bytes": 1006802,
+          "sha256": "69b5c26a9001bfbf3468684e36276f9ce8ef9fc7489c7629365d640a379ea52c"
+        },
+        "savastan-mobile.webp": {
+          "bytes": 21596,
+          "sha256": "2d3cf567965696700aa49de820da8df3781cc43e09e8fd47043ca71abcd6c38d"
+        },
+        "savastan-full.mp4": {
+          "bytes": 13775413,
+          "sha256": "2aed998eb5b0fbacc2e63c4d25302e8f55e5fac4cd835355d2ad4e647ec701e5"
+        }
+      }
+    },
+    "grasrota": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "intro test3.mp4",
+        "sha256": "93e6600ed839f4e04894c8a1f97e484fc38bde7a30ed45706138c09fa4200f4d",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 96.39
+      },
+      "preview": {
+        "start": 39.0,
+        "length": 10.0
+      },
+      "full_end": 89.0,
+      "artifacts": {
+        "grasrota.mp4": {
+          "bytes": 2720399,
+          "sha256": "b93de72c6bfea78ec032ed157a6c7c65aa17e277463344ade78ced39e2f7bf48"
+        },
+        "grasrota.webp": {
+          "bytes": 122166,
+          "sha256": "a1a593909e98d7d5fa62c067316cf62bfb2c07a121b94e8779cfe5bea74cd209"
+        },
+        "grasrota-mobile.mp4": {
+          "bytes": 839168,
+          "sha256": "63531590f3d162fce4eac76de11f46bbfcaf825572faa38b72f04e1c80022457"
+        },
+        "grasrota-mobile.webp": {
+          "bytes": 43022,
+          "sha256": "e37c88d0d9e45e8d062715ae8adfc66898dc529b37e696dd8fb24872a96fcfa2"
+        },
+        "grasrota-full.mp4": {
+          "bytes": 34729206,
+          "sha256": "e491b65d33411c878cb4c73cc85b3922295ac59d8aaebbedcc66740909217c95"
+        }
+      }
+    },
+    "glans": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "lalux 1(2).mp4",
+        "sha256": "1debbefc397c07be00f55d45edfabe6a6607cbfe9db85072eb83f2532d847e0c",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 16.6
+      },
+      "preview": {
+        "start": 3.2,
+        "length": 10.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "glans.mp4": {
+          "bytes": 1767617,
+          "sha256": "3f2ac3b97649d0916e7657a7279123d2dd2274376c3ad454d6496faedd38495b"
+        },
+        "glans.webp": {
+          "bytes": 20650,
+          "sha256": "ac0644a813be316aace8f8c49c94cc99574aff3d41856733aee90c92df7ec1ee"
+        },
+        "glans-mobile.mp4": {
+          "bytes": 475895,
+          "sha256": "8f4159dc5acfd7bfc268e4a0e41357d2ccececffced0d30dc1fa4970192f5f7e"
+        },
+        "glans-mobile.webp": {
+          "bytes": 7746,
+          "sha256": "04cea869fd7d6e3476777247907c755474b51c5b4fff4c90c280521eb380c203"
+        },
+        "glans-full.mp4": {
+          "bytes": 4343094,
+          "sha256": "a467c5da714579fdc07a207a85d754fb9ef01ffd44620d7e7777c0f7d0c6d1b9"
+        }
+      }
+    },
+    "gatelys": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "cris.mov",
+        "sha256": "a2d54103214d8073ca8bb44b79b93db9c350d327d96e286d2d35ef3ee973699b",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 8.55
+      },
+      "preview": {
+        "start": 0.0,
+        "length": 8.5
+      },
+      "full_end": null,
+      "artifacts": {
+        "gatelys.mp4": {
+          "bytes": 504349,
+          "sha256": "b3e73f7305aa15851e1f8e08e47435b3c5433c4ec7094e429511960a4f198a8e"
+        },
+        "gatelys.webp": {
+          "bytes": 55150,
+          "sha256": "21e4e5f143bbcc675379750a5e6b6f53e8601f85e4a7f07340b93790e7eab2eb"
+        },
+        "gatelys-mobile.mp4": {
+          "bytes": 141053,
+          "sha256": "628761aa3a04d6a01af4461d7848cc81c94d97acd534eae3052c357ab95ad0cb"
+        },
+        "gatelys-mobile.webp": {
+          "bytes": 20712,
+          "sha256": "98c77c8233ec3425d1e4c3c5a7090f067dd8696297494e74e9bb96961422897a"
+        },
+        "gatelys-full.mp4": {
+          "bytes": 887682,
+          "sha256": "0f957f326711a92c6fc128e87464756d5e08ad025a6a7e6b16f12b0e251078c9"
+        }
+      }
+    },
+    "jonk-oskar-mathea": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "oscarxmathea3.0.mp4",
+        "sha256": "1d82eef6592986de828b08d6a307d68ccf5db630ed996ec39576b0369c4d1b14",
+        "fps": "25",
+        "audio": true,
+        "duration": 50.24
+      },
+      "preview": {
+        "start": 1.5,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-oskar-mathea.webp": {
+          "bytes": 127042,
+          "sha256": "4482f1bbf80ffa2749e9c49f7bc2d8a8b1c436a93c70e4bbf72524a07a99ff27"
+        },
+        "jonk-oskar-mathea-mobile.mp4": {
+          "bytes": 626660,
+          "sha256": "bf64a297783bac6704bce9c10e3f9e7cf35c777e9cf9eea9e76f3f257424555e"
+        },
+        "jonk-oskar-mathea-mobile.webp": {
+          "bytes": 56440,
+          "sha256": "e13f30a94181c85008149ac804ebb0f9eb2c6cda68fde5ab05dd1028de39c3d5"
+        },
+        "jonk-oskar-mathea-full.mp4": {
+          "bytes": 10435810,
+          "sha256": "90bc35439fc1e02aa6daf38acb2f277325ef2b13ac409dcba4906011a5021dc0"
+        }
+      }
+    },
+    "jonk-sheriff": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "sheriff1.0.mp4",
+        "sha256": "ce8f271521a7cf89a0ee61fe0c79211b76c8799138685c0bb8cf6276b30c4c29",
+        "fps": "25",
+        "audio": true,
+        "duration": 11.8
+      },
+      "preview": {
+        "start": 5.0,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-sheriff.webp": {
+          "bytes": 25056,
+          "sha256": "c79bed56bc77597fbf9cc5a46c884becba4a626eb599076c348ec0c8655b884c"
+        },
+        "jonk-sheriff-mobile.mp4": {
+          "bytes": 82196,
+          "sha256": "0ffbd86764aea8275e76fb8718c8a590a4935527abd8cd0802579d67b513a107"
+        },
+        "jonk-sheriff-mobile.webp": {
+          "bytes": 13304,
+          "sha256": "456da7b6f78274b5e4572aaf2aff863716be5b59770fb5ec9e12e3388de1f330"
+        },
+        "jonk-sheriff-full.mp4": {
+          "bytes": 641774,
+          "sha256": "004e181d2fc55c765ea193ef7308eac918a2e6132550d26de73ce423dd9caddd"
+        }
+      }
+    },
+    "jonk-oskar": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "introduserer oskarburger2.mp4",
+        "sha256": "380537da29c5126c0de42b6ba9ff457a00374ab29b1d5c4e51a588aa1df75cbf",
+        "fps": "25",
+        "audio": true,
+        "duration": 9.0
+      },
+      "preview": {
+        "start": 1.5,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-oskar.webp": {
+          "bytes": 39822,
+          "sha256": "f124ebe4a0211c91e00fd2a69854792ad26d824a6b99b3d9b627867be53a6a66"
+        },
+        "jonk-oskar-mobile.mp4": {
+          "bytes": 315978,
+          "sha256": "ce42d183c30c29bfe8742ff43fe4459842f3bc6d435d343cd2ed7d02c99e6a5a"
+        },
+        "jonk-oskar-mobile.webp": {
+          "bytes": 17280,
+          "sha256": "8642ce96186fc8fb9193196ffa41487fee5cec31f8ca87380b8763266b45d51f"
+        },
+        "jonk-oskar-full.mp4": {
+          "bytes": 1008280,
+          "sha256": "9781325e4aa230a0139f37c8a8430c976a0ff153911fe7156aafc92c639f69e3"
+        }
+      }
+    },
+    "jonk-mathea": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "Junk style Mathea.mp4",
+        "sha256": "301504795034d926726a8f4583dc45dc173cc02329254798db2651b757c6f56f",
+        "fps": "25",
+        "audio": true,
+        "duration": 10.88
+      },
+      "preview": {
+        "start": 3.0,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-mathea.webp": {
+          "bytes": 44682,
+          "sha256": "3f8b013102e82b00446b9ccde5822970751b3c87cfd49b86d4e8cdc3a3efb81b"
+        },
+        "jonk-mathea-mobile.mp4": {
+          "bytes": 237055,
+          "sha256": "6193a514dd558c12c68442c62657430de557dbac9ee652102ada2d36fd05dd11"
+        },
+        "jonk-mathea-mobile.webp": {
+          "bytes": 21518,
+          "sha256": "9d3cae3981efa232d65d0b01b27e628898d44d7a9e0fcbfe22194f0788241f24"
+        },
+        "jonk-mathea-full.mp4": {
+          "bytes": 909857,
+          "sha256": "f42ca18aaef63747a43f48dfd13ad5b74281b422e8fa45cd6880924a8f0c62f5"
+        }
+      }
+    },
+    "jonk-smakstest": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "Oskar W. tester burger m.Mathea B. Finale.mp4",
+        "sha256": "ccbe71751fe6c237135f9bb4f4a5565a37b75f65f1c8dca943f7144e9a20b056",
+        "fps": "25",
+        "audio": true,
+        "duration": 51.6
+      },
+      "preview": {
+        "start": 4.5,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-smakstest.webp": {
+          "bytes": 98446,
+          "sha256": "80d983d5e61004c13c31f21150d4e4c24129f15c649521e6be63e24957acfe20"
+        },
+        "jonk-smakstest-mobile.mp4": {
+          "bytes": 366164,
+          "sha256": "9b57eb93d0fa97abba1dd0cc4ab67f4d117c75a7af89f44649247a4d3e599b9b"
+        },
+        "jonk-smakstest-mobile.webp": {
+          "bytes": 42558,
+          "sha256": "65a7676033d26c418536796361890c60d822edaeba82951d26c273ff51016ecd"
+        },
+        "jonk-smakstest-full.mp4": {
+          "bytes": 9508948,
+          "sha256": "e623d0cbfdcda346a2c36c038c8f111d0fd34214b1813ede5d539b8c845e9408"
+        }
+      }
+    },
+    "jonk-intervju": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "interview meme edition.mp4",
+        "sha256": "fb4864424dc7ae3b83bb5ee65635b3f62b48dc48f499d2d1e27eb5bf825243a5",
+        "fps": "25",
+        "audio": true,
+        "duration": 53.32
+      },
+      "preview": {
+        "start": 0.0,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-intervju.webp": {
+          "bytes": 59552,
+          "sha256": "fc2283f8ef68547d220c8332a59c23a189ffa10b81573c2a789ff1965d19bb5a"
+        },
+        "jonk-intervju-mobile.mp4": {
+          "bytes": 388170,
+          "sha256": "0b5dd84aab8c2396fe17c21d8a5bd4298b1ee03c61f56ae6f3fb6c11ce16f4db"
+        },
+        "jonk-intervju-mobile.webp": {
+          "bytes": 29246,
+          "sha256": "b66467f44935356084e4e59ef2576568c7cd172a31a9da223685e36d6605c4c5"
+        },
+        "jonk-intervju-full.mp4": {
+          "bytes": 9174268,
+          "sha256": "ac9c8401aa319ecf7801fcc630e22ab6f57228a6f49763fe094727eff34a45d3"
+        }
+      }
+    },
+    "jonk-gulldressen": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "18 pluss.mp4",
+        "sha256": "a4ceb306c74321bf210fa10e5cf4e5ad3733026e773d3e714e149c207b7a98f1",
+        "fps": "25",
+        "audio": true,
+        "duration": 48.8
+      },
+      "preview": {
+        "start": 4.0,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-gulldressen.webp": {
+          "bytes": 41150,
+          "sha256": "4526beb46a121d67b88c62fa1acbc5cf5154f1419f28b149b1bf82aa6e6d85b4"
+        },
+        "jonk-gulldressen-mobile.mp4": {
+          "bytes": 464559,
+          "sha256": "18eeefaa51b8b4191e60439e1128382ad349cdcd4b069e84da2d75a60caa5cd8"
+        },
+        "jonk-gulldressen-mobile.webp": {
+          "bytes": 17682,
+          "sha256": "b372c4da2f8899c2f4c9e65dd07d3d2b8ee47f13e894fa83c5d72eafd2dfd88c"
+        },
+        "jonk-gulldressen-full.mp4": {
+          "bytes": 11139207,
+          "sha256": "d51e9bb862dff1db1d9e1ce9b09e3bfa15f22f2250af7fc9af000717cdf23190"
+        }
+      }
+    },
+    "jonk-brasil": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "brasil3.mp4",
+        "sha256": "56c6b42eb22d85c863df465724de619b85fc57a42528e6be1b44906a7705466b",
+        "fps": "25",
+        "audio": true,
+        "duration": 21.96
+      },
+      "preview": {
+        "start": 0.0,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-brasil.webp": {
+          "bytes": 68272,
+          "sha256": "f5123eb50cc6d5319af22933b1b191b47571939d838e34e7d1b1b6d0e49b5be2"
+        },
+        "jonk-brasil-mobile.mp4": {
+          "bytes": 512168,
+          "sha256": "237dceefdc8bb15b345f8469c7e95343876a95fc67442ab233137100a07bc6ec"
+        },
+        "jonk-brasil-mobile.webp": {
+          "bytes": 33398,
+          "sha256": "05dbcbda8f47de9f524a83676eb2efdf6b34c8fae5848a4615c0fca146ecb51b"
+        },
+        "jonk-brasil-full.mp4": {
+          "bytes": 4349699,
+          "sha256": "7529af6f1b880df22853d47d2a0f1c085eec31fbe9296921d21c713e930eee73"
+        }
+      }
+    },
+    "jonk-mal": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "mål.mp4",
+        "sha256": "8c7478fa22df78a8484fbf14e0ae062ebcef81ce8cf3c9eed6c4f7adc5af247a",
+        "fps": "25",
+        "audio": true,
+        "duration": 15.28
+      },
+      "preview": {
+        "start": 0.0,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-mal.webp": {
+          "bytes": 27954,
+          "sha256": "ea6965cf26fa2e080245c13b5979e7ab4cc4f0fe504903c21afcdfd245e0e1f9"
+        },
+        "jonk-mal-mobile.mp4": {
+          "bytes": 278351,
+          "sha256": "227cf3b9d805f593450c8c2c6e23860b7944caf731d96a021c3d99e0633f841e"
+        },
+        "jonk-mal-mobile.webp": {
+          "bytes": 13456,
+          "sha256": "9aee64f82a019e51b3d929f3f21f87ee39eaadd58625a0ad7b82d7e6ec8d439d"
+        },
+        "jonk-mal-full.mp4": {
+          "bytes": 1458288,
+          "sha256": "928dbff2d0019d6326a923c1b6c96798caed71e8d9ff4fa3034a6fa6da31c04d"
+        }
+      }
+    },
+    "jonk-premien": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "fotball.mp4",
+        "sha256": "ef7e0aed2811aaba61b2b7a732e28d529ab6f38d61f64b249481f4cb4f21ef66",
+        "fps": "24",
+        "audio": true,
+        "duration": 36.13
+      },
+      "preview": {
+        "start": 3.6,
+        "length": 7.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-premien.webp": {
+          "bytes": 46474,
+          "sha256": "cfe5dcbe3bf34efc3a45b24584baa05b404a16b85e3b22e8777f66017aaa33fb"
+        },
+        "jonk-premien-mobile.mp4": {
+          "bytes": 120886,
+          "sha256": "a137fd56d00f1cd1059def7bc19895604dfea43342a4b37c3d1d22d1e01f9bc4"
+        },
+        "jonk-premien-mobile.webp": {
+          "bytes": 20520,
+          "sha256": "f585ac08e752b341388da74da04d84ab58d7fbf6fa7c1e0880b84547a1e846d2"
+        },
+        "jonk-premien-full.mp4": {
+          "bytes": 1620247,
+          "sha256": "2dd2702c8681e7241d1ec19288f7e051c4d643d79e8bf293820fc28418d0ebfb"
+        }
+      }
+    },
+    "jonk-apent": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "bamm3.mp4",
+        "sha256": "90591746174117fff0b24f483345a216bf5b9177f92691900daa9967fccf85d5",
+        "fps": "25",
+        "audio": true,
+        "duration": 17.4
+      },
+      "preview": {
+        "start": 5.0,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-apent.webp": {
+          "bytes": 54844,
+          "sha256": "2e8ae3d4dd14d457607917ae080ce00d24a98fa8ee57aaf3bdbf2dae3d492d28"
+        },
+        "jonk-apent-mobile.mp4": {
+          "bytes": 560973,
+          "sha256": "54b826cf195e0c7ef944e741660e98f2b624ccf374c0241b1a405e8adb125cae"
+        },
+        "jonk-apent-mobile.webp": {
+          "bytes": 26194,
+          "sha256": "aae501e5c3b93b431e33eb4d6a319318ddb68783b9651854f78834b051c8f4a2"
+        },
+        "jonk-apent-full.mp4": {
+          "bytes": 4294337,
+          "sha256": "c9cf67ea60ea0d6cf6e2409e15af498405ffc8083de834d244eab07aa50f1c97"
+        }
+      }
+    },
+    "jonk-grorud": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "grorud.mp4",
+        "sha256": "796276ca3e862511ec3a3f2d3c1d6d3078a8f70c805b79f9c3dab82254aece61",
+        "fps": "30",
+        "audio": true,
+        "duration": 37.3
+      },
+      "preview": {
+        "start": 7.2,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-grorud.webp": {
+          "bytes": 59472,
+          "sha256": "343416f4995be200c614eadf998e3cc1fe455b2afed92737da43226d35492145"
+        },
+        "jonk-grorud-mobile.mp4": {
+          "bytes": 683915,
+          "sha256": "ea950767252ae2ef545e3dd5f6ba9553834ba92e14c9fc3492d7d85da0182e14"
+        },
+        "jonk-grorud-mobile.webp": {
+          "bytes": 27766,
+          "sha256": "d8d9dfa8272b98d5ddf2fe50ea943d99a6d9822b285dd31c99e5e6e08f70d5af"
+        },
+        "jonk-grorud-full.mp4": {
+          "bytes": 10663370,
+          "sha256": "7606b1838ce3483f42beb6704ab650e72ec3f449954cb21a9d332c53ed55ab9e"
+        }
+      }
+    },
+    "jonk-10kr": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "10kr.mp4",
+        "sha256": "27f1beabfd06162e3199ed0dac6db85e172b15f0415c394e56af429daf8d4681",
+        "fps": "25",
+        "audio": true,
+        "duration": 14.68
+      },
+      "preview": {
+        "start": 8.4,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-10kr.webp": {
+          "bytes": 57798,
+          "sha256": "3192318881b0f58f6bcfe8d271f5ba458893d09cf0f82df9f00082df0619e19b"
+        },
+        "jonk-10kr-mobile.mp4": {
+          "bytes": 410178,
+          "sha256": "e4aa890496520f445d898eba2b9fac2e585ab202e6ebf88e328bcaca83309c9d"
+        },
+        "jonk-10kr-mobile.webp": {
+          "bytes": 28198,
+          "sha256": "ebb9ee69fdebe7518149d2d2ca058cea0f9aeaab5ade5c2a335ca00ab59e0810"
+        },
+        "jonk-10kr-full.mp4": {
+          "bytes": 2809157,
+          "sha256": "b8b3834ea39df3358b933d480acd57ec792cb70b82c60ac03f7409d2dfcc8676"
+        }
+      }
+    },
+    "jonk-bjorvika": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "BJØRVIKA.mp4",
+        "sha256": "1c18a2949724e17c8ca9b3fffeff085aafc4e5ace658061ca7fd2593976474fc",
+        "fps": "25",
+        "audio": true,
+        "duration": 35.0
+      },
+      "preview": {
+        "start": 16.5,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-bjorvika.webp": {
+          "bytes": 86062,
+          "sha256": "3dc7fb5ed0707d1bdb25f6ce296a86bf6423b4b3bae3d87a6807943ce71fbc6a"
+        },
+        "jonk-bjorvika-mobile.mp4": {
+          "bytes": 686879,
+          "sha256": "0b0c3dc8da055d5bb32c5ad5833eec1bf4ade137ac4db4fae27d2cc2b8a25c87"
+        },
+        "jonk-bjorvika-mobile.webp": {
+          "bytes": 41826,
+          "sha256": "5dc553dc09e7ec2b4df4aebd0a614a7d29b1935f05dce45227f30b137c4291cf"
+        },
+        "jonk-bjorvika-full.mp4": {
+          "bytes": 7326512,
+          "sha256": "f16fb9855265d187df56be94e8e733fdfc4e5cc169bd24b7a7bb5bdb96e0e775"
+        }
+      }
+    },
+    "jonk-wingman": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "wingman4.mp4",
+        "sha256": "a6b403d6799942b8f522d82ca277434dbe5b723019e2c8c878527a7ae70287c9",
+        "fps": "30",
+        "audio": false,
+        "duration": 4.47
+      },
+      "preview": {
+        "start": 1.3,
+        "length": 3.1
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-wingman.webp": {
+          "bytes": 46960,
+          "sha256": "48670f04436c61b76e653a7f7554bd7f55f522d050872199a82c9a13a751d2bc"
+        },
+        "jonk-wingman-mobile.mp4": {
+          "bytes": 43462,
+          "sha256": "b540be1a40881af97aa33b23c60d0b69f422ee12d4d25e9bc3efe9d6db6e13a1"
+        },
+        "jonk-wingman-mobile.webp": {
+          "bytes": 25812,
+          "sha256": "95c19bfac42de531216e0d16ebf9d6f44fead0b9db8b79d09521ff161543e973"
+        },
+        "jonk-wingman-full.mp4": {
+          "bytes": 121929,
+          "sha256": "094de9e44851a4bff1ddb2f4e5b2aaca5f393a8785058ce600b17001fa107749"
+        }
+      }
+    },
+    "jonk-appen": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "freeze 2.mp4",
+        "sha256": "b9a5310b10233cc3c21c48596b746f9326efae0dec26c6e42ce08fc38eba5335",
+        "fps": "30",
+        "audio": true,
+        "duration": 13.57
+      },
+      "preview": {
+        "start": 4.0,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-appen.webp": {
+          "bytes": 62468,
+          "sha256": "6896603af912c350a451893c0d26ad888bcd58e10b70087e8e6728ed56b43958"
+        },
+        "jonk-appen-mobile.mp4": {
+          "bytes": 155519,
+          "sha256": "23fb7691675c07862a1d3035c211a6f1c7e138d671b85d1934e44ad0751b6048"
+        },
+        "jonk-appen-mobile.webp": {
+          "bytes": 31352,
+          "sha256": "956792f4515e98b7b2de8dcf781ad862a9e94c3519f107c3349bf6aca9e3f40f"
+        },
+        "jonk-appen-full.mp4": {
+          "bytes": 1379696,
+          "sha256": "84a34a45e2c3c6a45d52dbdca92cc855b7edec7cac60ad711be7cfc7c9b27da1"
+        }
+      }
+    },
+    "jonk-kombo": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "pc (2).mp4",
+        "sha256": "5b72411ca67aaee942a5d323d0ef10f0730955cd1f3a66ad66ffa002abffd97f",
+        "fps": "30",
+        "audio": true,
+        "duration": 10.1
+      },
+      "preview": {
+        "start": 0.0,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-kombo.webp": {
+          "bytes": 25680,
+          "sha256": "ee511c605c12c18a52157469f665957512e8edd2fd93f0e4d51f64f6418130d4"
+        },
+        "jonk-kombo-mobile.mp4": {
+          "bytes": 129077,
+          "sha256": "b061cce4c6dd0ccaabe76b62cc27d793ff194150f3c50b0217033cb566b0420c"
+        },
+        "jonk-kombo-mobile.webp": {
+          "bytes": 10842,
+          "sha256": "8c0465f6ba503bc07674a0b05e18dfbab9d63eb8c7db80b8e00d00454fade6c4"
+        },
+        "jonk-kombo-full.mp4": {
+          "bytes": 559768,
+          "sha256": "3aab92f76b0c7abdf8b1c9a53d6c1ec3fec5929f4bc2d9f74aadef9982535aea"
+        }
+      }
+    },
+    "jonk-milkshake": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "final shhaakkeeeeeeeeeeeeeeee.mp4",
+        "sha256": "a8e52ce3b51afa8d06591be117eead602c136e58d04196e18d4ff12c070ddd07",
+        "fps": "24",
+        "audio": true,
+        "duration": 16.42
+      },
+      "preview": {
+        "start": 4.8,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-milkshake.webp": {
+          "bytes": 28016,
+          "sha256": "c35f386bbc74ebb8805d7862b643b47ba2c1617eeb8b7eba150ef1451c7c04d2"
+        },
+        "jonk-milkshake-mobile.mp4": {
+          "bytes": 198487,
+          "sha256": "8dd513789b6400baec1e40da9fbe069019de43dc2fbc93e27ed09d42ee1c12c5"
+        },
+        "jonk-milkshake-mobile.webp": {
+          "bytes": 13434,
+          "sha256": "eff9dc535e846ae17e27d51ff777cc0ed2c26346409f54eaad9ecb6b5b8118c8"
+        },
+        "jonk-milkshake-full.mp4": {
+          "bytes": 1285290,
+          "sha256": "b29915aaa46b46a2b6c26ad321be072cea8e1618f46661331bd292763e0e4161"
+        }
+      }
+    },
+    "jonk-chicken": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "finale chies.mp4",
+        "sha256": "b2bc575c5abc2c8b8538c9303de219ef76aae2208970b5b18b1855987b31597a",
+        "fps": "24",
+        "audio": true,
+        "duration": 7.38
+      },
+      "preview": {
+        "start": 2.9,
+        "length": 4.4
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-chicken.webp": {
+          "bytes": 40186,
+          "sha256": "af8f1d7297c4f8c359f988146af97ff9334973420771bb1f5958d9b78571a6f4"
+        },
+        "jonk-chicken-mobile.mp4": {
+          "bytes": 104591,
+          "sha256": "4864d58f9deea63c621e85945b8f79c633219011d75dc06fcd33e6edf2baedd4"
+        },
+        "jonk-chicken-mobile.webp": {
+          "bytes": 21564,
+          "sha256": "bacfbcd61c4d28a71bf4488045b0ceb3ccf9119dcaf4583d31184afa954f4eaa"
+        },
+        "jonk-chicken-full.mp4": {
+          "bytes": 550638,
+          "sha256": "78d1eb997e6a0df686ae9bed7e4b8bf72ca2a16894a47ebcaaa3691bc1d4a316"
+        }
+      }
+    },
+    "jonk": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "montage": [
+        {
+          "file": "18 pluss.mp4",
+          "start": 6.0,
+          "length": 1
+        },
+        {
+          "file": "Junk style Mathea.mp4",
+          "start": 7.6,
+          "length": 1
+        },
+        {
+          "file": "final shhaakkeeeeeeeeeeeeeeee.mp4",
+          "start": 7.0,
+          "length": 1
+        },
+        {
+          "file": "brasil3.mp4",
+          "start": 4.4,
+          "length": 1
+        },
+        {
+          "file": "grorud.mp4",
+          "start": 7.4,
+          "length": 1
+        },
+        {
+          "file": "BJØRVIKA.mp4",
+          "start": 19.0,
+          "length": 1
+        },
+        {
+          "file": "finale chies.mp4",
+          "start": 3.5,
+          "length": 1
+        },
+        {
+          "file": "oscarxmathea3.0.mp4",
+          "start": 10.0,
+          "length": 1
+        },
+        {
+          "file": "mål.mp4",
+          "start": 0.5,
+          "length": 1
+        },
+        {
+          "file": "wingman4.mp4",
+          "start": 1.6,
+          "length": 1
+        }
+      ],
+      "artifacts": {
+        "jonk.mp4": {
+          "bytes": 1621895,
+          "sha256": "0bdaf673df0fbdf2410d2212c87bd674820fcfef1ff2cc56cfe5ed16019dfd5d"
+        },
+        "jonk.webp": {
+          "bytes": 47006,
+          "sha256": "2cb349b1decc1fa724e7f200fa7f19f99f2e118a6f299589864a1697f42e21a7"
+        },
+        "jonk-mobile.mp4": {
+          "bytes": 699563,
+          "sha256": "92fef96bb23f9a5b6a07801bd37f4505dbe1597d6aae6742e15a40bdfcd07af2"
+        },
+        "jonk-mobile.webp": {
+          "bytes": 24888,
+          "sha256": "cd1dddf9f31c42a996eae341920a80714f450c89263b2abc3b65e5a723de615f"
         }
       }
     }

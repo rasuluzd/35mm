@@ -85,6 +85,92 @@
    "sha256": "cab29b22a2ae2b194c519bc46c81b5be27347c070ab45ae2891da5a3a82bd2f7"
   }
  },
+ "fairlane-hero": {
+  "source": "ford.mp4",
+  "segments": [
+   [
+    1.62,
+    3.17,
+    null,
+    1
+   ],
+   [
+    6.54,
+    8.13,
+    null,
+    1
+   ],
+   [
+    13.14,
+    14.18,
+    null,
+    1
+   ],
+   [
+    30.0,
+    33.4,
+    null,
+    1
+   ]
+  ],
+  "duration": "00:00:07.67",
+  "width": 1600,
+  "height": 900,
+  "frame0_difference": 2.31,
+  "video": {
+   "path": "/media/klippet/fairlane-hero.mp4",
+   "bytes": 823435,
+   "sha256": "f08705d9bee7fa8af91875bf4df4778af6e0bcc84cbd0f33fa49aa008e00899a"
+  },
+  "poster": {
+   "path": "/media/klippet/fairlane-hero.webp",
+   "bytes": 93514,
+   "sha256": "3e341ef7629a1cae4a097b56d3661d895232c47b31586397ba7a88cc4b327d46"
+  }
+ },
+ "fairlane-hero-mobile": {
+  "source": "ford.mp4",
+  "segments": [
+   [
+    1.62,
+    3.17,
+    0.55,
+    1
+   ],
+   [
+    6.54,
+    8.13,
+    0.52,
+    1
+   ],
+   [
+    13.14,
+    14.18,
+    0.45,
+    1
+   ],
+   [
+    30.0,
+    33.4,
+    0.56,
+    1
+   ]
+  ],
+  "duration": "00:00:07.67",
+  "width": 720,
+  "height": 1080,
+  "frame0_difference": 2.44,
+  "video": {
+   "path": "/media/klippet/fairlane-hero-mobile.mp4",
+   "bytes": 566156,
+   "sha256": "0e6064c6ee48fbade23d5e5b4420a89edbacdc1f3adb008f5ded89a564f1ced4"
+  },
+  "poster": {
+   "path": "/media/klippet/fairlane-hero-mobile.webp",
+   "bytes": 63110,
+   "sha256": "af8378f34a2200c8d5dc09cdbbb3927477d543ac32c996eab5dd4c32169cfbdd"
+  }
+ },
  "hoang-hero": {
   "source": "hoang.mp4",
   "segments": [
@@ -397,80 +483,6 @@
    "path": "/media/klippet/pauserommet-portrait.webp",
    "bytes": 90302,
    "sha256": "e7b00f6dfa88bc6ddba3ebedd795fb70cd4dd5011e656964dd845f3f30aa54fa"
-  }
- },
- "solstreif-hero": {
-  "source": "shadows of evil 1.0.mp4",
-  "segments": [
-   [
-    2.52,
-    4.5,
-    null,
-    1
-   ],
-   [
-    6.62,
-    9.12,
-    null,
-    1
-   ],
-   [
-    12.46,
-    15.0,
-    null,
-    1
-   ]
-  ],
-  "duration": "00:00:07.05",
-  "width": 1600,
-  "height": 900,
-  "frame0_difference": 2.99,
-  "video": {
-   "path": "/media/klippet/solstreif-hero.mp4",
-   "bytes": 1166117,
-   "sha256": "6ba315dbf6ac68ca806c4a6084da784d9b80026a2d2bada4913c8dc8c638e219"
-  },
-  "poster": {
-   "path": "/media/klippet/solstreif-hero.webp",
-   "bytes": 203470,
-   "sha256": "bbaa3f86707e8a43ebeaecfe92d60d349c93e1a47d772cc4ec66556f4c5fc86f"
-  }
- },
- "solstreif-hero-mobile": {
-  "source": "shadows of evil 1.0.mp4",
-  "segments": [
-   [
-    2.52,
-    4.5,
-    0.5,
-    1
-   ],
-   [
-    6.62,
-    9.12,
-    0.47,
-    1
-   ],
-   [
-    12.46,
-    15.0,
-    0.56,
-    1
-   ]
-  ],
-  "duration": "00:00:07.05",
-  "width": 720,
-  "height": 1080,
-  "frame0_difference": 3.07,
-  "video": {
-   "path": "/media/klippet/solstreif-hero-mobile.mp4",
-   "bytes": 844159,
-   "sha256": "ab2b8aa4f25834afb98042fdc45822abb84311fe808dfb9ab677ced428ec9881"
-  },
-  "poster": {
-   "path": "/media/klippet/solstreif-hero-mobile.webp",
-   "bytes": 120286,
-   "sha256": "1efa8cae0957009b00f886be08767f47eb92c95fb92de1a95e704c0b016f68e5"
   }
  },
  "the-team-campaign": {

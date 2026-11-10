@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { originalFilms } from "../src/lib/original-films.ts";
 import { services } from "../src/lib/services.ts";
 import { workNotes } from "../src/lib/work-notes.ts";
+import { jonkWall } from "../src/lib/jonk.ts";
 import { openingEdits, openingFilms, programmeFilms, programmeMedia, sitePlacements } from "../src/lib/home-program.ts";
 
 test("public editorial pages never duplicate a film, and placements refer to supplied work", () => {
@@ -16,7 +17,7 @@ test("public editorial pages never duplicate a film, and placements refer to sup
   // Three programme films and three service examples, separate from the five opening films.
   assert.deepEqual([...programmeFilms], ["pauserommet", "megamo", "ilden"]);
   assert.deepEqual(sitePlacements["/"].slice(0, 3), [...programmeFilms]);
-  assert.deepEqual([...openingFilms], ["tokyo", "the-team", "solstreif", "hoang", "darlig-taper"]);
+  assert.deepEqual([...openingFilms], ["tokyo", "the-team", "fairlane", "hoang", "darlig-taper"]);
   for (const id of openingFilms) assert.ok(openingEdits[id], `${id} has no hero edit cut for the half-screen planes`);
   for (const id of openingFilms) assert.ok(known.has(id), `Unknown opening film ${id}`);
   for (const id of sitePlacements["/"]) assert.ok(!openingFilms.includes(id), `${id} repeats a hero film on the homepage`);
@@ -151,6 +152,13 @@ function jpegSize(file) {
 test("every film has a JPEG link preview, cut by scripts/social-images.mjs", () => {
   // next/og cannot draw the WebP posters; without these, a shared film link previews with no picture.
   for (const film of originalFilms) assert.deepEqual(jpegSize(`/media/social/${film.id}.jpg`), [1200, 630], film.id);
+});
+test("the JØNK wall shows each of its clips once, and every clip can play", () => {
+  const ids = jonkWall.flatMap(group => group.ids);
+  assert.equal(new Set(ids).size, ids.length, "A clip is on the wall twice");
+  for (const id of ids) assert.ok(originalFilms.some(film => film.id === id && film.film?.src), `${id} is not a playable film`);
+  for (const film of originalFilms.filter(item => item.partOf)) assert.ok(ids.includes(film.id), `${film.id} is unlisted but missing from the wall`);
+  assert.equal(originalFilms.find(film => film.id === "jonk").duration, `${ids.length} × 9:16`, "The archive card's count is stale");
 });
 test("every work page has a distinct description in both languages", () => {
   for (const locale of ["nb", "en"]) {

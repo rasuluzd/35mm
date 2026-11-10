@@ -39,7 +39,7 @@ WALK = [-0.08016432271560266, 0.4852322765658083, -1.073459782447154, 1.23801227
 PAUSE_PRE = 'crop=3840:1620:0:270'  # the film is letterboxed 2.37:1 inside UHD
 # Each master's frame rate, kept by its loops (Tokyo's slowed shots are interpolated to its own 25).
 RATES = {'uten tekst pr.mp4': '24', 'ILDENPUSTERLIV.mp4': '24000/1001', 'megamo megamo4.mp4': '24000/1001',
-         '54.mp4': '25', 'the team.mp4': '24000/1001', 'shadows of evil 1.0.mp4': '24000/1001', 'hoang.mp4': '25',
+         '54.mp4': '25', 'the team.mp4': '24000/1001', 'ford.mp4': '24000/1001', 'hoang.mp4': '25',
          'dårlig taper finale 1.mp4': '24000/1001'}
 
 # Segments: (start, end, horizontal crop centre or "walk", speed). Speed 1 is real time.
@@ -82,12 +82,12 @@ EDITS = {
     # magazine, its pages, the STHU cover, the pages flying, the product board and the Motionview title. Full frame.
     'the-team-campaign': dict(file='the team.mp4', size=(1350, 1080), pre=None, crf=24, maxrate=3.2,
                               segs=[(0.00, 1.40, None, 1), (2.40, 3.40, None, 1), (16.25, 17.45, None, 1), (17.50, 19.00, None, 1), (19.00, 20.90, None, 1)]),
-    # Avreise: the walk down the avenue, the low-angle portrait, the window portrait. The car-wide is left out:
-    # at half width it loses either the car or the man.
-    'solstreif-hero': dict(file='shadows of evil 1.0.mp4', size=(1600, 900), pre=None, crf=27, maxrate=3.2,
-                           segs=[(2.52, 4.50, None, 1), (6.62, 9.12, None, 1), (12.46, 15.00, None, 1)]),
-    'solstreif-hero-mobile': dict(file='shadows of evil 1.0.mp4', size=(720, 1080), pre=None, crf=26, maxrate=2, crop=(1440, 2160, 3840),
-                                  segs=[(2.52, 4.50, 0.50, 1), (6.62, 9.12, 0.47, 1), (12.46, 15.00, 0.56, 1)]),
+    # Fairlane (source in Downloads/nye videoer): the headlight, the Fairlane script, the steering-wheel hub and the
+    # driver's smile. The wides and the side-on wheel are left out: at half width they lose the car or the subject.
+    'fairlane-hero': dict(file='ford.mp4', size=(1600, 900), pre=None, crf=27, maxrate=3.2,
+                          segs=[(1.62, 3.17, None, 1), (6.54, 8.13, None, 1), (13.14, 14.18, None, 1), (30.00, 33.40, None, 1)]),
+    'fairlane-hero-mobile': dict(file='ford.mp4', size=(720, 1080), pre=None, crf=26, maxrate=2, crop=(1440, 2160, 3840),
+                                 segs=[(1.62, 3.17, 0.55, 1), (6.54, 8.13, 0.52, 1), (13.14, 14.18, 0.45, 1), (30.00, 33.40, 0.56, 1)]),
     # Operation Deichman: overhead on the escalator, the walk past the glass, the turn on the escalator, the close-up.
     # The soft back-of-head shot between the last two is left out.
     'hoang-hero': dict(file='hoang.mp4', size=(1440, 994), pre=None, crf=27, maxrate=3.2,

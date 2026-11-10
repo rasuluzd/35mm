@@ -34,7 +34,7 @@ export const services = [
 export type Service = (typeof services)[number];
 export function serviceBySlug(slug: string) { return services.find(service => service.slug === slug); }
 export function serviceForWork(id: string) {
-  if (["the-team", "jewels", "megamo"].includes(id)) return services[1];
-  if (["texyy", "brodre", "darlig-taper", "lokern", "solstreif"].includes(id)) return services[2];
+  if (["the-team", "jewels", "megamo", "pakken", "savastan", "glans"].includes(id)) return services[1];
+  if (["texyy", "brodre", "darlig-taper", "lokern", "fairlane", "gatelys"].includes(id) || id.startsWith("jonk")) return services[2];
   return services[0];
 }

@@ -26,14 +26,14 @@ export function FilmTrigger({ id, children, className = "", label, href, start }
   return <a aria-label={label} aria-haspopup="dialog" className={`dc-film-trigger ${className}`} href={href || `/work/${id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); open(id, event.currentTarget, start); }}>{children || <><PlayIcon /><span>{id === "selection" ? t("Watch video", "Se video") : t("Watch film", "Se filmen")}</span></>}</a>;
 }
 /** The film after this one, in the order the work is presented across the site. */
-function nextFilmId(id: string) {
-  const order: readonly string[] = homeDirectory;
-  const index = order.indexOf(id);
-  if (index >= 0) return order[(index + 1) % order.length];
-  const all = originalFilms.map(film => film.id);
-  return all[(all.indexOf(id) + 1) % all.length];
+function nextFilmId(id: string): string {
+  // A wall clip plays on to the next clip of its wall; everything else follows the archive order, skipping walls.
+  const archive: readonly string[] = homeDirectory;
+  const order = archive.includes(id) ? archive : originalFilms.map(film => film.id);
+  const next = order[(order.indexOf(id) + 1) % order.length];
+  return playable(next) ? next : nextFilmId(next);
 }
-const playable = (id: string) => originalFilms.some(item => item.id === id && item.film.src);
+const playable = (id: string) => originalFilms.some(item => item.id === id && item.film?.src);
 export function DirectorsShell({ concept, children, baseHref = "", navigation, projectBaseHref = "/work" }: { concept: string; children: ReactNode; baseHref?: string; navigation?: ReactNode; projectBaseHref?: string }) {
   const { t } = useLanguage(); const { setPlayerOpen, reduced, paused } = useMotion();
   const bildefelt = concept.includes("bf-site");
@@ -84,8 +84,8 @@ export function DirectorsShell({ concept, children, baseHref = "", navigation, p
   function screeningFilm(id: string): ScreeningFilm {
     const film = originalFilm(id); const [width, height] = film.ratio.split("/").map(Number);
     // Always the full-resolution encode: the phone cuts are 960 px wide and too soft once the film is fullscreen.
-    return { id, title: displayFilmTitle(id), meta: `${t(film.category, film.categoryNb)} · ${film.duration}`, src: film.film.src!, poster: film.media.poster,
-      ratio: width / height, silent: film.silent === true, captions: film.film.captions, projectHref: `${projectBaseHref}/${id}`,
+    return { id, title: displayFilmTitle(id), meta: `${t(film.category, film.categoryNb)} · ${film.duration}`, src: film.film!.src!, poster: film.media.poster,
+      ratio: width / height, silent: film.silent === true, captions: film.film?.captions, projectHref: `${projectBaseHref}/${film.partOf ?? id}`,
       askHref: `/contact?type=${encodeURIComponent(serviceForWork(id).type)}&ref=${id}` };
   }
   /** Puts a film on the screening. From a press it starts at once, with sound; from a shared link it waits for play. */
@@ -161,7 +161,7 @@ export function DirectorsShell({ concept, children, baseHref = "", navigation, p
         </nav>
         <div className="dc-menu-film">
           {bildefelt && <div className="bf-menu-image"><img src="/media/bildefelt/new-cut/lokern-night.webp" alt={t("A night scene from Lokern", "En nattscene fra Lokern")} width="1440" height="810" loading="lazy" decoding="async" /></div>}
-          {!focusedDepth && <FilmTrigger id="solstreif"><img src={originalFilm("solstreif").media.poster} alt={t(`${displayFilmTitle("solstreif")}, a film by 35MM`, `${displayFilmTitle("solstreif")}, en film fra 35MM`)} /><span><PlayIcon />{t(`Watch ${displayFilmTitle("solstreif")}`, `Se ${displayFilmTitle("solstreif")}`)}</span></FilmTrigger>}
+          {!focusedDepth && <FilmTrigger id="fairlane"><img src={originalFilm("fairlane").media.poster} alt={t(`${displayFilmTitle("fairlane")}, a film by 35MM`, `${displayFilmTitle("fairlane")}, en film fra 35MM`)} /><span><PlayIcon />{t(`Watch ${displayFilmTitle("fairlane")}`, `Se ${displayFilmTitle("fairlane")}`)}</span></FilmTrigger>}
           <p>{t("Commercials, social content and 3D. For every industry.", "Reklamefilm, sosiale medier og 3D. For alle bransjer.")}</p><a href={`mailto:${contactEmail}`}>{contactEmail}</a>
         </div>
       </div>

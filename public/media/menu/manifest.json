@@ -1,6 +1,6 @@
 {
   "work": {
-    "bytes": 2077939,
+    "bytes": 1909150,
     "cuts": [
       [
         "ilden",
@@ -23,8 +23,8 @@
         1.25
       ],
       [
-        "shadows-of-evil",
-        9.6,
+        "fairlane",
+        30.6,
         1.25
       ],
       [
@@ -45,7 +45,7 @@
     ]
   },
   "work-mobile": {
-    "bytes": 1024200,
+    "bytes": 944437,
     "cuts": [
       [
         "ilden",
@@ -68,8 +68,8 @@
         1.25
       ],
       [
-        "shadows-of-evil",
-        9.6,
+        "fairlane",
+        30.6,
         1.25
       ],
       [
