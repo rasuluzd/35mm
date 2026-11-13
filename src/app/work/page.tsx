@@ -14,7 +14,7 @@ function searchText(project: Project) {
   return [displayFilmTitle(project.slug, project.title), categoryLabel(project.category, "nb"), categoryLabel(project.category, "en"), film?.category, film?.categoryNb].filter(Boolean).join(" ");
 }
 
-export async function generateMetadata() { const locale = await getLanguage(); return pageMetadata(locale === "nb" ? "Arbeid" : "Work", "/work", locale === "nb" ? "Reklamefilm, musikkvideoer, kortfilmer og portretter fra 35MM." : "Commercials, music videos, short films and portraits by 35MM.", undefined, locale); }
+export async function generateMetadata() { const locale = await getLanguage(); return pageMetadata(locale === "nb" ? "Arbeid" : "Work", "/work", locale === "nb" ? "Reklamefilm, kampanjer, kortfilmer og portretter fra 35MM." : "Commercials, campaigns, short films and portraits by 35MM.", undefined, locale); }
 export default async function Work({ searchParams }: { searchParams: Promise<ArchiveParams> }) {
  const [locale, params] = await Promise.all([getLanguage(), searchParams]); const t = (en: string, nb: string) => locale === "en" ? en : nb;
  const result = queryArchive(parseArchiveQuery(params), undefined, searchText);

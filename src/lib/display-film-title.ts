@@ -21,6 +21,7 @@ const titles: Record<string, string> = {
   grasrota: "Grasrota",
   glans: "Glans",
   gatelys: "Gatelys",
+  guangzhou: "Guangzhou",
   jonk: "JØNK",
   "jonk-oskar-mathea": "Oskar × Mathea",
   "jonk-sheriff": "Ny sheriff i byen",
@@ -45,4 +46,11 @@ const titles: Record<string, string> = {
 
 export function displayFilmTitle(id: string, fallback?: string): string {
   return titles[id] || fallback || id;
+}
+
+// A project page that carries its project's name, not its film's: PUMA's page is the campaign; the film in it is Pakken.
+const projects: Record<string, string> = { pakken: "PUMA: Everybody wants a pair" };
+/** The name of a work's page, for its tab, link previews and search results. */
+export function projectTitle(id: string, fallback?: string): string {
+  return projects[id] || displayFilmTitle(id, fallback);
 }

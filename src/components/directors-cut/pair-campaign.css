@@ -1,0 +1,128 @@
+/* PUMA, "Everybody wants a pair" (/work/everybody-wants-a-pair). 35MM's two colours the other way round: the page is paper with ink type,
+   and turns to ink on the seam when the box opens. The campaign line is the layout: EVERYBODY WANTS, the film where the
+   object of the sentence belongs, and A PAIR at the end. No accent colour; the footage carries it. */
+.kf-site .ep-page { --cut: clamp(28px, 6vw, 96px); --ep-rule: #101b1e33; --ep-quiet: #101b1eb0; background: var(--kf-paper); }
+.kf-site .ep-page :is(.ep-hero, .ep-run) { background: var(--kf-paper); color: var(--kf-ink); }
+.kf-site :is(.ep-hero, .ep-run) :is(a, button):focus-visible { outline-color: var(--kf-ink); }
+.kf-site :is(.ep-hero, .ep-run) ::selection { background: var(--kf-ink); color: var(--kf-paper); }
+/* PUMA's mark, cut from the film's end card and used as a mask, so it is ink on paper and paper on ink. */
+.kf-site .ep-mark { display: block; flex: none; width: 64px; aspect-ratio: 774 / 612; background: currentColor; -webkit-mask: url(/brand/puma.png) center / contain no-repeat; mask: url(/brand/puma.png) center / contain no-repeat; }
+
+/* Film frames: the film's own 16:9, never cropped. */
+.kf-site :is(.ep-frame, .ep-passage) { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: #0b1416; color: #fff; }
+.kf-site .ep-media.motion-media,
+.kf-site .ep-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+
+/* The hero. Phones and tablets: the line, then the film across the whole width, then one sentence. */
+.kf-site .ep-stage { position: relative; display: grid; padding: calc(var(--kf-header) + 18px) var(--pf-gutter) 0; }
+.kf-site .ep-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.kf-site .ep-top .ss-back { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 13px; color: var(--ep-quiet); }
+.kf-site .ep-top .ss-back svg { width: 18px; height: 18px; }
+.kf-site .ep-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 2px 10px; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--ep-quiet); font-variant-numeric: tabular-nums; }
+.kf-site .ep-meta .ep-mark { width: 40px; margin-right: 2px; color: var(--kf-ink); }
+.kf-site .ep-meta span + span::before { content: "/"; margin-right: 10px; opacity: .45; }
+.kf-site .ep-line {
+  /* EVERYBODY is 3.87 em wide, so a quarter of the measure fills the width on any screen. */
+  --ep-f: min((100vw - 2 * var(--pf-gutter)) / 4, 260px);
+  font-family: var(--font-display), sans-serif;
+  font-size: var(--ep-f);
+  font-weight: 600;
+  line-height: .8;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.kf-site .ep-slot { display: none; }
+.kf-site .ep-film { margin: clamp(16px, 2.6vw, 30px) calc(-1 * var(--pf-gutter)) 0; }
+.kf-site .ep-play { position: absolute; inset: 0; display: flex; align-items: flex-end; gap: 14px; padding: 14px; color: #fff; background: linear-gradient(180deg, transparent 58%, #0b141699 100%); }
+.kf-site .ep-play .ep-play-icon { --disc: 48px; }
+.kf-site .ep-play-text { display: grid; gap: 4px; padding-bottom: 2px; }
+.kf-site .ep-play-text strong { font-family: var(--font-display), sans-serif; font-size: 22px; font-weight: 600; line-height: 1; letter-spacing: -.01em; text-transform: uppercase; }
+.kf-site .ep-play-text span { font-size: 12px; color: #dce2df; font-variant-numeric: tabular-nums; }
+.kf-site .ep-play:focus-visible { outline-color: #fff; outline-offset: -6px; }
+.kf-site .ep-page .ep-lead { max-width: 15ch; margin-top: 28px; font-size: clamp(22px, 5.4vw, 30px); font-weight: 500; line-height: 1.12; letter-spacing: -.01em; }
+
+/* The slip and the chase: the pickup code as the film's notice gives it, beside the run from the shop. */
+.kf-site .ep-run { display: grid; gap: 36px; padding: clamp(60px, 9vw, 150px) var(--pf-gutter) calc(var(--cut) + clamp(48px, 6vw, 96px)); }
+.kf-site .ep-slip { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 20px; padding-top: 16px; border-top: 1px solid var(--ep-rule); }
+.kf-site .ep-slip div { display: grid; align-content: start; gap: 3px; }
+.kf-site .ep-slip dt { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--ep-quiet); }
+.kf-site .ep-slip dd { font-size: 15px; font-variant-numeric: tabular-nums; }
+.kf-site .ep-slip .ep-code { grid-column: 1 / -1; gap: 10px; }
+.kf-site .ep-code dd { font-family: var(--font-display), sans-serif; font-size: clamp(80px, 31vw, 190px); font-weight: 600; line-height: .78; letter-spacing: -.01em; }
+.kf-site .ep-run-film { margin-inline: calc(-1 * var(--pf-gutter)); }
+.kf-site .ep-passage-play { --disc: 40px; position: absolute; right: 12px; bottom: 12px; }
+.kf-site .ep-passage:focus-visible { outline-offset: -6px; outline-color: #fff; }
+
+/* The pair: ink cuts in on the seam, and the line ends. Phones: the words, the box across the width, the action. */
+.kf-site .ep-pair {
+  position: relative;
+  display: grid;
+  gap: 26px;
+  margin-top: calc(-1 * var(--cut));
+  padding: calc(var(--cut) + clamp(52px, 8vw, 130px)) var(--pf-gutter) clamp(56px, 8vw, 120px);
+  background: var(--kf-ink);
+  color: var(--kf-paper);
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+}
+.kf-site .ep-pair-copy { display: contents; }
+.kf-site .ep-pair h2 {
+  order: -1;
+  /* A PAIR. is 2.29 em wide: on a phone it fills the measure, larger than the line it finishes. */
+  font-family: var(--font-display), sans-serif;
+  font-size: min((100vw - 2 * var(--pf-gutter)) / 2.36, 300px);
+  font-weight: 600;
+  line-height: .8;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.kf-site .ep-pair-film { margin-inline: calc(-1 * var(--pf-gutter)); }
+.kf-site .ep-pair-end { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.kf-site .ep-pair-end .ep-mark { width: clamp(60px, 7vw, 104px); }
+
+@media (min-width: 1000px) {
+  .kf-site .ep-stage { padding-top: calc(var(--kf-header) + 22px); }
+  .kf-site .ep-meta { font-size: 12px; gap: 2px 14px; }
+  .kf-site .ep-meta span + span::before { margin-right: 14px; }
+  .kf-site .ep-play { padding: 30px var(--pf-gutter); gap: 16px; }
+  .kf-site .ep-play .ep-play-icon { --disc: 72px; }
+  .kf-site .ep-play-text strong { font-size: 34px; }
+  /* The slip stands low on the left; the chase runs off the right edge. */
+  .kf-site .ep-run { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: end; column-gap: clamp(36px, 5vw, 96px); }
+  .kf-site .ep-code dd { font-size: clamp(104px, 11.4vw, 220px); }
+  .kf-site .ep-run-film { margin-inline: 0 calc(-1 * var(--pf-gutter)); }
+  .kf-site .ep-passage-play { --disc: 52px; right: 20px; bottom: 20px; }
+  /* The box runs off the left edge; the words finish the line low on the right. */
+  .kf-site .ep-pair { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: clamp(36px, 5vw, 96px); }
+  .kf-site .ep-pair-film { margin-inline: calc(-1 * var(--pf-gutter)) 0; }
+  .kf-site .ep-pair-copy { display: grid; gap: 30px; }
+  .kf-site .ep-pair h2 { order: 0; font-size: clamp(120px, 14.4vw, 290px); }
+  .kf-site .ep-meta .ep-mark { width: 46px; margin-right: 4px; }
+}
+
+/* Wide screens with motion: the hero holds while the film grows out of the line. The film starts in the slot after WANTS
+   (16:9, the height of the capitals) and ends as the whole screen; pair-campaign.tsx measures the slot and reports the scroll.
+   Without script, or with reduced motion, the layout above stands. */
+@media (min-width: 1000px) and (min-height: 620px) and (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .kf-site .ep-hero { height: 250svh; }
+  .kf-site .ep-stage { position: sticky; top: 0; display: flex; flex-direction: column; height: 100svh; padding-bottom: 36px; }
+  .kf-site .ep-top { margin-bottom: 0; }
+  .kf-site .ep-line { --ep-f: min((100vw - 2 * var(--pf-gutter)) / 4, (100svh - var(--kf-header) - 210px) / 1.6); }
+  .kf-site .ep-line:first-of-type { margin-top: auto; }
+  .kf-site .ep-slot { display: inline-block; height: .74em; aspect-ratio: 16 / 9; margin-left: .2em; background: #0b1416 url(/media/films/pakken.webp) center / cover; }
+  .kf-site .ep-film { position: absolute; z-index: 2; inset: var(--kf-header) 0 0; display: grid; place-items: center; margin: 0; pointer-events: none; visibility: hidden; }
+  .kf-site .ep-hero[data-ready] .ep-film { visibility: visible; }
+  .kf-site .ep-frame {
+    width: min(100%, (100svh - var(--kf-header)) * 16 / 9);
+    pointer-events: auto;
+    transform-origin: 0 0;
+    transform: translate(calc(var(--ep-x, 0px) * (1 - var(--ep-p, 0))), calc(var(--ep-y, 0px) * (1 - var(--ep-p, 0)))) scale(calc(var(--ep-s, 1) + (1 - var(--ep-s, 1)) * var(--ep-p, 0)));
+    will-change: transform;
+  }
+  /* The line gives way as the film takes the screen; the play label arrives once it has. */
+  .kf-site :is(.ep-top, .ep-line, .ep-lead) { opacity: calc(1 - var(--ep-p, 0) * 2.4); }
+  .kf-site .ep-play { background: none; }
+  .kf-site .ep-play > * { opacity: calc(var(--ep-p, 0) * 6 - 5); }
+  .kf-site .ep-page .ep-lead { margin-top: 34px; font-size: clamp(22px, 2.1vw, 30px); }
+}

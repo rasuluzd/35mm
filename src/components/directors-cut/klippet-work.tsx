@@ -15,7 +15,9 @@ import { PlayDisc, PlayGlyph } from "../player/play-glyph";
 import { KlippetTail } from "./klippet-tail";
 import { loadScrollMotion } from "./scroll-motion";
 import { ArchiveCredits } from "./archive-credits";
+import { ProjectShelf } from "./project-shelf";
 import "./klippet-work.css";
+import { workPath } from "@/lib/work-paths";
 
 /** Which edit fills the frame. Before hydration: landscape for wide screens, the portrait reframe for phones. */
 type Frame = "portrait" | "landscape";
@@ -78,7 +80,7 @@ function CutFilm({ index, current, cinema, onScreen, frame }: { index: number; c
             <FilmTrigger id={id} className="kp-watch" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
               <span className="play-pill-disc"><PlayGlyph /></span><span>{t("Play film", "Spill filmen")}</span><span className="kp-runtime">{film.duration}</span>
             </FilmTrigger>
-            <Link className="kp-about" href={`/work/${id}`} aria-label={t(`About ${title}`, `Om ${title}`)}>{t("About the project", "Om prosjektet")}<Arrow /></Link>
+            <Link className="kp-about" href={workPath(id)} aria-label={t(`About ${title}`, `Om ${title}`)}>{t("About the project", "Om prosjektet")}<Arrow /></Link>
           </div>
         </div>
         <span className="kp-dim" aria-hidden="true" />
@@ -173,6 +175,7 @@ export function KlippetWork() {
         {films.map((id, index) => <CutFilm key={id} index={index} current={index === shot.current} cinema={cinema} frame={frame} onScreen={inView && (index === shot.back || index === shot.front)} />)}
       </div>
     </section>
+    <ProjectShelf />
     <ArchiveCredits />
     <KlippetTail />
   </div>;

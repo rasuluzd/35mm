@@ -6,6 +6,7 @@ import { MotionMedia } from "../motion-media";
 import { ArchiveOriginLink } from "../archive-origin-link";
 import { Attention, FilmField } from "./film-field";
 import "./archive-reel.css";
+import { workPath } from "@/lib/work-paths";
 
 /** kind is the category word used on the chips; details are the parts of the film's own caption that add to it. */
 export type ReelItem = { slug: string; title: string; kind: string; details: string[]; duration?: string; ratio: string; media: MediaAsset; label: string };
@@ -61,7 +62,7 @@ function ReelFilm({ item, first, share, hover, onHover }: { item: ReelItem; firs
     return () => cancelAnimationFrame(request);
   }, [live]);
   return <article className="ar-item" data-portrait={aspect < 1} data-live={live} style={{ "--ar-ratio": item.ratio, "--ar-aspect": aspect } as CSSProperties}>
-    <ArchiveOriginLink href={`/work/${item.slug}`} prefetch={false} className="ar-link" aria-label={item.label}
+    <ArchiveOriginLink href={workPath(item.slug)} prefetch={false} className="ar-link" aria-label={item.label}
       onPointerEnter={event => { if (event.pointerType === "mouse") onHover(item.slug); }} onPointerLeave={() => onHover(null)}
       onFocus={() => onHover(item.slug)} onBlur={() => onHover(null)}>
       <ViewTransition name={`film-${item.slug}`} share="morph" default="none">

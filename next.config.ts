@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
+import { movedWork } from "./src/lib/work-paths";
 
+// A work whose page has taken its project's own name keeps its old address as a permanent redirect.
 const config: NextConfig = {
+  async redirects() { return movedWork.map(([source, destination]) => ({ source, destination, permanent: true })); },
   devIndicators: false,
   poweredByHeader: false,
   reactStrictMode: true,

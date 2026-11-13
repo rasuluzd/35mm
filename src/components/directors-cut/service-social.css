@@ -1,0 +1,58 @@
+/* Social content (/services/sosialt): the kinds of short-form, each with its videos, and a month as a dial. */
+.kf-site .so-kind { display: grid; gap: clamp(20px, 2.4vw, 36px); padding: clamp(52px, 6.4vw, 108px) var(--sv-gutter) 0; scroll-margin-top: var(--kf-header); }
+.kf-site .so-kind .sv-go { width: fit-content; margin-top: -8px; }
+
+/* JØNK's phones: a swiped row on phones, five across from 700 px. */
+.kf-site .so-rail { display: flex; gap: 14px; margin: 0 calc(-1 * var(--sv-gutter)); padding: 0 var(--sv-gutter) 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sv-gutter); }
+.kf-site .so-rail::-webkit-scrollbar { display: none; }
+.kf-site .so-rail .sv-phone { flex: none; width: min(40vw, 210px); scroll-snap-align: start; }
+.kf-site .so-rail .sv-phone-seen { color: var(--sv-mark); opacity: 1; }
+
+/* A month as a dial. */
+.kf-site .so-month { display: grid; gap: clamp(30px, 4vw, 64px); margin-top: clamp(60px, 7vw, 120px); padding: clamp(48px, 5.4vw, 88px) var(--sv-gutter); border-top: 1px solid var(--sv-rule); }
+.kf-site .so-dial { position: relative; justify-self: center; width: min(100%, 360px); aspect-ratio: 1; }
+.kf-site .so-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.kf-site .so-tick { stroke: var(--sv-rule); stroke-width: 1.5; }
+.kf-site .so-tick-week { stroke: var(--sv-quiet); stroke-width: 2; }
+.kf-site .so-arc { fill: none; stroke-width: 12; }
+.kf-site .so-arc-plan { stroke: var(--sv-quiet); }
+.kf-site .so-arc-shoot { stroke: var(--sv-mark); }
+.kf-site .so-arc-edit { stroke: var(--sv-ink); }
+.kf-site .so-arc-out { stroke: #4f7c78; }
+.kf-site .so-post { fill: var(--sv-ink); opacity: .45; }
+.kf-site .so-hand { position: absolute; left: calc(50% - 1px); top: 3%; width: 2px; height: 47%; transform-origin: 50% 100%; }
+/* The hand turns about the centre but is drawn only across the rim, so the words inside stay clear. */
+.kf-site .so-hand::before { content: ""; position: absolute; top: 0; left: 0; width: 2px; height: 46%; background: var(--sv-mark); }
+.kf-site .so-hand::after { content: ""; position: absolute; top: -5px; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--sv-mark); }
+.kf-site .so-dial-label { position: absolute; translate: -50% -50%; font-family: var(--font-display), sans-serif; font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: .07em; text-transform: uppercase; color: var(--sv-soft); }
+.kf-site .so-dial strong { position: absolute; left: 50%; top: 50%; width: 3em; translate: -50% -50%; font-family: var(--font-display), sans-serif; font-size: clamp(24px, 2.4vw, 34px); font-weight: 600; line-height: .9; letter-spacing: -.01em; text-align: center; text-transform: uppercase; pointer-events: none; }
+.kf-site .so-month-copy { display: grid; align-content: center; gap: clamp(16px, 1.8vw, 26px); }
+.kf-site .so-month h2 { font-size: clamp(36px, 4.4vw, 72px); line-height: .9; letter-spacing: -.016em; }
+.kf-site .so-month ol { border-bottom: 1px solid var(--sv-rule); }
+.kf-site .so-month li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); align-items: baseline; gap: 0 14px; padding: 13px 0 14px; border-top: 1px solid var(--sv-rule); }
+.kf-site .so-month h3 { font-size: 25px; line-height: 1; letter-spacing: 0; }
+.kf-site .so-month li p { font-size: 16px; line-height: 1.42; color: var(--sv-soft); }
+.kf-site .so-incl { max-width: 36em; font-size: 14px; line-height: 1.45; color: var(--sv-quiet); }
+@media (prefers-reduced-motion: no-preference) {
+  /* One turn every sixteen seconds; the stretch the hand is in lights in the list, and each video lights as it is passed. */
+  .kf-site .so-hand { animation: so-turn 16s linear infinite; }
+  .kf-site .so-post { animation: so-post 16s linear var(--at) infinite; }
+  .kf-site .so-month li { animation: 16s linear infinite; }
+  .kf-site .so-month .so-plan { animation-name: so-plan; }
+  .kf-site .so-month .so-shoot { animation-name: so-shoot; }
+  .kf-site .so-month .so-edit { animation-name: so-edit; }
+  .kf-site .so-month .so-out { animation-name: so-out; }
+}
+@keyframes so-turn { to { rotate: 360deg; } }
+@keyframes so-post { 0% { opacity: 1; } 25%, 100% { opacity: .45; } }
+@keyframes so-plan { 0%, 16.6% { opacity: 1; } 16.7%, 100% { opacity: .42; } }
+@keyframes so-shoot { 0%, 16.6% { opacity: .42; } 16.7%, 23.2% { opacity: 1; } 23.3%, 100% { opacity: .42; } }
+@keyframes so-edit { 0%, 23.2% { opacity: .42; } 23.3%, 39.9% { opacity: 1; } 40%, 100% { opacity: .42; } }
+@keyframes so-out { 0%, 39.9% { opacity: .42; } 40%, 100% { opacity: 1; } }
+
+@media (min-width: 700px) {
+  .kf-site .so-rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
+  .kf-site .so-rail .sv-phone { width: auto; }
+  .kf-site .so-month { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
+  .kf-site .so-dial { width: min(100%, 440px); }
+}

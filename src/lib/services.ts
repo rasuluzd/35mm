@@ -1,40 +1,37 @@
 export type Copy = { nb: string; en: string };
 const copy = (nb: string, en: string): Copy => ({ nb, en });
 
-// Scope is based on the supplied brief. Nothing here names a client, a credit or a result the films don't show.
+// What 35MM sells, from the owner's brief. Nothing here names a client, a credit or a result the films don't show.
+// `lead` opens the service's page; `summary` is its line in search results, link previews, llms.txt and the index.
+// `examples` are the films the page shows, in order; no film stands on two service pages.
 export const services = [
   {
     slug: "film", number: "01", type: "Film production",
     title: copy("Filmproduksjon", "Film production"), short: copy("Film", "Film"),
-    lead: copy("Vi skriver idéen, filmer og klipper. Dere får en ferdig film i formatene dere trenger.", "We write the idea, shoot and edit. You get a finished film in the formats you need."),
-    summary: copy("Reklamefilm, musikkvideo og kortfilm. Idé, regi, opptak og klipp.", "Commercials, music videos and short films. Idea, direction, shoot and edit."),
-    delivery: [copy("Idé og konsept", "Idea and concept"), copy("Regi og opptak", "Direction and shoot"), copy("Klipp og ferdigstilling", "Edit and finishing"), copy("Versjoner og formater", "Versions and formats")],
-    process: [copy("Hvert bilde planlegges før kamera ruller.", "Every shot is planned before the camera rolls."), copy("Vi ser bildet slik det blir, opptak for opptak.", "We see the picture as it will look, take by take."), copy("Dere kommenterer utkastene. Så låser vi filmen.", "You comment on the drafts. Then we lock the film.")],
-    examples: ["pauserommet", "spillervinne"],
+    lead: copy("Vi skriver, regisserer, filmer og klipper selv. Idéen har de samme folkene rundt seg fra manus til siste klipp.", "We write, direct, shoot and edit in-house. The idea keeps the same people around it from script to final cut."),
+    summary: copy("Reklamefilm, produktfilm og kortfilm. Idé, regi, opptak og klipp.", "Commercials, product films and short films. Idea, direction, shoot and edit."),
+    examples: ["megamo", "fairlane", "pauserommet", "savastan", "jewels", "glans", "ilden", "grasrota"],
   },
   {
     slug: "kampanje", number: "02", type: "Campaign delivery",
     title: copy("Kampanjer", "Campaigns"), short: copy("Kampanje", "Campaign"),
-    lead: copy("En hovedfilm og kortere klipp til nett, sosiale medier og skjermer i butikk.", "One main film and shorter cuts for web, social media and screens in store."),
-    summary: copy("Kampanjefilm, produktfilm og versjoner til alle flater.", "Campaign films, product films and versions for every placement."),
-    delivery: [copy("Kreativ retning", "Creative direction"), copy("Kampanje- og produktfilm", "Campaign and product films"), copy("Branded content", "Branded content"), copy("Klipp til hver kanal", "Edits for every channel")],
-    process: [copy("Ett budskap, ett hovedbilde.", "One message, one key visual."), copy("Ett opptak, tre formater.", "One take, three formats."), copy("Alle filene, samlet bak én lenke.", "Every file, behind one link.")],
-    examples: ["megamo", "jewels"],
+    lead: copy("En kampanje er en idé folk kan bli med på: et lag å heie på, en kamp å vinne, en pakke alle vil ha. Vi lager alt den trenger, fra teaseren til siste video.", "A campaign is an idea people can be part of: a team to back, a match to win, a parcel everybody wants. We make everything it needs, from the teaser to the last video."),
+    summary: copy("Hele kampanjer: idéen, teaseren, lanseringen og videoene som holder den i gang.", "Whole campaigns: the idea, the teaser, the launch and the videos that keep it going."),
+    examples: ["jonk-sheriff", "jonk-oskar-mathea", "jonk-oskar", "jonk-mathea", "jonk-smakstest", "jonk-brasil", "jonk-premien", "texyy", "jonk-mal", "jonk-apent", "pakken", "the-team"],
   },
   {
     slug: "sosialt", number: "03", type: "Ongoing content",
     title: copy("Sosialt innhold", "Social content"), short: copy("Sosialt", "Social"),
-    lead: copy("Reels og korte videoer hver måned. Én opptaksdag gir innhold til flere uker.", "Reels and short videos every month. One shoot day gives you content for weeks."),
-    summary: copy("Reels, serier og løpende innhold til sosiale medier.", "Reels, series and ongoing content for social media."),
-    delivery: [copy("Ideer til kortformat", "Short-form ideas"), copy("Reels og serier", "Reels and series"), copy("Én opptaksdag, mange publiseringer", "One shoot day, many posts"), copy("Nye klipp av eksisterende opptak", "New edits of existing footage")],
-    process: [copy("Én opptaksdag kan fylle en uke.", "One shoot day can fill a week."), copy("Ingenting viktig havner under knappene i appen.", "Nothing important ends up under the app's buttons."), copy("Neste opptak planlegges mens dette publiseres.", "The next shoot is planned while this one goes out.")],
-    examples: ["texyy", "brodre"],
+    lead: copy("Sosiale medier belønner den som dukker opp jevnlig. Derfor lager vi innhold i serier: én idé som kan komme igjen uke etter uke, filmet på få opptaksdager og klippet for mobil.", "Social media rewards whoever shows up regularly. So we make content in series: one idea that can return week after week, shot on a few days and cut for the phone."),
+    summary: copy("Reels og serier til sosiale medier, måned etter måned.", "Reels and series for social media, month after month."),
+    examples: ["jonk-bjorvika", "darlig-taper", "hoang", "jonk-grorud", "jonk-10kr", "jonk-gulldressen", "jonk-kombo", "jonk-wingman", "brodre", "lokern", "tokyo", "gatelys"],
   },
 ] as const;
 export type Service = (typeof services)[number];
 export function serviceBySlug(slug: string) { return services.find(service => service.slug === slug); }
+/** The service a film's "something like this?" enquiry is filed under. */
 export function serviceForWork(id: string) {
-  if (["the-team", "jewels", "megamo", "pakken", "savastan", "glans"].includes(id)) return services[1];
-  if (["texyy", "brodre", "darlig-taper", "lokern", "fairlane", "gatelys"].includes(id) || id.startsWith("jonk")) return services[2];
+  if ((services[1].examples as readonly string[]).includes(id)) return services[1];
+  if ((services[2].examples as readonly string[]).includes(id) || id.startsWith("jonk")) return services[2];
   return services[0];
 }

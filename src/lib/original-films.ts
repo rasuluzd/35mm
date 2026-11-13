@@ -30,6 +30,8 @@ const entries: WorkEntry[] = [
   { id: "grasrota", title: "Grasrota", category: "Football", categoryNb: "Fotball", archiveCategory: "Culture", duration: "1:29", ratio: "16 / 9", alt: "Young footballers jog across a pitch in blue kit.", detailAlt: "A coach draws up the plan on a whiteboard in the changing room.", related: ["darlig-taper", "brodre"] },
   { id: "glans", title: "Glans", category: "Product / Jewellery", categoryNb: "Produkt / Smykker", archiveCategory: "Commercial", duration: "0:17", ratio: "16 / 9", alt: "An iced-out pendant on a chain catches the light in a dark room.", detailAlt: "Diamond-set rings on a hand in low light.", related: ["jewels", "lokern"] },
   { id: "gatelys", title: "Gatelys", category: "Portrait / Night", categoryNb: "Portrett / Natt", archiveCategory: "Portrait", duration: "0:09", ratio: "16 / 9", alt: "A man stands alone under a streetlight in a dark garden.", detailAlt: "A close face looks up into the night.", related: ["lokern", "ilden"] },
+  // Seventeen silent shots with a page of their own (src/lib/guangzhou.ts); the length is all of them end to end.
+  { id: "guangzhou", wall: true, silent: true, title: "Guangzhou", category: "City portrait / Guangzhou", categoryNb: "Byportrett / Guangzhou", archiveCategory: "Atmosphere", duration: "0:55", ratio: "16 / 9", alt: "Two riders in helmets and reflective vests on a motorcycle in front of an orange door.", related: ["tokyo", "passages"] },
   { id: "jonk", wall: true, title: "JØNK", category: "JØNK / Social content", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", duration: "20 × 9:16", ratio: "9 / 16", alt: "Burgers, milkshakes, a gold suit and Norway shirts: quick cuts from JØNK's social videos.", related: ["texyy"] },
   // The JØNK wall's clips (src/lib/jonk.ts sets their order on the page).
   ...([
@@ -38,14 +40,14 @@ const entries: WorkEntry[] = [
     ["jonk-oskar", "Oskars burger", "0:09", "Mustard, ketchup and a glossy bun land on a stacked burger."],
     ["jonk-mathea", "Matheas burger", "0:11", "Sauce, crispy chicken and cheese are built into a burger."],
     ["jonk-smakstest", "Smakstesten", "0:52", "Two people taste burgers at a table under a large portrait."],
-    ["jonk-intervju", "Intervjuet", "0:53", "A man in a gold suit is interviewed with a microphone in a kitchen."],
-    ["jonk-gulldressen", "Gulldressen", "0:49", "A man in a gold suit walks through a crowd at an event."],
     ["jonk-brasil", "Norge mot Brasil", "0:22", "A host in a red Norway shirt with a microphone outside JØNK."],
     ["jonk-mal", "Mål", "0:15", "A goal on a phone screen, then a burger box opens."],
     ["jonk-premien", "Premien", "0:36", "An animated football flies into a goal and a burger appears."],
     ["jonk-apent", "Åpent til 02", "0:17", "A host in a red football shirt announces late opening hours in a kitchen."],
     ["jonk-grorud", "Åpnet på Grorud", "0:37", "A new JØNK restaurant with yellow walls, a lit sign and fries in the kitchen."],
     ["jonk-10kr", "Burger for 10 kr", "0:15", "A host in sunglasses holds up a cheeseburger outside JØNK."],
+    ["jonk-gulldressen", "Gulldressen", "0:49", "A man in a gold suit walks through a crowd at an event."],
+    ["jonk-intervju", "Intervjuet", "0:53", "A man in a gold suit is interviewed with a microphone in a kitchen."],
     ["jonk-bjorvika", "Bjørvika", "0:35", "Pink balloons and stacks of green JØNK boxes at a waterfront event."],
     ["jonk-wingman", "Fried Wingman", "0:04", "An animated fried chicken burger lands on a yellow background."],
     ["jonk-appen", "Bestill i appen", "0:14", "A tray with a burger, onion rings and a cola, labelled by a cursor."],

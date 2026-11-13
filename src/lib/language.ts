@@ -36,6 +36,7 @@ const strings: Record<string, string> = {
   "A hooded man beneath the lights outside a building at night.": "En mann med hette under lysene utenfor en bygning om natten.",
   "A man waits by a lamp-lit footpath and a blue doorway at night.": "En mann venter ved en opplyst gangvei og en blå døråpning om natten.",
   "A close-up of a diamond bracelet under blue and red light.": "Nærbilde av et diamantarmbånd i blått og rødt lys.",
+  "Two riders in helmets and reflective vests on a motorcycle in front of an orange door.": "To personer med hjelm og refleksvest på en motorsykkel foran en oransje dør.",
   "People cross the frame in front of a tall wall covered with climbing plants.": "Mennesker krysser bildet foran en høy vegg dekket av klatreplanter.",
   "An overhead view of a man on a paved path beside outdoor steps.": "En mann sett ovenfra på en steinlagt gangvei ved en utetrapp.",
   "Green hills, a rickshaw, Tokyo neon and a train crossing beside the sea.": "Grønne åser, en rickshaw, neonlys i Tokyo og en jernbaneovergang ved havet.",

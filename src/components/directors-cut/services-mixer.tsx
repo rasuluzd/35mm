@@ -8,9 +8,10 @@ import { originalFilm } from "@/lib/original-films";
 import { useLanguage } from "../language-provider";
 import { MotionMedia } from "../motion-media";
 import { Attention } from "./film-field";
-import { serviceFilms } from "./format-family";
 import "./services-mixer.css";
 
+/** The films this section shows for Film and Social. */
+const serviceFilms = { film: "passages", sosialt: "texyy" } as const;
 // English first, as the page reads it in t(en, nb).
 const text = (en: string, nb: string): Copy => ({ nb, en });
 // Each card keeps its footage's own shape, so nothing is cropped. The full-size encode also serves phones here.
@@ -23,7 +24,7 @@ type Card = { id: string; href: string; ratio: number; title: Copy; line: Copy; 
 // Desktop pairs a wide card with a tall one in each row: Film with Social, Campaign with 3D.
 const cards: Card[] = [
   { id: "film", href: "/services/film", ratio: 16 / 9, title: text("Film", "Film"), media: film(serviceFilms.film),
-    line: text("Commercials, music videos and short films. We handle the idea, the shoot and the edit, and deliver a finished film.", "Reklamefilm, musikkvideo og kortfilm. Vi tar oss av idé, opptak og klipp, og leverer en ferdig film.") },
+    line: text("Commercials, product films and short films. We handle the idea, the shoot and the edit, and deliver a finished film.", "Reklamefilm, produktfilm og kortfilm. Vi tar oss av idé, opptak og klipp, og leverer en ferdig film.") },
   { id: "sosialt", href: "/services/sosialt", ratio: 9 / 16, title: text("Social", "Sosialt"), media: film(serviceFilms.sosialt),
     line: text("Reels and short videos every month. One shoot day gives you content for weeks.", "Reels og korte videoer hver måned. Én opptaksdag gir innhold til flere uker.") },
   { id: "kampanje", href: "/services/kampanje", ratio: 5 / 4, title: text("Campaign", "Kampanje"), media: campaign,

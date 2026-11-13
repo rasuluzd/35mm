@@ -90,7 +90,13 @@
   "space": 2.01,
   "space-720": 2.06,
   "reel": 1.9,
-  "reel-720": 2.07
+  "reel-720": 2.07,
+  "product-build": 1.92,
+  "product-build-720": 2.11,
+  "logo-build": 1.76,
+  "logo-build-720": 1.8,
+  "space-build": 1.79,
+  "space-build-720": 1.86
  },
  "files": {
   "logo-720.mp4": {
@@ -100,6 +106,54 @@
   "logo-720.webp": {
    "bytes": 40018,
    "sha256": "d500649c9dfa1ec7b643d469915b58008793d2a4263ca57ac094a12caa14f9e1"
+  },
+  "logo-build-720.mp4": {
+   "bytes": 590495,
+   "sha256": "f5454cc17a53440627f136c3c1391b0fbe5ecc54e8b80e7d29d39cf4ff654574"
+  },
+  "logo-build-720.webp": {
+   "bytes": 39494,
+   "sha256": "5fd624811272c338149f40dd824a10273c2ea246f31d30dba72f693f6206687b"
+  },
+  "logo-build.mp4": {
+   "bytes": 1553254,
+   "sha256": "29568112da4767d0055d3429c686e70db185fb5201acd4dcefd3478ee5af354a"
+  },
+  "logo-build.webp": {
+   "bytes": 71544,
+   "sha256": "86db6d9323bb95c14dd41286f8e08b6009f2825744847a73d9abd25fcb5acf8f"
+  },
+  "logo-metal-720.mp4": {
+   "bytes": 545334,
+   "sha256": "6ccaf3219a70d4d7a64f2be9e17913f88417391b441b41709cd0657a27a1de2a"
+  },
+  "logo-metal-720.webp": {
+   "bytes": 13212,
+   "sha256": "c9d0446209780775987e1437176ea92e34104107207d870edd61d0fa90af0d90"
+  },
+  "logo-metal-menu-mobile.mp4": {
+   "bytes": 446270,
+   "sha256": "6fea63c11a635ddfe008a9718cc4f3411b954b0e04a36610d64d42921941d6af"
+  },
+  "logo-metal-menu-mobile.webp": {
+   "bytes": 11422,
+   "sha256": "771ea2b878bc18e763e75e270da10e701f8ca4b18f51226308a86dbfa2ef81e8"
+  },
+  "logo-metal-menu.mp4": {
+   "bytes": 831746,
+   "sha256": "9e5c3ddd46a160716709356e563ab02f5dd0fac5b7169503002785ed95a08ab8"
+  },
+  "logo-metal-menu.webp": {
+   "bytes": 20988,
+   "sha256": "9a801f311262f00efbaf40db332fccb4416875c0506a38bc1ce29bb663c2a7a7"
+  },
+  "logo-metal.mp4": {
+   "bytes": 1181332,
+   "sha256": "a59e3d79b62aac11dc5d8ea1833f907ee0130b83cd556cee03cb8736d913a3b5"
+  },
+  "logo-metal.webp": {
+   "bytes": 22054,
+   "sha256": "0fd9c82a9bcaa2b31bdcfb90b0e57c046d52f372825fd7a7e3e6c547c9cff31a"
   },
   "logo.mp4": {
    "bytes": 1747043,
@@ -116,6 +170,38 @@
   "product-720.webp": {
    "bytes": 34658,
    "sha256": "527e980311e65f18fc6f533179962fb1ea1b9a791ae0b8e6d7823e3c39ecf760"
+  },
+  "product-build-720.mp4": {
+   "bytes": 1225741,
+   "sha256": "bed4e02d25b9b3f0be788b4d827839a1384d3877d67cc4962cfe17dc552fc37f"
+  },
+  "product-build-720.webp": {
+   "bytes": 57398,
+   "sha256": "f9ecdf8a073a6d6f1b7e6ffc77a1a66006895dae23fd13a697d2a97a4a951bfb"
+  },
+  "product-build.mp4": {
+   "bytes": 3527693,
+   "sha256": "e89b526060958eeb883719e1eae10636dbb2f2c862529a7c8c06450a17ec1397"
+  },
+  "product-build.webp": {
+   "bytes": 107212,
+   "sha256": "58818e94fb02d320951297a7cfb4c976675bfb5128d0adcc576d5a8de2411e8a"
+  },
+  "product-metal-720.mp4": {
+   "bytes": 1466364,
+   "sha256": "cef9ab192417d539b28d954ed9a50245d8db1e822e08e51dd742d16c9ec21af8"
+  },
+  "product-metal-720.webp": {
+   "bytes": 40574,
+   "sha256": "7069eeda0a40412a2f442d73a47a51ddcc26854e5a83d0b5e2b2ae5a2a213260"
+  },
+  "product-metal.mp4": {
+   "bytes": 2952664,
+   "sha256": "6e23c10ad29907fcef6c26001b99af36a59883823780be7afe9d63712b19a206"
+  },
+  "product-metal.webp": {
+   "bytes": 70104,
+   "sha256": "175612a2b607442839a417b7a8ebf1492c4c2a96e71c234b5266ad77157adcd1"
   },
   "product.mp4": {
    "bytes": 2768173,
@@ -148,6 +234,22 @@
   "space-720.webp": {
    "bytes": 62494,
    "sha256": "1e8d6f64842fd56ea1f56970fe12d3c997a2ee5ea54de5b237c63e97d24f5d52"
+  },
+  "space-build-720.mp4": {
+   "bytes": 491891,
+   "sha256": "7e69992efb58cb5123f5cb2ea6eb5ae3f28d921ea224c7cd42093f294048b631"
+  },
+  "space-build-720.webp": {
+   "bytes": 59830,
+   "sha256": "c907ccc6aefc3b4dff0d802a96def2d3fe0adb1fe052b470f67f4800b37c60ad"
+  },
+  "space-build.mp4": {
+   "bytes": 1307581,
+   "sha256": "a51ebd476d26d1c8535b416dd8e138c1812af57166aa0ef57999afa7d93229c0"
+  },
+  "space-build.webp": {
+   "bytes": 112208,
+   "sha256": "30a608cf4b4f32307ac9d6d5e0b4414218abce55aa012ae9fa3e34244f0e6a00"
   },
   "space.mp4": {
    "bytes": 1288499,

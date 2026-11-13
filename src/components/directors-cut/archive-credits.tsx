@@ -7,6 +7,7 @@ import { displayFilmTitle } from "@/lib/display-film-title";
 import { homeDirectory } from "@/lib/home-program";
 import { useLanguage } from "../language-provider";
 import "./archive-credits.css";
+import { workPath } from "@/lib/work-paths";
 
 /** The whole body of work as one credit roll: titles first, a programme monitor for the picture. */
 export function ArchiveCredits() {
@@ -32,7 +33,7 @@ export function ArchiveCredits() {
     <ul className="ac-roll">
       {homeDirectory.map(id => {
         const item = originalFilm(id);
-        return <li key={id}><Link href={`/work/${id}`} data-on={id === current} onPointerEnter={() => show(id)} onFocus={() => show(id)}>
+        return <li key={id}><Link href={workPath(id)} data-on={id === current} onPointerEnter={() => show(id)} onFocus={() => show(id)}>
           <span className="ac-name">{displayFilmTitle(id)}</span>
           <span className="ac-meta">{t(item.category, item.categoryNb)}</span>
         </Link></li>;

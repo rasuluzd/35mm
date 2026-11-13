@@ -1,0 +1,9 @@
+/* 广州 as two windows onto the footage. The stage fills the box it is given; the film fills the stage and the cinnabar
+   sheet lies over it. Until the sheet is cut (first measure) the stage is plain cinnabar. */
+.kf-site .gz-stage { position: relative; overflow: hidden; background: var(--gz-red, #c2331d); }
+.kf-site .gz-gate-film { position: absolute; inset: 0; }
+.kf-site .gz-gate-media.motion-media,
+.kf-site .gz-gate-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.kf-site .gz-stage:not([data-ready]) .gz-gate-film { visibility: hidden; }
+.kf-site .gz-gate-sheet { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kf-site .gz-gate-ground { fill: var(--gz-red, #c2331d); }

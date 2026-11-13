@@ -9,7 +9,7 @@ type Props = { params: Promise<{ slug: string }> };
 // Page titles as people search for them; the page itself keeps its short heading.
 const searchTitles: Record<string, { nb: string; en: string }> = {
  film: { nb: "Reklamefilm og filmproduksjon i Oslo", en: "Commercials and film production in Oslo" },
- kampanje: { nb: "Kampanjefilm og produktfilm", en: "Campaign and product films" },
+ kampanje: { nb: "Kampanjer og kampanjefilm", en: "Campaigns and campaign films" },
  sosialt: { nb: "Video til sosiale medier", en: "Video for social media" },
 };
 export function generateStaticParams() { return services.map(({ slug }) => ({ slug })); }

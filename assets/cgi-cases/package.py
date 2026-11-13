@@ -2,6 +2,7 @@
 #   <case>.mp4 / <case>-720.mp4   8 s breakdown loop: model (wire) -> light (clay) -> final -> model, hard cuts
 #   reel.mp4 / reel-720.mp4       24 s hero reel: six 4 s shots (the three loops and hero_cameras.py's three moves), hard cuts
 #   <name>.webp / <name>-720.webp posters, each checked against its video's decoded frame 0
+#   <case>-build.mp4 / -720     6 s build pair for the wipe: final (left) beside wire (right), out and back
 # Run with the Python 3.13 that has numpy + Pillow; ffmpeg from imageio_ffmpeg.
 import json, hashlib, os, subprocess, sys, tempfile
 import numpy as np
@@ -35,12 +36,12 @@ def breakdown_pass(frame):
     return next(name for first, last, name in CUTS if first <= frame <= last)
 
 
-def encode(pattern, out, width, height, crf, cuts):
+def encode(pattern, out, width, height, crf, cuts, extra=()):
     """Hard cuts land on keyframes, so the page can seek straight to a stage or a shot."""
     keys = ",".join(f"{(frame - 1) / FPS:.4f}" for frame in cuts)
     subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", pattern,
                     "-vf", f"scale={width}:{height}:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
-                    "-g", "48", "-force_key_frames", keys, "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out], check=True)
+                    "-g", "48", "-force_key_frames", keys, *extra, "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out], check=True)
 
 
 def poster(first_png, video, out, width, height):
@@ -78,9 +79,38 @@ def publish(name, frames, cuts, checks):
     print("packaged", name, flush=True)
 
 
+# The build pair for the 3D page's wipe: the finished render (left half) beside the wireframe (right half), frame for
+# frame, in one file so the two can never drift apart. Both passes exist for frames 168-192 and 1-60 (85 in a row across
+# the loop point); the move goes out and back, eased at both ends, so it loops without a jump. 864 x 1080 per half keeps
+# the whole frame inside H.264 level 4.0.
+BUILD_FRAMES = list(range(168, FRAMES + 1)) + list(range(1, 61))
+BUILD_LENGTH = 144
+BUILD_SIZES = {"": (1728, 1080, 22), "-720": (1152, 720, 24)}
+
+
+def build(case, checks):
+    def pair(step):
+        frame = BUILD_FRAMES[round((1 - np.cos(2 * np.pi * step / BUILD_LENGTH)) / 2 * (len(BUILD_FRAMES) - 1))]
+        return np.concatenate([load(case, "final", frame), load(case, "wire", frame)], axis=1)
+    with tempfile.TemporaryDirectory() as tmp:
+        pattern, first = sequence((pair(step) for step in range(BUILD_LENGTH)), tmp)
+        for suffix, (width, height, crf) in BUILD_SIZES.items():
+            video = os.path.join(OUT, f"{case}-build{suffix}.mp4")
+            # The double-width frame needs the level stated, or x264 keeps five reference frames and lands on level 5,
+            # which iPhones refuse.
+            encode(pattern, video, width, height, crf, [1], ("-level:v", "4.0"))
+            checks[f"{case}-build{suffix}"] = round(poster(first, video, os.path.join(OUT, f"{case}-build{suffix}.webp"), width, height), 2)
+    print("packaged", f"{case}-build", flush=True)
+
+
 def main(targets):
     os.makedirs(OUT, exist_ok=True)
-    checks = {}
+    # A partial run keeps the checks of the files it did not rebuild.
+    try: checks = json.load(open(os.path.join(OUT, "manifest.json")))["poster_frame0_difference"]
+    except (OSError, KeyError, ValueError): checks = {}
+    for case in [t[:-6] for t in targets if t.endswith("-build")]:
+        build(case, checks)
+    targets = [t for t in targets if not t.endswith("-build")]
     for case in (t for t in targets if t != "reel"):
         publish(case, (load(case, breakdown_pass(f), f) for f in range(1, FRAMES + 1)), [first for first, _, _ in CUTS], checks)
     if "reel" in targets:
@@ -98,4 +128,4 @@ def main(targets):
 
 
 if __name__ == "__main__":
-    main(sys.argv[1:] or ["product", "logo", "space", "reel"])
+    main(sys.argv[1:] or ["product", "logo", "space", "reel", "product-build", "logo-build", "space-build"])

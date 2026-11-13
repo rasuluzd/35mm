@@ -171,6 +171,128 @@
    "sha256": "af8378f34a2200c8d5dc09cdbbb3927477d543ac32c996eab5dd4c32169cfbdd"
   }
  },
+ "grasrota-hero": {
+  "source": "intro test3.mp4",
+  "segments": [
+   [
+    53.38,
+    54.6,
+    null,
+    1
+   ],
+   [
+    56.68,
+    57.43,
+    null,
+    1
+   ],
+   [
+    61.8,
+    62.9,
+    null,
+    1
+   ],
+   [
+    59.39,
+    60.02,
+    null,
+    1
+   ],
+   [
+    66.72,
+    67.58,
+    null,
+    1
+   ],
+   [
+    52.1,
+    53.3,
+    null,
+    1
+   ],
+   [
+    77.95,
+    78.95,
+    null,
+    1
+   ]
+  ],
+  "duration": "00:00:06.88",
+  "width": 1600,
+  "height": 900,
+  "frame0_difference": 2.32,
+  "video": {
+   "path": "/media/klippet/grasrota-hero.mp4",
+   "bytes": 1650338,
+   "sha256": "281c28c867413fb0665527f4669b925f1e2275e9cad9b32798cfdf862bc1901a"
+  },
+  "poster": {
+   "path": "/media/klippet/grasrota-hero.webp",
+   "bytes": 66446,
+   "sha256": "6c60621157f8eb0051ee441f43be36db39ddad5a177916f3458a15b1df689453"
+  }
+ },
+ "grasrota-hero-mobile": {
+  "source": "intro test3.mp4",
+  "segments": [
+   [
+    53.38,
+    54.6,
+    0.43,
+    1
+   ],
+   [
+    56.68,
+    57.43,
+    0.5,
+    1
+   ],
+   [
+    61.8,
+    62.9,
+    0.5,
+    1
+   ],
+   [
+    59.39,
+    60.02,
+    0.5,
+    1
+   ],
+   [
+    66.72,
+    67.58,
+    0.4,
+    1
+   ],
+   [
+    52.1,
+    53.3,
+    0.45,
+    1
+   ],
+   [
+    77.95,
+    78.95,
+    0.5,
+    1
+   ]
+  ],
+  "duration": "00:00:06.88",
+  "width": 720,
+  "height": 1080,
+  "frame0_difference": 2.14,
+  "video": {
+   "path": "/media/klippet/grasrota-hero-mobile.mp4",
+   "bytes": 1115346,
+   "sha256": "3c2a5b43de3e27e263267ea89ca4b8a26b571573e3de25d49587f3e6efdf39fe"
+  },
+  "poster": {
+   "path": "/media/klippet/grasrota-hero-mobile.webp",
+   "bytes": 34580,
+   "sha256": "ed7518d0a518fb1c36b32ddac93e96fd371800481bcb95fb4603f5bced91585c"
+  }
+ },
  "hoang-hero": {
   "source": "hoang.mp4",
   "segments": [
@@ -532,104 +654,6 @@
    "path": "/media/klippet/the-team-campaign.webp",
    "bytes": 80754,
    "sha256": "544aa041ed18f1edcde61af0dc5e7fb80dffc8510e57115796c8b8c20ff9bed4"
-  }
- },
- "the-team-hero": {
-  "source": "the team.mp4",
-  "segments": [
-   [
-    13.95,
-    15.04,
-    null,
-    1
-   ],
-   [
-    21.1,
-    21.88,
-    null,
-    1
-   ],
-   [
-    22.46,
-    23.55,
-    null,
-    1
-   ],
-   [
-    23.62,
-    24.88,
-    null,
-    1
-   ],
-   [
-    15.14,
-    16.2,
-    null,
-    1
-   ]
-  ],
-  "duration": "00:00:05.42",
-  "width": 1350,
-  "height": 1080,
-  "frame0_difference": 1.81,
-  "video": {
-   "path": "/media/klippet/the-team-hero.mp4",
-   "bytes": 1488337,
-   "sha256": "c80f6807d5db7236a5b2a7fb4badf50fa9df1b2e528341ca0c641cde51707c42"
-  },
-  "poster": {
-   "path": "/media/klippet/the-team-hero.webp",
-   "bytes": 31358,
-   "sha256": "4fe6af7bc14b371d8a82f78051689e178c515ebc24210a1a626f83b90fbbb49d"
-  }
- },
- "the-team-hero-mobile": {
-  "source": "the team.mp4",
-  "segments": [
-   [
-    13.95,
-    15.04,
-    0.5,
-    1
-   ],
-   [
-    21.1,
-    21.88,
-    0.5,
-    1
-   ],
-   [
-    22.46,
-    23.55,
-    0.55,
-    1
-   ],
-   [
-    23.62,
-    24.88,
-    0.5,
-    1
-   ],
-   [
-    15.14,
-    16.2,
-    0.5,
-    1
-   ]
-  ],
-  "duration": "00:00:05.42",
-  "width": 720,
-  "height": 1080,
-  "frame0_difference": 1.89,
-  "video": {
-   "path": "/media/klippet/the-team-hero-mobile.mp4",
-   "bytes": 950287,
-   "sha256": "e93cc331ab9b7d1e2cd34e1030d3a39aa74b15be8432a969e52b67553b14ca7b"
-  },
-  "poster": {
-   "path": "/media/klippet/the-team-hero-mobile.webp",
-   "bytes": 20684,
-   "sha256": "9d931e10fad043375d6945278b0d64e4e360e7353b9709be4212e83834cb7ab0"
   }
  },
  "tokyo-hero": {

@@ -9,6 +9,7 @@ import { ArchiveOriginLink, ArchiveScrollRestore } from "./archive-origin-link";
 import { PosterImage } from "./poster-image";
 import { ArchiveChipRail, ArchiveReel, ArchiveReturn, CaptionMeta, type ReelItem } from "./directors-cut/archive-reel";
 import "./directors-cut/work-archive.css";
+import { workPath } from "@/lib/work-paths";
 
 // Client-facing work first, then the studio's own films. New categories follow alphabetically.
 const categoryOrder = ["Campaign", "Commercial", "Music video", "Culture", "Portrait", "Atmosphere"];
@@ -120,7 +121,7 @@ export function WorkIndex({ result, locale }: Props) {
         <Link href={reset} scroll={false} prefetch={false}>{t("See all films", "Se alle filmene")}</Link>
       </>}
     </div> : query.view === "grid" ? <ArchiveReel items={reel} /> : <ol className="wk-list">
-      {reel.map((item, index) => <li key={item.slug}><ArchiveOriginLink href={`/work/${item.slug}`} className="wk-row" data-work-id={item.slug} prefetch={false} aria-label={item.label}>
+      {reel.map((item, index) => <li key={item.slug}><ArchiveOriginLink href={workPath(item.slug)} className="wk-row" data-work-id={item.slug} prefetch={false} aria-label={item.label}>
         <span className="wk-row-no" aria-hidden="true">{String(offset + index + 1).padStart(2, "0")}</span>
         <span className="wk-row-thumb" style={{ "--row-ratio": item.ratio, "--row-aspect": aspectOf(item.ratio) } as CSSProperties}>
           <ViewTransition name={`film-${item.slug}`} share="morph" default="none">

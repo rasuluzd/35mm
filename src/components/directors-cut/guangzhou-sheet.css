@@ -1,0 +1,227 @@
+/* Guangzhou (/work/guangzhou), set as a Chinese book. Three materials: cinnabar (the red of seals and lacquer), rice paper and
+   ink. The opening is a cinnabar sheet with the city's name cut out of it, the footage running behind; the shots follow on a
+   paper leaf ruled in red on its columns, as the paper of a Chinese book is ruled, and the studio's seal closes the leaf.
+   Every frame keeps its own 16:9 at a scale chosen for the shot, and nothing is laid over a picture. */
+.kf-site .kf-page.gz-page {
+  --gz-red: #c2331d; --gz-paper: #efe8d9; --gz-ink: #17130f; --gz-rule: #c2331d5c; --gz-mark: var(--gz-red);
+  --gz-gap: clamp(10px, 1.6vw, 28px); --gz-row: clamp(34px, 6vw, 108px); --gz-ground: var(--gz-paper);
+  --gz-han: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Heiti SC", sans-serif;
+  --gz-ease: cubic-bezier(.16, 1, .3, 1);
+  background: var(--gz-paper);
+  color: var(--gz-ink);
+}
+
+/* The opening. The stage is the screen under the header; the footage fills it and the cinnabar sheet lies over it. */
+.kf-site .gz-gate { position: relative; padding-top: var(--kf-header); background: var(--gz-red); color: var(--gz-paper); }
+.kf-site .gz-gate .gz-stage { height: calc(100svh - var(--kf-header)); min-height: 520px; }
+.kf-site .gz-gate-copy { position: absolute; inset: 0; display: grid; grid-template: "back back" auto "name facts" 1fr / minmax(0, 1fr) auto; align-items: end; gap: 0 20px; padding: 14px var(--pf-gutter) clamp(18px, 2.6vw, 34px); pointer-events: none; }
+.kf-site .gz-gate-copy > * { pointer-events: auto; }
+.kf-site .gz-gate-copy .ss-back { grid-area: back; align-self: start; display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; color: var(--gz-paper); font-size: 13px; text-decoration: none; }
+.kf-site .gz-gate-copy .ss-back svg { width: 18px; height: 18px; }
+.kf-site .gz-gate-copy h1 { grid-area: name; font-family: var(--font-display), sans-serif; font-size: clamp(40px, 6.2vw, 104px); font-weight: 600; line-height: .82; letter-spacing: -.01em; text-transform: uppercase; }
+.kf-site .gz-facts { grid-area: facts; display: grid; justify-items: end; gap: 2px; padding-bottom: .2em; font-family: var(--font-display), sans-serif; font-size: clamp(17px, 1.7vw, 26px); font-weight: 500; line-height: 1.05; letter-spacing: .05em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.kf-site .gz-gate :is(a):focus-visible { outline: 2px solid var(--gz-paper); outline-offset: 4px; }
+
+/* The strip is one picture (strip.webp); the buttons over it are as wide as their shots are long. Resting shots are veiled
+   in the ground's colour, the running ones are clear. */
+.kf-site .gz-strip { position: relative; display: flex; aspect-ratio: 24 / 1; background: #d9d1bf; }
+.kf-site .gz-strip > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kf-site .gz-strip button {
+  position: relative;
+  flex: 0 0 0;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-right: 1px solid var(--gz-ground);
+  border-radius: 0;
+  background: color-mix(in srgb, var(--gz-ground) 62%, transparent);
+  cursor: pointer;
+  transition: background 220ms;
+}
+.kf-site .gz-strip button:last-child { border-right: 0; }
+/* A thin strip is still a full-height target. */
+.kf-site .gz-strip button::before { content: ""; position: absolute; inset: -16px 0; }
+.kf-site .gz-strip button:is([data-live="true"], :hover, :focus-visible) { background: transparent; }
+.kf-site .gz-strip button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; z-index: 1; }
+.kf-site .gz-strip i { position: absolute; top: calc(100% + 5px); left: 0; right: 0; height: 2px; background: var(--gz-mark); opacity: 0; transform-origin: left; }
+.kf-site .gz-strip [data-live="true"] i { opacity: 1; }
+/* In the viewer the hairline is the running shot's progress. */
+.kf-site .gz-strip[data-progress] [data-live="true"] i { transform: scaleX(0); }
+.kf-site .gz-strip:is([data-progress="run"], [data-progress="hold"]) [data-live="true"] i { animation: gz-run var(--seconds) linear forwards; }
+.kf-site .gz-strip[data-progress="hold"] [data-live="true"] i { animation-play-state: paused; }
+@keyframes gz-run { to { transform: scaleX(1); } }
+
+/* The leaf. Phones: six columns; a frame is full width, bled to the edges, or a part of the width set to one side.
+   The red rules stand on the column lines, behind the frames, from the head rule to the foot. */
+.kf-site .gz-sheet {
+  --columns: 6;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  gap: var(--gz-row) var(--gz-gap);
+  --head: clamp(30px, 4vw, 60px); --foot: clamp(40px, 5vw, 76px);
+  padding: var(--head) var(--pf-gutter) var(--foot);
+  background: var(--gz-paper);
+}
+.kf-site .gz-sheet::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--head) calc(var(--pf-gutter) - var(--gz-gap) / 2) var(--foot);
+  border-right: 1px solid var(--gz-rule);
+  background: repeating-linear-gradient(90deg, var(--gz-rule) 0 1px, transparent 1px calc(100% / var(--columns)));
+}
+/* The head of the leaf: the strip of all seventeen shots between a heavy and a fine rule, as a book's frame is drawn. */
+.kf-site .gz-index { grid-column: 1 / -1; display: grid; gap: clamp(14px, 1.6vw, 22px); padding: clamp(14px, 1.6vw, 22px) 0 clamp(16px, 1.8vw, 26px); border-top: 3px solid var(--gz-red); border-bottom: 1px solid var(--gz-red); background: var(--gz-paper); }
+.kf-site .gz-shot {
+  position: relative;
+  grid-column: var(--pc) / span var(--ps);
+  align-self: start;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--gz-ink);
+  cursor: zoom-in;
+  --i: var(--pi);
+}
+.kf-site .gz-pic { position: absolute; inset: 0; overflow: hidden; background: #d9d1bf; }
+.kf-site .gz-pic :is(img, video) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+/* The poster is the shot's first frame; the video takes over once it has a picture, and holds its last frame after. */
+.kf-site .gz-pic video { opacity: 0; }
+.kf-site .gz-pic[data-ready] video { opacity: 1; }
+/* A frame opens as it comes up the screen: the paper draws back from the top and the picture settles. The second frame of
+   a row follows a beat after the first. Only once the page's script has marked the leaf, so no frame waits on it. */
+.kf-site .gz-sheet[data-opens] .gz-pic { clip-path: inset(0 0 100% 0); transition: clip-path 1100ms var(--gz-ease) calc(var(--i) * 120ms); }
+.kf-site .gz-sheet[data-opens] .gz-pic :is(img, video) { transform: scale(1.14); transition: transform 1500ms var(--gz-ease) calc(var(--i) * 120ms); }
+.kf-site .gz-sheet[data-opens] .gz-shot[data-seen] .gz-pic { clip-path: inset(0); }
+.kf-site .gz-sheet[data-opens] .gz-shot[data-seen] .gz-pic :is(img, video) { transform: none; }
+.kf-site .gz-shot:focus-visible { outline: 2px solid var(--gz-ink); outline-offset: 5px; }
+.kf-site .gz-bar { position: absolute; top: calc(100% + 5px); left: 0; right: 0; height: 2px; }
+.kf-site .gz-bar i { display: block; height: 100%; background: var(--gz-mark); transform: scaleX(0); transform-origin: left; }
+.kf-site .gz-shot[data-running] .gz-bar i { animation: gz-run var(--seconds) linear forwards; }
+.kf-site .gz-shot.phone-bleed { margin-inline: calc(-1 * var(--pf-gutter)); }
+.kf-site .gz-shot.drop { margin-top: clamp(22px, 7vw, 124px); }
+/* The two buses: one above the other, a hairline apart. */
+.kf-site .gz-shot.pair-b { margin-top: calc(3px - var(--gz-row)); }
+.kf-site .gz-shot.pair-a .gz-bar { display: none; }
+/* The foot of the leaf: a fine and a heavy rule, and the seal where a painter signs. */
+.kf-site .gz-colophon { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-end; margin-top: clamp(10px, 2vw, 30px); padding-block: clamp(22px, 2.6vw, 38px); border-top: 1px solid var(--gz-red); border-bottom: 3px solid var(--gz-red); background: var(--gz-paper); }
+/* The seal: four characters cut in reserve out of a cinnabar field, read down the right column, then the left. */
+.kf-site .gz-seal {
+  --seal: clamp(76px, 7vw, 108px);
+  flex: none;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  place-items: center;
+  width: var(--seal);
+  height: var(--seal);
+  padding: calc(var(--seal) * .07);
+  border-radius: calc(var(--seal) * .08);
+  background: var(--gz-red);
+  color: var(--gz-paper);
+  font-family: var(--gz-han);
+  font-weight: 700;
+  line-height: 1;
+  rotate: -2deg;
+}
+.kf-site .gz-seal span { font-size: calc(var(--seal) * .38); }
+.kf-site .gz-seal span:nth-child(1) { grid-area: 1 / 2; }
+.kf-site .gz-seal span:nth-child(2) { grid-area: 2 / 2; }
+.kf-site .gz-seal span:nth-child(3) { grid-area: 1 / 1; }
+.kf-site .gz-seal span:nth-child(4) { grid-area: 2 / 1; }
+
+/* From 900 px: twelve columns. Frames run from a quarter of the width to the whole screen; some sit low, some bleed off an edge. */
+@media (min-width: 900px) {
+  .kf-site .gz-sheet { --columns: 12; }
+  .kf-site .gz-shot { grid-column: var(--wc) / span var(--ws); --i: var(--wi); }
+  .kf-site .gz-shot.phone-bleed { margin-inline: 0; }
+  .kf-site .gz-shot.low { align-self: end; }
+  .kf-site .gz-shot:is(.bleed, .bleed-left, .pair-a) { margin-left: calc(-1 * var(--pf-gutter)); }
+  .kf-site .gz-shot:is(.bleed, .bleed-right, .pair-b) { margin-right: calc(-1 * var(--pf-gutter)); }
+  /* The buses side by side across the whole screen. */
+  .kf-site .gz-shot.pair-a { margin-right: calc((3px - var(--gz-gap)) / 2); }
+  .kf-site .gz-shot.pair-b { margin-top: 0; margin-left: calc((3px - var(--gz-gap)) / 2); }
+  .kf-site .gz-shot.pair-a .gz-bar { display: block; }
+}
+
+/* The viewer: screening black, the shot as large as the screen allows in its own ratio, the strip as the scrubber. */
+.kf-site .gz-viewer {
+  --gz-ground: #030607;
+  --gz-mark: #e9573f;
+  --gz-chrome: 236px;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #030607;
+  color: #dce2df;
+}
+.kf-site .gz-viewer[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.kf-site .gz-viewer::backdrop { background: transparent; }
+.kf-site .gz-viewer :is(.gz-top, .gz-deck) { transition: opacity 180ms; }
+.kf-site .gz-viewer[open] :is(.gz-top, .gz-deck) { animation: gz-in 320ms 180ms both; }
+.kf-site .gz-viewer[data-leaving] :is(.gz-top, .gz-deck) { opacity: 0; }
+@keyframes gz-in { from { opacity: 0; } }
+.kf-site .gz-viewer .gz-strip { background: #172226; }
+.kf-site .gz-top { display: flex; justify-content: flex-end; padding: 10px calc(var(--pf-gutter) - 10px) 0; }
+.kf-site .gz-close { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 10px; border: 0; background: none; color: inherit; font: inherit; font-size: 14px; cursor: pointer; }
+.kf-site .gz-close svg { width: 20px; height: 20px; }
+.kf-site .gz-stage-view { display: grid; place-items: center; min-height: 0; touch-action: pan-y pinch-zoom; cursor: zoom-out; }
+.kf-site .gz-screen {
+  position: relative;
+  width: min(100%, calc((100dvh - var(--gz-chrome)) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  background: #0b1416 center / cover no-repeat;
+  transform-origin: 0 0;
+  cursor: pointer;
+}
+.kf-site .gz-screen video { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.kf-site .gz-screen video[data-front] { z-index: 1; opacity: 1; }
+.kf-site .gz-screen-play { position: absolute; z-index: 2; inset: 0; margin: auto; opacity: 0; transition: opacity 160ms; }
+.kf-site .gz-screen[data-held="true"] .gz-screen-play { opacity: 1; }
+.kf-site .gz-screen:focus-visible { outline: 2px solid #dce2df; outline-offset: -2px; }
+/* Phones: the strip across the width, the steps under it. */
+.kf-site .gz-deck { display: grid; grid-template: "strip strip" "prev next" / 1fr 1fr; gap: 26px 12px; padding: 22px var(--pf-gutter) calc(14px + env(safe-area-inset-bottom)); }
+.kf-site .gz-deck .gz-strip { grid-area: strip; }
+.kf-site .gz-step { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 1px solid #dce2df47; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: background 200ms, color 200ms; }
+.kf-site .gz-step svg { width: 20px; height: 20px; }
+.kf-site .gz-prev { grid-area: prev; }
+.kf-site .gz-next { grid-area: next; justify-self: end; }
+.kf-site :is(.gz-step, .gz-close):focus-visible { outline: 2px solid #dce2df; outline-offset: 3px; }
+@media (hover: hover) {
+  .kf-site .gz-step:hover { background: #dce2df; color: #101b1e; }
+}
+@media (min-width: 900px) {
+  .kf-site .gz-viewer { --gz-chrome: 190px; }
+  .kf-site .gz-deck { grid-template: "prev strip next" / auto minmax(0, 1fr) auto; align-items: center; gap: 26px; padding-block: 26px 30px; }
+}
+/* A phone on its side: the picture takes the height; a swipe or the strip steps through. */
+@media (max-height: 520px) {
+  .kf-site .gz-viewer { --gz-chrome: 62px; }
+  .kf-site .gz-top { position: absolute; z-index: 3; top: 0; right: 0; }
+  .kf-site .gz-deck { grid-template: "strip" / 1fr; padding-block: 18px 22px; }
+  .kf-site .gz-step { display: none; }
+}
+/* Reduced motion (the system setting or a data saver): the site stills every animation, so the hairline only marks the shot. */
+html[data-motion-preference="reduced"] .kf-site .gz-strip[data-progress] [data-live="true"] i { transform: none; }
+
+/* The ask closes the book in cinnabar, as it opened. */
+.kf-site .kf-page.gz-page .pf-cta { background: var(--gz-red); color: var(--gz-paper); }
+.kf-site .kf-page.gz-page .pf-cta h2 { color: var(--gz-paper); }
+.kf-site .kf-page.gz-page a.pf-cta-primary { background: var(--gz-paper); color: var(--gz-ink); }
+.kf-site .kf-page.gz-page a.pf-cta-primary:hover { background: #fff; }
+.kf-site .kf-page.gz-page .pf-cta-mail { color: var(--gz-paper); }
+.kf-site .kf-page.gz-page .pf-cta :is(a):focus-visible { outline: 2px solid var(--gz-paper); outline-offset: 4px; }

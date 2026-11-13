@@ -5,6 +5,7 @@ import { peopleList } from "@/lib/studio";
 import { workNotes } from "@/lib/work-notes";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { localizedProject } from "@/lib/language";
+import { workPath } from "@/lib/work-paths";
 
 export const dynamic = "force-static";
 
@@ -12,7 +13,7 @@ export const dynamic = "force-static";
 export function GET() {
   const work = projects.filter(project => project.archiveStatus === "published").map(source => {
     const project = localizedProject(source, "nb");
-    return `- [${displayFilmTitle(source.slug, project.title)}](${siteUrl}/work/${source.slug}): ${workNotes[source.slug]?.nb || project.description}`;
+    return `- [${displayFilmTitle(source.slug, project.title)}](${siteUrl}${workPath(source.slug)}): ${workNotes[source.slug]?.nb || project.description}`;
   });
   const body = `# 35MM
 

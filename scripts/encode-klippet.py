@@ -39,7 +39,7 @@ WALK = [-0.08016432271560266, 0.4852322765658083, -1.073459782447154, 1.23801227
 PAUSE_PRE = 'crop=3840:1620:0:270'  # the film is letterboxed 2.37:1 inside UHD
 # Each master's frame rate, kept by its loops (Tokyo's slowed shots are interpolated to its own 25).
 RATES = {'uten tekst pr.mp4': '24', 'ILDENPUSTERLIV.mp4': '24000/1001', 'megamo megamo4.mp4': '24000/1001',
-         '54.mp4': '25', 'the team.mp4': '24000/1001', 'ford.mp4': '24000/1001', 'hoang.mp4': '25',
+         '54.mp4': '25', 'the team.mp4': '24000/1001', 'ford.mp4': '24000/1001', 'intro test3.mp4': '24000/1001', 'hoang.mp4': '25',
          'dårlig taper finale 1.mp4': '24000/1001'}
 
 # Segments: (start, end, horizontal crop centre or "walk", speed). Speed 1 is real time.
@@ -70,14 +70,15 @@ EDITS = {
                               segs=[(9.86, 10.90, 0.50, .36), (12.88, 13.64, 0.44, .27), (13.94, 14.27, 0.49, .13)]),
     # The other four hero films are cut from shots whose subject sits in the middle of the frame, because each
     # film takes both half-screen planes in turn (about 1:1 on wide screens, portrait on phones). Real time.
-    # Dør til dør: the Chase Luck low angle, the pair on the court, hands on hips, the portrait against the sky,
-    # the Motionview tee. No magazine pages, title cards or orange product boards; they need the full width.
-    'the-team-hero': dict(file='the team.mp4', size=(1350, 1080), pre=None, crf=27, maxrate=3.2,
-                          segs=[(13.95, 15.04, None, 1), (21.10, 21.88, None, 1), (22.46, 23.55, None, 1),
-                                (23.62, 24.88, None, 1), (15.14, 16.20, None, 1)]),
-    'the-team-hero-mobile': dict(file='the team.mp4', size=(720, 1080), pre=None, crf=26, maxrate=2, crop=(720, 1080, 1350),
-                                 segs=[(13.95, 15.04, 0.50, 1), (21.10, 21.88, 0.50, 1), (22.46, 23.55, 0.55, 1),
-                                       (23.62, 24.88, 0.50, 1), (15.14, 16.20, 0.50, 1)]),
+    # Grasrota (source in Downloads/nye videoer; replaced Motionview in the hero on 11 November): the changing-room
+    # scene, the coach (Hadaoui) and the boys. Whiteboard, a boy listening, the talk, boys with hands up, the throw,
+    # the whole room with hands up, the bench with new balls. No shot shows the balls' plastic bags (owner's request).
+    'grasrota-hero': dict(file='intro test3.mp4', size=(1600, 900), pre=None, crf=27, maxrate=3.2,
+                          segs=[(53.38, 54.60, None, 1), (56.68, 57.43, None, 1), (61.80, 62.90, None, 1), (59.39, 60.02, None, 1),
+                                (66.72, 67.58, None, 1), (52.10, 53.30, None, 1), (77.95, 78.95, None, 1)]),
+    'grasrota-hero-mobile': dict(file='intro test3.mp4', size=(720, 1080), pre=None, crf=26, maxrate=2, crop=(1440, 2160, 3840),
+                                 segs=[(53.38, 54.60, 0.43, 1), (56.68, 57.43, 0.50, 1), (61.80, 62.90, 0.50, 1), (59.39, 60.02, 0.50, 1),
+                                       (66.72, 67.58, 0.40, 1), (52.10, 53.30, 0.45, 1), (77.95, 78.95, 0.50, 1)]),
     # The homepage's campaign card: Dør til dør's campaign itself, none of it in the hero edit. The walk with the
     # magazine, its pages, the STHU cover, the pages flying, the product board and the Motionview title. Full frame.
     'the-team-campaign': dict(file='the team.mp4', size=(1350, 1080), pre=None, crf=24, maxrate=3.2,

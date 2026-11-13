@@ -1,16 +1,159 @@
-/* The JØNK wall: chapters of phones. Swipe a chapter on phones; on wide screens it is a staggered feed. */
-.kf-site .jw-group { padding: 34px 0 10px; border-top: 1px solid #aab9b933; }
-.kf-site .jw-group-head { display: flex; align-items: baseline; gap: 14px; padding: 0 var(--pf-gutter) 18px; }
-.kf-site .jw-n { font-size: 12px; letter-spacing: .06em; color: var(--kf-muted); font-variant-numeric: tabular-nums; }
-.kf-site .jw-group-head h2 { font-family: var(--font-display), sans-serif; font-size: clamp(34px, 8vw, 76px); font-weight: 600; line-height: .9; letter-spacing: -.02em; text-transform: uppercase; text-wrap: balance; }
-.kf-site .jw-count { margin-left: auto; font-size: 12px; color: var(--kf-muted); white-space: nowrap; }
+/* JØNK inside 35MM: petrol and ink are the ground; everything on it is JØNK's own graphic language, sampled from their
+   videos and end cards: the green (#05513e), yellow and cream, the name tags, the price sticker, the hard shadow on type. */
+.kf-site .jw-page {
+  --j-green: #05513e; --j-deep: #023230; --j-yellow: #f7c645; --j-cream: #fbefca;
+  --cut: clamp(28px, 6vw, 96px);
+}
 
+/* Shared parts: kicker, lead line, the phone. */
+.kf-site .jw-kicker { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--kf-muted); font-variant-numeric: tabular-nums; }
+.kf-site .jw-lead { margin: 0; max-width: 16ch; font-size: clamp(22px, 5.6vw, 38px); font-weight: 500; line-height: 1.08; letter-spacing: -.01em; }
+.kf-site .jw-clip { display: block; color: #fff; text-decoration: none; }
+.kf-site .jw-screen {
+  /* The caption and disc scale with the phone's own width (cqi), so a long title never runs into the disc. */
+  container-type: inline-size;
+  position: relative;
+  display: block;
+  aspect-ratio: 9 / 16;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #0b1416;
+  box-shadow: 0 0 0 1px #ffffff1f, 0 24px 40px -26px #000;
+  transition: transform 420ms cubic-bezier(.16, 1, .3, 1), box-shadow 240ms;
+}
+.kf-site .jw-media.motion-media,
+.kf-site .jw-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.kf-site .jw-clip .jw-screen::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, transparent, #0b1416e0); pointer-events: none; }
+.kf-site .jw-bar { position: absolute; z-index: 1; top: 10px; left: 10px; right: 10px; height: 2px; overflow: hidden; border-radius: 2px; background: #ffffff47; }
+.kf-site .jw-bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform 300ms linear; }
+/* The disc keeps to the corner, off the picture's subject. */
+.kf-site .jw-play { --disc: clamp(28px, 19cqi, 38px); position: absolute; z-index: 1; right: 8px; bottom: 10px; }
+.kf-site .jw-clip .jw-caption { position: absolute; z-index: 1; left: 10px; right: calc(clamp(28px, 19cqi, 38px) + 14px); bottom: 10px; display: grid; gap: 3px; color: #fff; }
+.kf-site .jw-caption strong { font-family: var(--font-display), sans-serif; font-size: clamp(14px, 11.5cqi, 22px); font-weight: 600; line-height: .95; text-transform: uppercase; letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance; }
+.kf-site .jw-caption span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #dce2df; font-variant-numeric: tabular-nums; }
+.kf-site .jw-caption .play-glyph { width: 14px; height: 14px; }
+.kf-site .jw-clip:focus-visible { outline: none; }
+.kf-site .jw-clip:is(:hover, :focus-visible) .jw-screen { box-shadow: 0 0 0 2px var(--j-yellow), 0 24px 40px -26px #000; }
+
+/* The page opens on petrol with JØNK's green wedge on the seam. JØNK's own graphics dress it: two stacked name tags,
+   the name with their hard green shadow, and the montage held like a phone with a price sticker.
+   Phones: tags and name across the width, then the line beside the montage. */
+.kf-site .jw-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) min(44vw, 200px);
+  align-items: end;
+  column-gap: 20px;
+  padding: calc(var(--kf-header) + 22px) var(--pf-gutter) calc(var(--cut) + 40px);
+  overflow: hidden;
+  background: var(--kf-petrol);
+  color: var(--kf-paper);
+}
+.kf-site .jw-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--j-green); clip-path: polygon(100% 50%, 100% 100%, 0 100%, 0 86%); }
+.kf-site .jw-hero .ss-back { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; margin-bottom: 20px; font-size: 13px; color: #aab9b9; }
+.kf-site .jw-hero .ss-back svg { width: 18px; height: 18px; }
+.kf-site .jw-hero-copy { display: contents; }
+/* The tags: green over yellow, the lower one stepped back to the left, as on JØNK's lower thirds. */
+.kf-site .jw-page .jw-tags { grid-column: 1 / -1; display: grid; justify-items: start; margin-bottom: 16px; font-family: var(--font-display), sans-serif; font-size: clamp(15px, 1.5vw, 21px); font-weight: 600; line-height: 1; letter-spacing: .035em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.kf-site .jw-tags span { padding: .36em .66em .3em; }
+.kf-site .jw-tags span:first-child { position: relative; z-index: 1; margin-left: .8em; background: var(--j-green); color: var(--j-cream); }
+.kf-site .jw-tags span:last-child { margin-top: -.14em; background: var(--j-yellow); color: var(--j-green); }
+.kf-site .jw-page .jw-hero h1 {
+  grid-column: 1 / -1;
+  margin: 0 0 30px;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(112px, 33vw, 240px);
+  font-weight: 600;
+  line-height: .78;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  text-shadow: .035em .035em 0 var(--j-green);
+}
+.kf-site .jw-page .jw-lead { max-width: 11ch; padding-bottom: 8px; font-size: clamp(21px, 2.2vw, 30px); line-height: 1.12; }
+.kf-site .jw-phone { position: relative; margin-top: 30px; rotate: 3deg; }
+.kf-site .jw-phone .jw-screen { border-radius: 20px; box-shadow: 0 0 0 1px #ffffff2e, 0 36px 60px -32px #000; }
+/* A die-cut price sticker: JØNK yellow with a keyline, the count where the price would be. */
+.kf-site .jw-sticker {
+  position: absolute;
+  z-index: 2;
+  top: -22px;
+  left: -26px;
+  display: grid;
+  place-content: center;
+  width: 76px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 1px solid var(--j-green);
+  outline-offset: -5px;
+  background: var(--j-yellow);
+  color: var(--j-green);
+  font-family: var(--font-display), sans-serif;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: .8;
+  text-align: center;
+  rotate: -14deg;
+  box-shadow: 0 12px 20px -12px #000c;
+}
+.kf-site .jw-sticker small { display: block; margin-top: 4px; font-family: var(--font-instrument), sans-serif; font-size: 8.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+
+/* The wall: ink, cut in on the seam, with a whisper of the dots on JØNK's shop windows. It reads as a menu board:
+   a section per chapter, and under each phone its name, a dotted line and its running time where the price would be. */
+.kf-site .jw-wall {
+  position: relative;
+  display: grid;
+  gap: clamp(56px, 7vw, 104px);
+  margin-top: calc(-1 * var(--cut));
+  padding: calc(var(--cut) + clamp(44px, 5vw, 76px)) 0 calc(var(--cut) + clamp(48px, 6vw, 88px));
+  background: var(--kf-ink) radial-gradient(circle, #ffffff0a 0 1.5px, transparent 2px) 0 0 / 18px 18px;
+  clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+}
+.kf-site .jw-group { display: grid; gap: clamp(18px, 2vw, 28px); }
+/* The slate: a small price sticker for the number, the title with the green shadow, the count on a green tag. */
+.kf-site .jw-group-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 12px 14px;
+  margin-inline: var(--pf-gutter);
+  padding-top: 20px;
+  border-top: 1px solid #ffffff1f;
+}
+.kf-site .jw-n {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  outline: 1px solid var(--j-green);
+  outline-offset: -3px;
+  background: var(--j-yellow);
+  color: var(--j-green);
+  font-family: var(--font-display), sans-serif;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  rotate: -10deg;
+  font-variant-numeric: tabular-nums;
+}
+.kf-site .jw-group-head h2 {
+  margin: 0;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(34px, 4.6vw, 64px);
+  font-weight: 600;
+  line-height: .92;
+  letter-spacing: -.015em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  text-shadow: .045em .045em 0 var(--j-green);
+}
+.kf-site .jw-count { grid-column: 2; justify-self: start; padding: .4em .72em .32em; background: var(--j-green); color: var(--j-cream); font-family: var(--font-display), sans-serif; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; font-variant-numeric: tabular-nums; }
+/* Phones: the chapter's clips in a swipe rail, one and a half to a screen. From 1000 px: one row of equal phones. */
 .kf-site .jw-rail {
   display: flex;
-  gap: 10px;
-  margin: 0;
-  padding: 0 var(--pf-gutter) 24px;
-  list-style: none;
+  gap: 14px;
+  padding: 4px var(--pf-gutter) 6px;
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
@@ -18,46 +161,47 @@
   scrollbar-width: none;
 }
 .kf-site .jw-rail::-webkit-scrollbar { display: none; }
-.kf-site .jw-rail > li { flex: none; width: min(60vw, 300px); scroll-snap-align: start; }
-
-.kf-site .jw-clip { display: block; color: #fff; text-decoration: none; }
-.kf-site .jw-screen {
-  position: relative;
-  display: block;
-  aspect-ratio: 9 / 16;
-  overflow: hidden;
-  border-radius: 14px;
-  background: #0b1416;
-  box-shadow: 0 0 0 1px #ffffff1a, 0 22px 40px -24px #000;
-  transition: transform 420ms cubic-bezier(.16, 1, .3, 1);
-}
-.kf-site .jw-media.motion-media,
-.kf-site .jw-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
-/* Shade for the caption, and the story bar along the top. */
-.kf-site .jw-screen::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, transparent, #0b1416d9); pointer-events: none; }
-.kf-site .jw-bar { position: absolute; z-index: 1; top: 10px; left: 10px; right: 10px; height: 2px; overflow: hidden; border-radius: 2px; background: #ffffff47; }
-.kf-site .jw-bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform 300ms linear; }
-/* The disc keeps to the corner, off the picture's subject. */
-.kf-site .jw-play { --disc: 40px; position: absolute; z-index: 1; right: 10px; bottom: 12px; }
-.kf-site .jw-caption { position: absolute; z-index: 1; left: 12px; right: 58px; bottom: 12px; display: grid; gap: 4px; }
-.kf-site .jw-caption strong { font-family: var(--font-display), sans-serif; font-size: 22px; font-weight: 600; line-height: .95; text-transform: uppercase; letter-spacing: -.01em; text-wrap: balance; }
-.kf-site .jw-caption span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #dce2df; font-variant-numeric: tabular-nums; }
-.kf-site .jw-caption .play-glyph { width: 14px; height: 14px; }
-.kf-site .jw-clip:focus-visible { outline: none; }
-.kf-site .jw-clip:focus-visible .jw-screen { box-shadow: 0 0 0 2px #dce2df, 0 22px 40px -24px #000; }
+.kf-site .jw-rail > .jw-clip { flex: none; width: min(56vw, 250px); scroll-snap-align: start; }
+/* The menu line sits under the picture, so nothing is laid over a clip's own graphics but the disc. */
+.kf-site .jw-caption i { display: none; }
+.kf-site .jw-clip-below { display: grid; align-content: start; gap: 12px; }
+.kf-site .jw-clip-below .jw-screen { border-radius: 12px; }
+.kf-site .jw-clip-below .jw-screen::after { content: none; }
+.kf-site .jw-clip-below .jw-play { --disc: clamp(30px, 15cqi, 38px); }
+.kf-site .jw-clip-below .jw-caption { position: static; display: flex; align-items: baseline; gap: 8px; color: var(--kf-paper); }
+.kf-site .jw-clip-below .jw-caption strong { min-width: 0; overflow: hidden; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.1; letter-spacing: .005em; white-space: nowrap; text-overflow: ellipsis; }
+.kf-site .jw-clip-below .jw-caption i { display: block; flex: 1; min-width: 10px; border-bottom: 2px dotted #ffffff4d; translate: 0 -3px; }
+.kf-site .jw-clip-below .jw-caption span { flex: none; color: var(--j-yellow); font-size: 13px; font-weight: 500; }
+.kf-site .jw-views { display: inline-flex; align-items: center; gap: 6px; margin-top: -6px; color: #ffffffa6; font-size: 13px; font-variant-numeric: tabular-nums; }
+.kf-site .jw-views svg { width: 15px; height: 15px; }
+/* The ask cuts back in on the seam, in 35MM petrol. */
+.kf-site .jw-page .pf-cta { position: relative; margin-top: calc(-1 * var(--cut)); padding-top: calc(var(--cut) + 44px); clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%); }
 
 @media (min-width: 760px) {
-  .kf-site .jw-group { padding-top: 48px; }
-  .kf-site .jw-rail { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 18px 14px; padding-bottom: 56px; overflow: visible; }
-  .kf-site .jw-rail > li { width: auto; }
-  /* Every other phone sits lower, so a chapter reads as a feed rather than a grid. */
-  .kf-site .jw-rail > li:nth-child(even) { translate: 0 32px; }
-  .kf-site .jw-play { opacity: 0; transition: opacity 240ms; }
-  .kf-site .jw-clip:is(:hover, :focus-visible) .jw-play { opacity: 1; }
+  /* The slate on one line: sticker, title, and the count tag at the far end. */
+  .kf-site .jw-group-head { grid-template-columns: auto minmax(0, 1fr) auto; column-gap: clamp(16px, 1.6vw, 24px); }
+  .kf-site .jw-n { width: 46px; font-size: 21px; }
+  .kf-site .jw-count { grid-column: auto; justify-self: end; font-size: 15px; }
+  /* The name and its line stand low on the left; the montage sets the hero's height. */
+  .kf-site .jw-hero { grid-template-columns: minmax(0, 1fr) clamp(190px, 24vw, 250px); column-gap: 5vw; }
+  .kf-site .jw-hero-copy { display: grid; justify-items: start; }
+  .kf-site .jw-phone { margin-top: 0; }
+  .kf-site .jw-hero::before { clip-path: polygon(78% 0, 100% 0, 100% 100%, 58% 100%); }
+  .kf-site .jw-sticker { top: -28px; left: -34px; width: 96px; font-size: 46px; }
+  .kf-site .jw-sticker small { font-size: 10.5px; }
+}
+/* Very wide screens keep the rows to a readable width instead of growing the phones past the screen's height. */
+@media (min-width: 1600px) {
+  .kf-site .jw-group { width: min(100%, 1640px); margin-inline: auto; }
+}
+@media (min-width: 1000px) {
+  .kf-site .jw-hero { grid-template-columns: minmax(0, 1fr) clamp(210px, 17.5vw, 260px); padding-top: calc(var(--kf-header) + 34px); padding-right: calc(var(--pf-gutter) + 3vw); }
+  .kf-site .jw-rail { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: clamp(14px, 1.5vw, 24px); overflow: visible; }
+  .kf-site .jw-rail > .jw-clip { width: auto; }
 }
 @media (hover: hover) {
-  .kf-site .jw-clip:hover .jw-screen { transform: translateY(-6px); }
+  .kf-site .jw-wall .jw-clip:hover .jw-screen { transform: translateY(-6px) rotate(-1.5deg); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .kf-site .jw-screen, .kf-site .jw-bar i { transition: none; }
+  .kf-site :is(.jw-screen, .jw-bar i) { transition: none; }
 }

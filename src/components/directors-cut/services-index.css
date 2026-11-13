@@ -1,0 +1,30 @@
+/* /services: four bands. Each takes the ground of its own page and shows its work in that work's own shape. */
+.kf-site .si-page { --sv-ground: #101b1e; }
+.kf-site .si-head { display: grid; gap: 14px; padding: calc(var(--kf-header) + 22px) var(--sv-gutter) clamp(28px, 3.2vw, 48px); }
+.kf-site .si-head h1 { font-size: clamp(64px, 11vw, 190px); line-height: .82; letter-spacing: -.025em; }
+.kf-site .si-head .sv-say { max-width: 21em; }
+.kf-site .si-head a { color: var(--sv-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+.kf-site .si-band > a { display: grid; gap: 20px; padding: clamp(28px, 3.6vw, 58px) var(--sv-gutter); background: var(--sv-ground); color: var(--sv-ink); }
+/* Ink and petrol in turn, as the rest of the site changes its bands. */
+.kf-site :is(.si-kampanje, .si-cgi) { --sv-ground: var(--sv-band); }
+.kf-site .si-copy { display: grid; align-content: center; gap: 12px; min-width: 0; }
+.kf-site .si-copy strong { font-family: var(--font-display), sans-serif; font-size: clamp(46px, 5.5vw, 96px); font-weight: 600; line-height: .86; letter-spacing: -.022em; text-transform: uppercase; hyphens: manual; overflow-wrap: break-word; }
+.kf-site .si-copy strong .sx-arrow { display: inline-block; width: .34em; height: .34em; margin-left: .2em; transition: transform 260ms var(--sv-ease); }
+.kf-site .si-copy > span { max-width: 23em; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.35; color: var(--sv-soft); }
+.kf-site .si-picture { display: flex; align-items: flex-end; gap: var(--sv-gap); min-width: 0; }
+/* Each frame takes width in proportion to its ratio (--a), so a band's frames stand at one height. */
+.kf-site .si-frame { position: relative; flex: var(--a) 1 0; overflow: hidden; background: #172226; }
+/* One poster holds both halves of a build; the right one is laid over the left and cut on the seam. */
+.kf-site .si-build { position: relative; flex: 1; aspect-ratio: 4 / 5; overflow: hidden; background: #0b1416 var(--si-build) left / 200% 100% no-repeat; }
+.kf-site .si-build::after { content: ""; position: absolute; inset: 0; background: var(--si-build) right / 200% 100% no-repeat; clip-path: polygon(57% 0, 100% 0, 100% 100%, 45% 100%); }
+.kf-site .si-build::before { content: ""; position: absolute; z-index: 1; inset: 0; background: #dce2df; clip-path: polygon(57% 0, calc(57% + 2px) 0, calc(45% + 2px) 100%, 45% 100%); }
+
+@media (min-width: 900px) {
+  .kf-site .si-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 5vw; }
+  .kf-site .si-head .sv-say { margin-bottom: .45em; }
+  .kf-site .si-band > a { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4vw, 64px); align-items: center; }
+  /* The tall pictures keep to about the height of the wide ones. */
+  .kf-site .si-sosialt .si-picture { width: min(100%, 600px); }
+  .kf-site .si-cgi .si-picture { width: min(100%, 620px); }
+}

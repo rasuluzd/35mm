@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-11-10T14:38:25.651462+00:00",
+  "updated_utc": "2026-11-11T20:46:09.101070+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -2575,6 +2575,74 @@
         "jonk-mobile.webp": {
           "bytes": 24888,
           "sha256": "cd1dddf9f31c42a996eae341920a80714f450c89263b2abc3b65e5a723de615f"
+        }
+      }
+    },
+    "pakken-jakten": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "PUMA utkast 6.mp4",
+        "sha256": "34397ea1bb6469ac3d72fd96011bcdc80fb4eb79e606309792c0c6f8059950e4",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 70.95
+      },
+      "preview": {
+        "start": 29.15,
+        "length": 9.21
+      },
+      "full_end": null,
+      "artifacts": {
+        "pakken-jakten.mp4": {
+          "bytes": 2903607,
+          "sha256": "fd6bc1dd930387186fba24de3bda6fa47bf62f808fdb4ceea6f7456f7b22953d"
+        },
+        "pakken-jakten.webp": {
+          "bytes": 120008,
+          "sha256": "d23031ffe9a3195edc26802cb9e23b0f5f83b0922b8535cba2f980271103f9f9"
+        },
+        "pakken-jakten-mobile.mp4": {
+          "bytes": 927985,
+          "sha256": "31b2773bce4c5acd8193e6f9d1d8f2d033242b0282f68215fa00b70732d43e7c"
+        },
+        "pakken-jakten-mobile.webp": {
+          "bytes": 44284,
+          "sha256": "c811ee3ccf8e3f2fddde356bffcbaca5996052908a54a9933c0a8e3ecbf586a4"
+        }
+      }
+    },
+    "pakken-paret": {
+      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "PUMA utkast 6.mp4",
+        "sha256": "34397ea1bb6469ac3d72fd96011bcdc80fb4eb79e606309792c0c6f8059950e4",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 70.95
+      },
+      "preview": {
+        "start": 54.17,
+        "length": 7.12
+      },
+      "full_end": null,
+      "artifacts": {
+        "pakken-paret.mp4": {
+          "bytes": 1567894,
+          "sha256": "505a72dc8e5478d08e1231c72b73bc7ad094fa028e93ebde72b4967e37a4e977"
+        },
+        "pakken-paret.webp": {
+          "bytes": 35056,
+          "sha256": "0c89b19e4f7a5f1c028229dc5a2c997983b821bd09b488e05b22bc6ceea83330"
+        },
+        "pakken-paret-mobile.mp4": {
+          "bytes": 511130,
+          "sha256": "e83b2ef7e35560502b8fba6ca952b39a9158db8cbdcfb0c66a703c863a8d4e55"
+        },
+        "pakken-paret-mobile.webp": {
+          "bytes": 13912,
+          "sha256": "3c5ce2bdfb6ecb94913b6c19a7d892afc44be2ae433eea7e5fd9892c3b903ffb"
         }
       }
     }

@@ -3,6 +3,7 @@ import { siteDescription } from "./language";
 import { services } from "./services";
 import { company, contactEmail, contactPhone, siteUrl } from "./site";
 import { studioPeople } from "./studio";
+import { workPath } from "./work-paths";
 
 // schema.org descriptions of the studio for search engines and AI answers. Everything here is already on the
 // site: company register details, contact, people and services. Nothing names a client or a result.
@@ -32,8 +33,8 @@ export function siteGraph(locale: Locale) {
         contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: phone, email: contactEmail, availableLanguage: ["Norwegian", "English"] },
         employee: studioPeople.map(person => ({ "@type": "Person", name: person.name })),
         knowsAbout: locale === "nb"
-          ? ["Reklamefilm", "Filmproduksjon", "Videoproduksjon", "VFX", "3D-animasjon", "CGI", "Kampanjefilm", "Produktfilm", "Musikkvideo", "Innhold til sosiale medier"]
-          : ["Commercials", "Film production", "Video production", "VFX", "3D animation", "CGI", "Campaign films", "Product films", "Music videos", "Social media content"],
+          ? ["Reklamefilm", "Filmproduksjon", "Videoproduksjon", "VFX", "3D-animasjon", "CGI", "Kampanjefilm", "Produktfilm", "Innhold til sosiale medier"]
+          : ["Commercials", "Film production", "Video production", "VFX", "3D animation", "CGI", "Campaign films", "Product films", "Social media content"],
         hasOfferCatalog: { "@type": "OfferCatalog", name: locale === "nb" ? "Tjenester" : "Services", itemListElement: offered.map(service => ({
           "@type": "Offer", itemOffered: { "@type": "Service", name: service.name, description: service.description, url: url(service.path), provider: { "@id": organizationId } },
         })) },
@@ -58,7 +59,7 @@ export function servicePageData(service: { slug: string; name: string; descripti
 }
 
 export function workPageData(work: { slug: string; title: string; description: string; image: string; year?: number; genre?: string }, locale: Locale) {
-  const path = `/work/${work.slug}`;
+  const path = workPath(work.slug);
   return { "@context": "https://schema.org", "@graph": [
     { "@type": "CreativeWork", "@id": url(`${path}#work`), name: work.title, description: work.description, url: url(path), image: url(work.image),
       creator: { "@id": organizationId }, ...(work.year ? { dateCreated: String(work.year) } : {}), ...(work.genre ? { genre: work.genre } : {}),

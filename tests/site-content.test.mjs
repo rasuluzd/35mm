@@ -6,6 +6,9 @@ import { originalFilms } from "../src/lib/original-films.ts";
 import { services } from "../src/lib/services.ts";
 import { workNotes } from "../src/lib/work-notes.ts";
 import { jonkWall } from "../src/lib/jonk.ts";
+import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guangzhou.ts";
+import { cgiStudies } from "../src/lib/cgi.ts";
+import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
 import { openingEdits, openingFilms, programmeFilms, programmeMedia, sitePlacements } from "../src/lib/home-program.ts";
 
 test("public editorial pages never duplicate a film, and placements refer to supplied work", () => {
@@ -17,11 +20,10 @@ test("public editorial pages never duplicate a film, and placements refer to sup
   // Three programme films and three service examples, separate from the five opening films.
   assert.deepEqual([...programmeFilms], ["pauserommet", "megamo", "ilden"]);
   assert.deepEqual(sitePlacements["/"].slice(0, 3), [...programmeFilms]);
-  assert.deepEqual([...openingFilms], ["tokyo", "the-team", "fairlane", "hoang", "darlig-taper"]);
+  assert.deepEqual([...openingFilms], ["tokyo", "grasrota", "fairlane", "hoang", "darlig-taper"]);
   for (const id of openingFilms) assert.ok(openingEdits[id], `${id} has no hero edit cut for the half-screen planes`);
   for (const id of openingFilms) assert.ok(known.has(id), `Unknown opening film ${id}`);
   for (const id of sitePlacements["/"]) assert.ok(!openingFilms.includes(id), `${id} repeats a hero film on the homepage`);
-  assert.deepEqual(sitePlacements["/services"], services.map(service => service.examples[0]));
   assert.deepEqual(sitePlacements["/studio"], []);
   assert.deepEqual(sitePlacements["/contact"], []);
 });
@@ -100,20 +102,38 @@ test("every video on the site is one an iPhone decodes", () => {
     }
   }
 });
-test("each service has complete content and distinct, recorded examples", () => {
-  const examples = [];
+test("each service has complete content, and no film stands on two service pages", () => {
+  const known = new Set(originalFilms.map(film => film.id)); const examples = [];
   for (const service of services) {
     assert.deepEqual(sitePlacements[`/services/${service.slug}`], service.examples);
-    assert.equal(service.examples.length, 2, `${service.slug}: a lead film and one more example`);
-    assert.ok(service.type && service.delivery.length, `${service.slug}: type and deliveries`);
-    assert.equal(service.process.length, 3, `${service.slug}: one line per process figure`);
+    assert.ok(service.examples.length >= 2, `${service.slug}: a lead film and more examples`);
+    for (const id of service.examples) assert.ok(known.has(id), `${service.slug}: unknown film ${id}`);
+    assert.ok(service.type, `${service.slug}: the type its enquiries are filed under`);
     for (const locale of ["nb", "en"]) {
       for (const field of ["title", "short", "lead", "summary"]) assert.ok(service[field][locale].length > 3, `${service.slug}: ${field} (${locale})`);
-      for (const item of [...service.delivery, ...service.process]) assert.ok(item[locale].length > 5);
     }
     examples.push(...service.examples);
   }
   assert.equal(new Set(examples).size, examples.length);
+});
+test("the 3D page's build pairs are what assets/cgi-cases/package.py cut", () => {
+  // /services/3d-modellering divides a render from its wireframe: each study has a build pair, both halves in one file.
+  const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
+  for (const study of cgiStudies) {
+    for (const [suffix, size] of [["", [1728, 1080]], ["-720", [1152, 720]]]) {
+      const name = `${study.id}-build${suffix}`;
+      for (const kind of ["mp4", "webp"]) assert.equal(sha256(`/media/cgi-cases/${name}.${kind}`), files[`${name}.${kind}`]?.sha256, `${name}.${kind} is not the one assets/cgi-cases/package.py recorded`);
+      assert.deepEqual(videoSize(`/media/cgi-cases/${name}.mp4`), size, `${name}: two 4:5 halves side by side`);
+      assert.deepEqual(posterSize(`/media/cgi-cases/${name}.webp`), size, `${name}: poster`);
+    }
+  }
+});
+test("a work that took its project's name answers on both addresses", () => {
+  assert.equal(workPath("pakken"), "/work/everybody-wants-a-pair");
+  assert.equal(workId("everybody-wants-a-pair"), "pakken");
+  assert.equal(workId("jonk"), "jonk");
+  assert.deepEqual(movedWork, [["/work/pakken", "/work/everybody-wants-a-pair"]]);
+  for (const [, to] of movedWork) assert.ok(originalFilms.some(film => film.id === workId(to.slice(6))), `${to} leads nowhere`);
 });
 test("public copy carries no test disclaimers, retired addresses or Syntax taglines", () => {
   // The site is a portfolio for outreach: short copy, no notes about studies or stock, and 35mm.no is not ours.
@@ -159,6 +179,8 @@ test("the JØNK wall shows each of its clips once, and every clip can play", () 
   for (const id of ids) assert.ok(originalFilms.some(film => film.id === id && film.film?.src), `${id} is not a playable film`);
   for (const film of originalFilms.filter(item => item.partOf)) assert.ok(ids.includes(film.id), `${film.id} is unlisted but missing from the wall`);
   assert.equal(originalFilms.find(film => film.id === "jonk").duration, `${ids.length} × 9:16`, "The archive card's count is stale");
+  // Each chapter's phones fill one row; equal chapters keep every phone on the page one size.
+  assert.equal(new Set(jonkWall.map(group => group.ids.length)).size, 1, "The JØNK chapters no longer hold the same number of clips");
 });
 test("every work page has a distinct description in both languages", () => {
   for (const locale of ["nb", "en"]) {
@@ -187,4 +209,32 @@ test("the service figures play media cut and recorded by scripts/encode-process-
   for (const file of [...record.film.boards, record.film.clips, record.sosialt.clips, record.sosialt.posts, ...record.kampanje.versions, record.kampanje.still]) {
     assert.equal(sha256(file.path), file.sha256, `${file.path} changed; re-run scripts/encode-process-media.py`);
   }
+});
+test("the PUMA page's loops are the ones cut and recorded by scripts/encode-films.py", () => {
+  // /work/pakken plays two passages of the film beside the film itself (pair-campaign.tsx); each poster is its loop's frame 0.
+  const { deliveries } = JSON.parse(readFileSync(publicFile("/media/films/provenance.json"), "utf8"));
+  const page = readFileSync(new URL("../src/components/directors-cut/pair-campaign.tsx", import.meta.url), "utf8");
+  for (const id of ["pakken-jakten", "pakken-paret"]) {
+    assert.ok(page.includes(`"${id}"`), `${id} is no longer on the page`);
+    for (const [name, record] of Object.entries(deliveries[id].artifacts)) assert.equal(sha256(`/media/films/${name}`), record.sha256, `${name} changed; re-run scripts/encode-films.py`);
+    for (const suffix of ["", "-mobile"]) assert.deepEqual(posterSize(`/media/films/${id}${suffix}.webp`), videoSize(`/media/films/${id}${suffix}.mp4`), `${id}${suffix}: poster size`);
+  }
+});
+test("the Guangzhou sheet shows every supplied shot, as cut and recorded by scripts/encode-guangzhou.py", () => {
+  // /work/guangzhou (guangzhou-sheet.tsx) plays public/media/guangzhou/01 … 17; each poster is its video's frame 0. The strip
+  // and the playheads are drawn from the lengths in src/lib/guangzhou.ts, so those must be the encoded lengths.
+  const record = JSON.parse(readFileSync(publicFile("/media/guangzhou/provenance.json"), "utf8"));
+  assert.equal(guangzhouShots.length, Object.keys(record.shots).length, "A supplied shot is missing from the sheet");
+  guangzhouShots.forEach((shot, index) => {
+    const n = String(index + 1).padStart(2, "0");
+    assert.equal(shot.seconds, record.shots[n].seconds, `shot ${n}: length`);
+    for (const [name, file] of Object.entries(record.shots[n].artifacts)) assert.equal(sha256(`/media/guangzhou/${name}`), file.sha256, `${name} changed; re-run scripts/encode-guangzhou.py`);
+    for (const suffix of ["", "-mobile"]) assert.deepEqual(posterSize(`/media/guangzhou/${n}${suffix}.webp`), videoSize(`/media/guangzhou/${n}${suffix}.mp4`), `shot ${n}${suffix}: poster size`);
+    assert.ok(shot.wide[0] >= 1 && shot.wide[0] + shot.wide[1] <= 13 && shot.phone[0] >= 1 && shot.phone[0] + shot.phone[1] <= 7, `shot ${n} runs off the grid`);
+  });
+  // A row's frames play together, so on both layouts every shot must sit in exactly one row, in order.
+  for (const layout of ["wide", "phone"]) assert.deepEqual(guangzhouRows(layout).flat(), guangzhouShots.map((_, index) => index), `${layout}: rows`);
+  assert.deepEqual(guangzhouRows("wide").map(row => row.length), [2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 1], "The wide layout's rows changed; check the page");
+  assert.equal(sha256("/media/guangzhou/strip.webp"), record.strip["strip.webp"].sha256, "strip.webp changed; re-run scripts/encode-guangzhou.py");
+  assert.equal(originalFilms.find(film => film.id === "guangzhou").duration, guangzhouRuntime, "The archive card's length is stale");
 });

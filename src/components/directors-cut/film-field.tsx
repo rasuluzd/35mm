@@ -6,6 +6,7 @@ import { useLanguage } from "../language-provider";
 import { useMotion } from "../motion-provider";
 import { MotionMedia } from "../motion-media";
 import { FilmTrigger, PlayIcon } from "./shared";
+import { workPath } from "@/lib/work-paths";
 export const Attention = createContext<string | null>(null);
 function Arrow() { return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.4" /></svg>; }
 
@@ -63,7 +64,7 @@ export function Film({ id, className = "", reveal = false }: { id: string; class
       <div className="fc-film-picture" data-preview-slot={slot} ref={picture}><MotionMedia media={film.media} active={active} /></div>
       <span className="fc-film-play"><PlayIcon /><span>{t("Watch film", "Se filmen")}</span></span>
     </FilmTrigger>
-    <figcaption><Link href={`/work/${id}`}>{film.title}<Arrow /></Link><span>{t(film.category, film.categoryNb)}</span><span>{film.duration}</span></figcaption>
+    <figcaption><Link href={workPath(id)}>{film.title}<Arrow /></Link><span>{t(film.category, film.categoryNb)}</span><span>{film.duration}</span></figcaption>
   </figure>;
 }
 

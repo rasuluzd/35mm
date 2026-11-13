@@ -11,6 +11,7 @@ import { useMotion } from "../motion-provider";
 import { LanguageSwitch, useLanguage } from "../language-provider";
 import { PlayGlyph } from "../player/play-glyph";
 import { Screening, type ScreeningFilm, type ScreeningHandle, type ScreeningNext } from "../player/screening";
+import { workPath } from "@/lib/work-paths";
 
 const Viewing = createContext<(id: string, element: HTMLElement, start?: number) => void>(() => {});
 export function Mark({ className = "" }: { className?: string }) {
@@ -23,7 +24,7 @@ function CloseIcon() { return <svg viewBox="0 0 24 24" fill="none" aria-hidden="
 /** Opens the full film; `start` jumps straight to a moment (seconds), e.g. from a frame. */
 export function FilmTrigger({ id, children, className = "", label, href, start }: { id: string; children?: ReactNode; className?: string; label?: string; href?: string; start?: number }) {
   const open = useContext(Viewing); const { t } = useLanguage();
-  return <a aria-label={label} aria-haspopup="dialog" className={`dc-film-trigger ${className}`} href={href || `/work/${id}`} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); open(id, event.currentTarget, start); }}>{children || <><PlayIcon /><span>{id === "selection" ? t("Watch video", "Se video") : t("Watch film", "Se filmen")}</span></>}</a>;
+  return <a aria-label={label} aria-haspopup="dialog" className={`dc-film-trigger ${className}`} href={href || workPath(id)} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); open(id, event.currentTarget, start); }}>{children || <><PlayIcon /><span>{id === "selection" ? t("Watch video", "Se video") : t("Watch film", "Se filmen")}</span></>}</a>;
 }
 /** The film after this one, in the order the work is presented across the site. */
 function nextFilmId(id: string): string {
@@ -85,7 +86,7 @@ export function DirectorsShell({ concept, children, baseHref = "", navigation, p
     const film = originalFilm(id); const [width, height] = film.ratio.split("/").map(Number);
     // Always the full-resolution encode: the phone cuts are 960 px wide and too soft once the film is fullscreen.
     return { id, title: displayFilmTitle(id), meta: `${t(film.category, film.categoryNb)} · ${film.duration}`, src: film.film!.src!, poster: film.media.poster,
-      ratio: width / height, silent: film.silent === true, captions: film.film?.captions, projectHref: `${projectBaseHref}/${film.partOf ?? id}`,
+      ratio: width / height, silent: film.silent === true, captions: film.film?.captions, projectHref: projectBaseHref === "/work" ? workPath(film.partOf ?? id) : `${projectBaseHref}/${film.partOf ?? id}`,
       askHref: `/contact?type=${encodeURIComponent(serviceForWork(id).type)}&ref=${id}` };
   }
   /** Puts a film on the screening. From a press it starts at once, with sound; from a shared link it waits for play. */

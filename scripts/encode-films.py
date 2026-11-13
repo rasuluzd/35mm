@@ -6,6 +6,7 @@ Per film, into public/media/films/:
   <id>.mp4 / <id>-mobile.mp4   silent preview loop (straight cut from the source, no retiming)
   <id>.webp / <id>-mobile.webp  posters, each the decoded frame 0 of its loop
   <id>-full.mp4                 the whole film with its own sound, for the player
+LOOPS are extra passages for a film's own page: the loop and its posters only.
 The JØNK card loop is a montage of one-second cuts from the wall's clips; it has no full film.
 Every video is H.264 High level 4.0 at its source's constant frame rate, so iPhones decode it.
 Source and output hashes are recorded in public/media/films/provenance.json under "deliveries".
@@ -55,6 +56,12 @@ FILMS = {
     'jonk-milkshake': ('final shhaakkeeeeeeeeeeeeeeee.mp4', 4.8, 6.0, True, None),
     'jonk-chicken': ('finale chies.mp4', 2.9, 4.4, True, None),
 }
+# Loops for a film's own page, with no full film: (source file, start, length). Each is a passage of the edit as it was cut.
+# Pakken (/work/pakken): the chase from Bunnpris, then the box opening on the pair. Both start and end on the film's own cuts.
+LOOPS = {
+    'pakken-jakten': ('PUMA utkast 6.mp4', 29.15, 9.21),
+    'pakken-paret': ('PUMA utkast 6.mp4', 54.17, 7.12),
+}
 # The JØNK card: (source file, start), one second each, 9:16 at 25 fps.
 MONTAGE = [('18 pluss.mp4', 6.0), ('Junk style Mathea.mp4', 7.6), ('final shhaakkeeeeeeeeeeeeeeee.mp4', 7.0), ('brasil3.mp4', 4.4),
            ('grorud.mp4', 7.4), ('BJØRVIKA.mp4', 19.0), ('finale chies.mp4', 3.5), ('oscarxmathea3.0.mp4', 10.0), ('mål.mp4', 0.5), ('wingman4.mp4', 1.6)]
@@ -89,7 +96,7 @@ H264 = ['-c:v', 'libx264', '-preset', 'veryslow', '-profile:v', 'high', '-level:
 
 
 def encode(film_id):
-    file, start, length, portrait, end = FILMS[film_id]
+    file, start, length, portrait, end = FILMS.get(film_id) or (*LOOPS[film_id], False, None)
     src = SOURCE / file; info = probe(src); rate = ['-r', info['fps'], '-fps_mode', 'cfr']
     sizes = {'': (720, 1280) if portrait else (1440, 1080), '-mobile': (432, 768) if portrait else (720, 540)}
     for suffix, box in sizes.items():
@@ -101,6 +108,10 @@ def encode(film_id):
             continue
         run('-ss', start, '-t', length, '-i', src, '-an', '-vf', frame(box), *rate, *H264, '-crf', 25 if suffix else 24, mp4)
         run('-i', mp4, '-frames:v', 1, '-c:v', 'libwebp', '-quality', 84, OUT / f'{film_id}{suffix}.webp')
+    names = [name for name in (f'{film_id}{s}.{e}' for s in sizes for e in ('mp4', 'webp')) if (OUT / name).exists()]
+    record = {'source': {'file': file, 'sha256': digest(src), **info}, 'preview': {'start': start, 'length': length}, 'full_end': end}
+    if film_id in LOOPS:
+        return film_id, {**record, 'artifacts': {name: {'bytes': (OUT / name).stat().st_size, 'sha256': digest(OUT / name)} for name in names}}
     full = OUT / f'{film_id}-full.mp4'
     trim = ['-t', end] if end else []
     fade = ['-af', f'afade=t=out:st={end - 1:.2f}:d=1'] if end else []
@@ -109,10 +120,7 @@ def encode(film_id):
     # half the samples, at 10-30 % less size. The cap is only a ceiling for level 4.0 decoders; the old tight cap cost quality.
     cap = ['-maxrate', '4M', '-bufsize', '8M'] if portrait else ['-maxrate', '8M', '-bufsize', '16M']
     run('-i', src, *trim, '-vf', frame((720, 1280) if portrait else (1920, 1080)), *rate, *H264, '-crf', 25, *cap, *audio, full)
-    outputs = [name for name in (f'{film_id}{s}.{e}' for s in sizes for e in ('mp4', 'webp')) if (OUT / name).exists()] + [full.name]
-    return film_id, {'source': {'file': file, 'sha256': digest(src), **info},
-                     'preview': {'start': start, 'length': length}, 'full_end': end,
-                     'artifacts': {name: {'bytes': (OUT / name).stat().st_size, 'sha256': digest(OUT / name)} for name in outputs}}
+    return film_id, {**record, 'artifacts': {name: {'bytes': (OUT / name).stat().st_size, 'sha256': digest(OUT / name)} for name in [*names, full.name]}}
 
 
 def montage():
@@ -133,7 +141,7 @@ def montage():
                     'artifacts': {n: {'bytes': (OUT / n).stat().st_size, 'sha256': digest(OUT / n)} for n in names}}
 
 
-jobs = [film for film in FILMS if not ONLY or film in ONLY]
+jobs = [film for film in [*FILMS, *LOOPS] if not ONLY or film in ONLY]
 with ThreadPoolExecutor(3) as pool:
     futures = [pool.submit(encode, film) for film in jobs]
     if not ONLY or 'jonk' in ONLY:

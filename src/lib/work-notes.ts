@@ -17,6 +17,7 @@ export const workNotes: Record<string, { nb: string; en: string }> = {
   grasrota: { nb: "Breddefotball fra døra hjemme til garderoben: laget, treneren og tavla.", en: "Grassroots football from the front door to the changing room: the team, the coach and the board." },
   glans: { nb: "Iset anheng og ringer i mørket, der bare steinene fanger lyset. En produktfilm fra 35MM.", en: "Iced-out pendants and rings in the dark, where only the stones catch the light. A product film by 35MM." },
   gatelys: { nb: "En mann under en gatelykt, så et ansikt som ser opp. Et kort nattportrett.", en: "A man beneath a streetlight, then a face looking up. A short night portrait." },
+  guangzhou: { nb: "Sytten korte opptak fra gatene i Guangzhou: skilt, busser, sykler og folk i byen.", en: "Seventeen short shots from the streets of Guangzhou: signs, buses, bikes and people in the city." },
   jonk: { nb: "Tjue vertikale videoer for JØNK: kampanjer, åpninger, events og menyen.", en: "Twenty vertical videos for JØNK: campaigns, openings, events and the menu." },
   "jonk-oskar-mathea": { nb: "Oskar og Mathea lanserer hver sin burger utenfor JØNK. Hvilket lag er du på?", en: "Oskar and Mathea each launch a burger outside JØNK. Which team are you on?" },
   "jonk-sheriff": { nb: "Burger, pommes og et gult kort: det kommer en ny sheriff i byen.", en: "A burger, fries and a yellow card: there's a new sheriff in town." },

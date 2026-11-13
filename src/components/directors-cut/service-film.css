@@ -1,0 +1,5 @@
+/* Film production (/services/film): the kinds of film, each with its films; frames in a row stand at one height. */
+.kf-site .sf-kind { display: grid; gap: clamp(20px, 2.4vw, 36px); padding: clamp(52px, 6.4vw, 108px) var(--sv-gutter) 0; scroll-margin-top: var(--kf-header); }
+.kf-site .sf-scope { margin: 0 calc(-1 * var(--sv-gutter)); }
+.kf-site .sf-scope figcaption { padding: 0 var(--sv-gutter); }
+.kf-site .sf-page .sv-run { margin-top: clamp(60px, 7vw, 120px); border-top: 1px solid var(--sv-rule); }

@@ -1,0 +1,163 @@
+/* Campaigns (/services/kampanje): 35MM ink, and each campaign in its own client's colours, sampled from its videos. */
+.kf-site .sc-page { --om-green: #075341; --om-yellow: #f5ab07; --om-cream: #fbeecc; --vm-red: #d01234; --vm-deep: #9b1220; --vm-cream: #fbeecc; --mv-orange: #db7c06; --mv-paper: #f5f7ec; --mv-ink: #14181c; }
+
+/* The opening: the headline cut into its lines, which stand as a block for a moment and slide apart into a stair. */
+.kf-site .sc-intro { display: grid; padding: 16px var(--sv-gutter) clamp(44px, 5vw, 80px); }
+.kf-site .sc-headline { container-type: inline-size; margin-top: 14px; font-family: var(--font-display), sans-serif; font-size: min(18.4vw, 112px); font-weight: 600; line-height: .9; letter-spacing: -.025em; text-transform: uppercase; }
+.kf-site .sc-headline:lang(en) { font-size: min(16vw, 112px); }
+.kf-site .sc-headline span { display: block; width: fit-content; translate: calc(var(--xm) * 1cqw) 0; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .kf-site .sc-headline span { animation: sc-cut 1000ms var(--sv-ease) 420ms both; }
+}
+@keyframes sc-cut { from { translate: 0 0; } }
+.kf-site .sc-lead { display: grid; gap: 16px; margin-top: clamp(22px, 2.6vw, 40px); }
+.kf-site .sc-lead .sv-say { max-width: 27em; }
+
+/* Shared by the four: tags as JØNK titles its people (two stacked chips), a big sentence, facts in display numerals. */
+.kf-site .cc { position: relative; isolation: isolate; scroll-margin-top: var(--kf-header); }
+.kf-site .cc-tags { display: grid; justify-items: start; font-family: var(--font-display), sans-serif; font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; line-height: 1; letter-spacing: .04em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+.kf-site .cc-tags span { padding: .38em .66em .3em; }
+.kf-site .cc-tags span:first-child { position: relative; z-index: 1; margin-left: .8em; }
+.kf-site .cc-tags span:last-child { margin-top: -.14em; }
+.kf-site .cc-copy { display: grid; align-content: start; gap: 12px; }
+.kf-site .cc-copy p { max-width: 34em; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; }
+.kf-site .cc-copy .cc-say { font-size: clamp(20px, 1.8vw, 27px); font-weight: 500; line-height: 1.22; letter-spacing: -.012em; text-wrap: balance; }
+.kf-site .cc-facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 6px; }
+.kf-site .cc-facts span { display: grid; gap: 4px; font-size: 13px; line-height: 1.2; }
+.kf-site .cc-facts b { font-family: var(--font-display), sans-serif; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; line-height: .82; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.kf-site .cc .sv-go { width: fit-content; }
+.kf-site .cc-passage { display: grid; align-content: start; gap: 8px; min-width: 0; }
+.kf-site .cc-passage-screen { position: relative; display: block; aspect-ratio: var(--cc-ratio); overflow: hidden; background: #172226; color: #fff; }
+.kf-site .cc-passage-picture { position: absolute; inset: 0; }
+.kf-site .cc-passage figcaption { font-family: var(--font-display), sans-serif; font-size: 17px; font-weight: 600; line-height: 1.2; text-transform: uppercase; }
+@media (hover: hover) { .kf-site .cc-passage-screen:is(:hover, :focus-visible) .sv-frame-play { opacity: 1; } }
+
+/* 1. Oskar mot Mathea. The key visual: green, with the yellow on the diagonal of the campaign's own end card. */
+.kf-site .cc-om { --lift: clamp(120px, 15vw, 210px); color: var(--om-green); }
+.kf-site .cc-key { position: relative; padding: clamp(36px, 4.6vw, 72px) var(--sv-gutter) var(--lift); background: var(--om-green); color: var(--om-yellow); overflow: hidden; }
+.kf-site .cc-key::before, .kf-site .cc-key-cut { position: absolute; inset: 0; clip-path: polygon(74% 0, 100% 0, 100% 100%, 34% 100%); }
+.kf-site .cc-key::before { content: ""; background: var(--om-yellow); }
+.kf-site .cc-key-cut { padding: inherit; color: var(--om-green); pointer-events: none; }
+.kf-site .cc-tags-space { visibility: hidden; }
+.kf-site .cc-om .cc-tags span:first-child { background: var(--om-yellow); color: var(--om-green); }
+.kf-site .cc-om .cc-tags span:last-child { background: var(--om-cream); color: var(--om-green); }
+.kf-site .cc-om-title { position: relative; display: grid; margin-top: clamp(16px, 2vw, 30px); font-family: var(--font-display), sans-serif; font-size: min(19vw, 230px); font-weight: 600; line-height: .84; letter-spacing: -.025em; text-transform: uppercase; }
+.kf-site .cc-om-title span:last-child { justify-self: end; }
+@media (prefers-reduced-motion: no-preference) {
+  /* The yellow cuts in from its own side, once. */
+  .kf-site .cc-om:has([data-arrived]) .cc-key::before, .kf-site .cc-om:has([data-arrived]) .cc-key-cut { animation: om-cut 900ms var(--sv-ease) both; }
+}
+@keyframes om-cut { from { clip-path: polygon(100% 0, 100% 0, 100% 100%, 60% 100%); } }
+/* The shelf: cream, with the phones standing up into the key visual and the campaign's line under them. */
+.kf-site .cc-shelf { display: grid; gap: clamp(30px, 3.4vw, 52px); padding: 0 var(--sv-gutter) clamp(44px, 5vw, 76px); background: var(--om-cream); }
+.kf-site .cc-track { margin: calc(-1 * var(--lift)) calc(-1 * var(--sv-gutter)) 0; padding: 0 var(--sv-gutter) 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.kf-site .cc-track::-webkit-scrollbar { display: none; }
+.kf-site .cc-track-row { position: relative; display: flex; align-items: flex-end; gap: 14px; width: max-content; padding-bottom: 46px; }
+.kf-site .cc-phase { position: relative; display: grid; gap: 14px; }
+.kf-site .cc-phase-phones { display: flex; gap: 14px; }
+.kf-site .cc-phase-phones .sv-phone { width: min(40vw, 200px); }
+.kf-site .cc-om .sv-phone-line { color: var(--om-green); }
+.kf-site .cc-om .sv-phone-seen { color: var(--om-green); }
+/* The line: a green rule under the row, a tick at each phase, and the phase on a green tag. */
+.kf-site .cc-track-row::before { content: ""; position: absolute; left: 0; right: 0; bottom: 30px; height: 2px; background: var(--om-green); transform-origin: left; }
+.kf-site .cc-phase-mark, .kf-site .cc-phase-end { position: absolute; bottom: 0; padding: .4em .6em .32em; background: var(--om-green); color: var(--om-cream); font-family: var(--font-display), sans-serif; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; translate: 0 -2px; }
+.kf-site .cc-phase-mark { left: 0; bottom: -44px; }
+.kf-site .cc-phase-end { right: 0; background: var(--om-yellow); color: var(--om-green); }
+.kf-site .cc-phase::after { content: ""; position: absolute; left: 0; bottom: -16px; width: 2px; height: 14px; background: var(--om-green); }
+@media (prefers-reduced-motion: no-preference) {
+  .kf-site .cc-track-row[data-arrived]::before { animation: cc-draw 1400ms cubic-bezier(.5, 0, .2, 1) both; }
+  .kf-site .cc-track-row[data-arrived] .cc-phase { animation: cc-rise 700ms var(--sv-ease) both; animation-delay: calc(200ms + var(--i) * 260ms); }
+}
+@keyframes cc-draw { from { scale: 0 1; } }
+@keyframes cc-rise { from { opacity: 0; translate: 0 24px; } }
+.kf-site .cc-om .cc-copy { color: var(--om-green); }
+
+/* 2. Vinner Norge, vinner du: the red of the national shirt, and the videos as a team sheet on the halfway line. */
+.kf-site .cc-vm { display: grid; gap: clamp(30px, 3.6vw, 56px); padding: clamp(44px, 5.4vw, 88px) var(--sv-gutter); background: var(--vm-red); color: var(--vm-cream); }
+.kf-site .cc-vm-head { display: grid; gap: clamp(18px, 2vw, 30px); }
+.kf-site .cc-vm .cc-tags span:first-child { background: var(--vm-cream); color: var(--vm-red); }
+.kf-site .cc-vm .cc-tags span:last-child { background: var(--vm-deep); color: var(--vm-cream); }
+.kf-site .cc-vm-line { display: grid; font-size: min(15.4vw, 176px); line-height: .84; letter-spacing: -.025em; }
+.kf-site .cc-vm-pitch { position: relative; margin: 0 calc(-1 * var(--sv-gutter)); padding: 0 var(--sv-gutter); overflow: hidden; }
+.kf-site .cc-vm-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kf-site .cc-vm-lines :is(path, circle) { fill: none; stroke: var(--vm-cream); stroke-opacity: .4; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.kf-site .cc-vm-team { position: relative; display: flex; gap: 14px; margin: 0 calc(-1 * var(--sv-gutter)); padding: 10px var(--sv-gutter) 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.kf-site .cc-vm-team::-webkit-scrollbar { display: none; }
+.kf-site .cc-vm-player { display: grid; align-content: start; gap: 6px; flex: none; width: min(40vw, 210px); }
+/* Shirt numbers: outlined display numerals, as printed on the back of a shirt. */
+.kf-site .cc-vm-n { font-family: var(--font-display), sans-serif; font-size: clamp(64px, 7vw, 108px); font-weight: 600; line-height: .8; letter-spacing: -.02em; color: transparent; -webkit-text-stroke: 1.5px var(--vm-cream); font-variant-numeric: tabular-nums; }
+.kf-site .cc-vm .sv-phone-role { color: var(--vm-cream); }
+.kf-site .cc-vm-terms { display: flex; flex-wrap: wrap; border-top: 1px solid #fbeecc66; border-bottom: 1px solid #fbeecc66; font-family: var(--font-display), sans-serif; font-size: clamp(16px, 1.5vw, 21px); font-weight: 600; line-height: 1.15; letter-spacing: .03em; text-transform: uppercase; }
+.kf-site .cc-vm-terms span { flex: 1 1 14em; padding: 12px 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .kf-site .cc-vm-pitch[data-arrived] .cc-vm-lines path { stroke-dasharray: 1000; animation: vm-line 1200ms cubic-bezier(.5, 0, .2, 1) both; }
+  .kf-site .cc-vm-pitch[data-arrived] .cc-vm-lines circle:first-of-type { stroke-dasharray: 760; animation: vm-ring 1400ms cubic-bezier(.5, 0, .2, 1) 300ms both; }
+  .kf-site .cc-vm-pitch[data-arrived] .cc-vm-player { animation: cc-rise 700ms var(--sv-ease) both; animation-delay: calc(200ms + var(--i) * 140ms); }
+}
+@keyframes vm-line { from { stroke-dashoffset: 1000; } }
+@keyframes vm-ring { from { stroke-dashoffset: 760; } }
+
+/* 3. Everybody wants a pair: PUMA on paper, in ink, with its mark. */
+.kf-site .cc-pa { display: grid; gap: clamp(22px, 2.6vw, 40px); padding: clamp(44px, 5.4vw, 88px) var(--sv-gutter); background: #dce2df; color: #101b1e; --sv-ink: #101b1e; --sv-quiet: #101b1eb0; }
+.kf-site .cc-pa ::selection { background: #101b1e; color: #dce2df; }
+.kf-site .cc-pa-top { display: flex; align-items: center; gap: 18px; }
+.kf-site .cc-mark { display: block; flex: none; width: 70px; aspect-ratio: 774 / 612; background: currentColor; -webkit-mask: url(/brand/puma.png) center / contain no-repeat; mask: url(/brand/puma.png) center / contain no-repeat; }
+.kf-site .cc-pa .cc-tags span:first-child { background: #101b1e; color: #dce2df; }
+.kf-site .cc-pa .cc-tags span:last-child { background: #fff; color: #101b1e; }
+.kf-site .cc-pa-grid { display: grid; gap: clamp(20px, 2.4vw, 34px); }
+.kf-site .cc-pa-line { display: grid; font-family: var(--font-display), sans-serif; font-size: min(17vw, 150px); font-weight: 600; line-height: .82; letter-spacing: -.025em; text-transform: uppercase; }
+.kf-site .cc-pa-slip { display: grid; grid-template-columns: auto auto; justify-content: start; gap: 0 28px; width: fit-content; margin: 0; padding: 12px 16px; border: 1px dashed #101b1e80; }
+.kf-site .cc-pa-slip dt { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #101b1eb0; }
+.kf-site .cc-pa-slip dd { margin: 2px 0 0; font-family: var(--font-display), sans-serif; font-size: 30px; font-weight: 600; line-height: 1; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.kf-site .cc-pa-passages { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+
+/* 4. Dør til dør: Motionview's orange, and the campaign as the magazine it was handed out as. */
+.kf-site .cc-mv { display: grid; gap: clamp(22px, 2.6vw, 40px); padding: clamp(44px, 5.4vw, 88px) var(--sv-gutter); background: var(--mv-orange); color: var(--mv-ink); --sv-ink: var(--mv-ink); --sv-quiet: #14181cc0; }
+.kf-site .cc-mv ::selection { background: var(--mv-ink); color: var(--mv-orange); }
+.kf-site .cc-mv .cc-tags span:first-child { background: var(--mv-ink); color: var(--mv-orange); }
+.kf-site .cc-mv .cc-tags span:last-child { background: var(--mv-paper); color: var(--mv-ink); }
+.kf-site .cc-mv-head { display: grid; gap: clamp(16px, 2vw, 28px); }
+.kf-site .cc-mv-title { font-size: min(19vw, 210px); line-height: .82; letter-spacing: -.025em; }
+/* The spread: two cream pages and the shadow of the fold between them. */
+.kf-site .cc-mv-spread { display: grid; background: var(--mv-paper); box-shadow: 0 30px 50px -30px #0008; }
+.kf-site .cc-mv-page { display: grid; align-content: start; gap: 14px; padding: clamp(16px, 2.2vw, 34px); }
+.kf-site .cc-mv-page + .cc-mv-page { border-top: 1px solid #14181c22; }
+.kf-site .cc-mv-run { display: flex; justify-content: space-between; padding-bottom: 8px; border-bottom: 2px solid var(--mv-ink); font-family: var(--font-display), sans-serif; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .08em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+
+@media (min-width: 700px) {
+  .kf-site .cc-track { overflow: visible; }
+  .kf-site .cc-track-row { width: auto; }
+  /* A phase's share of the row includes its own gaps, so every phone in the row is the same width. */
+  .kf-site .cc-phase { flex: var(--n) 1 calc((var(--n) - 1) * 14px); }
+  .kf-site .cc-phase-phones .sv-phone { flex: 1; width: auto; }
+  .kf-site .cc-vm-team { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; margin: 0; padding: 10px 0 6px; }
+  .kf-site .cc-vm-player { width: auto; }
+  .kf-site .cc-vm-pitch { margin: 0; padding: 0; overflow: visible; }
+  .kf-site .cc-mv-spread { grid-template-columns: repeat(2, minmax(0, 1fr)); background: linear-gradient(90deg, var(--mv-paper) 47%, #d9dccd 50%, var(--mv-paper) 53%); }
+  .kf-site .cc-mv-page + .cc-mv-page { border-top: 0; }
+}
+@media (min-width: 900px) {
+  .kf-site .sc-headline { font-size: min(10.4vw, 190px); }
+  .kf-site .sc-headline span { translate: calc(var(--x) * 1cqw) 0; }
+  .kf-site .sc-lead { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; column-gap: clamp(28px, 4vw, 64px); }
+  .kf-site .sc-lead .sv-actions { justify-content: flex-end; }
+  .kf-site .cc-key::before, .kf-site .cc-key-cut { clip-path: polygon(62% 0, 100% 0, 100% 100%, 44% 100%); }
+  .kf-site .cc-om-title { font-size: min(14vw, 230px); }
+  .kf-site .cc-om .cc-copy { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(28px, 4vw, 64px); align-items: end; }
+  .kf-site .cc-om .cc-copy > :not(.cc-say) { grid-column: 2; }
+  .kf-site .cc-om .cc-copy .cc-say { grid-row: 1 / span 3; align-self: start; font-size: clamp(24px, 2.4vw, 36px); }
+  .kf-site .cc-vm-head { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(28px, 4vw, 64px); align-items: end; }
+  .kf-site .cc-vm-head .cc-tags { grid-column: 1 / -1; }
+  .kf-site .cc-pa-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .kf-site .cc-pa-line { grid-column: 1; grid-row: 1; font-size: min(9vw, 170px); }
+  .kf-site .cc-pa-film { grid-column: 2; grid-row: 1 / span 2; }
+  .kf-site .cc-pa-slip { grid-column: 1; grid-row: 2; align-self: end; }
+  .kf-site .cc-pa-grid .cc-copy { grid-column: 1; grid-row: 3; }
+  .kf-site .cc-pa-passages { grid-column: 2; grid-row: 3; }
+  .kf-site .cc-mv { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); column-gap: clamp(28px, 4vw, 64px); align-items: start; }
+  .kf-site .cc-mv-head { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
+  .kf-site .cc-mv-head .cc-tags { grid-column: 2; grid-row: 1; justify-items: end; margin-bottom: .6em; }
+  .kf-site .cc-mv-title { grid-column: 1; grid-row: 1; font-size: min(13vw, 230px); }
+  .kf-site .cc-mv > .cc-copy { grid-column: 1; grid-row: 2; }
+  .kf-site .cc-mv-spread { grid-column: 2; grid-row: 2; }
+}
