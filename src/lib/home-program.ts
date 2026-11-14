@@ -1,19 +1,14 @@
 // These are placements, not claims that separate edits belong to one campaign.
-// The JØNK wall (one entry for twenty social clips) sits beside the campaigns; its clips are unlisted.
-export const homeDirectory = ["the-team", "pakken", "jonk", "texyy", "fairlane", "savastan", "ilden", "jewels", "megamo", "grasrota", "spillervinne", "brodre", "pauserommet", "glans", "darlig-taper", "hoang", "tokyo", "guangzhou", "lokern", "gatelys", "passages"] as const;
+// The JØNK wall (one entry for twenty-four social clips) sits beside the campaigns; its clips are unlisted.
+export const homeDirectory = ["the-team", "pakken", "jonk", "texyy", "fairlane", "savastan", "ilden", "jewels", "megamo", "grasrota", "spillervinne", "brodre", "pauserommet", "glans", "darlig-taper", "hoang", "tokyo", "osaka", "guangzhou", "lokern", "gatelys", "passages", "utoya"] as const;
 
-// The hero's split screen rotates these five; none of them is placed again on the homepage.
-// Each takes both half-screen planes in turn, so every hero edit is cut from shots whose subject sits mid-frame:
-// Døgnåpent (night neon), Grasrota (the coach, Hadaoui, in the changing room), Fairlane (the car's details and its driver),
-// Operation Deichman (the library escalators) and Dårlig taper (the court). Changes of film are straight cuts.
-export const openingFilms = ["tokyo", "grasrota", "fairlane", "hoang", "darlig-taper"] as const;
-// Hero-only loops cut by scripts/encode-klippet.py. Each poster is its loop's first frame; phones get a portrait reframe
-// of the same shots. Tokyo: three neon streets held about 2.5 s each, no shop fronts, brands or product close-ups.
+// Silent cuts made for the old split-screen hero, now used by the service pages. Each poster is its loop's first frame;
+// phones get a portrait reframe of the same shots. Cut by scripts/encode-klippet.py.
 const heroEdit = (id: string) => ({
   src: `/media/klippet/${id}-hero.mp4`, poster: `/media/klippet/${id}-hero.webp`,
   mobileSrc: `/media/klippet/${id}-hero-mobile.mp4`, mobilePoster: `/media/klippet/${id}-hero-mobile.webp`,
 });
-export const openingEdits: Record<(typeof openingFilms)[number], { src: string; poster: string; mobileSrc: string; mobilePoster: string }> = {
+export const openingEdits = {
   tokyo: heroEdit("tokyo"), grasrota: heroEdit("grasrota"), fairlane: heroEdit("fairlane"),
   hoang: heroEdit("hoang"), "darlig-taper": heroEdit("darlig-taper"),
 };

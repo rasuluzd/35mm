@@ -42,6 +42,12 @@ const titles: Record<string, string> = {
   "jonk-kombo": "Kombo",
   "jonk-milkshake": "Milkshakes",
   "jonk-chicken": "Chicken & fries",
+  "jonk-gunshot": "Gunshot",
+  "jonk-kjokken": "Kjøkkenet",
+  "jonk-burgerbygg": "Burgerbygg",
+  "jonk-brettet": "Brettet",
+  osaka: "Osaka",
+  utoya: "Utøya",
 };
 
 export function displayFilmTitle(id: string, fallback?: string): string {

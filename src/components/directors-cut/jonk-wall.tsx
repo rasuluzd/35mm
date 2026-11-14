@@ -19,6 +19,7 @@ import "./jonk-wall.css";
 // name tags, the round price sticker, the hard green shadow on display type, and a menu board's dotted line from a name to
 // its price (here, the running time). Header, type, player and close stay 35MM.
 const count = jonkWall.reduce((sum, group) => sum + group.ids.length, 0);
+const columns = Math.max(...jonkWall.map(group => group.ids.length));
 const seconds = (id: string) => { const [m, s] = originalFilm(id).duration.split(":").map(Number); return m * 60 + s; };
 /** A chapter's running time, summed from its clips. */
 function runtime(ids: string[]) { const total = ids.reduce((sum, id) => sum + seconds(id), 0); return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`; }
@@ -76,7 +77,7 @@ export function JonkWall() {
         {/* Two stacked name tags, as JØNK titles the people in its videos. */}
         <p className="jw-tags"><span>{t("Social content", "Sosialt innhold")}</span><span>{count} × 9:16</span></p>
         <h1 id="jw-title">JØNK</h1>
-        <p className="jw-lead">{t("Twenty videos. One burger chain.", "Tjue videoer. Én burgerkjede.")}</p>
+        <p className="jw-lead">{t("Twenty-four videos. One burger chain.", "Tjuefire videoer. Én burgerkjede.")}</p>
       </div>
       <Montage />
     </section>
@@ -88,7 +89,7 @@ export function JonkWall() {
           <h2 id={`jw-${index}`}>{group.title[locale]}</h2>
           <span className="jw-count">{group.ids.length} {t("videos", "videoer")} · {runtime(group.ids)}</span>
         </div>
-        <div className="jw-rail" style={{ "--n": group.ids.length } as CSSProperties}>{group.ids.map(id => <Clip key={id} id={id} below />)}</div>
+        <div className="jw-rail" style={{ "--n": columns } as CSSProperties}>{group.ids.map(id => <Clip key={id} id={id} below />)}</div>
       </section>)}
     </div>
     <section className="pf-cta" aria-labelledby="pf-cta-title">

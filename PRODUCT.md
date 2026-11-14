@@ -13,6 +13,14 @@ Owner request: refine the JØNK page and give the PUMA campaign, "Everybody want
 - **PUMA (`/work/pakken`)** is a campaign page instead of the standard film page: the line EVERYBODY WANTS with the film as its object (it grows to the full screen on scroll on wide screens), the pickup code and shop from the film's notice, the chase, then A PAIR. with the box opening and PUMA's mark. The film is still titled Pakken in the archive, the player and link previews. Two extra loops (the chase, the box) are cut by `scripts/encode-films.py` (`LOOPS`) and checked by a test.
 - **Homepage:** a PUMA band follows the JØNK band. The mark is taken from the film's end card; showing a client's logo is the owner's decision.
 
+## Current implementation — front-page reel and new films, November 14
+
+The owner supplied a front-page reel and six more videos (loose in Downloads) and asked for the reel as the hero and the rest on the site.
+
+- **The hero is the reel** (`showreel.mp4`, cut from `frontpage syntax.mp4`): one full-bleed silent film in place of the two-plane rotation, looping, with a centred 9:16 crop for phones. The rotation logic (`opening-reel.ts`) is gone; the five hero cuts stay because the service pages use them.
+- **Osaka** (Dotonbori by day and night) and **Utøya** (two men on the island, roses on the rocks; silent) get archive pages.
+- **The JØNK wall gets a fifth chapter, Burgerne:** Gunshot (a guest and the menu), Kjøkkenet, Burgerbygg and Brettet (4:3; its phone loop is a centred crop, the player shows it whole). Rows are laid out five wide, so the four-clip chapter keeps phones the same size.
+
 ## Current implementation — new films, November 10
 
 The owner supplied 25 new videos (Downloads/nye videoer) and asked for them on the site, sorted and shown creatively rather than as 25 identical film pages, with the new car film replacing the old one.

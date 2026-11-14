@@ -55,7 +55,18 @@ FILMS = {
     'jonk-kombo': ('pc (2).mp4', 0.0, 6.0, True, None),
     'jonk-milkshake': ('final shhaakkeeeeeeeeeeeeeeee.mp4', 4.8, 6.0, True, None),
     'jonk-chicken': ('finale chies.mp4', 2.9, 4.4, True, None),
+    # Supplied loose in Downloads, 14 November 2026.
+    'osaka': ('japan 2 (1).mp4', 11.6, 10.0, False, None),
+    'utoya': ('utøya.mp4', 0.0, 10.0, False, None),
+    'jonk-gunshot': ('1080_2.mp4', 6.6, 5.0, True, None),
+    'jonk-kjokken': ('1080_1.mp4', 4.0, 6.0, True, None),
+    'jonk-burgerbygg': ('1080_5.mp4', 2.9, 6.0, True, None),
+    'jonk-brettet': ('1080_6.mp4', 0.7, 5.0, False, None),  # 4:3; the full film keeps it, the wall's phone loop is cropped
 }
+# A centred 9:16 crop before scaling, for a landscape source shown in a phone.
+CROP = {'jonk-brettet': 'crop=ih*9/16:ih,'}
+# The homepage hero: the supplied front-page reel, silent and whole. Wide screens get 1920x1080, phones a centred 9:16 crop.
+HERO = ('frontpage syntax.mp4', 'showreel')
 # Loops for a film's own page, with no full film: (source file, start, length). Each is a passage of the edit as it was cut.
 # Pakken (/work/pakken): the chase from Bunnpris, then the box opening on the pair. Both start and end on the film's own cuts.
 LOOPS = {
@@ -106,7 +117,7 @@ def encode(film_id):
             mp4.unlink(missing_ok=True)
             run('-ss', start, '-i', src, '-frames:v', 1, '-vf', frame(box), '-c:v', 'libwebp', '-quality', 84, OUT / f'{film_id}.webp')
             continue
-        run('-ss', start, '-t', length, '-i', src, '-an', '-vf', frame(box), *rate, *H264, '-crf', 25 if suffix else 24, mp4)
+        run('-ss', start, '-t', length, '-i', src, '-an', '-vf', CROP.get(film_id, '') + frame(box), *rate, *H264, '-crf', 25 if suffix else 24, mp4)
         run('-i', mp4, '-frames:v', 1, '-c:v', 'libwebp', '-quality', 84, OUT / f'{film_id}{suffix}.webp')
     names = [name for name in (f'{film_id}{s}.{e}' for s in sizes for e in ('mp4', 'webp')) if (OUT / name).exists()]
     record = {'source': {'file': file, 'sha256': digest(src), **info}, 'preview': {'start': start, 'length': length}, 'full_end': end}
@@ -121,6 +132,17 @@ def encode(film_id):
     cap = ['-maxrate', '4M', '-bufsize', '8M'] if portrait else ['-maxrate', '8M', '-bufsize', '16M']
     run('-i', src, *trim, '-vf', frame((720, 1280) if portrait else (1920, 1080)), *rate, *H264, '-crf', 25, *cap, *audio, full)
     return film_id, {**record, 'artifacts': {name: {'bytes': (OUT / name).stat().st_size, 'sha256': digest(OUT / name)} for name in [*names, full.name]}}
+
+
+def hero():
+    file, name = HERO; src = SOURCE / file; info = probe(src)
+    for suffix, vf in [('', frame((1920, 1080))), ('-mobile', 'crop=ih*9/16:ih,' + frame((720, 1280)))]:
+        mp4 = OUT / f'{name}{suffix}.mp4'
+        run('-i', src, '-an', '-vf', vf, '-r', info['fps'], '-fps_mode', 'cfr', *H264, '-crf', 24, '-maxrate', '8M', '-bufsize', '16M', mp4)
+        run('-i', mp4, '-frames:v', 1, '-c:v', 'libwebp', '-quality', 84, OUT / f'{name}{suffix}.webp')
+    names = [f'{name}{s}.{e}' for s in ('', '-mobile') for e in ('mp4', 'webp')]
+    return name, {'source': {'file': file, 'sha256': digest(src), **info},
+                  'artifacts': {n: {'bytes': (OUT / n).stat().st_size, 'sha256': digest(OUT / n)} for n in names}}
 
 
 def montage():
@@ -146,6 +168,8 @@ with ThreadPoolExecutor(3) as pool:
     futures = [pool.submit(encode, film) for film in jobs]
     if not ONLY or 'jonk' in ONLY:
         futures.append(pool.submit(montage))
+    if not ONLY or HERO[1] in ONLY:
+        futures.append(pool.submit(hero))
     results = []
     for future in futures:
         results.append(future.result()); print(results[-1][0], 'encoded', flush=True)
@@ -153,6 +177,6 @@ with ThreadPoolExecutor(3) as pool:
 record_path = OUT / 'provenance.json'
 record = json.loads(record_path.read_text(encoding='utf-8'))
 for film_id, entry in results:
-    record['deliveries'][film_id] = {'source_folder': 'User-provided Downloads/nye videoer; originals unchanged', 'script': 'scripts/encode-films.py', **entry}
+    record['deliveries'][film_id] = {'source_folder': f'User-provided {SOURCE.relative_to(Path.home()).as_posix()}; originals unchanged', 'script': 'scripts/encode-films.py', **entry}
 record['updated_utc'] = datetime.now(timezone.utc).isoformat()
 record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')

@@ -30,9 +30,11 @@ const entries: WorkEntry[] = [
   { id: "grasrota", title: "Grasrota", category: "Football", categoryNb: "Fotball", archiveCategory: "Culture", duration: "1:29", ratio: "16 / 9", alt: "Young footballers jog across a pitch in blue kit.", detailAlt: "A coach draws up the plan on a whiteboard in the changing room.", related: ["darlig-taper", "brodre"] },
   { id: "glans", title: "Glans", category: "Product / Jewellery", categoryNb: "Produkt / Smykker", archiveCategory: "Commercial", duration: "0:17", ratio: "16 / 9", alt: "An iced-out pendant on a chain catches the light in a dark room.", detailAlt: "Diamond-set rings on a hand in low light.", related: ["jewels", "lokern"] },
   { id: "gatelys", title: "Gatelys", category: "Portrait / Night", categoryNb: "Portrett / Natt", archiveCategory: "Portrait", duration: "0:09", ratio: "16 / 9", alt: "A man stands alone under a streetlight in a dark garden.", detailAlt: "A close face looks up into the night.", related: ["lokern", "ilden"] },
+  { id: "osaka", title: "Osaka", category: "City portrait / Osaka", categoryNb: "Byportrett / Osaka", archiveCategory: "Portrait", duration: "0:29", ratio: "16 / 9", alt: "Shoppers walk under signs and banners on a sunny street in Osaka.", detailAlt: "Neon billboards and a crowd by the canal at night in Osaka.", related: ["tokyo", "passages"] },
+  { id: "utoya", silent: true, title: "Utøya", category: "Documentary", categoryNb: "Dokumentar", archiveCategory: "Documentary", duration: "0:19", ratio: "16 / 9", alt: "Two men walk across Utøya and stop by the water among the pines.", detailAlt: "Red roses on the rocks by the water.", related: ["grasrota", "brodre"] },
   // Seventeen silent shots with a page of their own (src/lib/guangzhou.ts); the length is all of them end to end.
   { id: "guangzhou", wall: true, silent: true, title: "Guangzhou", category: "City portrait / Guangzhou", categoryNb: "Byportrett / Guangzhou", archiveCategory: "Atmosphere", duration: "0:55", ratio: "16 / 9", alt: "Two riders in helmets and reflective vests on a motorcycle in front of an orange door.", related: ["tokyo", "passages"] },
-  { id: "jonk", wall: true, title: "JØNK", category: "JØNK / Social content", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", duration: "20 × 9:16", ratio: "9 / 16", alt: "Burgers, milkshakes, a gold suit and Norway shirts: quick cuts from JØNK's social videos.", related: ["texyy"] },
+  { id: "jonk", wall: true, title: "JØNK", category: "JØNK / Social content", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", duration: "24 × 9:16", ratio: "9 / 16", alt: "Burgers, milkshakes, a gold suit and Norway shirts: quick cuts from JØNK's social videos.", related: ["texyy"] },
   // The JØNK wall's clips (src/lib/jonk.ts sets their order on the page).
   ...([
     ["jonk-oskar-mathea", "Oskar × Mathea", "0:50", "Two hosts present a new burger in front of a JØNK restaurant."],
@@ -54,8 +56,12 @@ const entries: WorkEntry[] = [
     ["jonk-kombo", "Kombo", "0:10", "A burger, a milkshake and chicken fries swap places on a tray."],
     ["jonk-milkshake", "Milkshakes", "0:16", "Three milkshakes in a row on a counter."],
     ["jonk-chicken", "Chicken & fries", "0:07", "A gloved hand holds a box of loaded chicken fries."],
+    ["jonk-gunshot", "Gunshot", "0:21", "A guest reads the menu at JØNK and eats under the neon sign."],
+    ["jonk-kjokken", "Kjøkkenet", "0:24", "Patties on the grill, sliced jalapeños and loaded fries in JØNK's kitchen."],
+    ["jonk-burgerbygg", "Burgerbygg", "0:35", "Gloved hands build burgers layer by layer on green paper against black."],
+    ["jonk-brettet", "Brettet", "0:08", "A tray with a burger, crinkle fries, onion rings and a Solo slides across a green backdrop."],
   ] as const).map(([id, title, duration, alt]): WorkEntry => ({ id, partOf: "jonk", title, duration, alt, silent: id === "jonk-wingman" || undefined,
-    category: "JØNK / Social", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", ratio: ["jonk-milkshake", "jonk-chicken"].includes(id) ? "135 / 256" : "9 / 16" })),
+    category: "JØNK / Social", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", ratio: id === "jonk-brettet" ? "4 / 3" : ["jonk-milkshake", "jonk-chicken"].includes(id) ? "135 / 256" : "9 / 16" })),
 ];
 
 export const originalFilms = entries.map((item) => {

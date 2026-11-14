@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-11-11T20:46:09.101070+00:00",
+  "updated_utc": "2026-11-14T09:10:55.491893+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -2643,6 +2643,247 @@
         "pakken-paret-mobile.webp": {
           "bytes": 13912,
           "sha256": "3c5ce2bdfb6ecb94913b6c19a7d892afc44be2ae433eea7e5fd9892c3b903ffb"
+        }
+      }
+    },
+    "osaka": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "japan 2 (1).mp4",
+        "sha256": "509e7fe5437b5af5f7877cbd233e9a7395620974cbea0b591ba9a09be45ca8d7",
+        "fps": "25",
+        "audio": true,
+        "duration": 28.96
+      },
+      "preview": {
+        "start": 11.6,
+        "length": 10.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "osaka.mp4": {
+          "bytes": 5926741,
+          "sha256": "b63eef25fc5184e0b1bfd3ac9c3b366e63c3f4faa6b141a2b683ea4e7021406d"
+        },
+        "osaka.webp": {
+          "bytes": 91232,
+          "sha256": "68b164d352ee67a16277f7a5e522655bf2f2486127e22b18fd42b77416c39407"
+        },
+        "osaka-mobile.mp4": {
+          "bytes": 1783754,
+          "sha256": "99571bf73eff09e92c3acdd26036edf20c035cff4d893529abc77bbd248c7659"
+        },
+        "osaka-mobile.webp": {
+          "bytes": 38674,
+          "sha256": "8e4c06a9f343ae5846286e02c811af7ee31a34c18b1d4659b7f36741f762fc03"
+        },
+        "osaka-full.mp4": {
+          "bytes": 18802855,
+          "sha256": "cd4ae7015890af44e94ba1da48191f08354d4cf0733c35f5c482d017e6be8af0"
+        }
+      }
+    },
+    "utoya": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "utøya.mp4",
+        "sha256": "5c2033eeda340f5a0b6224ee05e50688be76f6d40a8ba2cbb2237b06ea84b201",
+        "fps": "24000/1001",
+        "audio": false,
+        "duration": 18.77
+      },
+      "preview": {
+        "start": 0.0,
+        "length": 10.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "utoya.mp4": {
+          "bytes": 3848569,
+          "sha256": "dff330d6c4a4efc2ffa4a4a2aed406fe87fe72171771dcca109b3519d262956b"
+        },
+        "utoya.webp": {
+          "bytes": 226300,
+          "sha256": "51bb9e04332db697fb5539cacc447e9aac6b062ee59ea2696424dbc5c0097234"
+        },
+        "utoya-mobile.mp4": {
+          "bytes": 1087298,
+          "sha256": "bcc1888431080ab7f1f00799481b66d469e91e21497f9495d6f2bf585406391f"
+        },
+        "utoya-mobile.webp": {
+          "bytes": 68206,
+          "sha256": "3d8764c30a7e354b4dec90022703c66dd26c0e647626a1ab08a310d9c88d7338"
+        },
+        "utoya-full.mp4": {
+          "bytes": 10378063,
+          "sha256": "1c8a95bf1ffb563cf0724a762cec65a3b74b48c5a2054b94b53e28ba068b4129"
+        }
+      }
+    },
+    "jonk-gunshot": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "1080_2.mp4",
+        "sha256": "24a35e8fd86bab69fb58ad540941c23ab30afbc06384341a32bd3857d704c665",
+        "fps": "25",
+        "audio": true,
+        "duration": 21.08
+      },
+      "preview": {
+        "start": 6.6,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-gunshot.webp": {
+          "bytes": 34240,
+          "sha256": "85a3d9e15bccbc9c2c1ca40307889be2c9cb16ebe6d1242deccf3f8a1502828d"
+        },
+        "jonk-gunshot-mobile.mp4": {
+          "bytes": 378070,
+          "sha256": "cb1b8df5db53fea51f004b5456e3b20ea5eb0a8ed45ec9b3012dcba494f8c990"
+        },
+        "jonk-gunshot-mobile.webp": {
+          "bytes": 16556,
+          "sha256": "88c3f4aeca4798cd508ed41b3eb8e0ef20c3535e257171f3f53c8b62b5ad7804"
+        },
+        "jonk-gunshot-full.mp4": {
+          "bytes": 3148747,
+          "sha256": "150b6b67d445ecfb0342c0620d1b98fa5259a6450c8972165cb271751087a0c8"
+        }
+      }
+    },
+    "jonk-kjokken": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "1080_1.mp4",
+        "sha256": "d7697b83d1cdb634547da1ea847addde168d8a35be92ceb6b1e648fb37f8a841",
+        "fps": "25",
+        "audio": true,
+        "duration": 24.36
+      },
+      "preview": {
+        "start": 4.0,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-kjokken.webp": {
+          "bytes": 28416,
+          "sha256": "60aafba7ba42f5d0810909a07cff4729f60258dad3c106a2e7c858b0bcc2a74e"
+        },
+        "jonk-kjokken-mobile.mp4": {
+          "bytes": 362659,
+          "sha256": "ed95d73d596531a43cf805c13b05d203ca9aba15e32e46f4c993fbad6679ba58"
+        },
+        "jonk-kjokken-mobile.webp": {
+          "bytes": 12586,
+          "sha256": "e97515d73be82d92e2a737b020d48fca21392da6823342170709c851935b05ed"
+        },
+        "jonk-kjokken-full.mp4": {
+          "bytes": 4910206,
+          "sha256": "7634ccb8ffb806dc55fc7e581d0ecf3cd9c1f69400d3ada0d163fde963b9533b"
+        }
+      }
+    },
+    "jonk-burgerbygg": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "1080_5.mp4",
+        "sha256": "a6b056d1cb29d72370894f2b02688963fe4949724d6800b4f653bbdd18291aad",
+        "fps": "25",
+        "audio": true,
+        "duration": 35.0
+      },
+      "preview": {
+        "start": 2.9,
+        "length": 6.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-burgerbygg.webp": {
+          "bytes": 40564,
+          "sha256": "4f843eb57deefd6e375e2f239de2772074ee137c26ec82c67f42c224a92355c5"
+        },
+        "jonk-burgerbygg-mobile.mp4": {
+          "bytes": 284076,
+          "sha256": "690aadb576561c72dbcffb03abe7d6a34ef698b7b9146a1908dfc0e9135c09a0"
+        },
+        "jonk-burgerbygg-mobile.webp": {
+          "bytes": 17378,
+          "sha256": "6034eb9e1b105f498a77757103305a8a38a26a3dc01e6b538586e679ae6b6024"
+        },
+        "jonk-burgerbygg-full.mp4": {
+          "bytes": 3650203,
+          "sha256": "5955774d8acb17cceeffed7c03a88d5c26750b943bc7586dbbb4056cddd694a0"
+        }
+      }
+    },
+    "jonk-brettet": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "1080_6.mp4",
+        "sha256": "e28fe449eece6589995b285a1c0b3addce19097853995972fc3d90b3251e31bb",
+        "fps": "25",
+        "audio": true,
+        "duration": 8.12
+      },
+      "preview": {
+        "start": 0.7,
+        "length": 5.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-brettet.webp": {
+          "bytes": 99654,
+          "sha256": "4932452ab79251797318e44116aadd76d11cec869f5919c2bca40436a6c104eb"
+        },
+        "jonk-brettet-mobile.mp4": {
+          "bytes": 143548,
+          "sha256": "b3004c2aab11634d5f130829878fa0e03698fc21333fa861c1a7165e1667ca06"
+        },
+        "jonk-brettet-mobile.webp": {
+          "bytes": 18914,
+          "sha256": "bf8dbc518b9578fb4f37d4d2ba579a646dda7cc5516a2b2aa56bba7cc180f342"
+        },
+        "jonk-brettet-full.mp4": {
+          "bytes": 1312730,
+          "sha256": "25ca958cbabb9db52c2ddef0ef824bfa85cbe4cdf24a825d1536f714641d955e"
+        }
+      }
+    },
+    "showreel": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "frontpage syntax.mp4",
+        "sha256": "0465f24eb9d0d995f33f71c88ac02ddef51de9f9c70bb5b6d2511a1f3c9d34aa",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 23.57
+      },
+      "artifacts": {
+        "showreel.mp4": {
+          "bytes": 9627195,
+          "sha256": "3a5d61f1956ff971f65db202fd1ef9a47cbfc10e66ecaa61498d6cf52abb2a90"
+        },
+        "showreel.webp": {
+          "bytes": 114494,
+          "sha256": "4e6741c12ed5f1ee843dbe62812ae63c8cae1bc1999b73cd490e13ea443b637c"
+        },
+        "showreel-mobile.mp4": {
+          "bytes": 4875387,
+          "sha256": "96f2453b7c783b1d1b8cba266adcac8b5aae535b21b1b4cc26a0401983f9de18"
+        },
+        "showreel-mobile.webp": {
+          "bytes": 52016,
+          "sha256": "e5efc3a03eade68e50c7e1fbecdfe1b356e643b4895a6495e39044657a1943d3"
         }
       }
     }

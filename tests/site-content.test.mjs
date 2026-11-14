@@ -9,7 +9,7 @@ import { jonkWall } from "../src/lib/jonk.ts";
 import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guangzhou.ts";
 import { cgiStudies } from "../src/lib/cgi.ts";
 import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
-import { openingEdits, openingFilms, programmeFilms, programmeMedia, sitePlacements } from "../src/lib/home-program.ts";
+import { openingEdits, programmeFilms, programmeMedia, sitePlacements } from "../src/lib/home-program.ts";
 
 test("public editorial pages never duplicate a film, and placements refer to supplied work", () => {
   const known = new Set(originalFilms.map(film => film.id));
@@ -17,13 +17,8 @@ test("public editorial pages never duplicate a film, and placements refer to sup
     assert.equal(new Set(ids).size, ids.length, `Repeated material on ${route}`);
     for (const id of ids) assert.ok(known.has(id), `Unknown work ${id} on ${route}`);
   }
-  // Three programme films and three service examples, separate from the five opening films.
   assert.deepEqual([...programmeFilms], ["pauserommet", "megamo", "ilden"]);
   assert.deepEqual(sitePlacements["/"].slice(0, 3), [...programmeFilms]);
-  assert.deepEqual([...openingFilms], ["tokyo", "grasrota", "fairlane", "hoang", "darlig-taper"]);
-  for (const id of openingFilms) assert.ok(openingEdits[id], `${id} has no hero edit cut for the half-screen planes`);
-  for (const id of openingFilms) assert.ok(known.has(id), `Unknown opening film ${id}`);
-  for (const id of sitePlacements["/"]) assert.ok(!openingFilms.includes(id), `${id} repeats a hero film on the homepage`);
   assert.deepEqual(sitePlacements["/studio"], []);
   assert.deepEqual(sitePlacements["/contact"], []);
 });
@@ -51,10 +46,7 @@ test("every programme loop and hero edit opens on its poster", () => {
   // and records both hashes. A loop re-cut without its poster (or the reverse) no longer matches the record.
   const records = Object.values(JSON.parse(readFileSync(publicFile("/media/klippet/provenance.json"), "utf8")));
   const pairs = [];
-  for (const [id, edit] of Object.entries(openingEdits)) {
-    assert.ok(openingFilms.includes(id), `Hero edit for a film outside the hero: ${id}`);
-    pairs.push([`${id} hero`, edit.src, edit.poster], [`${id} hero, phone`, edit.mobileSrc, edit.mobilePoster]);
-  }
+  for (const [id, edit] of Object.entries(openingEdits)) pairs.push([`${id} hero`, edit.src, edit.poster], [`${id} hero, phone`, edit.mobileSrc, edit.mobilePoster]);
   for (const id of programmeFilms) {
     for (const frame of ["landscape", "portrait"]) pairs.push([`${id} ${frame}`, programmeMedia[id][frame].src, programmeMedia[id][frame].poster]);
   }
@@ -179,8 +171,8 @@ test("the JØNK wall shows each of its clips once, and every clip can play", () 
   for (const id of ids) assert.ok(originalFilms.some(film => film.id === id && film.film?.src), `${id} is not a playable film`);
   for (const film of originalFilms.filter(item => item.partOf)) assert.ok(ids.includes(film.id), `${film.id} is unlisted but missing from the wall`);
   assert.equal(originalFilms.find(film => film.id === "jonk").duration, `${ids.length} × 9:16`, "The archive card's count is stale");
-  // Each chapter's phones fill one row; equal chapters keep every phone on the page one size.
-  assert.equal(new Set(jonkWall.map(group => group.ids.length)).size, 1, "The JØNK chapters no longer hold the same number of clips");
+  // Each chapter is one row laid out five wide, so every phone on the page is one size.
+  for (const group of jonkWall) assert.ok(group.ids.length <= 5, `${group.title.en} no longer fits one row`);
 });
 test("every work page has a distinct description in both languages", () => {
   for (const locale of ["nb", "en"]) {
