@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-11-14T09:10:55.491893+00:00",
+  "updated_utc": "2026-11-25T21:42:38.681134+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -1669,14 +1669,14 @@
       }
     },
     "pakken": {
-      "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
+      "source_folder": "User-provided Downloads; originals unchanged",
       "script": "scripts/encode-films.py",
       "source": {
-        "file": "PUMA utkast 6.mp4",
-        "sha256": "34397ea1bb6469ac3d72fd96011bcdc80fb4eb79e606309792c0c6f8059950e4",
+        "file": "PUMA.mp4",
+        "sha256": "35f604ccb23bc0dc8735ec9609f323ed43026ce96b9e8c6d07ed2ae5b6738f3f",
         "fps": "24000/1001",
         "audio": true,
-        "duration": 70.95
+        "duration": 76.79
       },
       "preview": {
         "start": 44.0,
@@ -1685,24 +1685,24 @@
       "full_end": null,
       "artifacts": {
         "pakken.mp4": {
-          "bytes": 3327467,
-          "sha256": "842474e0e24c1d9f86dfa1d722387e29accde80b6a300d1732064dc2bd2d01f4"
+          "bytes": 3617932,
+          "sha256": "7c1c2774693b11e6ed8b6dbea5c9423b0a075bf5de34e9f7709dd9588fda4b4a"
         },
         "pakken.webp": {
-          "bytes": 120100,
-          "sha256": "56c93f6c55eaf71db0bdb4d85f52b0d1a4a0e390384fd9a5df64f26329848c4f"
+          "bytes": 136596,
+          "sha256": "0978235df3233fa32c9f8efcca14c6ef77acba83a92ebda10d7abcb0faae9334"
         },
         "pakken-mobile.mp4": {
-          "bytes": 1021979,
-          "sha256": "4a78c771923b3deaf041860fe68618e6a1ded805a314f9b6f4821021dec91043"
+          "bytes": 1104823,
+          "sha256": "3f125843a67c991be072b882aff521d6286aaf359bab9103a2d131c9f1729a99"
         },
         "pakken-mobile.webp": {
-          "bytes": 46890,
-          "sha256": "1e20e1fcedd6980d07e63072f6ed4aa9252d7e9117bca7e29b5282001e795821"
+          "bytes": 51716,
+          "sha256": "a55d142d0d024dbf9bbb05185aebeca491c7d11c5fa4b0e8c742a675eb4827cb"
         },
         "pakken-full.mp4": {
-          "bytes": 27637128,
-          "sha256": "85c5ed3393f2ac706274dbd0e3e26ba605b4084217d92597fc71c368151a5cde"
+          "bytes": 30791000,
+          "sha256": "462bb2dbf97f76726b742ba188fcf8d946448112b84adc96007bbe0511561195"
         }
       }
     },
@@ -2884,6 +2884,82 @@
         "showreel-mobile.webp": {
           "bytes": 52016,
           "sha256": "e5efc3a03eade68e50c7e1fbecdfe1b356e643b4895a6495e39044657a1943d3"
+        }
+      }
+    },
+    "flamme": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "espoil flamme.mp4",
+        "sha256": "248a1630354df70ba0f1be11c858b11a9dfbcb5a0277e09f743415d37c40a158",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 15.6
+      },
+      "preview": {
+        "start": 0.0,
+        "length": 10.0
+      },
+      "full_end": null,
+      "artifacts": {
+        "flamme.mp4": {
+          "bytes": 3674904,
+          "sha256": "e7adcfe48d1b3bc2644e04db9d8d6b8d31b5e0bb385de0361865b3eef6396176"
+        },
+        "flamme.webp": {
+          "bytes": 110766,
+          "sha256": "fddd1f29052fb2e23fb27ad5a372afa0d9a22a2163ae108689fcd777c8c8d17d"
+        },
+        "flamme-mobile.mp4": {
+          "bytes": 1038089,
+          "sha256": "a4fc22cc06dc07a5f058a91510739efc758f217b014bdffe9cf696260010f244"
+        },
+        "flamme-mobile.webp": {
+          "bytes": 49850,
+          "sha256": "7126506edb5b7bdd17a17818f0c0230fa263bd4a7990df5b93ccb2d6db72105d"
+        },
+        "flamme-full.mp4": {
+          "bytes": 3989431,
+          "sha256": "cac1bfa565fb7f21716af529955762d698cb07ab31d6c23e4fde8dd949f15f1e"
+        }
+      }
+    },
+    "lalux": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "uten ai.mp4",
+        "sha256": "4468b59caff5ebfec09084f8586cac18871f3280debcbb16dd38a2cd8cba3a17",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 45.38
+      },
+      "preview": {
+        "start": 13.64,
+        "length": 10.8
+      },
+      "full_end": null,
+      "artifacts": {
+        "lalux.mp4": {
+          "bytes": 3422995,
+          "sha256": "0d3e65ae7557f1864a99ade3ffb0d435f0dd3400b405a35a5efe52ad9cd49388"
+        },
+        "lalux.webp": {
+          "bytes": 40804,
+          "sha256": "4468db2bdcea7850966a790a9a9b8d359420564dc0494f735cc2f902cbe2438c"
+        },
+        "lalux-mobile.mp4": {
+          "bytes": 1072973,
+          "sha256": "05975e00deb199aa9c124d4a52dbfcbecbd575e494d839cbdf32cd6ccf3c6435"
+        },
+        "lalux-mobile.webp": {
+          "bytes": 15968,
+          "sha256": "a9b95653c4375722584202509468def51dd3f5904b034deff960e08a71180258"
+        },
+        "lalux-full.mp4": {
+          "bytes": 11784845,
+          "sha256": "d2a72b37950148092be9ed1472a0228e4ff512c783900f452d8509652e19156c"
         }
       }
     }

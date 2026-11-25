@@ -48,6 +48,8 @@ const titles: Record<string, string> = {
   "jonk-brettet": "Brettet",
   osaka: "Osaka",
   utoya: "Utøya",
+  flamme: "Flamme",
+  lalux: "Lalux",
 };
 
 export function displayFilmTitle(id: string, fallback?: string): string {

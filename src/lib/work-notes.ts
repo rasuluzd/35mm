@@ -21,6 +21,8 @@ export const workNotes: Record<string, { nb: string; en: string }> = {
   jonk: { nb: "Tjuefire videoer for JØNK: kampanjer, åpninger, events, menyen og burgerne.", en: "Twenty-four videos for JØNK: campaigns, openings, events, the menu and the burgers." },
   osaka: { nb: "Osaka fra togvinduet til neonskiltene: krabben, blekkspruten og folkemengden ved kanalen.", en: "Osaka from the train window to the neon: the crab, the octopus and the crowd by the canal." },
   utoya: { nb: "To menn på Utøya: stiene, skogen, vannet og roser lagt på steinene.", en: "Two men on Utøya: the paths, the pines, the water and roses laid on the rocks." },
+  flamme: { nb: "En avis som brenner, så gjengen på trappa om natten i Espoil Hope. Take over.", en: "A burning newspaper, then the crew on the steps at night in Espoil Hope. Take over." },
+  lalux: { nb: "Lalux i Oslo: butikken, kundene, grillz, ringer og kjeder, og gata utenfor.", en: "Lalux in Oslo: the shop, the customers, grillz, rings and chains, and the street outside." },
   "jonk-gunshot": { nb: "En gjest leser menyen, finner Gunshot og spiser under neonskiltet på JØNK.", en: "A guest reads the menu, finds the Gunshot and eats under the neon sign at JØNK." },
   "jonk-kjokken": { nb: "Grillen, jalapeños og lastede pommes frites: en vakt på kjøkkenet hos JØNK.", en: "The grill, jalapeños and loaded fries: a shift in JØNK's kitchen." },
   "jonk-burgerbygg": { nb: "Burgerne bygges lag for lag på grønt papir, med svarte hansker mot svart bakgrunn.", en: "The burgers built layer by layer on green paper, black gloves against black." },

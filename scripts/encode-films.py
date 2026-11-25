@@ -31,7 +31,8 @@ ONLY = set(sys.argv[2:])
 # id: (source file, preview start, preview length, portrait, full-film end or None)
 FILMS = {
     'fairlane': ('ford.mp4', 0.0, 10.0, False, None),
-    'pakken': ('PUMA utkast 6.mp4', 44.0, 10.0, False, None),
+    # Replaced 25 November 2026 by PUMA.mp4 (loose in Downloads): a later cut with its sound; the old draft's track was silent.
+    'pakken': ('PUMA.mp4', 44.0, 10.0, False, None),
     'savastan': ('savastan.mp4', 6.0, 10.0, False, None),
     'grasrota': ('intro test3.mp4', 39.0, 10.0, False, 89.0),  # the last 8 s are black
     'glans': ('lalux 1(2).mp4', 3.2, 10.0, False, None),
@@ -62,13 +63,16 @@ FILMS = {
     'jonk-kjokken': ('1080_1.mp4', 4.0, 6.0, True, None),
     'jonk-burgerbygg': ('1080_5.mp4', 2.9, 6.0, True, None),
     'jonk-brettet': ('1080_6.mp4', 0.7, 5.0, False, None),  # 4:3; the full film keeps it, the wall's phone loop is cropped
+    # Supplied loose in Downloads, 25 November 2026 (run with ~/Downloads as the source).
+    'flamme': ('espoil flamme.mp4', 0.0, 10.0, False, None),
+    'lalux': ('uten ai.mp4', 13.64, 10.8, False, None),  # the grin, the portrait, the drawing, the ring; ends on a cut
 }
 # A centred 9:16 crop before scaling, for a landscape source shown in a phone.
 CROP = {'jonk-brettet': 'crop=ih*9/16:ih,'}
 # The homepage hero: the supplied front-page reel, silent and whole. Wide screens get 1920x1080, phones a centred 9:16 crop.
 HERO = ('frontpage syntax.mp4', 'showreel')
 # Loops for a film's own page, with no full film: (source file, start, length). Each is a passage of the edit as it was cut.
-# Pakken (/work/pakken): the chase from Bunnpris, then the box opening on the pair. Both start and end on the film's own cuts.
+# Pakken (/work/pakken), cut from the earlier draft in nye videoer: the chase from Bunnpris, then the box opening on the pair. Both start and end on the film's own cuts.
 LOOPS = {
     'pakken-jakten': ('PUMA utkast 6.mp4', 29.15, 9.21),
     'pakken-paret': ('PUMA utkast 6.mp4', 54.17, 7.12),

@@ -5,6 +5,12 @@
 >
 > **13 November 2026:** the homepage's projects are one chapter (a shelf of three: JØNK, PUMA, Guangzhou), PUMA's page lives at `/work/everybody-wants-a-pair` (the old address redirects), and every service page is rebuilt around one demonstration on real footage. The drawn service figures described below are retired. See DESIGN.md.
 
+## Current implementation — Flamme, Lalux and PUMA with sound, November 25
+
+- **Flamme** (Espoil Hope: a burning newspaper, the crew on the steps at night) and **Lalux** (the Lalux shop, grillz, rings, the street) get archive pages; both 4:3.
+- **Glans stays.** The owner asked to keep the earlier Lalux film beside the new one under its own name; both are filed as Jewellery / Lalux and link to each other.
+- **PUMA's film has sound:** `PUMA.mp4` replaces the silent draft for the player and preview (1:17). The page's two loops are still cut from the draft.
+
 ## Current implementation — campaign pages, November 11
 
 Owner request: refine the JØNK page and give the PUMA campaign, "Everybody wants a pair", a page of its own. During the work the owner added: JØNK must keep its own JØNK style and character, only properly made; PUMA gets its logo, its own campaign page and its own section.
