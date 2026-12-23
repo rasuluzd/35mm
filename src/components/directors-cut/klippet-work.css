@@ -133,7 +133,6 @@
  .kf-site .kp-work[data-cinema="true"] .kp-actions { flex-shrink:0; margin:0; }
  .kf-site .kp-work[data-cinema="true"] .kp-about { margin:0 0 5px; }
  .kf-site .kp-work[data-cinema="true"] .kp-play { top:36px; }
- .kf-site .kp-work[data-cinema="true"] .kp-shot-megamo .kp-screen { inset:0 0 0 18%; }
  .kf-site .kp-work[data-cinema="true"] .kp-shot-megamo .kp-caption h3 { font-size:clamp(110px,15vw,244px); }
 }
 @media(prefers-reduced-motion:reduce) { .kf-site .kp-body * { transition:none!important; animation:none!important; } }
