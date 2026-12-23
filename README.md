@@ -36,7 +36,7 @@ Norwegian and English are supported.
 ## Media pipelines
 
 - Films: `scripts/encode-monolith.py` from the supplied source folder; audit in `assets/footage-audit/`.
-- Homepage split screen: `scripts/encode-work-split.py` cuts four passages from the finished films, by frame number, with a 4:5 phone reframe of each.
+- Homepage split screen: `scripts/encode-work-split.py` cuts four passages and the four stills they stand on from the finished films, by frame number, with a 4:5 phone reframe of each.
 - Project stills: `scripts/extract-film-frames.py`.
 - CGI: `assets/cgi-cases/` (`product.py`, `logo.py`, `space.py` run inside Blender 5.2, e.g. over the Blender MCP socket; `hero_cameras.py` adds three extra camera moves, saved to `cgi-hero.blend`; `render-all.cmd` renders the loop passes and `render-hero.cmd` the moves, headless; `package.py` cuts the breakdown loops (model → light → final, straight cuts) and the six-shot reel into `public/media/cgi-cases/`). Rendered frames are git-ignored. The retired cartridge study remains in `assets/cgi-study/` as source only.
 - Service figures: `scripts/encode-process-media.py` cuts the Pauserommet scene, its last take, the Overhand open-gate take and key visual and the Svarte hansker reel from the source masters, measures the cut points, draws the storyboard panels, packs the thumbnails and writes `src/lib/process-media.ts` (cuts, waveform peaks) and `public/media/process/provenance.json` (hashes, checked by the tests).

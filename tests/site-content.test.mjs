@@ -41,13 +41,12 @@ function posterSize(file) {
   if (kind === "VP8X") return [1 + data.readUIntLE(24, 3), 1 + data.readUIntLE(27, 3)];
   assert.fail(`${file} is not a WebP image`);
 }
-test("every programme loop, hero edit and split-screen loop opens on its poster", () => {
-  // scripts/encode-klippet.py (and encode-work-split.py for the split screen) cuts each poster from its loop's frame 0, checks it against the decoded frame
+test("every programme loop and hero edit opens on its poster", () => {
+  // scripts/encode-klippet.py cuts each poster from its loop's frame 0, checks it against the decoded frame
   // and records both hashes. A loop re-cut without its poster (or the reverse) no longer matches the record.
   const records = Object.values(JSON.parse(readFileSync(publicFile("/media/klippet/provenance.json"), "utf8")));
   const pairs = [];
   for (const [id, edit] of Object.entries(openingEdits)) pairs.push([`${id} hero`, edit.src, edit.poster], [`${id} hero, phone`, edit.mobileSrc, edit.mobilePoster]);
-  for (const id of splitFilms) pairs.push([`${id} split`, splitMedia[id].src, splitMedia[id].poster], [`${id} split, phone`, splitMedia[id].mobileSrc, splitMedia[id].mobilePoster]);
   for (const id of programmeFilms) {
     for (const frame of ["landscape", "portrait"]) pairs.push([`${id} ${frame}`, programmeMedia[id][frame].src, programmeMedia[id][frame].poster]);
   }
@@ -61,6 +60,20 @@ test("every programme loop, hero edit and split-screen loop opens on its poster"
     assert.ok(record.frame0_difference < 6, `${name}: the poster differs from frame 0`);
     assert.deepEqual(posterSize(poster), [record.width, record.height], `${name}: poster size`);
     assert.deepEqual(videoSize(src), [record.width, record.height], `${name}: loop size`);
+  }
+});
+test("the split screen's stills and loops are the ones cut by scripts/encode-work-split.py", () => {
+  // The screen stands on a chosen still and plays the loop under the pointer, so a still is a frame from inside its loop.
+  const records = JSON.parse(readFileSync(publicFile("/media/klippet/provenance.json"), "utf8"));
+  for (const id of splitFilms) {
+    for (const [name, src, poster] of [[`split-${id}`, splitMedia[id].src, splitMedia[id].poster], [`split-${id}-mobile`, splitMedia[id].mobileSrc, splitMedia[id].mobilePoster]]) {
+      const record = records[name];
+      assert.deepEqual([record.video.path, record.poster.path], [src, poster], `${name}: paths`);
+      for (const file of [record.video, record.poster]) assert.equal(sha256(file.path), file.sha256, `${file.path} changed; re-run scripts/encode-work-split.py`);
+      assert.deepEqual(videoSize(src), [record.width, record.height], `${name}: loop size`);
+      assert.deepEqual(posterSize(poster), [record.poster.width, record.poster.height], `${name}: still size`);
+      assert.ok(record.frames.some(([first, end]) => record.poster.frame >= first && record.poster.frame < end), `${name}: the still is not in the loop`);
+    }
   }
 });
 // The movie box of an MP4, read from the front of the file (every video on the site is fast-start).

@@ -36,8 +36,9 @@ export const programmeMedia: Record<ProgrammeFilm, { landscape: { src: string; p
   },
 };
 
-// The split screen after the projects: four works at once, in reading order. The passages are the owner's choice, cut from
-// the finished films by scripts/encode-work-split.py; phones get a 4:5 reframe of the same shots.
+// The split screen after the projects: four works at once, in reading order. Each stands on a still and
+// plays its passage under the pointer. Stills and passages are the owner's choice, cut from the finished films by
+// scripts/encode-work-split.py; phones get a 4:5 reframe. A still is a frame from inside its passage, not its frame 0.
 export const splitFilms = ["lalux", "utoya", "hoang", "pauserommet"] as const;
 export type SplitFilm = (typeof splitFilms)[number];
 const splitEdit = (id: SplitFilm) => ({

@@ -630,7 +630,6 @@
   "duration": "00:00:08.00",
   "width": 1280,
   "height": 720,
-  "frame0_difference": 1.75,
   "video": {
    "path": "/media/klippet/split-hoang.mp4",
    "bytes": 906747,
@@ -638,8 +637,11 @@
   },
   "poster": {
    "path": "/media/klippet/split-hoang.webp",
-   "bytes": 48958,
-   "sha256": "522071970cc62f3fe1c8f24c2484e3d6bfaab8bc9d8f32dee45fc5021e9409e6"
+   "frame": 80,
+   "width": 1564,
+   "height": 880,
+   "bytes": 43896,
+   "sha256": "0b3dec803f1de6645bf5710736ea4ae902dc1a844bb98173cf7c6e5871a14cd1"
   }
  },
  "split-hoang-mobile": {
@@ -665,7 +667,6 @@
   "duration": "00:00:08.00",
   "width": 480,
   "height": 600,
-  "frame0_difference": 2.24,
   "video": {
    "path": "/media/klippet/split-hoang-mobile.mp4",
    "bytes": 360332,
@@ -673,8 +674,11 @@
   },
   "poster": {
    "path": "/media/klippet/split-hoang-mobile.webp",
-   "bytes": 21462,
-   "sha256": "2ecfa95a15e91db22bfceb113737e4dbecc245d5c66347372a517c50b60e459a"
+   "frame": 80,
+   "width": 720,
+   "height": 900,
+   "bytes": 34320,
+   "sha256": "66f91ea122a663c0f4ffa483daee2e5edc21bc742a968b706b38b92c3a4031d1"
   }
  },
  "split-lalux": {
@@ -728,7 +732,6 @@
   "duration": "00:00:09.09",
   "width": 1280,
   "height": 720,
-  "frame0_difference": 1.14,
   "video": {
    "path": "/media/klippet/split-lalux.mp4",
    "bytes": 1854467,
@@ -736,8 +739,11 @@
   },
   "poster": {
    "path": "/media/klippet/split-lalux.webp",
-   "bytes": 26364,
-   "sha256": "96529814b3193212b7f00f18482978b8f817d3c68d0599b3687d984ca5e39488"
+   "frame": 483,
+   "width": 1440,
+   "height": 810,
+   "bytes": 39486,
+   "sha256": "aea74e17d9f4cdc22fe5831352662885b2d0752ce61b72b51ead73a1caa9d6f9"
   }
  },
  "split-lalux-mobile": {
@@ -791,7 +797,6 @@
   "duration": "00:00:09.09",
   "width": 480,
   "height": 600,
-  "frame0_difference": 1.8,
   "video": {
    "path": "/media/klippet/split-lalux-mobile.mp4",
    "bytes": 888404,
@@ -799,8 +804,11 @@
   },
   "poster": {
    "path": "/media/klippet/split-lalux-mobile.webp",
-   "bytes": 17614,
-   "sha256": "f6198a09d390528e4b3f1537f110c1d967ae69d9cfa3274898bc092d94dbfb9b"
+   "frame": 483,
+   "width": 720,
+   "height": 900,
+   "bytes": 27798,
+   "sha256": "1cfd5d67b20f4b3fbcf7ec72c89d0fbae7b2a8fccebe2da9cbedcc932c09f08a"
   }
  },
  "split-pauserommet": {
@@ -826,7 +834,6 @@
   "duration": "00:00:11.25",
   "width": 1280,
   "height": 540,
-  "frame0_difference": 0.85,
   "video": {
    "path": "/media/klippet/split-pauserommet.mp4",
    "bytes": 1106551,
@@ -834,8 +841,11 @@
   },
   "poster": {
    "path": "/media/klippet/split-pauserommet.webp",
-   "bytes": 12060,
-   "sha256": "3b7124539a8e96ea68eefb1232f8e21a270abaee8e22a4b5347fa78c27868c49"
+   "frame": 793,
+   "width": 1920,
+   "height": 810,
+   "bytes": 27274,
+   "sha256": "cf64d774e8b3031227ec1ec74b574299f780a8979775327b29eef63827e2beac"
   }
  },
  "split-pauserommet-mobile": {
@@ -861,7 +871,6 @@
   "duration": "00:00:11.25",
   "width": 480,
   "height": 600,
-  "frame0_difference": 0.95,
   "video": {
    "path": "/media/klippet/split-pauserommet-mobile.mp4",
    "bytes": 588787,
@@ -869,8 +878,11 @@
   },
   "poster": {
    "path": "/media/klippet/split-pauserommet-mobile.webp",
-   "bytes": 5492,
-   "sha256": "7fcad1de570a3b9c09cfc597092a178dc0e326acee63f1a59e8a734a7ccefc40"
+   "frame": 793,
+   "width": 720,
+   "height": 900,
+   "bytes": 20398,
+   "sha256": "50985f4540cf96deb5d8f0349b75b8073925ac7323d7b0f5a148d6b11d36f517"
   }
  },
  "split-utoya": {
@@ -908,7 +920,6 @@
   "duration": "00:00:08.01",
   "width": 1280,
   "height": 720,
-  "frame0_difference": 3.17,
   "video": {
    "path": "/media/klippet/split-utoya.mp4",
    "bytes": 1884703,
@@ -916,8 +927,11 @@
   },
   "poster": {
    "path": "/media/klippet/split-utoya.webp",
-   "bytes": 181208,
-   "sha256": "8af6f8dadb270826aaaa9a7a482cd1c01648de421e14bbb1739269bab0a4751d"
+   "frame": 185,
+   "width": 1920,
+   "height": 1080,
+   "bytes": 114170,
+   "sha256": "f5e9e18284c74c10c1a951331554bdbe18a5a5bff420e6ddb918af74a5437549"
   }
  },
  "split-utoya-mobile": {
@@ -955,7 +969,6 @@
   "duration": "00:00:08.01",
   "width": 480,
   "height": 600,
-  "frame0_difference": 3.15,
   "video": {
    "path": "/media/klippet/split-utoya-mobile.mp4",
    "bytes": 672176,
@@ -963,8 +976,11 @@
   },
   "poster": {
    "path": "/media/klippet/split-utoya-mobile.webp",
-   "bytes": 57976,
-   "sha256": "1048a36842f37629f922ff997aede4911753f813c38f8c10df6639627cef4689"
+   "frame": 185,
+   "width": 720,
+   "height": 900,
+   "bytes": 51082,
+   "sha256": "a1185ced66fcbbc3e3312aa9d4a37c83b42140a2a4681f5ea2ca7e0260f45c18"
   }
  },
  "the-team-campaign": {
