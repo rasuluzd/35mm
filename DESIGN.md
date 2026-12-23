@@ -19,6 +19,16 @@ spacing:
 
 # Design System: 35mm
 
+## Current surface — 23 December 2026 (homepage: selected work)
+
+The credit roll of every film title ("Alt arbeid") is gone from the homepage. In its place, after the projects shelf, "Utvalgt arbeid" (`work-split`): four works on one screen, Lalux, Utøya, Operation Deichman and Pauserommet, and one round button, "Se alt arbeid", to `/work`.
+
+- **The divide**: the upright divide is the 35mm seam, from 56 % at the top to 44 % at the foot, crossing the level divide in the middle. From 701 px the four fill the window under the header (never taller than 16:9 each); on phones they stay two by two.
+- **Stills first**: each work stands still on a frame the owner chose. Under the pointer, or on keyboard focus, its passage plays from the top, the other three step back and the play disc shows at the outer edge, clear of faces; when the pointer leaves, the still is back at once (a hard cut). A phone has no pointer, so it keeps the stills and fetches no video.
+- **The button** stands on the crossing at every size: one paper disc, two words over two lines, an arrow and a single hairline ring that closes in under the pointer. A turning film reel with perforations and edge print was tried and dropped: the owner wanted it simpler and more professional.
+- **Titles** keep to the four outer corners, so the crossing is free. A press plays the film.
+- **Passages** are the owner's choice, cut by frame number in `scripts/encode-work-split.py`, so no loop opens or closes on a sliver of the next shot. Lalux leaves out its film's shutter frames (half black, double exposed), which read as faults in a small window.
+
 ## Current surface — 13 November 2026 (service pages: whole campaigns, one system)
 
 Owner's feedback on the research-led rebuild, the same evening: the campaign page sold placements, not campaigns ("it should be about a full-fledged campaign, creative, from idea to a full marketing campaign"); music videos are not to be sold; the social page should not be only JØNK; everything should be consistent; the graphics were too simple; show campaigns such as Oskar og Mathea, the World Cup campaign and PUMA. The 3D page (`cgi-page`) stays untouched. This supersedes the research-led entry that stood here and the **Service pages** and **Services index** bullets in the entry below.

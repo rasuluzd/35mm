@@ -14,8 +14,8 @@ import { FilmTrigger } from "./shared";
 import { PlayDisc, PlayGlyph } from "../player/play-glyph";
 import { KlippetTail } from "./klippet-tail";
 import { loadScrollMotion } from "./scroll-motion";
-import { ArchiveCredits } from "./archive-credits";
 import { ProjectShelf } from "./project-shelf";
+import { WorkSplit } from "./work-split";
 import "./klippet-work.css";
 import { workPath } from "@/lib/work-paths";
 
@@ -176,7 +176,7 @@ export function KlippetWork() {
       </div>
     </section>
     <ProjectShelf />
-    <ArchiveCredits />
+    <WorkSplit />
     <KlippetTail />
   </div>;
 }

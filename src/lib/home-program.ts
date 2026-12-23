@@ -36,13 +36,27 @@ export const programmeMedia: Record<ProgrammeFilm, { landscape: { src: string; p
   },
 };
 
+// The split screen after the projects: four works at once, in reading order. Each stands on a still and
+// plays its passage under the pointer. Stills and passages are the owner's choice, cut from the finished films by
+// scripts/encode-work-split.py; phones get a 4:5 reframe. A still is a frame from inside its passage, not its frame 0.
+export const splitFilms = ["lalux", "utoya", "hoang", "pauserommet"] as const;
+export type SplitFilm = (typeof splitFilms)[number];
+const splitEdit = (id: SplitFilm) => ({
+  src: `/media/klippet/split-${id}.mp4`, poster: `/media/klippet/split-${id}.webp`,
+  mobileSrc: `/media/klippet/split-${id}-mobile.mp4`, mobilePoster: `/media/klippet/split-${id}-mobile.webp`,
+});
+export const splitMedia: Record<SplitFilm, ReturnType<typeof splitEdit>> = {
+  lalux: splitEdit("lalux"), utoya: splitEdit("utoya"), hoang: splitEdit("hoang"), pauserommet: splitEdit("pauserommet"),
+};
+
 // Meaningful nonhero work placements, in reading order, including service stills.
 // The approved selection reel, a project's own detail stills and related-work links
 // are separate presentation roles, not additional principal placements here.
 export const sitePlacements = {
-  // The films programme, the projects shelf (JØNK, PUMA, Guangzhou), then the services mixer (Film, Campaign with
+  // The films programme, the projects shelf (JØNK, PUMA, Guangzhou), the split screen (its fourth film, Pauserommet, is
+  // listed with the programme; the split screen shows another passage of it), then the services mixer (Film, Campaign with
   // Motionview's campaign shots, Social; its 3D source is the studio's own CGI reel).
-  "/": [...programmeFilms, "jonk", "pakken", "guangzhou", "passages", "the-team", "texyy"],
+  "/": [...programmeFilms, "jonk", "pakken", "guangzhou", "lalux", "utoya", "hoang", "passages", "the-team", "texyy"],
   // The index shows each service in its own work: a scope frame; two campaigns; and a launch, a sketch and a place, upright.
   "/services": ["pauserommet", "jonk-oskar-mathea", "pakken", "jonk-grorud", "darlig-taper", "tokyo"],
   // Each service page shows the films in its own `examples` (src/lib/services.ts).
