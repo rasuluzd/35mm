@@ -607,6 +607,366 @@
    "sha256": "e7b00f6dfa88bc6ddba3ebedd795fb70cd4dd5011e656964dd845f3f30aa54fa"
   }
  },
+ "split-hoang": {
+  "source": "/media/films/hoang-full.mp4",
+  "frames": [
+   [
+    0,
+    54
+   ],
+   [
+    54,
+    98
+   ],
+   [
+    98,
+    150
+   ],
+   [
+    150,
+    200
+   ]
+  ],
+  "duration": "00:00:08.00",
+  "width": 1280,
+  "height": 720,
+  "frame0_difference": 1.75,
+  "video": {
+   "path": "/media/klippet/split-hoang.mp4",
+   "bytes": 906747,
+   "sha256": "91f230c3b4bbabe32a0fd8f78fbb1665f11a91f433e6a3a56fbcba4da5d40c37"
+  },
+  "poster": {
+   "path": "/media/klippet/split-hoang.webp",
+   "bytes": 48958,
+   "sha256": "522071970cc62f3fe1c8f24c2484e3d6bfaab8bc9d8f32dee45fc5021e9409e6"
+  }
+ },
+ "split-hoang-mobile": {
+  "source": "/media/films/hoang-full.mp4",
+  "frames": [
+   [
+    0,
+    54
+   ],
+   [
+    54,
+    98
+   ],
+   [
+    98,
+    150
+   ],
+   [
+    150,
+    200
+   ]
+  ],
+  "duration": "00:00:08.00",
+  "width": 480,
+  "height": 600,
+  "frame0_difference": 2.24,
+  "video": {
+   "path": "/media/klippet/split-hoang-mobile.mp4",
+   "bytes": 360332,
+   "sha256": "9e418d5b1728d67e36b8fd9b6008b73d5bff01425f8df4f2d5b838346ba17c99"
+  },
+  "poster": {
+   "path": "/media/klippet/split-hoang-mobile.webp",
+   "bytes": 21462,
+   "sha256": "2ecfa95a15e91db22bfceb113737e4dbecc245d5c66347372a517c50b60e459a"
+  }
+ },
+ "split-lalux": {
+  "source": "/media/films/lalux-full.mp4",
+  "frames": [
+   [
+    373,
+    391
+   ],
+   [
+    391,
+    409
+   ],
+   [
+    415,
+    440
+   ],
+   [
+    440,
+    465
+   ],
+   [
+    467,
+    493
+   ],
+   [
+    493,
+    501
+   ],
+   [
+    504,
+    513
+   ],
+   [
+    515,
+    525
+   ],
+   [
+    553,
+    586
+   ],
+   [
+    586,
+    619
+   ],
+   [
+    619,
+    632
+   ]
+  ],
+  "duration": "00:00:09.09",
+  "width": 1280,
+  "height": 720,
+  "frame0_difference": 1.14,
+  "video": {
+   "path": "/media/klippet/split-lalux.mp4",
+   "bytes": 1854467,
+   "sha256": "effdf705c8063bee7f61d9345d9dabc555453c769f5dd2cad271db08b736834d"
+  },
+  "poster": {
+   "path": "/media/klippet/split-lalux.webp",
+   "bytes": 26364,
+   "sha256": "96529814b3193212b7f00f18482978b8f817d3c68d0599b3687d984ca5e39488"
+  }
+ },
+ "split-lalux-mobile": {
+  "source": "/media/films/lalux-full.mp4",
+  "frames": [
+   [
+    373,
+    391
+   ],
+   [
+    391,
+    409
+   ],
+   [
+    415,
+    440
+   ],
+   [
+    440,
+    465
+   ],
+   [
+    467,
+    493
+   ],
+   [
+    493,
+    501
+   ],
+   [
+    504,
+    513
+   ],
+   [
+    515,
+    525
+   ],
+   [
+    553,
+    586
+   ],
+   [
+    586,
+    619
+   ],
+   [
+    619,
+    632
+   ]
+  ],
+  "duration": "00:00:09.09",
+  "width": 480,
+  "height": 600,
+  "frame0_difference": 1.8,
+  "video": {
+   "path": "/media/klippet/split-lalux-mobile.mp4",
+   "bytes": 888404,
+   "sha256": "f015f14b1ef99fa618daa87e98508893dabfe73405a50647267078cf86c02fe4"
+  },
+  "poster": {
+   "path": "/media/klippet/split-lalux-mobile.webp",
+   "bytes": 17614,
+   "sha256": "f6198a09d390528e4b3f1537f110c1d967ae69d9cfa3274898bc092d94dbfb9b"
+  }
+ },
+ "split-pauserommet": {
+  "source": "/media/films/pauserommet-full.mp4",
+  "frames": [
+   [
+    738,
+    761
+   ],
+   [
+    761,
+    842
+   ],
+   [
+    842,
+    966
+   ],
+   [
+    966,
+    1008
+   ]
+  ],
+  "duration": "00:00:11.25",
+  "width": 1280,
+  "height": 540,
+  "frame0_difference": 0.85,
+  "video": {
+   "path": "/media/klippet/split-pauserommet.mp4",
+   "bytes": 1106551,
+   "sha256": "b2c0f37737497eb91947b81c9f73a2522f4afa3d0334c458503115dcca09c496"
+  },
+  "poster": {
+   "path": "/media/klippet/split-pauserommet.webp",
+   "bytes": 12060,
+   "sha256": "3b7124539a8e96ea68eefb1232f8e21a270abaee8e22a4b5347fa78c27868c49"
+  }
+ },
+ "split-pauserommet-mobile": {
+  "source": "/media/films/pauserommet-full.mp4",
+  "frames": [
+   [
+    738,
+    761
+   ],
+   [
+    761,
+    842
+   ],
+   [
+    842,
+    966
+   ],
+   [
+    966,
+    1008
+   ]
+  ],
+  "duration": "00:00:11.25",
+  "width": 480,
+  "height": 600,
+  "frame0_difference": 0.95,
+  "video": {
+   "path": "/media/klippet/split-pauserommet-mobile.mp4",
+   "bytes": 588787,
+   "sha256": "d07ae0180a3192125a557a40c659671f423d2da69e6b6a2cf9777759581317c9"
+  },
+  "poster": {
+   "path": "/media/klippet/split-pauserommet-mobile.webp",
+   "bytes": 5492,
+   "sha256": "7fcad1de570a3b9c09cfc597092a178dc0e326acee63f1a59e8a734a7ccefc40"
+  }
+ },
+ "split-utoya": {
+  "source": "/media/films/utoya-full.mp4",
+  "frames": [
+   [
+    0,
+    25
+   ],
+   [
+    25,
+    70
+   ],
+   [
+    70,
+    88
+   ],
+   [
+    88,
+    107
+   ],
+   [
+    107,
+    125
+   ],
+   [
+    125,
+    172
+   ],
+   [
+    172,
+    192
+   ]
+  ],
+  "duration": "00:00:08.01",
+  "width": 1280,
+  "height": 720,
+  "frame0_difference": 3.17,
+  "video": {
+   "path": "/media/klippet/split-utoya.mp4",
+   "bytes": 1884703,
+   "sha256": "1c48a023911dc2715794c6d798a091f7fef6d2176d08ea0ac2386a76ffca791d"
+  },
+  "poster": {
+   "path": "/media/klippet/split-utoya.webp",
+   "bytes": 181208,
+   "sha256": "8af6f8dadb270826aaaa9a7a482cd1c01648de421e14bbb1739269bab0a4751d"
+  }
+ },
+ "split-utoya-mobile": {
+  "source": "/media/films/utoya-full.mp4",
+  "frames": [
+   [
+    0,
+    25
+   ],
+   [
+    25,
+    70
+   ],
+   [
+    70,
+    88
+   ],
+   [
+    88,
+    107
+   ],
+   [
+    107,
+    125
+   ],
+   [
+    125,
+    172
+   ],
+   [
+    172,
+    192
+   ]
+  ],
+  "duration": "00:00:08.01",
+  "width": 480,
+  "height": 600,
+  "frame0_difference": 3.15,
+  "video": {
+   "path": "/media/klippet/split-utoya-mobile.mp4",
+   "bytes": 672176,
+   "sha256": "ba5d77c8e46b84fe68af492cb40d31a130444d960070d35a27b69610e2ad8e5b"
+  },
+  "poster": {
+   "path": "/media/klippet/split-utoya-mobile.webp",
+   "bytes": 57976,
+   "sha256": "1048a36842f37629f922ff997aede4911753f813c38f8c10df6639627cef4689"
+  }
+ },
  "the-team-campaign": {
   "source": "the team.mp4",
   "segments": [

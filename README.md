@@ -18,7 +18,7 @@ Before changing Next.js code, read the relevant guide in `node_modules/next/dist
 
 ## Routes
 
-- `/` — Kryssfelt hero, Klippet film programme, credit roll of all films, the services mixer (Film, Kampanje, Sosialt, 3D og CGI), contact.
+- `/` — Kryssfelt hero, Klippet film programme, the projects shelf, a split screen of four works with the way to all of them, the services mixer (Film, Kampanje, Sosialt, 3D og CGI), contact.
 - `/work`, `/work/[slug]` — editorial archive (filters, search, list view, pagination) and project pages.
 - `/services`, `/services/[slug]`, `/services/3d-modellering` — service index, service pages, 3D and CGI (hero reel, three studies, process).
 - `/studio` — what 35MM is, the people behind it (`src/lib/studio.ts`; portraits go in `public/media/studio/`) and links into the services.
@@ -29,13 +29,14 @@ Norwegian and English are supported.
 
 ## Where things live
 
-- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `archive-credits`, `services-mixer` (homepage services), `format-family`, `cgi-media` (CGI reel and studies), `illustrations/` (service process scenes), `archive-reel`, `project-film`, `services-parts` + one module per services route (`services-index`, `services-pages`, `cgi-page`), `studio-page`, `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
+- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `work-split` (four works on one screen), `services-mixer` (homepage services), `format-family`, `cgi-media` (CGI reel and studies), `illustrations/` (service process scenes), `archive-reel`, `project-film`, `services-parts` + one module per services route (`services-index`, `services-pages`, `cgi-page`), `studio-page`, `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
 - Content: `src/lib/original-films.ts` (film registry), `services.ts`, `cgi.ts` (CGI studies, stages and reel shots), `work-notes.ts` (one line per film for link previews), `studio.ts` (the people behind 35MM), `home-program.ts` (placements, checked by the tests).
 - Media: `public/media/films` (previews and full films), `klippet` (homepage clips), `frames` (stills decoded from the films, used as posters), `cgi-cases` (the three breakdown loops and the hero reel, each full size and 720 px, with frame-0 posters), `process` (the service figures' footage, storyboard panels and thumbnail sprites), `social` (one 1200 × 630 JPEG per film for link previews).
 
 ## Media pipelines
 
 - Films: `scripts/encode-monolith.py` from the supplied source folder; audit in `assets/footage-audit/`.
+- Homepage split screen: `scripts/encode-work-split.py` cuts four passages from the finished films, by frame number, with a 4:5 phone reframe of each.
 - Project stills: `scripts/extract-film-frames.py`.
 - CGI: `assets/cgi-cases/` (`product.py`, `logo.py`, `space.py` run inside Blender 5.2, e.g. over the Blender MCP socket; `hero_cameras.py` adds three extra camera moves, saved to `cgi-hero.blend`; `render-all.cmd` renders the loop passes and `render-hero.cmd` the moves, headless; `package.py` cuts the breakdown loops (model → light → final, straight cuts) and the six-shot reel into `public/media/cgi-cases/`). Rendered frames are git-ignored. The retired cartridge study remains in `assets/cgi-study/` as source only.
 - Service figures: `scripts/encode-process-media.py` cuts the Pauserommet scene, its last take, the Overhand open-gate take and key visual and the Svarte hansker reel from the source masters, measures the cut points, draws the storyboard panels, packs the thumbnails and writes `src/lib/process-media.ts` (cuts, waveform peaks) and `public/media/process/provenance.json` (hashes, checked by the tests).

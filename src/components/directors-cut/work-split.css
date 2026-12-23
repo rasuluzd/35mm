@@ -1,0 +1,52 @@
+/* Four works on one screen. The upright divide is the 35mm seam: it runs from 56 % at the top to 44 % at the foot, so it
+   crosses the level divide in the middle, where the way to all the work stands. Titles keep to the four outer corners. */
+.kf-site .wq { --wq-gutter: clamp(22px, 4vw, 76px); --wq-gap: 1.5px; background: #101b1e; color: #dce2df; }
+.kf-site .wq :is(h2, ul) { margin: 0; padding: 0; list-style: none; }
+.kf-site .wq h2 { padding: clamp(44px, 5.4vw, 84px) var(--wq-gutter) clamp(18px, 2vw, 28px); font-family: var(--font-display), sans-serif; font-size: clamp(40px, 5.4vw, 84px); font-weight: 600; line-height: .86; letter-spacing: -.02em; text-transform: uppercase; }
+.kf-site .wq-screen { position: relative; }
+.kf-site .wq-films { position: relative; height: 144vw; overflow: hidden; }
+
+/* Each film is cut on the seam; the clip also keeps the pointer to the picture it is over. */
+.kf-site .wq-film { position: absolute; height: calc(50% - var(--wq-gap)); }
+.kf-site .wq-film:nth-child(1) { top: 0; left: 0; width: 56%; clip-path: polygon(0 0, calc(100% - var(--wq-gap)) 0, calc(89.286% - var(--wq-gap)) 100%, 0 100%); }
+.kf-site .wq-film:nth-child(2) { top: 0; right: 0; width: 50%; clip-path: polygon(calc(12% + var(--wq-gap)) 0, 100% 0, 100% 100%, var(--wq-gap) 100%); }
+.kf-site .wq-film:nth-child(3) { bottom: 0; left: 0; width: 50%; clip-path: polygon(0 0, calc(100% - var(--wq-gap)) 0, calc(88% - var(--wq-gap)) 100%, 0 100%); }
+.kf-site .wq-film:nth-child(4) { bottom: 0; right: 0; width: 56%; clip-path: polygon(calc(10.714% + var(--wq-gap)) 0, 100% 0, 100% 100%, var(--wq-gap) 100%); }
+.kf-site .wq-link { position: absolute; inset: 0; display: block; color: #fff; text-decoration: none; }
+.kf-site .wq-link:focus-visible { outline: 3px solid #dce2df; outline-offset: -9px; }
+.kf-site .wq-media.motion-media,
+.kf-site .wq-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+/* Portraits lose their feet before their heads when the window is wider than the picture. */
+.kf-site .wq-lalux .wq-media.motion-media :is(img, video) { object-position: 50% 12%; }
+
+.kf-site .wq-shade { position: absolute; inset: 0; background: linear-gradient(180deg, #0a1214c7 0, #0a121480 22%, #0a121400 52%), #0a12141f; transition: background-color 320ms; }
+.kf-site .wq-film:nth-child(n+3) .wq-shade { background: linear-gradient(0deg, #0a1214c7 0, #0a121480 22%, #0a121400 52%), #0a12141f; }
+/* Lalux's drawn poster is white behind the title. */
+.kf-site .wq-lalux .wq-shade { background: linear-gradient(180deg, #0a1214e0 0, #0a1214b8 26%, #0a121400 62%), #0a12141f; }
+.kf-site .wq-caption { position: absolute; top: 18px; left: var(--wq-gutter); display: grid; gap: 7px; max-width: 72%; }
+.kf-site .wq-film:nth-child(even) .wq-caption { left: auto; right: var(--wq-gutter); justify-items: end; text-align: right; }
+.kf-site .wq-film:nth-child(n+3) .wq-caption { top: auto; bottom: 18px; }
+.kf-site .wq-caption strong { font-family: var(--font-display), sans-serif; font-size: clamp(25px, 3.5vw, 66px); font-weight: 600; line-height: .88; letter-spacing: -.02em; text-transform: uppercase; }
+.kf-site .wq-caption > span { font-size: clamp(12px, .85vw, 16px); line-height: 1.25; color: #dce2df; }
+.kf-site .wq-play { position: absolute; top: 50%; left: 50%; margin: calc(var(--disc) / -2) 0 0 calc(var(--disc) / -2); opacity: 0; }
+
+.kf-site .kf-home a.wq-all, .kf-site .wq-all { display: flex; align-items: center; justify-content: space-between; gap: 22px; min-height: 56px; margin: 16px var(--wq-gutter) 0; padding: 0 22px; background: #dce2df; color: #101b1e; font-size: 16px; font-weight: 500; line-height: 1; text-decoration: none; white-space: nowrap; transition: background 200ms; }
+.kf-site .wq-all svg { width: 16px; height: 16px; flex: none; }
+.kf-site .kf-home a.wq-all:hover { background: #fff; }
+.kf-site .wq-all:focus-visible { outline: 2px solid #dce2df; outline-offset: 4px; }
+@media (max-width: 700px) { .kf-site .wq { padding-bottom: 44px; } }
+
+/* From tablets up the four fill the window under the header, and the button stands where the two divides cross. */
+@media (min-width: 701px) {
+  .kf-site .wq-films { height: min(calc(100svh - var(--kf-header)), 56.25vw); min-height: 440px; }
+  .kf-site .wq-caption { top: clamp(22px, 2.4vw, 44px); gap: 10px; }
+  .kf-site .wq-film:nth-child(n+3) .wq-caption { bottom: clamp(22px, 2.4vw, 44px); }
+  .kf-site .kf-home a.wq-all, .kf-site .wq-all { position: absolute; top: 50%; left: 50%; min-height: 60px; margin: 0; padding: 0 26px; font-size: 17px; translate: -50% -50%; }
+}
+
+/* The picture under the pointer holds; the other three step back. */
+@media (hover: hover) {
+  .kf-site .wq-films:has(.wq-link:hover) .wq-link:not(:hover) .wq-shade { background-color: #0a121494; }
+  .kf-site .wq-link:hover .wq-play { opacity: 1; }
+}
+.kf-site .wq-link:focus-visible .wq-play { opacity: 1; }

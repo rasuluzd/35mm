@@ -9,7 +9,7 @@ import { jonkWall } from "../src/lib/jonk.ts";
 import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guangzhou.ts";
 import { cgiStudies } from "../src/lib/cgi.ts";
 import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
-import { openingEdits, programmeFilms, programmeMedia, sitePlacements } from "../src/lib/home-program.ts";
+import { openingEdits, programmeFilms, programmeMedia, sitePlacements, splitFilms, splitMedia } from "../src/lib/home-program.ts";
 
 test("public editorial pages never duplicate a film, and placements refer to supplied work", () => {
   const known = new Set(originalFilms.map(film => film.id));
@@ -41,12 +41,13 @@ function posterSize(file) {
   if (kind === "VP8X") return [1 + data.readUIntLE(24, 3), 1 + data.readUIntLE(27, 3)];
   assert.fail(`${file} is not a WebP image`);
 }
-test("every programme loop and hero edit opens on its poster", () => {
-  // scripts/encode-klippet.py cuts each poster from its loop's frame 0, checks it against the decoded frame
+test("every programme loop, hero edit and split-screen loop opens on its poster", () => {
+  // scripts/encode-klippet.py (and encode-work-split.py for the split screen) cuts each poster from its loop's frame 0, checks it against the decoded frame
   // and records both hashes. A loop re-cut without its poster (or the reverse) no longer matches the record.
   const records = Object.values(JSON.parse(readFileSync(publicFile("/media/klippet/provenance.json"), "utf8")));
   const pairs = [];
   for (const [id, edit] of Object.entries(openingEdits)) pairs.push([`${id} hero`, edit.src, edit.poster], [`${id} hero, phone`, edit.mobileSrc, edit.mobilePoster]);
+  for (const id of splitFilms) pairs.push([`${id} split`, splitMedia[id].src, splitMedia[id].poster], [`${id} split, phone`, splitMedia[id].mobileSrc, splitMedia[id].mobilePoster]);
   for (const id of programmeFilms) {
     for (const frame of ["landscape", "portrait"]) pairs.push([`${id} ${frame}`, programmeMedia[id][frame].src, programmeMedia[id][frame].poster]);
   }
