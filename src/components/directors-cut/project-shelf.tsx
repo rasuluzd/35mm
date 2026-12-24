@@ -47,7 +47,7 @@ export function ProjectShelf() {
           <div className="ps-copy">
             <p className="ps-meta">{t("Social content", "Sosialt innhold")} · {videos} × 9:16</p>
             <h3><Link href={workPath("jonk")}>JØNK</Link></h3>
-            <p className="ps-lead">{t("Twenty-four videos. One burger chain.", "Tjuefire videoer. Én burgerkjede.")}</p>
+            <p className="ps-lead">{t("Twenty-five videos. One burger chain.", "Tjuefem videoer. Én burgerkjede.")}</p>
             <Link className="ps-go" href={workPath("jonk")}>{t(`See all ${videos}`, `Se alle ${videos}`)}<Arrow /></Link>
           </div>
           <ol className="ps-phones">{jonkFeature.slice(0, 4).map(id => <li key={id}><Clip id={id} active={live && on(0)} /></li>)}</ol>

@@ -1,5 +1,5 @@
 // These are placements, not claims that separate edits belong to one campaign.
-// The JØNK wall (one entry for twenty-four social clips) sits beside the campaigns; its clips are unlisted.
+// The JØNK wall (one entry for twenty-five social clips) sits beside the campaigns; its clips are unlisted.
 export const homeDirectory = ["the-team", "pakken", "jonk", "texyy", "fairlane", "savastan", "flamme", "ilden", "jewels", "megamo", "grasrota", "spillervinne", "brodre", "pauserommet", "lalux", "glans", "darlig-taper", "hoang", "tokyo", "osaka", "guangzhou", "lokern", "gatelys", "passages", "utoya"] as const;
 
 // Silent cuts made for the old split-screen hero, now used by the service pages. Each poster is its loop's first frame;

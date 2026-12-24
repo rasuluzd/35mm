@@ -66,6 +66,8 @@ FILMS = {
     # Supplied loose in Downloads, 25 November 2026 (run with ~/Downloads as the source).
     'flamme': ('espoil flamme.mp4', 0.0, 10.0, False, None),
     'lalux': ('uten ai.mp4', 13.64, 10.8, False, None),  # the grin, the portrait, the drawing, the ring; ends on a cut
+    # Supplied loose in Downloads, 24 December 2026. The guest turns in the green light, then the counter seen past him; ends on a cut.
+    'jonk-villain': ('DOOM-uten stemme.mp4', 8.42, 5.5, True, None),
 }
 # A centred 9:16 crop before scaling, for a landscape source shown in a phone.
 CROP = {'jonk-brettet': 'crop=ih*9/16:ih,'}

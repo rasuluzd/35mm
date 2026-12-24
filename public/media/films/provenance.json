@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-11-25T21:42:38.681134+00:00",
+  "updated_utc": "2026-12-24T20:27:07.420512+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -2960,6 +2960,40 @@
         "lalux-full.mp4": {
           "bytes": 11784845,
           "sha256": "d2a72b37950148092be9ed1472a0228e4ff512c783900f452d8509652e19156c"
+        }
+      }
+    },
+    "jonk-villain": {
+      "source_folder": "User-provided Downloads; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "DOOM-uten stemme.mp4",
+        "sha256": "0b831f1636f51a8f355bcbe767cbb642bffecae3665ba2d09ac4affe4401b1fb",
+        "fps": "24",
+        "audio": true,
+        "duration": 24.42
+      },
+      "preview": {
+        "start": 8.42,
+        "length": 5.5
+      },
+      "full_end": null,
+      "artifacts": {
+        "jonk-villain.webp": {
+          "bytes": 27180,
+          "sha256": "25776384ff632be38889df6d5f184aac0b88ee2cf1c4a3db5888e6cccd7045c8"
+        },
+        "jonk-villain-mobile.mp4": {
+          "bytes": 242909,
+          "sha256": "71f45839a4323c077acc105a2b768259ed7516c4fff1a7fb8bef6ef8a1c1d97f"
+        },
+        "jonk-villain-mobile.webp": {
+          "bytes": 13456,
+          "sha256": "e042cd96fecfa6c1270d7f005856da4aca5762e60cb2d6f43007b37bb780d740"
+        },
+        "jonk-villain-full.mp4": {
+          "bytes": 3984738,
+          "sha256": "1c70b7da09aa16448ca2de9c7680402f9e989b0926e86cccdca58d61b0ceba35"
         }
       }
     }

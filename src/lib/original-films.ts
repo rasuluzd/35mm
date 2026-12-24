@@ -36,7 +36,7 @@ const entries: WorkEntry[] = [
   { id: "lalux", title: "Lalux", category: "Jewellery / Lalux", categoryNb: "Smykker / Lalux", archiveCategory: "Commercial", duration: "0:45", ratio: "4 / 3", alt: "A man in sunglasses grins and shows his grillz in a purple jewellery shop.", detailAlt: "A diamond-set ring turns against black.", related: ["glans", "jewels"] },
   // Seventeen silent shots with a page of their own (src/lib/guangzhou.ts); the length is all of them end to end.
   { id: "guangzhou", wall: true, silent: true, title: "Guangzhou", category: "City portrait / Guangzhou", categoryNb: "Byportrett / Guangzhou", archiveCategory: "Atmosphere", duration: "0:55", ratio: "16 / 9", alt: "Two riders in helmets and reflective vests on a motorcycle in front of an orange door.", related: ["tokyo", "passages"] },
-  { id: "jonk", wall: true, title: "JØNK", category: "JØNK / Social content", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", duration: "24 × 9:16", ratio: "9 / 16", alt: "Burgers, milkshakes, a gold suit and Norway shirts: quick cuts from JØNK's social videos.", related: ["texyy"] },
+  { id: "jonk", wall: true, title: "JØNK", category: "JØNK / Social content", categoryNb: "JØNK / Sosialt innhold", archiveCategory: "Campaign", duration: "25 × 9:16", ratio: "9 / 16", alt: "Burgers, milkshakes, a gold suit and Norway shirts: quick cuts from JØNK's social videos.", related: ["texyy"] },
   // The JØNK wall's clips (src/lib/jonk.ts sets their order on the page).
   ...([
     ["jonk-oskar-mathea", "Oskar × Mathea", "0:50", "Two hosts present a new burger in front of a JØNK restaurant."],
@@ -54,6 +54,7 @@ const entries: WorkEntry[] = [
     ["jonk-intervju", "Intervjuet", "0:53", "A man in a gold suit is interviewed with a microphone in a kitchen."],
     ["jonk-bjorvika", "Bjørvika", "0:35", "Pink balloons and stacks of green JØNK boxes at a waterfront event."],
     ["jonk-wingman", "Fried Wingman", "0:04", "An animated fried chicken burger lands on a yellow background."],
+    ["jonk-villain", "Villain", "0:24", "A man in a beanie bites into a burger in green light, then turns towards the camera."],
     ["jonk-appen", "Bestill i appen", "0:14", "A tray with a burger, onion rings and a cola, labelled by a cursor."],
     ["jonk-kombo", "Kombo", "0:10", "A burger, a milkshake and chicken fries swap places on a tray."],
     ["jonk-milkshake", "Milkshakes", "0:16", "Three milkshakes in a row on a counter."],

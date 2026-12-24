@@ -38,6 +38,7 @@ const titles: Record<string, string> = {
   "jonk-10kr": "Burger for 10 kr",
   "jonk-bjorvika": "Bjørvika",
   "jonk-wingman": "Fried Wingman",
+  "jonk-villain": "Villain",
   "jonk-appen": "Bestill i appen",
   "jonk-kombo": "Kombo",
   "jonk-milkshake": "Milkshakes",

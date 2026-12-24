@@ -77,7 +77,7 @@ export function JonkWall() {
         {/* Two stacked name tags, as JØNK titles the people in its videos. */}
         <p className="jw-tags"><span>{t("Social content", "Sosialt innhold")}</span><span>{count} × 9:16</span></p>
         <h1 id="jw-title">JØNK</h1>
-        <p className="jw-lead">{t("Twenty-four videos. One burger chain.", "Tjuefire videoer. Én burgerkjede.")}</p>
+        <p className="jw-lead">{t("Twenty-five videos. One burger chain.", "Tjuefem videoer. Én burgerkjede.")}</p>
       </div>
       <Montage />
     </section>
