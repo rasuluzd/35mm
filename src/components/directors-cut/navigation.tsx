@@ -16,14 +16,14 @@ type MenuMedia = { src: string; mobileSrc: string; poster: string; mobilePoster?
 const reel = (name: string, label: string): MenuMedia => ({ src: `/media/menu/${name}.mp4`, mobileSrc: `/media/menu/${name}-mobile.mp4`, poster: `/media/menu/${name}.webp`, label });
 const single = (id: string, poster?: string): MenuMedia => { const media = originalFilm(id).media; return { src: media.src!, mobileSrc: media.mobileSrc || media.src!, poster: poster || media.poster, label: originalFilm(id).title }; };
 // Each destination previews footage that fits it: a cut across the archive, one shot per discipline,
-// the studio's own CGI for Studio (no stranger's face where the people behind 35MM belong), and people
+// the studio's own CGI for Studio, and people
 // meeting the camera for Contact.
 // The mark sits in the right of this wide cut, clear of the shade the menu lays over the left of every picture.
 const studioReel: MenuMedia = { src: "/media/cgi-cases/logo-metal-menu.mp4", mobileSrc: "/media/cgi-cases/logo-metal-menu-mobile.mp4", poster: "/media/cgi-cases/logo-metal-menu.webp", mobilePoster: "/media/cgi-cases/logo-metal-menu-mobile.webp", label: "35MM", position: "100% 50%" };
 const destinations = [
   { href: "/work", nb: "Arbeid", en: "Work", detailNb: "Alle filmene", detailEn: "All the films", media: reel("work", "35MM") },
   { href: "/services", nb: "Tjenester", en: "Services", detailNb: "Film, kampanje, sosialt og 3D", detailEn: "Film, campaign, social and 3D", media: reel("services", "Film · Kampanje · Sosialt") },
-  { href: "/studio", nb: "Studio", en: "Studio", detailNb: "Folka bak 35MM", detailEn: "The people behind 35MM", media: studioReel },
+  { href: "/studio", nb: "Studio", en: "Studio", detailNb: "Om 35MM", detailEn: "About 35MM", media: studioReel },
   { href: "/contact", nb: "Kontakt", en: "Contact", detailNb: "Få et tilbud", detailEn: "Get a quote", media: single("tokyo") },
 ];
 const ROTATE_MS = 3600;

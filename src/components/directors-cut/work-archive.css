@@ -1,4 +1,4 @@
-/* /work: a short heading, one rail of categories, quiet tools, then the films. */
+/* /work: a short heading, the shelves as a filter, quiet tools, then the films. */
 /* --wk-aside is one column shared by the heading's intro and the search tools, so their left edges meet. */
 .kf-site .wk-page { --wk-gutter: clamp(22px, 4vw, 76px); --wk-aside: clamp(264px, 25vw, 400px); --wk-line: #2a3e41; --wk-muted: #aab9b9; --wk-dim: #8b9d9d; }
 
@@ -33,37 +33,16 @@
 .kf-site .wk { padding: 0 var(--wk-gutter) 52px; background: #101b1e; color: #dce2df; scroll-margin-top: var(--kf-header); }
 .kf-site .wk :is(a, button, input, select, summary):focus-visible { outline: 2px solid #dce2df; outline-offset: 3px; }
 
-.kf-site .wk-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; padding-top: 12px; border-top: 1px solid var(--wk-line); }
+.kf-site .wk-bar { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding-top: 14px; border-top: 1px solid var(--wk-line); }
 
-/* Category rail: "All" holds its place, the categories scroll beside it. */
-.kf-site .wk-rail { display: flex; min-width: 0; margin-right: calc(-1 * var(--wk-gutter)); }
-.kf-site .wk-rail > .wk-chip { flex: none; }
-.kf-site .wk-rail-rule { flex: none; width: 1px; margin: 9px 7px; background: var(--wk-line); }
-.kf-site .wk-chips {
-  --fade-start: 0px;
-  --fade-end: 0px;
-  position: relative;
-  display: flex;
-  flex: 1;
-  gap: 6px;
-  min-width: 0;
-  padding-right: var(--wk-gutter);
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-padding-inline: 0 var(--wk-gutter);
-  scrollbar-width: none;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-start), #000 calc(100% - var(--fade-end)), transparent);
-}
-.kf-site .wk-chips::-webkit-scrollbar { display: none; }
-.kf-site .wk-chips[data-start="false"] { --fade-start: 28px; }
-.kf-site .wk-chips[data-end="false"] { --fade-end: 56px; }
+/* The filter: "All" and the shelves, wrapping on narrow screens. */
+.kf-site .wk-rail { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
 .kf-site .wk-chip {
   display: inline-flex;
   flex: none;
   align-items: center;
   gap: 7px;
-  min-height: 40px;
+  min-height: 44px;
   padding: 0 14px;
   border: 1px solid var(--wk-line);
   font-size: 14px;
@@ -130,24 +109,13 @@
 .kf-site .wk-views a[aria-current="true"] { color: #dce2df; text-decoration-line: underline; }
 .kf-site .wk-views a:not([aria-current]):hover { color: #dce2df; }
 
-/* Further facets appear only when they divide the archive into real groups. */
-.kf-site .wk-more { margin-top: 8px; }
-.kf-site .wk-more summary { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-size: 13px; color: var(--wk-muted); cursor: pointer; list-style: none; }
-.kf-site .wk-more summary::-webkit-details-marker { display: none; }
-.kf-site .wk-more summary svg { width: 14px; height: 14px; transition: transform 160ms; }
-.kf-site .wk-more[open] summary svg { transform: rotate(180deg); }
-.kf-site .wk-facets { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; padding: 4px 0 8px; }
-.kf-site .wk-facets label { display: grid; gap: 6px; flex: 1 1 160px; max-width: 320px; font-size: 12px; color: var(--wk-muted); }
-.kf-site .wk-facets select { min-height: 44px; padding: 0 12px; border: 1px solid var(--wk-line); border-radius: 0; background: #101b1e; color: #dce2df; font: inherit; font-size: 16px; }
-.kf-site .wk-facets button { min-height: 44px; padding: 0 20px; border: 0; background: #dce2df; color: #101b1e; font: inherit; font-size: 14px; cursor: pointer; }
-
 /* Result line, only when a search or page range needs one. */
 .kf-site .wk-status { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 14px 0 0; font-size: 13px; color: var(--wk-muted); }
 .kf-site .wk-status p { margin: 0; }
 .kf-site .wk-status p span { color: #dce2df; }
 .kf-site .wk-status a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -14px; color: #dce2df; text-decoration: underline; text-underline-offset: 4px; }
 
-.kf-site .wk .ar-reel { margin-top: 14px; }
+.kf-site .wk .ar-reel { margin-top: 22px; }
 
 /* Index view: a film register with each frame kept in its ratio. */
 .kf-site .wk-list { margin: 14px 0 0; padding: 0; list-style: none; border-top: 1px solid var(--wk-line); }
@@ -236,8 +204,6 @@
   .kf-site .wk-head h1 { font-size: clamp(104px, 8.6vw, 172px); }
   .kf-site .wk-intro { display: grid; gap: 10px; }
   .kf-site .wk-bar { grid-template-columns: minmax(0, 1fr) var(--wk-aside); align-items: center; column-gap: 24px; padding-top: 16px; }
-  .kf-site .wk-rail { margin-right: 0; }
-  .kf-site .wk-chips { padding-right: 0; scroll-padding-inline: 0; }
   .kf-site .wk-tools { gap: 24px; }
   .kf-site .wk .ar-reel { margin-top: 36px; }
   .kf-site .wk-status { margin-top: 22px; }
@@ -252,10 +218,6 @@
   .kf-site .wk-close { margin-top: clamp(64px, 7vw, 104px); }
   .kf-site .wk-pages { flex-wrap: nowrap; }
   .kf-site .wk-pages > div { order: 0; flex-basis: auto; }
-}
-/* Wide screens: every category fits the line, so the rail stops scrolling. */
-@media (min-width: 1200px) {
-  .kf-site .wk-chips { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .kf-site .wk * { transition: none !important; }

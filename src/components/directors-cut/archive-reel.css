@@ -1,13 +1,23 @@
-/* The archive as a screening list: native ratios, shared row heights, one preview at a time. */
-.kf-site .ar-reel {
-  --ar-gap: clamp(16px, 1.8vw, 28px);
-  display: grid;
-  row-gap: 52px;
-  margin-inline: calc(-1 * var(--wk-gutter, 22px));
+/* The archive as a screening list: shared row heights, one preview at a time. */
+.kf-site .ar-reel { --ar-gap: clamp(16px, 1.8vw, 28px); }
+/* A shelf's heading. The first stands right under the filter. */
+.kf-site .ar-shelf {
+  margin: 64px 0 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--wk-line, #2a3e41);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(40px, 11vw, 76px);
+  font-weight: 600;
+  line-height: .88;
+  letter-spacing: -.02em;
+  text-transform: uppercase;
 }
-/* Phones read one film at a time, edge to edge. */
+.kf-site .ar-shelf:first-child { margin-top: 0; }
+/* Phones: a shelf's first film leads at full width in its own shape, the others stand two and two in equal frames. */
+.kf-site .ar-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 12px; }
 .kf-site .ar-row { display: contents; }
 .kf-site .ar-item { position: relative; min-width: 0; container-type: inline-size; }
+.kf-site .ar-item[data-wide="true"] { grid-column: 1 / -1; }
 /* A narrow frame keeps its caption to the title, the category and the length. */
 @container (max-width: 230px) {
   .kf-site .ar-detail { display: none; }
@@ -20,10 +30,9 @@
   overflow: hidden;
   background: #0a1214;
 }
-/* A portrait film is one column on the page gutter: the caption spans exactly the frame.
-   It takes the full column unless frame and caption would no longer fit one screen. */
-.kf-site .ar-item[data-portrait="true"] .ar-link { width: min(100% - 2 * var(--wk-gutter, 22px), (100svh - 150px) * var(--ar-aspect)); margin-inline: var(--wk-gutter, 22px) auto; }
-.kf-site .ar-item[data-portrait="true"] .ar-caption { padding-inline: 0; }
+@media (max-width: 759px) {
+  .kf-site .ar-item:is([data-wide="false"], [data-portrait="true"]) .ar-frame { aspect-ratio: 4 / 5; }
+}
 .kf-site .ar-media.motion-media,
 .kf-site .ar-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 .kf-site .ar-media.motion-media :is(img, video) { transition: transform 1100ms cubic-bezier(.16, 1, .3, 1); }
@@ -48,15 +57,14 @@ html[data-motion="paused"] .kf-site .ar-frame::after { opacity: 0; }
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
-  gap: 7px 16px;
-  margin-top: 13px;
-  padding-inline: var(--wk-gutter, 22px);
+  gap: 6px 12px;
+  margin-top: 11px;
 }
 .kf-site .ar-caption h3 { grid-column: 1 / -1; }
 .kf-site .ar-caption h3 {
   margin: 0;
   font-family: var(--font-display), sans-serif;
-  font-size: 30px;
+  font-size: 23px;
   font-weight: 600;
   line-height: .95;
   letter-spacing: -.01em;
@@ -64,6 +72,7 @@ html[data-motion="paused"] .kf-site .ar-frame::after { opacity: 0; }
   overflow-wrap: anywhere;
   transition: color 160ms;
 }
+.kf-site .ar-item[data-wide="true"] h3 { font-size: 32px; }
 .kf-site .ar-duration { grid-area: 2 / 2; font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; color: #aab9b9; }
 .kf-site .ar-caption p { grid-area: 2 / 1; margin: 0; font-size: 13px; line-height: 1.4; color: #8b9d9d; }
 .kf-site .ar-detail { white-space: nowrap; }
@@ -78,7 +87,8 @@ html[data-motion="paused"] .kf-site .ar-frame::after { opacity: 0; }
 
 /* Wider screens: films share a row height, so every caption starts on the same line. */
 @media (min-width: 760px) {
-  .kf-site .ar-reel { row-gap: clamp(52px, 6vw, 96px); margin-inline: 0; }
+  .kf-site .ar-shelf { margin: clamp(80px, 8vw, 128px) 0 clamp(24px, 2.4vw, 36px); padding-top: 24px; }
+  .kf-site .ar-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(44px, 5vw, 80px); }
   .kf-site .ar-row {
     display: grid;
     grid-template-columns: var(--ar-cols);
@@ -90,16 +100,16 @@ html[data-motion="paused"] .kf-site .ar-frame::after { opacity: 0; }
     width: 100%;
     margin-inline: auto;
   }
-  .kf-site .ar-item[data-portrait="true"] .ar-link { width: auto; margin-inline: 0; }
-  .kf-site .ar-caption { gap: 6px 14px; margin-top: 14px; padding-inline: 0; }
-  .kf-site .ar-caption h3 { font-size: clamp(24px, 2.2vw, 36px); }
-  .kf-site .ar-row[data-count="3"] .ar-caption h3 { font-size: clamp(22px, 1.8vw, 30px); }
+  .kf-site .ar-item[data-wide="true"] { grid-column: auto; }
+  .kf-site .ar-caption { gap: 6px 14px; margin-top: 14px; }
+  .kf-site .ar-item[data-wide] .ar-caption h3 { font-size: clamp(24px, 2.2vw, 36px); }
+  .kf-site .ar-row[data-count="3"] .ar-item[data-wide] .ar-caption h3 { font-size: clamp(22px, 1.8vw, 30px); }
 }
 /* Tablets and small laptops: three frames in one row would leave a portrait too narrow to read. */
 @media (min-width: 760px) and (max-width: 1199px) {
   .kf-site .ar-row[data-count="3"] { grid-template-columns: var(--ar-pair); row-gap: clamp(52px, 6vw, 96px); max-width: none; }
   .kf-site .ar-row[data-count="3"] > :nth-child(3) { grid-column: 1 / -1; }
-  .kf-site .ar-row[data-count="3"] .ar-caption h3 { font-size: clamp(24px, 2.2vw, 36px); }
+  .kf-site .ar-row[data-count="3"] .ar-item[data-wide] .ar-caption h3 { font-size: clamp(24px, 2.2vw, 36px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .kf-site .ar-reel * { transition: none !important; animation: none !important; }

@@ -4,21 +4,19 @@ import Link from "next/link";
 import { useContext, useId, useState, type CSSProperties } from "react";
 import type { MediaAsset } from "@/lib/projects";
 import type { Copy } from "@/lib/services";
+import { cgiMedia } from "@/lib/cgi";
 import { originalFilm } from "@/lib/original-films";
 import { useLanguage } from "../language-provider";
 import { MotionMedia } from "../motion-media";
 import { Attention } from "./film-field";
 import "./services-mixer.css";
 
-/** The films this section shows for Film and Social. */
-const serviceFilms = { film: "passages", sosialt: "texyy" } as const;
+/** The films this section shows for Film, Social and Campaign. */
+const serviceFilms = { film: "fairlane", sosialt: "jonk-10kr", kampanje: "flamme" } as const;
 // English first, as the page reads it in t(en, nb).
 const text = (en: string, nb: string): Copy => ({ nb, en });
 // Each card keeps its footage's own shape, so nothing is cropped. The full-size encode also serves phones here.
 const film = (id: string): MediaAsset => ({ ...originalFilm(id).media, mobileSrc: undefined, mobilePoster: undefined, alt: "" });
-// Motionview's own campaign: the magazine, the product board and the Motionview title (none of it is in the hero).
-const campaign: MediaAsset = { src: "/media/klippet/the-team-campaign.mp4", poster: "/media/klippet/the-team-campaign.webp", aspectRatio: "5 / 4", position: "50% 50%", mobilePosition: "50% 50%", alt: "", status: "final" };
-const can: MediaAsset = { src: "/media/cgi-cases/product-metal.mp4", mobileSrc: "/media/cgi-cases/product-metal-720.mp4", poster: "/media/cgi-cases/product-metal.webp", mobilePoster: "/media/cgi-cases/product-metal-720.webp", aspectRatio: "4 / 5", position: "50% 50%", mobilePosition: "50% 50%", alt: "", status: "final" };
 
 type Card = { id: string; href: string; ratio: number; title: Copy; line: Copy; media: MediaAsset };
 // Desktop pairs a wide card with a tall one in each row: Film with Social, Campaign with 3D.
@@ -27,9 +25,9 @@ const cards: Card[] = [
     line: text("Commercials, product films and short films. We handle the idea, the shoot and the edit, and deliver a finished film.", "Reklamefilm, produktfilm og kortfilm. Vi tar oss av idé, opptak og klipp, og leverer en ferdig film.") },
   { id: "sosialt", href: "/services/sosialt", ratio: 9 / 16, title: text("Social", "Sosialt"), media: film(serviceFilms.sosialt),
     line: text("Reels and short videos every month. One shoot day gives you content for weeks.", "Reels og korte videoer hver måned. Én opptaksdag gir innhold til flere uker.") },
-  { id: "kampanje", href: "/services/kampanje", ratio: 5 / 4, title: text("Campaign", "Kampanje"), media: campaign,
+  { id: "kampanje", href: "/services/kampanje", ratio: 4 / 3, title: text("Campaign", "Kampanje"), media: film(serviceFilms.kampanje),
     line: text("One main film and shorter cuts for web, social media and screens in store.", "En hovedfilm og kortere klipp til nett, sosiale medier og skjermer i butikk.") },
-  { id: "cgi", href: "/services/3d-modellering", ratio: 4 / 5, title: text("3D and CGI", "3D og CGI"), media: can,
+  { id: "cgi", href: "/services/3d-modellering", ratio: 4 / 5, title: text("3D and CGI", "3D og CGI"), media: cgiMedia("lens"),
     line: text("Products and logos in 3D. No photo shoot, and every angle is possible.", "Produkter og logoer i 3D. Ingen fotografering, og produktet kan vises fra alle kanter.") },
 ];
 const Arrow = () => <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg>;

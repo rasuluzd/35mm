@@ -10,8 +10,8 @@ export async function generateMetadata() {
     locale === "nb" ? "3D og CGI-animasjon" : "3D and CGI animation",
     "/services/3d-modellering",
     locale === "nb"
-      ? "Produkter, logoer og miljøer i 3D fra 35MM."
-      : "Products, logos and sets in 3D by 35MM.",
+      ? "Bilder, film og effekter i 3D fra 35MM. Produktet kan vises før det finnes, fra innsiden og fra alle kanter."
+      : "Pictures, film and effects in 3D by 35MM. The product can be shown before it exists, from the inside and from every side.",
     undefined,
     locale,
   );

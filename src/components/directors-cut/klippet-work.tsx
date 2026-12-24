@@ -14,7 +14,6 @@ import { FilmTrigger } from "./shared";
 import { PlayDisc, PlayGlyph } from "../player/play-glyph";
 import { KlippetTail } from "./klippet-tail";
 import { loadScrollMotion } from "./scroll-motion";
-import { ProjectShelf } from "./project-shelf";
 import { WorkSplit } from "./work-split";
 import "./klippet-work.css";
 import { workPath } from "@/lib/work-paths";
@@ -175,7 +174,6 @@ export function KlippetWork() {
         {films.map((id, index) => <CutFilm key={id} index={index} current={index === shot.current} cinema={cinema} frame={frame} onScreen={inView && (index === shot.back || index === shot.front)} />)}
       </div>
     </section>
-    <ProjectShelf />
     <WorkSplit />
     <KlippetTail />
   </div>;

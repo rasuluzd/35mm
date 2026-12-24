@@ -15,10 +15,6 @@
 .kf-site .si-picture { display: flex; align-items: flex-end; gap: var(--sv-gap); min-width: 0; }
 /* Each frame takes width in proportion to its ratio (--a), so a band's frames stand at one height. */
 .kf-site .si-frame { position: relative; flex: var(--a) 1 0; overflow: hidden; background: #172226; }
-/* One poster holds both halves of a build; the right one is laid over the left and cut on the seam. */
-.kf-site .si-build { position: relative; flex: 1; aspect-ratio: 4 / 5; overflow: hidden; background: #0b1416 var(--si-build) left / 200% 100% no-repeat; }
-.kf-site .si-build::after { content: ""; position: absolute; inset: 0; background: var(--si-build) right / 200% 100% no-repeat; clip-path: polygon(57% 0, 100% 0, 100% 100%, 45% 100%); }
-.kf-site .si-build::before { content: ""; position: absolute; z-index: 1; inset: 0; background: #dce2df; clip-path: polygon(57% 0, calc(57% + 2px) 0, calc(45% + 2px) 100%, 45% 100%); }
 
 @media (min-width: 900px) {
   .kf-site .si-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 5vw; }
@@ -26,5 +22,9 @@
   .kf-site .si-band > a { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4vw, 64px); align-items: center; }
   /* The tall pictures keep to about the height of the wide ones. */
   .kf-site .si-sosialt .si-picture { width: min(100%, 600px); }
-  .kf-site .si-cgi .si-picture { width: min(100%, 620px); }
+}
+/* Four abreast would be stamps on a phone: two and two. */
+@media (max-width: 599px) {
+  .kf-site .si-cgi .si-picture { flex-wrap: wrap; }
+  .kf-site .si-cgi .si-frame { flex-basis: calc(50% - var(--sv-gap)); }
 }

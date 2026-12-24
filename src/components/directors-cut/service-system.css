@@ -1,4 +1,4 @@
-/* The film, campaign and social pages and the services index. One ground (35MM ink, petrol for a change of band), one
+/* The film, campaign, social and 3D pages and the services index. One ground (35MM ink, petrol for a change of band), one
    type system, one ask. Colour beyond that comes only from the work: a client's campaign keeps its client's colours.
    Two voices: Barlow Condensed caps for names and numbers, Instrument Sans for sentences. Motion is cuts and lines drawn
    once; nothing follows the scroll. */
@@ -51,7 +51,7 @@
 .kf-site .sv-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 .kf-site .sv-frame-play { --disc: 44px; position: absolute; z-index: 2; left: 12px; bottom: 12px; }
 .kf-site .sv-frame figcaption { display: flex; flex-wrap: wrap; align-items: baseline; font-size: 12px; line-height: 1.35; color: var(--sv-quiet); font-variant-numeric: tabular-nums; }
-.kf-site .sv-frame figcaption a { display: inline-flex; align-items: center; min-height: 30px; margin-right: 12px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; line-height: 1; letter-spacing: -.004em; text-transform: uppercase; color: var(--sv-ink); }
+.kf-site .sv-frame figcaption :is(a, strong) { display: inline-flex; align-items: center; min-height: 30px; margin-right: 12px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; line-height: 1; letter-spacing: -.004em; text-transform: uppercase; color: var(--sv-ink); }
 /* The dot belongs to the item before it, so a wrapped line never starts with one. */
 .kf-site :is(.sv-frame figcaption, .sv-credit) span:not(:last-child)::after { content: "·"; margin: 0 .55em; }
 @media (pointer: coarse) { .kf-site .sv-frame figcaption a { min-height: 40px; } }

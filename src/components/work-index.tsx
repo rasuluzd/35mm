@@ -1,21 +1,16 @@
 import Link from "next/link";
 import Form from "next/form";
 import { ViewTransition, type CSSProperties } from "react";
-import { ARCHIVE_PAGE_SIZE, archiveHref, projects, queryArchive, type ArchiveFacet, type ArchiveQuery, type ArchiveResult } from "@/lib/projects";
+import { ARCHIVE_PAGE_SIZE, archiveHref, archiveShelves, projects, queryArchive, shelfOf, type ArchiveQuery, type ArchiveResult } from "@/lib/projects";
 import { categoryLabel, localizedMedia, localizedProject, type Locale } from "@/lib/language";
 import { originalFilms } from "@/lib/original-films";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { ArchiveOriginLink, ArchiveScrollRestore } from "./archive-origin-link";
 import { PosterImage } from "./poster-image";
-import { ArchiveChipRail, ArchiveReel, ArchiveReturn, CaptionMeta, type ReelItem } from "./directors-cut/archive-reel";
+import { ArchiveReel, ArchiveReturn, CaptionMeta, type ReelItem } from "./directors-cut/archive-reel";
 import "./directors-cut/work-archive.css";
 import { workPath } from "@/lib/work-paths";
 
-// Client-facing work first, then the studio's own films. New categories follow alphabetically.
-const categoryOrder = ["Campaign", "Commercial", "Music video", "Culture", "Portrait", "Atmosphere"];
-const categoryRank = (value: string) => { const index = categoryOrder.indexOf(value); return index < 0 ? categoryOrder.length : index; };
-// A facet earns a control once it separates the archive into groups, not single films.
-const useful = (options: ArchiveFacet[]) => options.filter((option) => option.count >= 2).length >= 2;
 const aspectOf = (ratio: string) => { const [width, height] = ratio.split("/").map(Number); return width > 0 && height > 0 ? width / height : 16 / 9; };
 
 // Every category name in both languages. A caption detail that repeats one of them is dropped,
@@ -40,10 +35,6 @@ export function WorkIndex({ result, locale }: Props) {
   const { query, facets, items, total, totalPublished, pages } = result;
   const t = (en: string, nb: string) => locale === "en" ? en : nb;
   const films = (count: number) => count === 1 ? "film" : t("films", "filmer");
-  const facetLabel = (key: string, value: string) => key === "format" && value === "Landscape" ? t("Landscape", "Liggende") : key === "format" && value === "Portrait" ? t("Portrait", "Stående") : value;
-  const filters = ([
-    ["year", t("Year", "År")], ["director", t("Director", "Regissør")], ["format", t("Format", "Format")], ["client", t("Client", "Kunde")],
-  ] as const).filter(([key]) => Boolean(query[key]) || (totalPublished >= 12 && useful(facets[key])));
   const active = Boolean(query.q || query.category || query.year || query.director || query.format || query.client);
   const advancedActive = Boolean(query.year || query.director || query.format || query.client);
   const reset = archiveHref({ ...query, q: "", category: "", year: "", director: "", format: "", client: "", page: 1 });
@@ -57,17 +48,21 @@ export function WorkIndex({ result, locale }: Props) {
   const railAll = railFacets.reduce((sum, category) => sum + category.count, 0);
   const railHref = (category: string) => archiveHref(query, { category, page: 1, ...(unsearched ? { q: "" } : {}) });
   const current = (category: string) => !unsearched && query.category === category ? "true" : undefined;
-  const categories = [...railFacets].sort((a, b) => categoryRank(a.value) - categoryRank(b.value) || a.value.localeCompare(b.value));
+  const shelfTitle = (id: string) => archiveShelves.find((shelf) => shelf.id === id)?.title[locale] ?? id;
+  const categories = archiveShelves.flatMap((shelf) => railFacets.filter((facet) => facet.value === shelf.id));
   const offset = (query.page - 1) * ARCHIVE_PAGE_SIZE;
   const count = (value: number) => <span className="wk-chip-count"><span className="sr-only">, </span>{value}<span className="sr-only"> {films(value)}</span></span>;
   // The film's own opening frame on every device and in both views, so a film never changes face.
   const reel: ReelItem[] = items.map((source) => {
     const project = localizedProject(source, locale); const film = originalFilms.find((entry) => entry.id === project.slug);
     const title = displayFilmTitle(project.slug, project.title);
-    return { slug: project.slug, title, ratio: project.hero.aspectRatio, duration: film?.duration,
+    return { slug: project.slug, shelf: shelfOf(source), title, ratio: project.hero.aspectRatio, duration: film?.duration,
       kind: categoryLabel(project.category, locale), details: captionDetails(film ? t(film.category, film.categoryNb) : undefined),
       label: `${t("Explore", "Utforsk")} ${title}`, media: localizedMedia(project.hero, locale) };
   });
+  // The whole archive stands on its shelves; a filter or a search shows one list.
+  const sections = active || pages > 1 ? [{ items: reel }]
+    : archiveShelves.map((shelf) => ({ title: shelf.title[locale], items: reel.filter((item) => item.shelf === shelf.id) })).filter((shelf) => shelf.items.length > 0);
   const status = total === 0 ? t("No matches", "Ingen treff")
     : pages > 1 ? `${offset + 1}–${Math.min(offset + ARCHIVE_PAGE_SIZE, total)} ${t("of", "av")} ${total} ${films(total)}`
     : query.q ? `${total} ${t(total === 1 ? "result" : "results", "treff")}` : `${total} ${films(total)}`;
@@ -79,12 +74,11 @@ export function WorkIndex({ result, locale }: Props) {
     <ArchiveReturn />
     <h2 id="archive-title" className="sr-only">{t("All work", "Alle filmer")}</h2>
     <div className="wk-bar">
-      {/* "All" stays put beside the rail, so the way back never scrolls out of reach. */}
-      <ArchiveChipRail label={t("Filter by category", "Filtrer etter kategori")} active={unsearched ? "" : query.category}
-        lead={<Link className="wk-chip" href={railHref("")} scroll={false} prefetch={false} aria-current={current("")}>{t("All", "Alle")}{count(railAll)}</Link>}>
-        {categories.map((category) => <Link className="wk-chip" key={category.value} href={railHref(category.value)} scroll={false} prefetch={false} aria-current={current(category.value)}>{categoryLabel(category.value, locale)}{count(category.count)}</Link>)}
-        {!unsearched && query.category && !facets.category.some((category) => category.value === query.category) && <span className="wk-chip" aria-current="true">{categoryLabel(query.category, locale)}{count(0)}</span>}
-      </ArchiveChipRail>
+      <nav className="wk-rail" aria-label={t("Filter by category", "Filtrer etter kategori")}>
+        <Link className="wk-chip" href={railHref("")} scroll={false} prefetch={false} aria-current={current("")}>{t("All", "Alle")}{count(railAll)}</Link>
+        {categories.map((category) => <Link className="wk-chip" key={category.value} href={railHref(category.value)} scroll={false} prefetch={false} aria-current={current(category.value)}>{shelfTitle(category.value)}{count(category.count)}</Link>)}
+        {!unsearched && query.category && !facets.category.some((category) => category.value === query.category) && <span className="wk-chip" aria-current="true">{shelfTitle(query.category)}{count(0)}</span>}
+      </nav>
       <div className="wk-tools">
         {/* Search runs across every category; the rail then shows where the matches are. */}
         <Form action="/work" scroll={false} prefetch={false} className="wk-search" role="search">
@@ -99,14 +93,6 @@ export function WorkIndex({ result, locale }: Props) {
         </nav>
       </div>
     </div>
-    {filters.length > 0 && <details className="wk-more" open={advancedActive}>
-      <summary>{t("More filters", "Flere filtre")}<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" strokeWidth="1.5" /></svg></summary>
-      <Form action="/work" scroll={false} prefetch={false} className="wk-facets">
-        {hiddenFields(filters.map(([key]) => key))}{query.q && <input type="hidden" name="q" value={query.q} />}
-        {filters.map(([key, name]) => <label key={key}>{name}<select name={key} defaultValue={query[key]}><option value="">{t("All", "Alle")}</option>{facets[key].map((option) => <option value={option.value} key={option.value}>{facetLabel(key, option.value)} ({option.count})</option>)}{query[key] && !facets[key].some((option) => option.value === query[key]) && <option value={query[key]}>{facetLabel(key, query[key])} (0)</option>}</select></label>)}
-        <button type="submit">{t("Apply", "Bruk")}</button>
-      </Form>
-    </details>}
     <div className={showStatus ? "wk-status" : "sr-only"}>
       <p role="status">{status}{query.q && <span> {t("for", "for")} «{query.q}»</span>}</p>
       {showStatus && active && <Link href={reset} scroll={false} prefetch={false}>{t("Clear", "Nullstill")}</Link>}
@@ -114,13 +100,13 @@ export function WorkIndex({ result, locale }: Props) {
     {total === 0 ? <div className="wk-empty">
       <h3>{t("No matches", "Ingen treff")}</h3>
       {query.category && allCount > 0 ? <>
-        <p>{t(`Nothing in ${categoryLabel(query.category, locale)}${query.q ? ` for “${query.q}”` : ""}, but ${allCount} ${films(allCount)} in other categories.`, `Ingenting i ${categoryLabel(query.category, locale)}${query.q ? ` for «${query.q}»` : ""}, men ${allCount} ${films(allCount)} i andre kategorier.`)}</p>
+        <p>{t(`Nothing in ${shelfTitle(query.category)}${query.q ? ` for “${query.q}”` : ""}, but ${allCount} ${films(allCount)} in other categories.`, `Ingenting i ${shelfTitle(query.category)}${query.q ? ` for «${query.q}»` : ""}, men ${allCount} ${films(allCount)} i andre kategorier.`)}</p>
         <Link href={archiveHref(query, { category: "", page: 1 })} scroll={false} prefetch={false}>{t(`Show ${allCount} ${films(allCount)}`, `Vis ${allCount} ${films(allCount)}`)}</Link>
       </> : <>
         <p>{query.q ? t(`No film matches “${query.q}”. Try another word, or see all ${totalPublished} films.`, `Ingen filmer passer til «${query.q}». Prøv et annet ord, eller se alle ${totalPublished} filmene.`) : t(`No film matches these filters. See all ${totalPublished} films instead.`, `Ingen filmer passer til disse filtrene. Se alle ${totalPublished} filmene i stedet.`)}</p>
         <Link href={reset} scroll={false} prefetch={false}>{t("See all films", "Se alle filmene")}</Link>
       </>}
-    </div> : query.view === "grid" ? <ArchiveReel items={reel} /> : <ol className="wk-list">
+    </div> : query.view === "grid" ? <ArchiveReel sections={sections} /> : <ol className="wk-list">
       {reel.map((item, index) => <li key={item.slug}><ArchiveOriginLink href={workPath(item.slug)} className="wk-row" data-work-id={item.slug} prefetch={false} aria-label={item.label}>
         <span className="wk-row-no" aria-hidden="true">{String(offset + index + 1).padStart(2, "0")}</span>
         <span className="wk-row-thumb" style={{ "--row-ratio": item.ratio, "--row-aspect": aspectOf(item.ratio) } as CSSProperties}>

@@ -35,7 +35,22 @@ export type Project = {
 export const projects: Project[] = originalProjects;
 export function getProject(slug: string) { return projects.find((project) => project.slug === slug && project.archiveStatus !== "draft"); }
 
-export const ARCHIVE_PAGE_SIZE = 24;
+/** The three shelves of /work: its filter and its headings. A caption keeps the film's own category. */
+export const archiveShelves = [
+  { id: "reklame", title: { en: "Commercial work", nb: "Reklame" } },
+  { id: "kultur", title: { en: "Film and culture", nb: "Film og kultur" } },
+  { id: "portrett", title: { en: "Portraits and travel", nb: "Portrett og reise" } },
+] as const;
+export type ArchiveShelf = (typeof archiveShelves)[number]["id"];
+const shelves: Record<ProjectCategory, ArchiveShelf> = {
+  Campaign: "reklame", Commercial: "reklame", Fashion: "reklame", CGI: "reklame", VFX: "reklame", "Post-production": "reklame",
+  Culture: "kultur", "Music video": "kultur", Documentary: "kultur", Movement: "kultur", Experiment: "kultur",
+  Portrait: "portrett", Atmosphere: "portrett",
+};
+export const shelfOf = (project: Project) => shelves[project.category];
+
+// Everything published stands on one page; pages appear once the archive outgrows it.
+export const ARCHIVE_PAGE_SIZE = 60;
 // One editorial sequence can grow without excluding newly published work.
 const archiveEditorialRank = new Map<string, number>(homeDirectory.map((slug, index) => [slug, index]));
 export type ArchiveQuery = { q: string; category: string; year: string; director: string; format: string; client: string; view: "grid" | "index"; page: number };
@@ -48,7 +63,9 @@ export type ArchiveResult = {
 export function parseArchiveQuery(params: ArchiveParams): ArchiveQuery {
   const value = (key: string) => { const raw = params[key]; return (Array.isArray(raw) ? raw[0] || "" : raw || "").trim().slice(0, 120); };
   const page = Number(value("page"));
-  return { q: value("q"), category: value("category"), year: value("year"), director: value("director"), format: value("format"), client: value("client"), view: value("view") === "index" ? "index" : "grid", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
+  // Links from before the shelves carry a single category; they open the shelf it stands on.
+  const category = value("category");
+  return { q: value("q"), category: Object.hasOwn(shelves, category) ? shelves[category as ProjectCategory] : category, year: value("year"), director: value("director"), format: value("format"), client: value("client"), view: value("view") === "index" ? "index" : "grid", page: Number.isSafeInteger(page) && page > 0 ? page : 1 };
 }
 export function archiveHref(query: ArchiveQuery, patch: Partial<ArchiveQuery> = {}) {
   const next = { ...query, ...patch }; const params = new URLSearchParams();
@@ -66,7 +83,7 @@ const fold = (value: string) => value.toLocaleLowerCase("nb-NO").replace(/æ/g, 
 // `describe` adds the words a visitor can see on the page (localized category names, captions).
 export function queryArchive(query: ArchiveQuery, catalog: Project[] = projects, describe?: (project: Project) => string): ArchiveResult {
   const published = catalog.filter((project) => project.archiveStatus === "published");
-  const values = (project: Project, key: keyof ArchiveResult["facets"]) => key === "director" ? [...project.directors.map((director) => director.name), ...(project.director ? [project.director] : [])] : key === "format" ? project.formats : key === "client" ? project.client ? [project.client] : [] : project[key] === undefined ? [] : [String(project[key])];
+  const values = (project: Project, key: keyof ArchiveResult["facets"]) => key === "director" ? [...project.directors.map((director) => director.name), ...(project.director ? [project.director] : [])] : key === "format" ? project.formats : key === "client" ? project.client ? [project.client] : [] : key === "category" ? [shelfOf(project)] : project[key] === undefined ? [] : [String(project[key])];
   const terms = fold(query.q).split(/\s+/).filter(Boolean);
   const searchable = published.filter((project) => {
     if (!terms.length) return true;

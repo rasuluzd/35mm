@@ -1032,6 +1032,55 @@
    "sha256": "544aa041ed18f1edcde61af0dc5e7fb80dffc8510e57115796c8b8c20ff9bed4"
   }
  },
+ "the-team-launch": {
+  "source": "the team.mp4",
+  "segments": [
+   [
+    19.35,
+    20.9,
+    null,
+    1
+   ],
+   [
+    0.0,
+    1.4,
+    null,
+    1
+   ],
+   [
+    2.4,
+    3.4,
+    null,
+    1
+   ],
+   [
+    16.25,
+    17.45,
+    null,
+    1
+   ],
+   [
+    17.5,
+    19.35,
+    null,
+    1
+   ]
+  ],
+  "duration": "00:00:07.09",
+  "width": 1350,
+  "height": 1080,
+  "frame0_difference": 2.31,
+  "video": {
+   "path": "/media/klippet/the-team-launch.mp4",
+   "bytes": 2319430,
+   "sha256": "f361eec2063c0b3857266735534aba2880c9075fd6e7e378b10b2e74d1cb5f74"
+  },
+  "poster": {
+   "path": "/media/klippet/the-team-launch.webp",
+   "bytes": 43954,
+   "sha256": "cad486d7312d6fcab66594d97a364ad38791bca109f57dbd536abfa1b8476d26"
+  }
+ },
  "tokyo-hero": {
   "source": "54.mp4",
   "segments": [

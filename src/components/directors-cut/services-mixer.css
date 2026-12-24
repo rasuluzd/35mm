@@ -26,8 +26,8 @@
 .kf-site .sm-card { min-width: 0; }
 .kf-site .sm-card-film { width: calc((100% - var(--sm-gap)) * 1.7778 / 2.3403); }
 .kf-site .sm-card-sosialt { width: calc((100% - var(--sm-gap)) * .5625 / 2.3403); }
-.kf-site .sm-card-kampanje { width: calc((100% - var(--sm-gap)) * 1.25 / 2.05); }
-.kf-site .sm-card-cgi { width: calc((100% - var(--sm-gap)) * .8 / 2.05); }
+.kf-site .sm-card-kampanje { width: calc((100% - var(--sm-gap)) * 1.3333 / 2.1333); }
+.kf-site .sm-card-cgi { width: calc((100% - var(--sm-gap)) * .8 / 2.1333); }
 .kf-site .sm-card-link { display: grid; gap: 14px; color: inherit; }
 .kf-site .sm-card-picture { position: relative; aspect-ratio: var(--ratio); overflow: hidden; background: #0b1416; }
 .kf-site .sm-media.motion-media,

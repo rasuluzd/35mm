@@ -3,8 +3,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import type { MediaAsset } from "@/lib/projects";
-import { cgiStudies } from "@/lib/cgi";
-import { openingEdits } from "@/lib/home-program";
+import { cgiMedia, cgiStudies } from "@/lib/cgi";
 import { originalFilm } from "@/lib/original-films";
 import { services } from "@/lib/services";
 import { contactPhone, contactPhoneHref } from "@/lib/site";
@@ -18,10 +17,13 @@ import "./services-index.css";
 // /services: four bands, one per service, ink and petrol in turn, each showing its work in that work's own shape;
 // a band's frames stand at one height.
 // A band is the way in. The pictures are decorative inside their links, so they carry no alt text of their own.
-const still = (id: string, cut?: { src: string; poster: string }, ratio?: string): MediaAsset => ({ ...originalFilm(id).media, ...(cut ? { src: cut.src, poster: cut.poster, mobileSrc: undefined, mobilePoster: undefined } : {}), ...(ratio ? { aspectRatio: ratio } : {}), alt: "" });
+const still = (id: string, cut?: { src: string; poster: string }): MediaAsset => ({ ...originalFilm(id).media, ...(cut ? { src: cut.src, poster: cut.poster, mobileSrc: undefined, mobilePoster: undefined } : {}), alt: "" });
 const phone = (id: string) => { const media = originalFilm(id).media; return still(id, { src: media.mobileSrc!, poster: media.mobilePoster! }); };
-const upright = (id: keyof typeof openingEdits) => still(id, { src: openingEdits[id].mobileSrc, poster: openingEdits[id].mobilePoster }, "2 / 3");
-const pictures = { film: [still("pauserommet")], kampanje: [phone("jonk-oskar-mathea"), still("pakken")], sosialt: [phone("jonk-grorud"), upright("darlig-taper"), upright("tokyo")] };
+// Motionview's campaign film, opening on its product board.
+const launch = still("the-team", { src: "/media/klippet/the-team-launch.mp4", poster: "/media/klippet/the-team-launch.webp" });
+const pictures = { film: [still("pauserommet")], kampanje: [phone("jonk-premien"), launch], sosialt: [phone("jonk-intervju"), phone("jonk-brasil"), phone("jonk-bjorvika")] };
+// Four abreast, so the 720 px encodes are enough at every width.
+const studies = cgiStudies.map(study => cgiMedia(study.id)).map(media => ({ ...media, src: media.mobileSrc, poster: media.mobilePoster! }));
 
 /** A band's footage: its frames stand side by side in their own ratios and play together while the band is the one on screen. */
 function Picture({ media }: { media: MediaAsset[] }) {
@@ -30,17 +32,13 @@ function Picture({ media }: { media: MediaAsset[] }) {
     <MotionMedia media={item} active={active} priority className="sv-media" sizes="(max-width: 899px) 100vw, 56vw" />
   </span>)}</span>;
 }
-/** The three 3D studies, each divided on the seam: finished on the left, wireframe on the right (the build pair's poster). */
-function Builds() {
-  return <span className="si-picture" aria-hidden="true">{cgiStudies.map(study => <span key={study.id} className="si-build" style={{ "--si-build": `url(/media/cgi-cases/${study.id}-build-720.webp)` } as CSSProperties} />)}</span>;
-}
 
 export function ServicesIndex() {
   const { locale, t } = useLanguage();
   const lines = [t("Commercials, product films and short films.", "Reklamefilm, produktfilm og kortfilm."), t("Whole campaigns: the idea, the launch and everything after.", "Hele kampanjer: idéen, lanseringen og alt som følger."), t("Reels and series, month after month.", "Reels og serier, måned etter måned.")];
   const bands: { key: string; href: string; title: string; line: string; picture: ReactNode }[] = [
     ...services.map((service, index) => ({ key: service.slug as string, href: `/services/${service.slug}`, title: service.title[locale], line: lines[index], picture: <Picture media={pictures[service.slug]} /> })),
-    { key: "cgi", href: cgiHref, title: t("3D and CGI", "3D og CGI"), line: t("Products, logos and sets in 3D.", "Produkter, logoer og miljøer i 3D."), picture: <Builds /> },
+    { key: "cgi", href: cgiHref, title: t("3D and CGI", "3D og CGI"), line: t("Products, logos and sets in 3D.", "Produkter, logoer og miljøer i 3D."), picture: <Picture media={studies} /> },
   ];
   return <SiteFrame className="sv-page si-page">
     <header className="si-head">

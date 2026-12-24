@@ -1,4 +1,4 @@
-/* Studio: what 35MM is, the people behind it and what we make. Same type and petrol rhythm as the service pages. */
+/* Studio: what 35MM is and what we make. Same type and petrol rhythm as the service pages. */
 .kf-site .st-page { --st-gutter: clamp(22px, 4vw, 76px); background: #101b1e; color: #dce2df; }
 .kf-site .st-page :is(h1, h2, p, ul) { margin: 0; }
 .kf-site .st-page ul { padding: 0; list-style: none; }
@@ -18,25 +18,6 @@
   .kf-site .st-reel-media.motion-media { aspect-ratio: 16 / 9; }
 }
 
-/* The people: a cast list on phones (portrait beside the name), three portraits side by side on wider screens. */
-.kf-site .st-people { display: grid; gap: 30px; padding: 52px var(--st-gutter) 60px; background: #243739; }
-.kf-site .st-people h2 { font-size: clamp(48px, 12.5vw, 128px); line-height: .84; }
-.kf-site .st-cast { display: grid; }
-.kf-site .st-person { display: grid; grid-template-columns: minmax(0, 42%) minmax(0, 1fr); align-items: end; gap: 18px; padding: 16px 0; border-top: 1px solid #405356; }
-.kf-site .st-person:last-child { border-bottom: 1px solid #405356; }
-.kf-site .st-portrait {
-  position: relative;
-  aspect-ratio: 4 / 5;
-  overflow: hidden;
-  /* The 35MM diagonal runs through the frame until the portrait is in place. */
-  background: linear-gradient(116deg, transparent calc(50% - .5px), #3a4f52 50%, transparent calc(50% + .5px)), #172226;
-}
-.kf-site .st-portrait img { object-fit: cover; }
-.kf-site .st-initials { position: absolute; left: 9%; bottom: 7%; font: 600 clamp(52px, 15vw, 150px)/.8 var(--font-display), sans-serif; letter-spacing: -.03em; color: #2f4447; }
-.kf-site .st-person-text { display: grid; gap: 8px; padding-bottom: 2px; }
-.kf-site .st-name { font-family: var(--font-display), sans-serif; font-size: clamp(34px, 9.6vw, 64px); font-weight: 600; line-height: .86; letter-spacing: -.02em; text-transform: uppercase; overflow-wrap: anywhere; }
-.kf-site .st-role { font-size: 14px; line-height: 1.35; color: #c7d2cf; }
-
 /* What we make: four big links into the services. */
 .kf-site .st-make { display: grid; gap: 26px; padding: 52px var(--st-gutter) 60px; }
 .kf-site .st-make h2 { font-size: clamp(48px, 12.5vw, 128px); line-height: .84; }
@@ -49,18 +30,10 @@
   .kf-site .st-make a:hover { color: #fff; }
 }
 
-@media (min-width: 700px) {
-  .kf-site .st-cast { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(16px, 2vw, 32px); }
-  .kf-site .st-person, .kf-site .st-person:last-child { grid-template-columns: minmax(0, 1fr); align-items: start; gap: 16px; padding: 0; border: 0; }
-  .kf-site .st-initials { font-size: clamp(72px, 9vw, 150px); }
-  .kf-site .st-name { font-size: clamp(32px, 3.8vw, 64px); }
-}
-
 @media (min-width: 1000px) {
   .kf-site .st-head { grid-template-columns: minmax(0, 1fr) minmax(0, 30ch); align-items: end; column-gap: 5vw; padding-top: calc(var(--kf-header) + 56px); padding-bottom: 64px; }
   .kf-site .st-head h1 { font-size: clamp(120px, 19vw, 320px); }
   .kf-site .st-lead { font-size: clamp(24px, 2.1vw, 34px); padding-bottom: 12px; }
-  .kf-site .st-people { gap: 56px; padding-block: 80px; }
   .kf-site .st-make h2 { font-size: clamp(56px, 7vw, 112px); }
   .kf-site .st-make { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 6vw; align-items: start; padding-block: 80px; }
 }

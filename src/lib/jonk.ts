@@ -16,8 +16,6 @@ export const jonkViews: Record<string, number> = {
   "jonk-grorud": 47700, "jonk-10kr": 27500, "jonk-intervju": 10000,
   "jonk-wingman": 2592, "jonk-appen": 1902, "jonk-kombo": 1735, "jonk-milkshake": 2191, "jonk-chicken": 2160,
 };
-// The homepage's fan of phones: one clip from each kind of work, none of them Helt Texas (the services mixer shows it).
-export const jonkFeature = ["jonk-gulldressen", "jonk-mathea", "jonk-oskar-mathea", "jonk-brasil", "jonk-milkshake"];
 /** Views the way Instagram writes them: 3 603, then 79,3k from ten thousand. */
 export function viewsLabel(n: number, locale: string) {
   const tag = locale === "nb" ? "nb-NO" : "en-GB";

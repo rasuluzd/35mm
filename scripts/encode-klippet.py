@@ -83,6 +83,9 @@ EDITS = {
     # magazine, its pages, the STHU cover, the pages flying, the product board and the Motionview title. Full frame.
     'the-team-campaign': dict(file='the team.mp4', size=(1350, 1080), pre=None, crf=24, maxrate=3.2,
                               segs=[(0.00, 1.40, None, 1), (2.40, 3.40, None, 1), (16.25, 17.45, None, 1), (17.50, 19.00, None, 1), (19.00, 20.90, None, 1)]),
+    # The same campaign for the services index, turned so it opens on the product board (19.35 -> 19.35, no jump).
+    'the-team-launch': dict(file='the team.mp4', size=(1350, 1080), pre=None, crf=24, maxrate=3.2,
+                            segs=[(19.35, 20.90, None, 1), (0.00, 1.40, None, 1), (2.40, 3.40, None, 1), (16.25, 17.45, None, 1), (17.50, 19.35, None, 1)]),
     # Fairlane (source in Downloads/nye videoer): the headlight, the Fairlane script, the steering-wheel hub and the
     # driver's smile. The wides and the side-on wheel are left out: at half width they lose the car or the subject.
     'fairlane-hero': dict(file='ford.mp4', size=(1600, 900), pre=None, crf=27, maxrate=3.2,

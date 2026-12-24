@@ -18,7 +18,7 @@ import { FilmTrigger } from "./shared";
 import { Arrow, cgiHref, useSlot } from "./service-kit";
 import "./service-system.css";
 
-// What the film, campaign and social pages and the services index share: the same ground, tabs, ask and type, so the three
+// What the film, campaign, social and 3D pages and the services index share: the same ground, tabs, ask and type, so they
 // read as one studio. Each page brings its own composition; colour beyond 35MM's own comes only from the work (a client's
 // campaign keeps its client's colours). Motion is cuts: a frame opens like a gate once as it arrives, a line draws once.
 
@@ -56,8 +56,9 @@ function usePlace() {
 }
 
 /** A film in its own ratio. It previews silently while it (or its row) is the picture on screen; a press plays it whole,
- *  with sound. The caption is the film's own metadata: title, kind, length, ratio. `media` shows another cut of the film. */
-export function Frame({ id, sizes = "100vw", priority = false, className = "", media, start }: { id: string; sizes?: string; priority?: boolean; className?: string; media?: MediaAsset; start?: number }) {
+ *  with sound. The caption is the film's own metadata: title, kind, length, ratio. `media` shows another cut of the film,
+ *  and `line` says what that cut shows in place of the metadata. */
+export function Frame({ id, sizes = "100vw", priority = false, className = "", media, line, start }: { id: string; sizes?: string; priority?: boolean; className?: string; media?: MediaAsset; line?: string; start?: number }) {
   const film = originalFilm(id); const { t } = useLanguage(); const title = displayFilmTitle(id);
   const { slot, active } = usePlace(); const arrived = useArrived<HTMLElement>();
   const ratio = media?.aspectRatio ?? film.ratio;
@@ -66,7 +67,16 @@ export function Frame({ id, sizes = "100vw", priority = false, className = "", m
       <span className="sv-frame-picture" data-preview-slot={slot}><MotionMedia media={media ?? film.media} active={active} priority={priority} className="sv-media" sizes={sizes} /></span>
       <PlayDisc size="small" className="sv-frame-play play-disc-hover" />
     </FilmTrigger>
-    <figcaption><Link href={workPath(film.partOf ?? id)}>{title}</Link><span>{t(film.category, film.categoryNb)}</span><span>{film.duration}</span><span>{ratioLabel(film.ratio)}</span></figcaption>
+    <figcaption><Link href={workPath(film.partOf ?? id)}>{title}</Link>{line ? <span>{line}</span> : <><span>{t(film.category, film.categoryNb)}</span><span>{film.duration}</span><span>{ratioLabel(film.ratio)}</span></>}</figcaption>
+  </figure>;
+}
+
+/** A loop in the same frame as the films. It is all there is to see, so it is no link. */
+export function Loop({ media, title, line, sizes = "100vw", className = "" }: { media: MediaAsset; title: string; line: string; sizes?: string; className?: string }) {
+  const { slot, active } = usePlace(); const arrived = useArrived<HTMLElement>();
+  return <figure ref={arrived} className={`sv-frame ${className}`} style={{ "--sv-ratio": media.aspectRatio, "--sv-aspect": media.aspectRatio.split("/").map(Number).reduce((w, h) => w / h) } as CSSProperties}>
+    <div className="sv-frame-screen"><span className="sv-frame-picture" data-preview-slot={slot}><MotionMedia media={media} active={active} className="sv-media" sizes={sizes} /></span></div>
+    <figcaption><strong>{title}</strong><span>{line}</span></figcaption>
   </figure>;
 }
 
@@ -88,8 +98,9 @@ export function Phone({ id, role, className = "" }: { id: string; role?: string;
   </div>;
 }
 
-/** One passage of a title sequence: the kind it stands for, the film it is cut from, the cut, and how long it holds (ms). */
-export type Passage = Words & { id: string; film: string; media: MediaAsset; hold: number };
+/** One passage of a title sequence: the kind it stands for, the film it is cut from, the cut, and how long it holds (ms).
+ *  A passage of our own 3D has no film to open: it brings its title and what it shows. One page uses one or the other. */
+export type Passage = Words & { id: string; media: MediaAsset; hold: number } & ({ film: string; shows?: undefined } | { film?: undefined; shows: { title: Words; line: Words } });
 
 /** A page's opening as a title sequence: the kinds stand as a list (each a link to its section) and the screen beside them
  *  plays one passage of one film per kind, once, then cuts to the next. Each passage is masked to its own ratio inside a
@@ -107,20 +118,19 @@ export function Sequence({ name, kinds, lead, actions, shape = "wide" }: { name:
     const timer = setTimeout(() => setCurrent(value => (value + 1) % kinds.length), kinds[current].hold);
     return () => clearTimeout(timer);
   }, [running, current, kinds]);
-  const passage = kinds[current]; const film = originalFilm(passage.film); const title = displayFilmTitle(film.id);
+  const passage = kinds[current]; const film = passage.film ? originalFilm(passage.film) : null; const title = film ? displayFilmTitle(film.id) : passage.shows?.title[locale];
+  const pictures = <span className="sv-stage-box" data-preview-slot={slot}>{kinds.map((kind, index) => <span key={kind.id} className="sv-stage-picture" data-on={index === current} style={{ "--r": kind.media.aspectRatio.split("/").map(Number).reduce((w, h) => w / h) } as CSSProperties}>
+    <MotionMedia media={kind.media} active={active && index === current} cue={index === (current + 1) % kinds.length} priority={index === 0} className="sv-media" sizes={shape === "wide" ? "(max-width: 899px) 100vw, 58vw" : "(max-width: 899px) 70vw, 30vw"} onVideo={attach[index]} />
+    {kind.film && <PlayDisc size="small" className="sv-stage-play play-disc-hover" />}
+  </span>)}</span>;
   return <div className="sv-seq" data-shape={shape} data-running={running} style={{ "--hold": `${passage.hold}ms` } as CSSProperties}>
     <h1 className="sv-name">{name}</h1>
     <ol className="sv-kinds">{kinds.map((kind, index) => <li key={kind.id} data-on={index === current}>
       <a href={`#${kind.id}`} onPointerEnter={event => { if (event.pointerType === "mouse") setCurrent(index); }} onFocus={() => setCurrent(index)}>{kind[locale]}</a>
     </li>)}</ol>
     <div className="sv-screen">
-      <FilmTrigger id={film.id} className="sv-stage" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
-        <span className="sv-stage-box" data-preview-slot={slot}>{kinds.map((kind, index) => <span key={kind.id} className="sv-stage-picture" data-on={index === current} style={{ "--r": kind.media.aspectRatio.split("/").map(Number).reduce((w, h) => w / h) } as CSSProperties}>
-          <MotionMedia media={kind.media} active={active && index === current} cue={index === (current + 1) % kinds.length} priority={index === 0} className="sv-media" sizes={shape === "wide" ? "(max-width: 899px) 100vw, 58vw" : "(max-width: 899px) 70vw, 30vw"} onVideo={attach[index]} />
-          <PlayDisc size="small" className="sv-stage-play play-disc-hover" />
-        </span>)}</span>
-      </FilmTrigger>
-      <p className="sv-credit"><strong>{title}</strong><span>{t(film.category, film.categoryNb)}</span><span>{film.duration}</span><span>{ratioLabel(passage.media.aspectRatio)}</span></p>
+      {film ? <FilmTrigger id={film.id} className="sv-stage" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>{pictures}</FilmTrigger> : <div className="sv-stage">{pictures}</div>}
+      <p className="sv-credit"><strong>{title}</strong>{film ? <><span>{t(film.category, film.categoryNb)}</span><span>{film.duration}</span><span>{ratioLabel(passage.media.aspectRatio)}</span></> : <span>{passage.shows?.line[locale]}</span>}</p>
     </div>
     <p className="sv-say sv-lead">{lead}</p>
     <div className="sv-actions">{actions}</div>

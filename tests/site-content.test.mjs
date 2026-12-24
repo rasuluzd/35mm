@@ -7,7 +7,7 @@ import { services } from "../src/lib/services.ts";
 import { workNotes } from "../src/lib/work-notes.ts";
 import { jonkWall } from "../src/lib/jonk.ts";
 import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guangzhou.ts";
-import { cgiStudies } from "../src/lib/cgi.ts";
+import { cgiClips, cgiStudies } from "../src/lib/cgi.ts";
 import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
 import { openingEdits, programmeFilms, programmeMedia, sitePlacements, splitFilms, splitMedia } from "../src/lib/home-program.ts";
 
@@ -122,14 +122,13 @@ test("each service has complete content, and no film stands on two service pages
   }
   assert.equal(new Set(examples).size, examples.length);
 });
-test("the 3D page's build pairs are what assets/cgi-cases/package.py cut", () => {
-  // /services/3d-modellering divides a render from its wireframe: each study has a build pair, both halves in one file.
+test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
-  for (const study of cgiStudies) {
-    for (const [suffix, size] of [["", [1728, 1080]], ["-720", [1152, 720]]]) {
-      const name = `${study.id}-build${suffix}`;
+  for (const id of [...cgiStudies.map(study => study.id), ...cgiClips]) {
+    for (const [suffix, size] of [["", id === "lens-open" ? [1920, 810] : [1080, 1350]], ["-720", [720, 900]]]) {
+      const name = `${id}${suffix}`;
       for (const kind of ["mp4", "webp"]) assert.equal(sha256(`/media/cgi-cases/${name}.${kind}`), files[`${name}.${kind}`]?.sha256, `${name}.${kind} is not the one assets/cgi-cases/package.py recorded`);
-      assert.deepEqual(videoSize(`/media/cgi-cases/${name}.mp4`), size, `${name}: two 4:5 halves side by side`);
+      assert.deepEqual(videoSize(`/media/cgi-cases/${name}.mp4`), size, `${name}: size`);
       assert.deepEqual(posterSize(`/media/cgi-cases/${name}.webp`), size, `${name}: poster`);
     }
   }

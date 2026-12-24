@@ -18,10 +18,10 @@ Before changing Next.js code, read the relevant guide in `node_modules/next/dist
 
 ## Routes
 
-- `/` — Kryssfelt hero, Klippet film programme, the projects shelf, a split screen of four works with the way to all of them, the services mixer (Film, Kampanje, Sosialt, 3D og CGI), contact.
+- `/` — Kryssfelt hero, Klippet film programme, a split screen of four works with the way to all of them, the services mixer (Film, Kampanje, Sosialt, 3D og CGI), contact.
 - `/work`, `/work/[slug]` — editorial archive (filters, search, list view, pagination) and project pages.
-- `/services`, `/services/[slug]`, `/services/3d-modellering` — service index, service pages, 3D and CGI (hero reel, three studies, process).
-- `/studio` — what 35MM is, the people behind it (`src/lib/studio.ts`; portraits go in `public/media/studio/`) and links into the services.
+- `/services`, `/services/[slug]`, `/services/3d-modellering` — service index, service pages, 3D and CGI (a perfume from drawing to picture, a lens that comes apart, and four examples).
+- `/studio` — what 35MM is, the 35MM mark in 3D and links into the services.
 - `/contact` — phone, address, "Book et møte" (Cal.com) and the enquiry form (sent through Formspree; without a form ID it opens an email draft instead).
 - `/privacy` — the privacy notice (GDPR art. 13/14) and the storage the site uses. It lists only the services that are switched on. Every page's close carries the company line (Syntax Studio AS, org. no., address) that ehandelsloven § 8 requires.
 
@@ -29,16 +29,23 @@ Norwegian and English are supported.
 
 ## Where things live
 
-- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `work-split` (four works on one screen), `services-mixer` (homepage services), `format-family`, `cgi-media` (CGI reel and studies), `illustrations/` (service process scenes), `archive-reel`, `project-film`, `services-parts` + one module per services route (`services-index`, `services-pages`, `cgi-page`), `studio-page`, `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
-- Content: `src/lib/original-films.ts` (film registry), `services.ts`, `cgi.ts` (CGI studies, stages and reel shots), `work-notes.ts` (one line per film for link previews), `studio.ts` (the people behind 35MM), `home-program.ts` (placements, checked by the tests).
-- Media: `public/media/films` (previews and full films), `klippet` (homepage clips), `frames` (stills decoded from the films, used as posters), `cgi-cases` (the three breakdown loops and the hero reel, each full size and 720 px, with frame-0 posters), `process` (the service figures' footage, storyboard panels and thumbnail sprites), `social` (one 1200 × 630 JPEG per film for link previews).
+- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `work-split` (four works on one screen), `services-mixer` (homepage services), `format-family`, `illustrations/` (service process scenes), `archive-reel`, `project-film`, `services-parts` + one module per services route (`services-index`, `services-pages`, `cgi-page`), `studio-page`, `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
+- Content: `src/lib/original-films.ts` (film registry), `services.ts`, `cgi.ts` (the 3D page's examples and films), `work-notes.ts` (one line per film for link previews), `home-program.ts` (placements, checked by the tests).
+- Media: `public/media/films` (previews and full films), `klippet` (homepage clips), `frames` (stills decoded from the films, used as posters), `cgi-cases` (the 3D page's films and the 35MM mark, each full size and 720 px, with frame-0 posters), `process` (the service figures' footage, storyboard panels and thumbnail sprites), `social` (one 1200 × 630 JPEG per film for link previews).
 
 ## Media pipelines
 
 - Films: `scripts/encode-monolith.py` from the supplied source folder; audit in `assets/footage-audit/`.
 - Homepage split screen: `scripts/encode-work-split.py` cuts four passages and the four stills they stand on from the finished films, by frame number, with a 4:5 phone reframe of each.
 - Project stills: `scripts/extract-film-frames.py`.
-- CGI: `assets/cgi-cases/` (`product.py`, `logo.py`, `space.py` run inside Blender 5.2, e.g. over the Blender MCP socket; `hero_cameras.py` adds three extra camera moves, saved to `cgi-hero.blend`; `render-all.cmd` renders the loop passes and `render-hero.cmd` the moves, headless; `package.py` cuts the breakdown loops (model → light → final, straight cuts) and the six-shot reel into `public/media/cgi-cases/`). Rendered frames are git-ignored. The retired cartridge study remains in `assets/cgi-study/` as source only.
+- CGI: `assets/cgi-cases/`. One script per study builds its scene in Blender 5.2 with the shared `studio.py`; the scenes are not kept, the scripts are. The commands stand at the top of each file:
+  1. `lens_maps.py` and `perfume_maps.py` draw the engravings into `textures/`.
+  2. `lens.py`, `perfume.py` and `grillz.py` build the scenes. The grillz need the model we made for Lalux, which is kept with their files and not in this repository.
+  3. `lens_open.py` takes the lens scene apart into a scene of its own; `looks.py`, run just before `render.py`, turns the perfume into a line drawing, a grey model or another colour.
+  4. `render.py` renders a camera to `render/<camera>/` (git-ignored): frames 1-97 of `<study>-hero`, `lens-open` and `lens-open-tall`, 101-196 of `<study>-macro`.
+  5. `package.py` cuts them into `public/media/cgi-cases/`.
+
+  The 35MM mark in metal is `logo.py` in `cgi-cases.blend`, rendered with `render_case.py -- logo final 1 192` and cut by `scripts/encode-cgi-loops.py`. The retired cartridge study remains in `assets/cgi-study/` as source only.
 - Service figures: `scripts/encode-process-media.py` cuts the Pauserommet scene, its last take, the Overhand open-gate take and key visual and the Svarte hansker reel from the source masters, measures the cut points, draws the storyboard panels, packs the thumbnails and writes `src/lib/process-media.ts` (cuts, waveform peaks) and `public/media/process/provenance.json` (hashes, checked by the tests).
 - Link previews: `node scripts/social-images.mjs` cuts `public/media/social/<id>.jpg` from each film's poster (or its still in `src/lib/selected-stills.ts`). next/og cannot draw WebP, so a film without one previews with no picture; the tests check every film has one.
 
