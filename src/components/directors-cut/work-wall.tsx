@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { memo, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, ViewTransition, type CSSProperties, type MouseEvent, type ReactNode, type RefObject } from "react";
-import { cgiStudies } from "@/lib/cgi";
+import { ownStudies } from "@/lib/cgi";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { originalFilm } from "@/lib/original-films";
 import type { MediaAsset } from "@/lib/projects";
@@ -33,20 +33,21 @@ function film(id: string): Work {
 }
 // Every reel is a phone, so the wall is one grid: the few that aren't quite 9:16 are cut to it.
 const reel = (id: string): Work => ({ ...film(id), aspect: 9 / 16 });
-const study = ({ id, title }: (typeof cgiStudies)[number]): Work => ({
+// A study is a pair, two 4:5 halves in one picture: the finished one, and how it is built or its stones close up.
+const study = ({ id, title }: (typeof ownStudies)[number]): Work => ({
   id, title, aspect: 8 / 5,
-  media: { ...originalFilm("ilden").media, src: `/media/cgi-cases/${id}-build-720.mp4`, mobileSrc: `/media/cgi-cases/${id}-build-720.mp4`, poster: `/media/cgi-cases/${id}-build.webp`, mobilePoster: `/media/cgi-cases/${id}-build-720.webp`, aspectRatio: "8 / 5", alt: "" },
+  media: { ...originalFilm("ilden").media, ...still(id), src: `/media/work/${id}.mp4`, mobileSrc: `/media/work/${id}.mp4`, aspectRatio: "8 / 5", alt: "" },
 });
 const works = new Map<string, Work>([
   ...filmGroups.flatMap(filmsOf).map(id => [id, film(id)] as const),
   ...reels.map(id => [id, reel(id)] as const),
-  ...cgiStudies.map(item => [item.id, study(item)] as const),
+  ...ownStudies.map(item => [item.id, study(item)] as const),
 ]);
 const kinds: { id: string; name: Copy; count: number }[] = [
   ...filmGroups.slice(0, 2).map(group => ({ ...group, count: filmsOf(group).length })),
   { id: "reels", name: { nb: "Reels", en: "Reels" }, count: reels.length },
   ...filmGroups.slice(2).map(group => ({ ...group, count: filmsOf(group).length })),
-  { id: "3d", name: { nb: "3D", en: "3D" }, count: cgiStudies.length },
+  { id: "3d", name: { nb: "3D", en: "3D" }, count: ownStudies.length },
 ];
 
 const LAST = "35mm:work-last"; // the film the visitor opened, so its rail can stand where they left it
@@ -173,7 +174,7 @@ export function WorkWall() {
       </div>}</Kind>
       {group(2)}
       <Kind id="3d" name="3D" first={false}>{near => <div className="ww-rail" role="list">
-        {cgiStudies.map(item => <Frame key={item.id} id={item.id} live={live === item.id} near={near} point={point} kind="study" />)}
+        {ownStudies.map(item => <Frame key={item.id} id={item.id} live={live === item.id} near={near} point={point} kind="study" />)}
       </div>}</Kind>
     </div>
   </>;

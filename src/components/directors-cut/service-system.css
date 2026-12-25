@@ -1,4 +1,4 @@
-/* The film, campaign and social pages and the services index. One ground (35MM ink, petrol for a change of band), one
+/* The film, campaign, social and 3D pages and the services index. One ground (35MM ink, petrol for a change of band), one
    type system, one ask. Colour beyond that comes only from the work: a client's campaign keeps its client's colours.
    Two voices: Barlow Condensed caps for names and numbers, Instrument Sans for sentences. Motion is cuts and lines drawn
    once; nothing follows the scroll. */
@@ -20,11 +20,17 @@
 
 /* The page's name is a small line; the large type on each page is its own composition. */
 .kf-site .sv-name { font-size: 15px; line-height: 1; letter-spacing: .06em; color: var(--sv-quiet); }
-/* A sentence at statement size. */
+/* A sentence at reading size, and one at statement size. */
+.kf-site .sv-text { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; color: var(--sv-soft); }
 .kf-site .sv-say { font-size: clamp(21px, 2.3vw, 34px); font-weight: 500; line-height: 1.2; letter-spacing: -.016em; color: var(--sv-ink); text-wrap: balance; }
 /* A link at action size: the number to ring and the way on to a work's own page. */
 .kf-site :is(.sv-call, .sv-go) { display: inline-flex; align-items: center; gap: 8px; min-height: 52px; font-size: 17px; font-weight: 500; color: inherit; text-decoration: underline !important; text-decoration-thickness: 1px !important; text-underline-offset: 6px; font-variant-numeric: tabular-nums; }
 .kf-site .sv-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 26px; }
+
+/* A section head: the title, and one or two sentences beside it from 700 px. */
+.kf-site .sv-head { display: grid; gap: 14px; }
+.kf-site .sv-head h2 { font-size: clamp(42px, 5.8vw, 100px); line-height: .86; letter-spacing: -.022em; text-wrap: balance; }
+.kf-site .sv-head p { max-width: 33em; }
 
 /* Under an opening: what the service is, in two sentences, and the two ways on. */
 .kf-site .sv-intro { display: grid; gap: 14px clamp(28px, 4vw, 64px); padding: clamp(28px, 3.4vw, 60px) var(--sv-gutter) clamp(30px, 3.6vw, 64px); }
@@ -50,14 +56,18 @@
 .kf-site .sv-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
 .kf-site .sv-frame-play { --disc: 44px; position: absolute; z-index: 2; left: 12px; bottom: 12px; }
 .kf-site .sv-frame figcaption { display: flex; flex-wrap: wrap; align-items: baseline; font-size: 12px; line-height: 1.35; color: var(--sv-quiet); font-variant-numeric: tabular-nums; }
-.kf-site .sv-frame figcaption a { display: inline-flex; align-items: center; min-height: 30px; margin-right: 12px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; line-height: 1; letter-spacing: -.004em; text-transform: uppercase; color: var(--sv-ink); }
+.kf-site .sv-frame figcaption :is(a, strong) { display: inline-flex; align-items: center; min-height: 30px; margin-right: 12px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; line-height: 1; letter-spacing: -.004em; text-transform: uppercase; color: var(--sv-ink); }
 /* The dot belongs to the item before it, so a wrapped line never starts with one. */
-.kf-site .sv-frame figcaption span:not(:last-child)::after { content: "·"; margin: 0 .55em; }
+.kf-site :is(.sv-frame figcaption, .sv-credit) span:not(:last-child)::after { content: "·"; margin: 0 .55em; }
 @media (pointer: coarse) { .kf-site .sv-frame figcaption a { min-height: 40px; } }
 @media (prefers-reduced-motion: no-preference) {
   .kf-site .sv-frame[data-arrived] .sv-frame-screen { animation: sv-gate 900ms var(--sv-ease) both; }
 }
 @keyframes sv-gate { from { clip-path: inset(13% 0); } to { clip-path: inset(0); } }
+
+/* Frames in a row: stacked on phones; from 700 px each takes width in proportion to its ratio, so the row stands at one height. */
+.kf-site .sv-row { display: grid; gap: clamp(18px, 1.6vw, 26px); }
+@media (min-width: 700px) { .kf-site .sv-row { display: flex; } .kf-site .sv-row .sv-frame { flex: var(--sv-aspect) 1 0; } }
 
 /* A vertical clip as a phone. */
 .kf-site .sv-phone { display: grid; align-content: start; gap: 8px; min-width: 0; }
@@ -71,6 +81,30 @@
   .kf-site :is(.sv-frame-screen, .sv-phone-screen):is(:hover, :focus-visible) :is(.sv-frame-play, .sv-phone-play) { opacity: 1; }
   .kf-site .sv-phone-screen:hover { transform: translateY(-4px); }
 }
+
+/* The title sequence. Phones: the name, the kinds, the screen, then the lead and the actions. */
+.kf-site .sv-seq { display: grid; padding: 16px var(--sv-gutter) 0; }
+.kf-site .sv-kinds { margin-top: 12px; font-family: var(--font-display), sans-serif; font-size: min(15.6vw, 132px); font-weight: 600; line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
+.kf-site .sv-kinds a { position: relative; display: inline-block; color: #56696d; transition: color 140ms; }
+.kf-site .sv-kinds [data-on="true"] a { color: var(--sv-ink); }
+/* The line under the kind on screen runs for as long as the screen holds its passage. */
+.kf-site .sv-kinds a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .03em; height: 2px; background: var(--sv-mark); transform: scaleX(0); transform-origin: left; }
+.kf-site .sv-kinds [data-on="true"] a::after { transform: none; }
+.kf-site .sv-seq[data-running="true"] .sv-kinds [data-on="true"] a::after { animation: sv-hold var(--hold) linear both; }
+@keyframes sv-hold { from { transform: scaleX(0); } }
+.kf-site .sv-screen { margin: 20px calc(-1 * var(--sv-gutter)) 0; }
+.kf-site .sv-stage { position: relative; display: block; height: calc(100vw / 1.448); color: #fff; }
+.kf-site .sv-seq[data-shape="tall"] .sv-stage { height: min(112vw, 560px); }
+.kf-site .sv-stage-box { position: absolute; inset: 0; container-type: size; }
+.kf-site .sv-stage-picture { position: absolute; inset: 0; margin: auto; width: min(100cqw, calc(100cqh * var(--r))); aspect-ratio: var(--r); visibility: hidden; }
+.kf-site .sv-seq[data-shape="tall"] .sv-stage-picture { border-radius: 12px; overflow: hidden; }
+.kf-site .sv-stage-picture[data-on="true"] { visibility: visible; }
+.kf-site .sv-stage-play { --disc: 44px; position: absolute; z-index: 2; left: 12px; bottom: 12px; }
+.kf-site .sv-credit { display: flex; flex-wrap: wrap; align-items: baseline; padding: 8px var(--sv-gutter) 0; font-size: 12px; line-height: 1.35; color: var(--sv-quiet); font-variant-numeric: tabular-nums; }
+.kf-site .sv-seq[data-shape="tall"] .sv-credit { justify-content: center; }
+.kf-site .sv-credit strong { margin-right: 12px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; line-height: 1.5; text-transform: uppercase; color: var(--sv-ink); }
+.kf-site .sv-lead { margin-top: 22px; max-width: 25em; }
+.kf-site .sv-seq .sv-actions { margin-top: 18px; }
 
 /* Work as one line. */
 .kf-site .sv-run { display: grid; gap: clamp(26px, 3vw, 46px); padding: clamp(44px, 5vw, 80px) var(--sv-gutter) clamp(48px, 5.4vw, 84px); }
@@ -103,9 +137,20 @@
 .kf-site .sv-ask-ways a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
 
 @media (min-width: 700px) {
+  .kf-site .sv-head { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); align-items: end; column-gap: clamp(28px, 4vw, 64px); }
+  .kf-site .sv-head p { padding-bottom: .5em; }
   .kf-site .sv-ask { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(28px, 4vw, 64px); align-items: start; }
 }
 @media (min-width: 900px) {
+  .kf-site .sv-seq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(28px, 4vw, 64px); padding-top: 26px; }
+  .kf-site .sv-seq > :not(.sv-screen) { grid-column: 1; }
+  .kf-site .sv-screen { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; }
+  .kf-site .sv-kinds { font-size: clamp(56px, 7.2vw, 132px); }
+  .kf-site .sv-stage { height: clamp(260px, 31.5vw, 520px); }
+  .kf-site .sv-seq[data-shape="tall"] .sv-stage { height: clamp(420px, 40vw, 620px); }
+  .kf-site .sv-seq[data-shape="wide"] .sv-stage-picture { margin: auto 0 0 auto; }
+  .kf-site .sv-credit { justify-content: flex-end; padding: 8px 0 0; }
+  .kf-site .sv-lead { margin-top: clamp(22px, 2.6vw, 40px); }
   .kf-site .sv-line { --from: 0 1; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--sv-gap); padding: 34px 0 0; }
   .kf-site .sv-line::before, .kf-site .sv-line::after { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 1px; }
   .kf-site .sv-line li::before { left: 0; top: -34px; }

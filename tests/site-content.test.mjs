@@ -7,7 +7,7 @@ import { services } from "../src/lib/services.ts";
 import { workNotes } from "../src/lib/work-notes.ts";
 import { jonkWall } from "../src/lib/jonk.ts";
 import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guangzhou.ts";
-import { cgiStudies } from "../src/lib/cgi.ts";
+import { cgiClips, cgiStudies, ownStudies } from "../src/lib/cgi.ts";
 import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
 import { programmeFilms, programmeMedia, sitePlacements, splitFilms, splitMedia } from "../src/lib/home-program.ts";
 import { filmGroups, reels, workOrder } from "../src/lib/work-groups.ts";
@@ -163,12 +163,21 @@ test("Pauserommet plays with its text, and its previews stay without", () => {
 });
 test("the work page holds every film, reel and 3D study once, each on its own still", () => {
   const films = workOrder.filter(id => id !== "jonk"); const shown = [...films, ...reels];
-  assert.equal(new Set([...shown, ...cgiStudies.map(study => study.id)]).size, shown.length + cgiStudies.length, "A work is on the page twice");
+  const studies = ownStudies.map(study => study.id);
+  assert.equal(new Set([...shown, ...studies]).size, shown.length + studies.length, "A work is on the page twice");
   assert.deepEqual([...shown].sort(), originalFilms.filter(film => film.id !== "jonk").map(film => film.id).sort(), "Give every work a place in src/lib/work-groups.ts");
   for (const { id, rows } of filmGroups) for (const row of rows) assert.ok(row.length >= 3 && row.length <= 5, `${id}: a row holds three to five films`);
   const stills = JSON.parse(readFileSync(publicFile("/media/work/provenance.json"), "utf8"));
-  assert.deepEqual(Object.keys(stills).sort(), [...shown].sort(), "Cut the stills with scripts/encode-work-stills.py");
+  assert.deepEqual(Object.keys(stills).sort(), [...shown, ...studies].sort(), "Cut the stills with scripts/encode-work-stills.py");
   for (const { wide, mobile } of Object.values(stills)) for (const still of [wide, mobile]) assert.equal(sha256(`/media/work/${still.file}`), still.sha256, `${still.file} changed; re-run scripts/encode-work-stills.py`);
+  // A 3D study is a loop of its own: two 4:5 halves in one picture, both as long as the loop.
+  for (const id of studies) {
+    const { loop, halves, wide } = stills[id]; const file = `/media/work/${loop.file}`;
+    assert.equal(sha256(file), loop.sha256, `${loop.file} changed; re-run scripts/encode-work-stills.py`);
+    assert.equal(videoFrames(file), loop.frames, `${loop.file}: frames`);
+    for (const half of halves) assert.equal(half.frames.reduce((sum, [first, end]) => sum + Math.abs(end - first), 0), loop.frames, `${id}: ${half.source}`);
+    assert.deepEqual([videoSize(file), posterSize(`/media/work/${wide.file}`)], [[1152, 720], [1440, 900]], `${id}: two 4:5 halves side by side`);
+  }
 });
 test("each of the people on the studio page has a portrait, upright 4:5", () => {
   for (const { name, photo } of studioPeople) assert.deepEqual(posterSize(photo), [1040, 1300], name);
@@ -187,14 +196,13 @@ test("each service has complete content, and no film stands on two service pages
   }
   assert.equal(new Set(examples).size, examples.length);
 });
-test("the 3D page's build pairs are what assets/cgi-cases/package.py cut", () => {
-  // /services/3d-modellering divides a render from its wireframe: each study has a build pair, both halves in one file.
+test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
-  for (const study of cgiStudies) {
-    for (const [suffix, size] of [["", [1728, 1080]], ["-720", [1152, 720]]]) {
-      const name = `${study.id}-build${suffix}`;
+  for (const id of [...cgiStudies.map(study => study.id), ...cgiClips]) {
+    for (const [suffix, size] of [["", id === "lens-open" ? [1920, 810] : [1080, 1350]], ["-720", [720, 900]]]) {
+      const name = `${id}${suffix}`;
       for (const kind of ["mp4", "webp"]) assert.equal(sha256(`/media/cgi-cases/${name}.${kind}`), files[`${name}.${kind}`]?.sha256, `${name}.${kind} is not the one assets/cgi-cases/package.py recorded`);
-      assert.deepEqual(videoSize(`/media/cgi-cases/${name}.mp4`), size, `${name}: two 4:5 halves side by side`);
+      assert.deepEqual(videoSize(`/media/cgi-cases/${name}.mp4`), size, `${name}: size`);
       assert.deepEqual(posterSize(`/media/cgi-cases/${name}.webp`), size, `${name}: poster`);
     }
   }

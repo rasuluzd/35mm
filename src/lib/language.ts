@@ -8,6 +8,16 @@ export const siteDescription = {
 };
 
 const strings: Record<string, string> = {
+  "A drop runs down the wet glass of a perfume bottle.": "En dråpe renner ned det våte glasset på en parfymeflaske.",
+  "The front glass of a camera lens with the iris behind it.": "Frontglasset på et kameraobjektiv, med blenderen bak.",
+  "A person spins round and comes out in other clothes.": "En person snurrer rundt og har andre klær på seg.",
+  "A perfume bottle as a line drawing, then a grey model, then the finished picture.": "En parfymeflaske som strektegning, så som grå modell og så som ferdig bilde.",
+  "The same bottle with green, rose, blue and amber perfume.": "Den samme flasken med grønn, rosa, blå og gyllen parfyme.",
+  "A camera lens comes apart into rings, glass and an iris.": "Et kameraobjektiv tas fra hverandre i ringer, glass og blender.",
+  "A camera lens on wet stone at night, with rain on the glass.": "Et kameraobjektiv på våt stein om natten, med regn på glasset.",
+  "A perfume bottle on wet stone, lit from behind.": "En parfymeflaske på våt stein, lyst opp bakfra.",
+  "Diamond grillz on a plaster cast of teeth.": "Grillz med diamanter på en gipsmodell av tenner.",
+  "An outfit that changes in a spin, a diamond ring, and a road sign whose figure walks.": "Et antrekk som byttes i et spinn, en ring med diamanter og et skilt der figuren går.",
   "A figure in warm light stands before a blue gate, surrounded by fire.": "En person i varmt lys står foran en blå port, omgitt av ild.",
   "People and illuminated signs on a street in Tokyo.": "Mennesker og lysende skilt i en gate i Tokyo.",
   "A man looks up in an Oslo street, warm buildings behind him.": "En mann ser opp i en gate i Oslo, med varme fasader bak seg.",

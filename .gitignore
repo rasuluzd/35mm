@@ -17,6 +17,7 @@ assets/footage-audit/*-contact.jpg
 .impeccable/review/
 tmp/
 *.log
+__pycache__/
 # CGI study: rendered frame sequences are reproducible from assets/cgi-study/cgi_study.py
 assets/cgi-study/render/
 assets/cgi-study/*.blend1

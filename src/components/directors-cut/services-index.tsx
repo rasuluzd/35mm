@@ -34,7 +34,7 @@ const stages: Stage[] = [
   { ...campaign, line: { nb: "Idéen, lanseringen og alt som følger", en: "The idea, the launch and everything after" }, ground: "#d67c09", type: "#101b1e", rest: "#663600", seconds: 5.59 },
   // JØNK's green and yellow.
   { ...social, line: { nb: "Reels og serier, måned etter måned", en: "Reels and series, month after month" }, ground: "#05513e", type: "#f7c645", rest: "#4fae90", seconds: 4.64 },
-  // The rhubarb on the can.
+  // The rose perfume.
   { key: "3d", href: cgiHref, name: { nb: "3D", en: "3D" }, media: loop("3d"), line: { nb: "Produkter, rom og logoer", en: "Products, places and logos" }, ground: "#dd6278", type: "#101b1e", rest: "#741f32", seconds: 7 },
 ];
 

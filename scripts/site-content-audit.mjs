@@ -1,6 +1,6 @@
 import { originalFilms } from "../src/lib/original-films.ts";
 import { sitePlacements } from "../src/lib/home-program.ts";
-import { cgiStudies } from "../src/lib/cgi.ts";
+import { ownStudies } from "../src/lib/cgi.ts";
 import { workId, workPath } from "../src/lib/work-paths.ts";
 
 // Asks a running site (AUDIT_ORIGIN) for every route in both languages and checks what the server sends.
@@ -9,8 +9,8 @@ const needs = ["Film production", "Ongoing content", "Campaign delivery", "3D mo
 const routes = [...Object.keys(sitePlacements), ...[...needs, "unknown"].map(type => `/contact?type=${encodeURIComponent(type)}`), "/contact?ref=ilden", "/privacy", "/work", "/work?page=2", ...originalFilms.map(film => workPath(film.id)), "/capabilities", "/capabilities?service=film", "/capabilities?service=campaign", "/services/missing-service", "/work/missing-work"];
 const films = new Map(originalFilms.map(film => [film.id, film]));
 const clipsOn = wall => originalFilms.filter(film => film.partOf === wall).map(film => film.id);
-// The work page shows every film and reel, and every 3D study, once. A wall whose clips stand there themselves is a link, not a work.
-const allWork = [...originalFilms.filter(film => !clipsOn(film.id).length).map(film => film.id), ...cgiStudies.map(study => study.id)].sort();
+// The work page shows every film and reel, and the studio's own 3D studies, once. A wall whose clips stand there themselves is a link, not a work.
+const allWork = [...originalFilms.filter(film => !clipsOn(film.id).length).map(film => film.id), ...ownStudies.map(study => study.id)].sort();
 // A page links to the works in its register, to the clips of a wall in it, or to the wall its clips stand on.
 const inRegister = (route, id) => [id, films.get(id)?.partOf, ...clipsOn(id)].some(work => sitePlacements[route].includes(work));
 const notFoundRoutes = new Set(["/services/missing-service", "/work/missing-work"]);

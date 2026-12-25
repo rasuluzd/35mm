@@ -672,5 +672,135 @@
       "sha256": "4a37798a1457d2028fdf40bd8f400cc4156afd1bd5675ddcb59a921aa240da9e",
       "bytes": 21850
     }
+  },
+  "lens": {
+    "halves": [
+      {
+        "source": "cgi-cases/lens.mp4",
+        "frames": [
+          [
+            96,
+            192
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      },
+      {
+        "source": "cgi-cases/lens-open-720.mp4",
+        "frames": [
+          [
+            0,
+            192
+          ]
+        ]
+      }
+    ],
+    "loop": {
+      "file": "lens.mp4",
+      "frames": 192,
+      "sha256": "34df5c6efe485ac9adf29acb04f4509707d409a87a10c966d5431f0f6d7e8b93",
+      "bytes": 1012718
+    },
+    "wide": {
+      "file": "lens.webp",
+      "sha256": "78cf4603adfd67cb8c7592db9a45ab80230a046894a96912c307eeedc0a33b9d",
+      "bytes": 43068
+    },
+    "mobile": {
+      "file": "lens-mobile.webp",
+      "sha256": "f400f3515504b0719bcc9d54f33620696e7c298c37f95a42a669e9469f150cc1",
+      "bytes": 15798
+    }
+  },
+  "perfume": {
+    "halves": [
+      {
+        "source": "cgi-cases/perfume.mp4",
+        "frames": [
+          [
+            0,
+            192
+          ]
+        ]
+      },
+      {
+        "source": "cgi-cases/perfume-made.mp4",
+        "frames": [
+          [
+            0,
+            129
+          ],
+          [
+            64,
+            1
+          ]
+        ]
+      }
+    ],
+    "loop": {
+      "file": "perfume.mp4",
+      "frames": 192,
+      "sha256": "afc8bdda68123e375d3609157c75088938f2c5b44738b5dfd49c6dd771636602",
+      "bytes": 1456882
+    },
+    "wide": {
+      "file": "perfume.webp",
+      "sha256": "aa6076f9ba477b181bc74f0d5f761f60d2b39c87af1415d3e85ab07cce02e3bb",
+      "bytes": 82018
+    },
+    "mobile": {
+      "file": "perfume-mobile.webp",
+      "sha256": "7fc4f0a6b3bd4a4eab33c16877d674d68788045b5ea22775bbd2e198f6d6a603",
+      "bytes": 26112
+    }
+  },
+  "grillz": {
+    "halves": [
+      {
+        "source": "cgi-cases/grillz.mp4",
+        "frames": [
+          [
+            48,
+            192
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "source": "cgi-cases/grillz.mp4",
+        "frames": [
+          [
+            192,
+            288
+          ],
+          [
+            288,
+            192
+          ]
+        ]
+      }
+    ],
+    "loop": {
+      "file": "grillz.mp4",
+      "frames": 192,
+      "sha256": "f34ce51cb839dc2acbd2adfa1318b28d23bc818995842fd8c2c8d91c5e269ec3",
+      "bytes": 2309036
+    },
+    "wide": {
+      "file": "grillz.webp",
+      "sha256": "d9c28e1f8feb3f9378591ff50e5b939468f8988207baa717e5890c9730bb24b5",
+      "bytes": 196010
+    },
+    "mobile": {
+      "file": "grillz-mobile.webp",
+      "sha256": "89728e6f3104277f36394abc6fdf4c9a57e25c3b54f80e48fd8cecdf5ca255a1",
+      "bytes": 66060
+    }
   }
 }

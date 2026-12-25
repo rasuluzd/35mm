@@ -13,6 +13,10 @@ eye, frame by frame, from the finished films in public/media/films/<id>-full.mp4
 Pauserommet and Utoya use the frames the owner chose for the homepage's split screen.
 Each still is written twice: <id>.webp for wide screens, <id>-mobile.webp for phones. The records go into
 public/media/work/provenance.json; the tests check them against src/lib/work-groups.ts.
+
+The three 3D studies stand as pairs, two 4:5 halves in one 8:5 picture, cut from the 3D page's films in public/media/cgi-cases:
+the finished picture on the left and, on the right, how it is built or its stones close up. Each pair is also a loop, <id>.mp4.
+Both halves end where they began, so it goes round without a jump, and it stands on its own first frame.
 """
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -68,8 +72,15 @@ REELS = {
     'jonk-kjokken': 415, 'jonk-burgerbygg': 110,
     'jonk-brettet': dict(frame=45, crop='608:1080:190:0'),   # a 4:3 film: the burger's end of the tray, upright like the rest
 }
+# The two halves of a pair, each with its passages in turn: (first frame, frame after the last), and True where it runs backwards.
+STUDIES = {
+    'lens': [('lens', [(96, 192), (0, 96)]), ('lens-open-720', [(0, 192)])],                       # the light through it; taken apart
+    'perfume': [('perfume', [(0, 192)]), ('perfume-made', [(0, 129), (1, 64, True)])],             # line drawing, grey model, picture, and back
+    'grillz': [('grillz', [(48, 192), (0, 48)]), ('grillz', [(192, 288), (192, 288, True)])],      # the set, and the stones
+}
 WIDE, PHONE = 960, 640            # films, in px across
 REEL_WIDE, REEL_PHONE = 480, 288
+PAIR_WIDE, PAIR_LOOP = 1440, 1152
 
 
 def digest(path):
@@ -92,18 +103,59 @@ def still(job):
     return work, record
 
 
+def pair(job):
+    work, halves = job
+    inputs = [item for film, _ in halves for item in ('-i', str(MEDIA / f'cgi-cases/{film}.mp4'))]
+    frames = sum(end - first for first, end, *_ in halves[0][1])
+    if sum(end - first for first, end, *_ in halves[1][1]) != frames:
+        raise SystemExit(f'{work}: the halves are not equally long')
+
+    def graph(width):
+        chains = []
+        for side, (_, passages) in enumerate(halves):
+            chains.append(f'[{side}:v]split={len(passages)}' + ''.join(f'[{side}in{n}]' for n in range(len(passages))))
+            for n, (first, end, *back) in enumerate(passages):
+                chains.append(f"[{side}in{n}]trim=start_frame={first}:end_frame={end}{',reverse' if back else ''},setpts=N/24/TB[{side}part{n}]")
+            chains.append(''.join(f'[{side}part{n}]' for n in range(len(passages))) + f'concat=n={len(passages)}:v=1:a=0,scale={width // 2}:{width * 5 // 8}:flags=lanczos,setsar=1,setpts=N/24/TB[half{side}]')
+        return ';'.join([*chains, '[half0][half1]hstack=inputs=2,format=yuv420p[out]'])
+
+    def run(width, *output):
+        subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-y', *inputs, '-filter_complex', graph(width), '-map', '[out]', '-an', *output], check=True)
+
+    def small(path):
+        return subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-i', str(path), '-frames:v', '1', '-vf', 'scale=64:40:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], check=True, capture_output=True).stdout
+
+    loop = OUT / f'{work}.mp4'
+    run(PAIR_LOOP, '-r', '24', '-fps_mode', 'cfr', '-frames:v', str(frames), '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '23', '-maxrate', '2.4M', '-bufsize', '4.8M',
+        '-profile:v', 'high', '-level:v', '4.0', '-movflags', '+faststart', str(loop))
+    record = dict(halves=[dict(source=f'cgi-cases/{film}.mp4', frames=[[first, end] if not back else [end, first] for first, end, *back in passages]) for film, passages in halves],
+                  loop=dict(file=loop.name, frames=frames, sha256=digest(loop), bytes=loop.stat().st_size))
+    for key, name, width in (('wide', work, PAIR_WIDE), ('mobile', f'{work}-mobile', PHONE)):
+        path = OUT / f'{name}.webp'
+        run(width, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '82', '-compression_level', '6', str(path))
+        record[key] = dict(file=path.name, sha256=digest(path), bytes=path.stat().st_size)
+        # The loop opens on its still, or the picture jumps when playback starts.
+        a, b = small(loop), small(path)
+        difference = sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+        if difference > 6:
+            raise SystemExit(f'{path.name} differs from the loop\'s first frame by {difference:.1f}')
+    return work, record
+
+
 if __name__ == '__main__':
     OUT.mkdir(parents=True, exist_ok=True)
     jobs = [(work, spec, False) for work, spec in FILMS.items()] + [(work, spec, True) for work, spec in REELS.items()]
     wanted = sys.argv[1:]
-    if unknown := set(wanted) - {job[0] for job in jobs}:
+    if unknown := set(wanted) - {job[0] for job in jobs} - set(STUDIES):
         raise SystemExit(f'Unknown work: {", ".join(sorted(unknown))}')
     jobs = [job for job in jobs if not wanted or job[0] in wanted]
+    pairs = [job for job in STUDIES.items() if not wanted or job[0] in wanted]
     records = OUT / 'provenance.json'
     known = json.loads(records.read_text(encoding='utf-8')) if records.exists() else {}
     with ThreadPoolExecutor(6) as pool:
         known.update(pool.map(still, jobs))
-    order = [*FILMS, *REELS]
+        known.update(pool.map(pair, pairs))
+    order = [*FILMS, *REELS, *STUDIES]
     records.write_text(json.dumps({work: known[work] for work in order if work in known}, indent=2) + '\n', encoding='utf-8', newline='\n')
     total = sum(entry[key]['bytes'] for entry in known.values() for key in ('wide', 'mobile'))
-    print(f'{len(jobs)} stills written, {len(known)} on record, {total // 1024} KB in all')
+    print(f'{len(jobs) + len(pairs)} stills written, {len(known)} on record, {total // 1024} KB in all')

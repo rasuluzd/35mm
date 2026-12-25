@@ -32,17 +32,18 @@ export const splitMedia: Record<SplitFilm, ReturnType<typeof splitEdit>> = {
 // are separate presentation roles, not additional principal placements here.
 export const sitePlacements = {
   // The films programme, the projects shelf (JØNK, PUMA, Guangzhou), the service cards (Film with Gatelys, Social with
-  // Villain and In the Matrix, Campaign with Motionview's newspaper; 3D is the studio's own can), then the split screen
+  // Villain and In the Matrix, Campaign with Motionview's newspaper; 3D is the studio's own lens), then the split screen
   // (its fourth film, Pauserommet, is listed with the programme; the split screen shows another passage of it).
   "/": [...programmeFilms, "jonk", "pakken", "guangzhou", "gatelys", "jonk-villain", "in-the-matrix", "the-team", "lalux", "utoya", "hoang"],
   // The index lights one service at a time in its own work and that work's colour: Film with Ilden puster liv, Campaign with
-  // Motionview, Social with three reels side by side; its 3D is the studio's own CGI reel.
+  // Motionview, Social with three reels side by side; its 3D is the studio's own studies.
   "/services": ["ilden", "the-team", "jonk-gulldressen", "jonk-mathea", "jonk-bjorvika"],
   // Each service page shows the works in its own `examples` (src/lib/services.ts).
   "/services/film": ["savastan", "megamo", "fairlane", "ilden"],
   "/services/kampanje": ["jonk-sheriff", "jonk-oskar-mathea", "jonk-oskar", "jonk-mathea", "jonk-smakstest", "jonk-brasil", "jonk-premien", "texyy", "jonk-mal", "jonk-apent", "pakken", "the-team"],
   "/services/sosialt": ["jonk-wingman", "jonk-10kr", "jonk-burgerbygg"],
-  "/services/3d-modellering": [],
+  // Three effects from the Lalux film in one cut (src/lib/cgi.ts); the other examples are the studio's own studies.
+  "/services/3d-modellering": ["lalux"],
   // The studio page shows the people behind 35MM, not a film.
   "/studio": [],
   "/contact": [],

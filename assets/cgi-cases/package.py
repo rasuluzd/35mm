@@ -1,131 +1,101 @@
-# Builds the web media for the CGI studies from the rendered passes in render/:
-#   <case>.mp4 / <case>-720.mp4   8 s breakdown loop: model (wire) -> light (clay) -> final -> model, hard cuts
-#   reel.mp4 / reel-720.mp4       24 s hero reel: six 4 s shots (the three loops and hero_cameras.py's three moves), hard cuts
-#   <name>.webp / <name>-720.webp posters, each checked against its video's decoded frame 0
-#   <case>-build.mp4 / -720     6 s build pair for the wipe: final (left) beside wire (right), out and back
-# Run with the Python 3.13 that has numpy + Pillow; ffmpeg from imageio_ffmpeg.
-import json, hashlib, os, subprocess, sys, tempfile
+# Cuts the web media for the 3D page from the frames render.py leaves in render/<camera>/:
+#   lens, perfume, grillz      8 s loops: the camera swings over on frames 1-97 and back on the same frames; the grillz
+#                              then cut to 4 s of the stones up close
+#   lens-close, perfume-close  4 s: the close shots that open the page
+#   perfume-made               8 s: the same swing, first as a drawing, then as a grey model, then finished (looks.py)
+#   perfume-colours            4 s: the close shot in four colours, a second each (looks.py)
+#   lens-open                  8 s: the lens goes together and comes apart (lens_open.py), in scope and upright for phones
+#   lalux                      17 s: three effects from the film made for Lalux, one after the other
+# Each as <name>.mp4 and <name>-720.mp4, with a poster checked against the video's decoded frame 0.
+# python package.py [name ...]      with numpy, Pillow and imageio_ffmpeg
+import hashlib
+import itertools
+import json
+import os
+import subprocess
+import sys
+
+import imageio_ffmpeg
 import numpy as np
 from PIL import Image
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-RENDER = os.path.join(ROOT, "render")
-OUT = os.path.join(os.path.dirname(os.path.dirname(ROOT)), "public", "media", "cgi-cases")
-FFMPEG = r"C:\Users\rasul\AppData\Local\Programs\Python\Python313\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v7.1.exe"
-W, H, FRAMES, FPS = 1080, 1350, 192, 24
-SIZES = {"": (1080, 1350, 23), "-720": (720, 900, 25)}   # suffix: width, height, crf
-
-# The breakdown cuts where the old seam used to cross: 54 (model -> light), 96 (light -> final), 174 (final -> model).
-# cgi-media.ts reads the same boundaries as seconds (2.25, 4, 7.25).
-CUTS = [(1, 53, "wire"), (54, 95, "clay"), (96, 173, "final"), (174, 192, "wire")]
-# The clay pass renders bright against the dark site; bring it down to sit between wire and final.
-TONE = {"clay": 0.74}
-
-# The hero reel, in order: (case, pass folder, first frame). Each shot is 96 frames. cgi-media.ts labels them.
-REEL = [("product", "final", 97), ("space", "hero", 97), ("logo", "final", 97),
-        ("product", "hero", 81), ("space", "final", 97), ("logo", "hero", 97)]
-SHOT = 96
-
-
-def load(case, pass_name, frame):
-    image = np.asarray(Image.open(os.path.join(RENDER, f"{case}-{pass_name}", f"{frame:04d}.png")).convert("RGB"), dtype=np.float32)
-    return image * TONE.get(pass_name, 1.0)
-
-
-def breakdown_pass(frame):
-    return next(name for first, last, name in CUTS if first <= frame <= last)
+OUT = os.path.join(ROOT, "..", "..", "public", "media", "cgi-cases")
+FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
+W, H, FPS = 1080, 1350, 24
+SIZES = {"": (W, H, 22), "-720": (720, 900, 24)}  # suffix: width, height, crf
+SCOPE = (1920, 810, 22)
+BACK = range(96, 1, -1)
+SWING = [*range(1, 98), *BACK]
+FRAMES = {study: [(f"{study}-hero", f) for f in SWING] for study in ("lens", "perfume", "grillz")}
+CLOSE = {study: [(f"{study}-macro", f) for f in range(101, 197)] for study in ("lens", "perfume", "grillz")}
+FRAMES["grillz"] += CLOSE["grillz"]
+FRAMES |= {f"{study}-close": CLOSE[study] for study in ("lens", "perfume")}
+FRAMES["perfume-made"] = [("perfume-hero-lines" if f < 33 else "perfume-hero-clay" if f < 65 else "perfume-hero", f) for f in range(1, 98)] + [("perfume-hero", f) for f in BACK]
+FRAMES["perfume-colours"] = [("perfume-macro" + colour, f) for colour, start in (("-green", 101), ("-rose", 125), ("-blue", 149), ("", 173)) for f in range(start, start + 24)]
+FRAMES["lens-open"] = [("lens-open", f) for f in SWING]
+# Lalux: runs of frames in the delivered film, each with the 4:5 part of the picture that is shown. The outfit that changes in a
+# spin, the ring out of the dark (its engraving stands further right), and the road sign from where the camera has found focus.
+FILM = os.path.expanduser("~/Downloads/uten ai.mp4")
+EFFECTS = [(165, 271, "1728:2160:720:0"), (526, 619, "1728:2160:576:0"), (619, 632, "1728:2160:706:0"), (632, 638, "1728:2160:576:0"),
+           (734, 918, "1104:1380:1024:270")]
+LEANER = {"grillz": 5, "lalux": 5}  # crf steps up: stones that glitter from edge to edge make heavy files, and nobody sees these
 
 
-def encode(pattern, out, width, height, crf, cuts, extra=()):
-    """Hard cuts land on keyframes, so the page can seek straight to a stage or a shot."""
-    keys = ",".join(f"{(frame - 1) / FPS:.4f}" for frame in cuts)
-    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-framerate", str(FPS), "-i", pattern,
-                    "-vf", f"scale={width}:{height}:flags=lanczos", "-c:v", "libx264", "-preset", "slow", "-crf", str(crf),
-                    "-g", "48", "-force_key_frames", keys, *extra, "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", out], check=True)
+def pictures(name, suffix):
+    if name != "lalux":
+        for camera, frame in FRAMES[name]:
+            camera += "-tall" if (name, suffix) == ("lens-open", "-720") else ""
+            yield Image.open(os.path.join(ROOT, "render", camera, f"{frame:04d}.png")).convert("RGB")
+        return
+    for first, end, part in EFFECTS:
+        take = f"trim=start_frame={first}:end_frame={end},crop={part},scale={W}:{H}:flags=lanczos:in_color_matrix=bt709"
+        run = subprocess.Popen([FFMPEG, "-loglevel", "error", "-i", FILM, "-vf", take, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        count = 0
+        while data := run.stdout.read(W * H * 3):
+            count += 1
+            yield Image.frombytes("RGB", (W, H), data)
+        assert run.wait() == 0 and count == end - first, (FILM, first, end, count)
 
 
-def poster(first_png, video, out, width, height):
-    """The poster is the loop's frame 0, or the picture jumps when playback starts."""
-    Image.open(first_png).convert("RGB").resize((width, height), Image.LANCZOS).save(out, quality=84)
-    with tempfile.TemporaryDirectory() as tmp:
-        frame0 = os.path.join(tmp, "frame0.png")
-        subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-i", video, "-frames:v", "1", frame0], check=True)
-        a = np.asarray(Image.open(frame0).convert("RGB"), dtype=np.float32)
-    b = np.asarray(Image.open(out).convert("RGB"), dtype=np.float32)
-    difference = float(np.abs(a - b).mean())
-    if a.shape != b.shape or difference > 6:
-        raise SystemExit(f"{out}: poster differs from frame 0 ({difference:.1f})")
-    return difference
+def encode(name, suffix):
+    width, height, crf = SCOPE if (name, suffix) == ("lens-open", "") else SIZES[suffix]
+    crf += LEANER.get(name, 0)
+    out = os.path.join(OUT, f"{name}{suffix}")
+    frames = pictures(name, suffix)
+    first = next(frames)
+    # aq-mode 3 keeps the dark gradients from banding.
+    # The colours are BT.709 and say so, or browsers guess and the picture shifts when it takes over from its poster.
+    run = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % first.size, "-r", str(FPS), "-i", "-",
+                            "-vf", f"scale={width}:{height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,setsar=1", "-pix_fmt", "yuv420p",
+                            "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+                            "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-aq-mode", "3", "-profile:v", "high", "-level:v", "4.0",
+                            "-g", "48", "-movflags", "+faststart", "-an", out + ".mp4"], stdin=subprocess.PIPE)
+    for image in itertools.chain([first], frames):
+        assert image.size == first.size and width / height == image.width / image.height, (name, suffix, image.size)
+        run.stdin.write(image.tobytes())
+    run.stdin.close()
+    if run.wait():
+        raise SystemExit(f"{name}{suffix}: ffmpeg failed")
+    # The poster is the video's first frame, or the picture jumps when playback starts.
+    poster = first.resize((width, height), Image.LANCZOS)
+    poster.save(out + ".webp", quality=84, method=6)
+    raw = subprocess.run([FFMPEG, "-loglevel", "error", "-i", out + ".mp4", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    decoded = np.frombuffer(raw, np.uint8).reshape(height, width, 3).astype(float)
+    difference = float(np.abs(decoded - np.asarray(Image.open(out + ".webp").convert("RGB"), float)).mean())
+    if difference > 6:
+        raise SystemExit(f"{name}{suffix}: the poster differs from frame 0 ({difference:.1f})")
+    print(f"{name}{suffix}", os.path.getsize(out + ".mp4") // 1024, "KB, poster off by", round(difference, 2), flush=True)
 
 
-def sequence(frames, tmp):
-    """frames: iterable of float images, written as a numbered PNG sequence."""
-    for index, image in enumerate(frames, start=1):
-        Image.fromarray(np.clip(image, 0, 255).astype(np.uint8)).save(os.path.join(tmp, f"{index:04d}.png"))
-    return os.path.join(tmp, "%04d.png"), os.path.join(tmp, "0001.png")
-
-
-def sha(path):
-    return hashlib.sha256(open(path, "rb").read()).hexdigest()
-
-
-def publish(name, frames, cuts, checks):
-    with tempfile.TemporaryDirectory() as tmp:
-        pattern, first = sequence(frames, tmp)
-        for suffix, (width, height, crf) in SIZES.items():
-            video = os.path.join(OUT, f"{name}{suffix}.mp4")
-            encode(pattern, video, width, height, crf, cuts)
-            checks[f"{name}{suffix}"] = round(poster(first, video, os.path.join(OUT, f"{name}{suffix}.webp"), width, height), 2)
-    print("packaged", name, flush=True)
-
-
-# The build pair for the 3D page's wipe: the finished render (left half) beside the wireframe (right half), frame for
-# frame, in one file so the two can never drift apart. Both passes exist for frames 168-192 and 1-60 (85 in a row across
-# the loop point); the move goes out and back, eased at both ends, so it loops without a jump. 864 x 1080 per half keeps
-# the whole frame inside H.264 level 4.0.
-BUILD_FRAMES = list(range(168, FRAMES + 1)) + list(range(1, 61))
-BUILD_LENGTH = 144
-BUILD_SIZES = {"": (1728, 1080, 22), "-720": (1152, 720, 24)}
-
-
-def build(case, checks):
-    def pair(step):
-        frame = BUILD_FRAMES[round((1 - np.cos(2 * np.pi * step / BUILD_LENGTH)) / 2 * (len(BUILD_FRAMES) - 1))]
-        return np.concatenate([load(case, "final", frame), load(case, "wire", frame)], axis=1)
-    with tempfile.TemporaryDirectory() as tmp:
-        pattern, first = sequence((pair(step) for step in range(BUILD_LENGTH)), tmp)
-        for suffix, (width, height, crf) in BUILD_SIZES.items():
-            video = os.path.join(OUT, f"{case}-build{suffix}.mp4")
-            # The double-width frame needs the level stated, or x264 keeps five reference frames and lands on level 5,
-            # which iPhones refuse.
-            encode(pattern, video, width, height, crf, [1], ("-level:v", "4.0"))
-            checks[f"{case}-build{suffix}"] = round(poster(first, video, os.path.join(OUT, f"{case}-build{suffix}.webp"), width, height), 2)
-    print("packaged", f"{case}-build", flush=True)
-
-
-def main(targets):
-    os.makedirs(OUT, exist_ok=True)
-    # A partial run keeps the checks of the files it did not rebuild.
-    try: checks = json.load(open(os.path.join(OUT, "manifest.json")))["poster_frame0_difference"]
-    except (OSError, KeyError, ValueError): checks = {}
-    for case in [t[:-6] for t in targets if t.endswith("-build")]:
-        build(case, checks)
-    targets = [t for t in targets if not t.endswith("-build")]
-    for case in (t for t in targets if t != "reel"):
-        publish(case, (load(case, breakdown_pass(f), f) for f in range(1, FRAMES + 1)), [first for first, _, _ in CUTS], checks)
-    if "reel" in targets:
-        frames = (load(case, pass_name, start + i) for case, pass_name, start in REEL for i in range(SHOT))
-        publish("reel", frames, [1 + SHOT * k for k in range(len(REEL))], checks)
-    manifest = {"title": "35mm CGI studies", "kind": "Original studio CGI studies authored in Blender 5.2.1 (Cycles/OptiX). Not client productions.",
-                "scripts": ["assets/cgi-cases/common.py", "product.py", "logo.py", "space.py", "hero_cameras.py", "render_case.py", "render_shot.py", "package.py"],
-                "breakdown": {"frames": FRAMES, "fps": FPS, "cuts": CUTS}, "reel": {"shot_frames": SHOT, "shots": REEL},
-                "sizes": {suffix or "full": [w, h] for suffix, (w, h, _) in SIZES.items()}, "poster_frame0_difference": checks, "files": {}}
-    for name in sorted(os.listdir(OUT)):
-        if name.endswith((".mp4", ".webp")):
-            path = os.path.join(OUT, name)
-            manifest["files"][name] = {"bytes": os.path.getsize(path), "sha256": sha(path)}
-    json.dump(manifest, open(os.path.join(OUT, "manifest.json"), "w"), indent=1)
-
-
-if __name__ == "__main__":
-    main(sys.argv[1:] or ["product", "logo", "space", "reel", "product-build", "logo-build", "space-build"])
+for name in sys.argv[1:] or [*FRAMES, "lalux"]:
+    for suffix in SIZES:
+        encode(name, suffix)
+files = {}
+for file in sorted(os.listdir(OUT)):
+    if file.endswith((".mp4", ".webp")):
+        data = open(os.path.join(OUT, file), "rb").read()
+        files[file] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+with open(os.path.join(OUT, "manifest.json"), "w", newline="\n") as f:
+    json.dump({"title": "35MM CGI studies", "kind": "Original studio CGI studies made in Blender 5.2 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux.",
+               "scripts": "assets/cgi-cases: studio.py, lens.py, lens_open.py, perfume.py, looks.py, grillz.py, render.py, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py", "files": files}, f, indent=1)

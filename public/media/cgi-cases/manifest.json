@@ -1,127 +1,87 @@
 {
- "title": "35mm CGI studies",
- "kind": "Original studio CGI studies authored in Blender 5.2.1 (Cycles/OptiX). Not client productions.",
- "scripts": [
-  "assets/cgi-cases/common.py",
-  "product.py",
-  "logo.py",
-  "space.py",
-  "hero_cameras.py",
-  "render_case.py",
-  "render_shot.py",
-  "package.py"
- ],
- "breakdown": {
-  "frames": 192,
-  "fps": 24,
-  "cuts": [
-   [
-    1,
-    53,
-    "wire"
-   ],
-   [
-    54,
-    95,
-    "clay"
-   ],
-   [
-    96,
-    173,
-    "final"
-   ],
-   [
-    174,
-    192,
-    "wire"
-   ]
-  ]
- },
- "reel": {
-  "shot_frames": 96,
-  "shots": [
-   [
-    "product",
-    "final",
-    97
-   ],
-   [
-    "space",
-    "hero",
-    97
-   ],
-   [
-    "logo",
-    "final",
-    97
-   ],
-   [
-    "product",
-    "hero",
-    81
-   ],
-   [
-    "space",
-    "final",
-    97
-   ],
-   [
-    "logo",
-    "hero",
-    97
-   ]
-  ]
- },
- "sizes": {
-  "full": [
-   1080,
-   1350
-  ],
-  "-720": [
-   720,
-   900
-  ]
- },
- "poster_frame0_difference": {
-  "product": 2.26,
-  "product-720": 2.37,
-  "logo": 1.97,
-  "logo-720": 2.1,
-  "space": 2.01,
-  "space-720": 2.06,
-  "reel": 1.9,
-  "reel-720": 2.07,
-  "product-build": 1.92,
-  "product-build-720": 2.11,
-  "logo-build": 1.76,
-  "logo-build-720": 1.8,
-  "space-build": 1.79,
-  "space-build-720": 1.86
- },
+ "title": "35MM CGI studies",
+ "kind": "Original studio CGI studies made in Blender 5.2 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux.",
+ "scripts": "assets/cgi-cases: studio.py, lens.py, lens_open.py, perfume.py, looks.py, grillz.py, render.py, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
  "files": {
-  "logo-720.mp4": {
-   "bytes": 592980,
-   "sha256": "b3080ef027fa631dc2b442af4e49cd49e95d144d09b7d0f53f2049f59b6a5eea"
+  "grillz-720.mp4": {
+   "bytes": 1803012,
+   "sha256": "c754706d9b63c3c5dd8969a3687d69154d248273f3f3f597f449805e6f825d86"
   },
-  "logo-720.webp": {
-   "bytes": 40018,
-   "sha256": "d500649c9dfa1ec7b643d469915b58008793d2a4263ca57ac094a12caa14f9e1"
+  "grillz-720.webp": {
+   "bytes": 77940,
+   "sha256": "9fb22c0fedce6bc7d9556928f6c397f99fac3418a65fa5da6f8822654911c0d9"
   },
-  "logo-build-720.mp4": {
-   "bytes": 590495,
-   "sha256": "f5454cc17a53440627f136c3c1391b0fbe5ecc54e8b80e7d29d39cf4ff654574"
+  "grillz.mp4": {
+   "bytes": 4984877,
+   "sha256": "c99b2b9e2f35c87f70f1292c46d69493325734c5b8805eabd74dda6ca3858330"
   },
-  "logo-build-720.webp": {
-   "bytes": 39494,
-   "sha256": "5fd624811272c338149f40dd824a10273c2ea246f31d30dba72f693f6206687b"
+  "grillz.webp": {
+   "bytes": 134130,
+   "sha256": "00d746144c4a56f6a3fb68bff0c5a78619bdd36a60085c5d31ac3ee092f6eaa7"
   },
-  "logo-build.mp4": {
-   "bytes": 1553254,
-   "sha256": "29568112da4767d0055d3429c686e70db185fb5201acd4dcefd3478ee5af354a"
+  "lalux-720.mp4": {
+   "bytes": 2128569,
+   "sha256": "27fab5a2b62a8de41bd5b2909a3b2516aac1b8a962dbe5bb341775aef1b6c2b7"
   },
-  "logo-build.webp": {
-   "bytes": 71544,
-   "sha256": "86db6d9323bb95c14dd41286f8e08b6009f2825744847a73d9abd25fcb5acf8f"
+  "lalux-720.webp": {
+   "bytes": 20972,
+   "sha256": "f541b51cf22625a69f873822afa366bc0bbcff8d36cd26a1a8e89d307a8d902a"
+  },
+  "lalux.mp4": {
+   "bytes": 5213726,
+   "sha256": "413ddcd4242bef92b4714d64642022cd45685c6a09d3b6daf293e6f0d6882b8e"
+  },
+  "lalux.webp": {
+   "bytes": 35374,
+   "sha256": "bd208bb74cbf4b3ae60e7ac7f2fdd198e66dd5778806a6a53759da4c7cfbfa52"
+  },
+  "lens-720.mp4": {
+   "bytes": 1058087,
+   "sha256": "263dcf54fd24df7b471887bc219fa8887c46745be3323a696ef8b0c7b948bcde"
+  },
+  "lens-720.webp": {
+   "bytes": 40714,
+   "sha256": "c850f016120c8925357de0b94995e4911c44adf72173a63519c9dc04901d27aa"
+  },
+  "lens-close-720.mp4": {
+   "bytes": 366532,
+   "sha256": "843da0b7394eb65d7b28f02a01bc75a8e884aae762f447f404ded1990459edac"
+  },
+  "lens-close-720.webp": {
+   "bytes": 27102,
+   "sha256": "c7bf3a0c4a4e8be688ad9496d62adf02dcfc7c06d248bbeb0f5a20e7e8cf3173"
+  },
+  "lens-close.mp4": {
+   "bytes": 921281,
+   "sha256": "348f9dff2827b6843d58e012c4a51925197550b393d29cc76aefd8eab8ffe326"
+  },
+  "lens-close.webp": {
+   "bytes": 42490,
+   "sha256": "c7de4c89bbc662c80e5b732446dafb0942ac704037cf491b6e56eac5db55c25b"
+  },
+  "lens-open-720.mp4": {
+   "bytes": 643400,
+   "sha256": "5f6f5060106f95ed1aa8947fae2d0e2fa7680e25360e188c7e1cbbf2748dc163"
+  },
+  "lens-open-720.webp": {
+   "bytes": 16170,
+   "sha256": "31e785af334b7aac248243754c80d19ff8b409b6a59d27a6cc937e9986e299fe"
+  },
+  "lens-open.mp4": {
+   "bytes": 2172365,
+   "sha256": "5abbdc4c788856dcf9b7ff8d83077f38689edd436ddb1f91a288a907e45799de"
+  },
+  "lens-open.webp": {
+   "bytes": 49986,
+   "sha256": "28c2d079d0e4fb26f364526bd8952c91d02c6392216693310b9e7cd3e1baea97"
+  },
+  "lens.mp4": {
+   "bytes": 2689193,
+   "sha256": "8265dd1ef18d31440d38d57be84dea24ac2955229ebccab944c4f0b0b6a59119"
+  },
+  "lens.webp": {
+   "bytes": 66510,
+   "sha256": "7b2ecd6cff4d3b798ea721c4710ecf59005ef2f1b860e5ae916df0ac512203ff"
   },
   "logo-metal-720.mp4": {
    "bytes": 545334,
@@ -155,109 +115,69 @@
    "bytes": 22054,
    "sha256": "0fd9c82a9bcaa2b31bdcfb90b0e57c046d52f372825fd7a7e3e6c547c9cff31a"
   },
-  "logo.mp4": {
-   "bytes": 1747043,
-   "sha256": "2ed7d539779305d7405d9bd212a0ddad500c06e587ce58e41956edef12cfd9b4"
+  "perfume-720.mp4": {
+   "bytes": 1378155,
+   "sha256": "d34a1abc220d23f0dd8dd18fd5f3f5084f4e6c6202e2a1e010662a7d0b014611"
   },
-  "logo.webp": {
-   "bytes": 74794,
-   "sha256": "9c4eb1a27b0703c00fa368921be5ad38fcb68181a74cf88cc158d24accf12233"
+  "perfume-720.webp": {
+   "bytes": 54548,
+   "sha256": "09d82b8b1680ee1b643fa7657184573d90fb0f0e3460ebdbe21df1496abe310f"
   },
-  "product-720.mp4": {
-   "bytes": 862828,
-   "sha256": "5465e1a031b8d8ebce9523da8b141dfb4665cd34855437aba093c37b3cb19d4a"
+  "perfume-close-720.mp4": {
+   "bytes": 526692,
+   "sha256": "6a205a95723e00fa9ab429e110eb109f267ac11b26ae983fd43a137d8ec9e3b0"
   },
-  "product-720.webp": {
-   "bytes": 34658,
-   "sha256": "527e980311e65f18fc6f533179962fb1ea1b9a791ae0b8e6d7823e3c39ecf760"
+  "perfume-close-720.webp": {
+   "bytes": 42578,
+   "sha256": "c2cfc91a675bed7b3374a85115eb572040dc0eed431c6fc2152fdae3ddf0f395"
   },
-  "product-build-720.mp4": {
-   "bytes": 1225741,
-   "sha256": "bed4e02d25b9b3f0be788b4d827839a1384d3877d67cc4962cfe17dc552fc37f"
+  "perfume-close.mp4": {
+   "bytes": 1403148,
+   "sha256": "ff6bb627997c263d1d2aaddeeebf3b1c6c24f34d33e4dd329cd3459e69e50ab7"
   },
-  "product-build-720.webp": {
-   "bytes": 57398,
-   "sha256": "f9ecdf8a073a6d6f1b7e6ffc77a1a66006895dae23fd13a697d2a97a4a951bfb"
+  "perfume-close.webp": {
+   "bytes": 67940,
+   "sha256": "c3a6a56fd11d24e7f816f08d2e366fe73cf9b0d376adfc14f8f0b4f8f88b060e"
   },
-  "product-build.mp4": {
-   "bytes": 3527693,
-   "sha256": "e89b526060958eeb883719e1eae10636dbb2f2c862529a7c8c06450a17ec1397"
+  "perfume-colours-720.mp4": {
+   "bytes": 536204,
+   "sha256": "75020ee3d1c2c84e6e754106802fe8eeae335acba46819df7a9956611337c3d3"
   },
-  "product-build.webp": {
-   "bytes": 107212,
-   "sha256": "58818e94fb02d320951297a7cfb4c976675bfb5128d0adcc576d5a8de2411e8a"
+  "perfume-colours-720.webp": {
+   "bytes": 41332,
+   "sha256": "edafda417d1fb028687db5d229798c12f507e95de26b130485715b1b57b6dae0"
   },
-  "product-metal-720.mp4": {
-   "bytes": 1466364,
-   "sha256": "cef9ab192417d539b28d954ed9a50245d8db1e822e08e51dd742d16c9ec21af8"
+  "perfume-colours.mp4": {
+   "bytes": 1417819,
+   "sha256": "a40f789a6127e260fef1a820e51d44a8f749cdbc58b2804850811dd956bb64fe"
   },
-  "product-metal-720.webp": {
-   "bytes": 40574,
-   "sha256": "7069eeda0a40412a2f442d73a47a51ddcc26854e5a83d0b5e2b2ae5a2a213260"
+  "perfume-colours.webp": {
+   "bytes": 65650,
+   "sha256": "6d11ab1831289bfbc2a07b9fdfbadd97d487cde45e478390f21e4bd080b75721"
   },
-  "product-metal.mp4": {
-   "bytes": 2952664,
-   "sha256": "6e23c10ad29907fcef6c26001b99af36a59883823780be7afe9d63712b19a206"
+  "perfume-made-720.mp4": {
+   "bytes": 1096071,
+   "sha256": "faff9ee6abbb79971668053d3f9e3fe33af63e743443dba02e64d6033d2ebbf8"
   },
-  "product-metal.webp": {
-   "bytes": 70104,
-   "sha256": "175612a2b607442839a417b7a8ebf1492c4c2a96e71c234b5266ad77157adcd1"
+  "perfume-made-720.webp": {
+   "bytes": 39290,
+   "sha256": "db7bee138522896a87c3dc7832777a8cedbf8c229c0723a645b0d14ce8a27369"
   },
-  "product.mp4": {
-   "bytes": 2768173,
-   "sha256": "2a3bc51e30445f3ddd11fba78af6ffe63f9edbf4fec2b7c0aab371c4c1c4bcee"
+  "perfume-made.mp4": {
+   "bytes": 2784935,
+   "sha256": "3e3b2d1199fb8a9ce0baa5d4b004235a19c41735b29e4564dec2afea5c23905a"
   },
-  "product.webp": {
-   "bytes": 75872,
-   "sha256": "b05dc253545aeab7c2ce88775df2aadea4e6bdffe2bbbb1584fc2a56482007cd"
+  "perfume-made.webp": {
+   "bytes": 66020,
+   "sha256": "233011bd2cac7858bab4ff0ac5b7b8088a6ddb2dbd8c10243b14506287188ca6"
   },
-  "reel-720.mp4": {
-   "bytes": 2719439,
-   "sha256": "ca5619986b3f7d4582f4285d1ecc98c7dfe62159f83c51e3f96e281e36a9ea1f"
+  "perfume.mp4": {
+   "bytes": 3646438,
+   "sha256": "3d4d576806066e2f6c27da479a2994eed391666f75871650aede93bdb9cf3dfc"
   },
-  "reel-720.webp": {
-   "bytes": 33740,
-   "sha256": "cded973292a5f0a569eb4ee279440591342556b94584418ce2c26c9849077a71"
-  },
-  "reel.mp4": {
-   "bytes": 7405388,
-   "sha256": "96ab20eff65480ed3d4700e6ccf188432c9c7f629a045e8895e6135e6965b9c7"
-  },
-  "reel.webp": {
-   "bytes": 58098,
-   "sha256": "05409e170526f223b0ca7f67928029e0f8791cab65fc16d9044376c60d85940e"
-  },
-  "space-720.mp4": {
-   "bytes": 502406,
-   "sha256": "457babc21b07ce7f75d0a24162767b14f5438f6c644112597e0c366f784c3eb2"
-  },
-  "space-720.webp": {
-   "bytes": 62494,
-   "sha256": "1e8d6f64842fd56ea1f56970fe12d3c997a2ee5ea54de5b237c63e97d24f5d52"
-  },
-  "space-build-720.mp4": {
-   "bytes": 491891,
-   "sha256": "7e69992efb58cb5123f5cb2ea6eb5ae3f28d921ea224c7cd42093f294048b631"
-  },
-  "space-build-720.webp": {
-   "bytes": 59830,
-   "sha256": "c907ccc6aefc3b4dff0d802a96def2d3fe0adb1fe052b470f67f4800b37c60ad"
-  },
-  "space-build.mp4": {
-   "bytes": 1307581,
-   "sha256": "a51ebd476d26d1c8535b416dd8e138c1812af57166aa0ef57999afa7d93229c0"
-  },
-  "space-build.webp": {
-   "bytes": 112208,
-   "sha256": "30a608cf4b4f32307ac9d6d5e0b4414218abce55aa012ae9fa3e34244f0e6a00"
-  },
-  "space.mp4": {
-   "bytes": 1288499,
-   "sha256": "34f006ca2c749fcc2aeafa88cca3749c1e32737a051c5499b5897060a784964f"
-  },
-  "space.webp": {
-   "bytes": 121040,
-   "sha256": "fcda18f964172142353efff526d1dd1062c56ccf8cc8fe04d137d2724fd2bf6d"
+  "perfume.webp": {
+   "bytes": 88994,
+   "sha256": "753c4bea1ee83856135f9afee9df7e8c81f147605b9d3d688309c1e4f3ad9be1"
   }
  }
 }
