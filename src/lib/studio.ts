@@ -8,7 +8,7 @@ import type { Copy } from "./services";
 export type Person = { name: string; photo?: string; role?: Copy };
 export const studioPeople: Person[] = [
   { name: "Khamzat Dudaev", photo: "/media/studio/khamzat-dudaev.webp" },
-  { name: "Rasul Uzdijev", photo: "/media/studio/rasul-uzdijev.webp" },
+  { name: "Rasul Øzdber", photo: "/media/studio/rasul-ozdber.webp" },
   { name: "Gunder Rollufson", photo: "/media/studio/gunder-rollufson.webp" },
 ];
 
