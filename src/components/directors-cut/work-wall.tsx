@@ -24,11 +24,13 @@ import "./work-wall.css";
 type Work = { id: string; title: Copy; duration?: string; aspect: number; media: MediaAsset };
 const aspectOf = (ratio: string) => { const [width, height] = ratio.split("/").map(Number); return width / height; };
 const still = (id: string) => ({ poster: `/media/work/${id}.webp`, mobilePoster: `/media/work/${id}-mobile.webp` });
-// Built once: MotionMedia restarts its loading when the media object changes. The loop is the small cut everywhere (720 px
-// across); Gatelys plays the services card's cut, which leaves out the thin black bars the film itself carries.
+// The loop is the film's small cut (720 px across), but for two: Gatelys plays the services card's cut, which leaves out the
+// thin black bars the film itself carries, and Savastan the barber, its first scene, cut for the large place.
+const ownLoops: Record<string, string> = { gatelys: "/media/klippet/gatelys-card-mobile.mp4", savastan: "/media/work/savastan.mp4" };
+// Built once: MotionMedia restarts its loading when the media object changes.
 function film(id: string): Work {
   const { media, duration, ratio } = originalFilm(id); const title = displayFilmTitle(id);
-  const src = id === "gatelys" ? "/media/klippet/gatelys-card-mobile.mp4" : media.mobileSrc;
+  const src = ownLoops[id] ?? media.mobileSrc;
   return { id, title: { nb: title, en: title }, duration, aspect: aspectOf(ratio), media: { ...media, ...still(id), src, mobileSrc: src, alt: "" } };
 }
 // Every reel is a phone, so the wall is one grid: the few that aren't quite 9:16 are cut to it.

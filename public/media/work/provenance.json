@@ -57,16 +57,32 @@
   },
   "savastan": {
     "source": "films/savastan-full.mp4",
-    "frame": 35,
+    "frame": 17,
     "wide": {
       "file": "savastan.webp",
-      "sha256": "6ff7a14bb0ce6b63b88cd22d3f93d96a2bd345c40faf97fecab3b1192eb6fb61",
-      "bytes": 41180
+      "sha256": "e356c5db2bd2ab9999069b65f9a723b62e9f10a9281b5b90cb01a7727d4e6774",
+      "bytes": 38680
     },
     "mobile": {
       "file": "savastan-mobile.webp",
-      "sha256": "a0d8b645bb6abff18435208540bdac9440cea979759e937af9a20fabb2f59f45",
-      "bytes": 15204
+      "sha256": "dd9d989be05d4bd657e25a42527b12cde8d77fcdd086b19be60562999efe97d8",
+      "bytes": 13482
+    },
+    "loop": {
+      "file": "savastan.mp4",
+      "passages": [
+        [
+          17,
+          143
+        ],
+        [
+          0,
+          17
+        ]
+      ],
+      "frames": 143,
+      "sha256": "784aff5454109d72048328ef84e1fd0222daa3c8c375e9cd1a1064c83413163d",
+      "bytes": 878671
     }
   },
   "flamme": {
