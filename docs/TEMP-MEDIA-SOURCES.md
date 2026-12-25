@@ -35,3 +35,5 @@ Update src/lib/projects.ts. Supply each film's hero/mobile files, posters, still
 
 ## Fonts
 Barlow and Barlow Condensed by Jeremy Tribby, obtained from @fontsource/barlow and @fontsource/barlow-condensed v5.3.0. Self-hosted files live in src/app/fonts. Barlow-OFL.txt contains the SIL Open Font License. WOFF2 serves the website; WOFF serves the server-rendered social image.
+
+The credit at the foot of every page (src/app/fonts/credit-400.woff2, named "35MM Credit") is a subset of Mona Sans 2.000 Regular by GitHub and the Mona Sans Project Authors: Latin letters, digits and punctuation. "Mona" is a reserved name, so the changed file carries another. Mona-Sans-OFL.txt contains the SIL Open Font License.

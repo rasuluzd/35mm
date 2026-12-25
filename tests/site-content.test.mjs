@@ -171,6 +171,14 @@ test("the work page holds every film, reel and 3D study once, each on its own st
   const stills = JSON.parse(readFileSync(publicFile("/media/work/provenance.json"), "utf8"));
   assert.deepEqual(Object.keys(stills).sort(), [...shown, ...studies].sort(), "Cut the stills with scripts/encode-work-stills.py");
   for (const { wide, mobile } of Object.values(stills)) for (const still of [wide, mobile]) assert.equal(sha256(`/media/work/${still.file}`), still.sha256, `${still.file} changed; re-run scripts/encode-work-stills.py`);
+  // Savastan has the large place and plays the barber there, the film's first scene: its frames 0 to 142 and nothing from the
+  // street after them. The loop opens on the still.
+  const { frame, loop: barber } = stills.savastan; const barberFile = `/media/work/${barber.file}`;
+  assert.equal(filmGroups[0].lead, "savastan");
+  assert.equal(sha256(barberFile), barber.sha256, `${barber.file} changed; re-run scripts/encode-work-stills.py`);
+  assert.deepEqual([videoFrames(barberFile), barber.frames, barber.passages[0][0], ...videoSize(barberFile)], [143, 143, frame, 960, 720]);
+  assert.deepEqual(barber.passages.map(([first, end]) => end - first).reduce((sum, length) => sum + length, 0), Math.max(...barber.passages.flat()), "The whole scene, once");
+  assert.ok(readFileSync(new URL("../src/components/directors-cut/work-wall.tsx", import.meta.url), "utf8").includes(`savastan: "${barberFile}"`), "The work page plays another loop");
   // A 3D study is a loop of its own: two 4:5 halves in one picture, both as long as the loop.
   for (const id of studies) {
     const { loop, halves, wide } = stills[id]; const file = `/media/work/${loop.file}`;
@@ -240,6 +248,9 @@ test("every page names the company, and nothing tracks visitors without consent"
   const source = file => readFileSync(new URL(`../src/${file}`, import.meta.url), "utf8");
   const close = source("components/directors-cut/klippet-tail.tsx");
   for (const field of ["company.name", "company.orgNumber", "company.street", 'href="/privacy"']) assert.ok(close.includes(field), `The site close lacks ${field}`);
+  // The last lines are those of syntaxstudio.no: Nyfane's credit, the company, the privacy notice.
+  assert.ok(close.includes('href="https://nyfane.no" target="_blank" rel="noreferrer"') && close.includes('"Designed and developed by", "Designet og utviklet av"'), "The site close lacks the credit to Nyfane");
+  assert.match(readFileSync(publicFile("/brand/nyfane.svg"), "utf8"), /^<svg [^>]*viewBox="0 0 1000 333\.61"/);
   const privacy = source("app/privacy/page.tsx");
   for (const name of ["Vercel", "Formspree", "Cal.com", "Informasjonskapsler", "Datatilsynet"]) assert.ok(privacy.includes(name), `The privacy notice does not mention ${name}`);
   // The site has no consent banner, so it may only store what a visitor's own actions need (ekomloven § 3-15).

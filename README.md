@@ -36,7 +36,7 @@ Norwegian and English are supported.
 ## Media pipelines
 
 - Films: `scripts/encode-monolith.py` and `scripts/encode-films.py` from the supplied source files; audit in `assets/footage-audit/`. They cut by the second, so run `scripts/encode-clean-edges.py` after them: it re-cuts the loops by frame number, so none opens or closes on a sliver of another shot.
-- Work page: `scripts/encode-work-stills.py` cuts the still each film and reel stands on, and the three 3D pairs with their loops.
+- Work page: `scripts/encode-work-stills.py` cuts the still each film and reel stands on, the three 3D pairs with their loops, and Savastan's own loop for the large place (the barber, its first scene).
 - Homepage films: `scripts/encode-klippet.py`. Service cards, and the scene and reels on the film and social pages: `scripts/encode-service-cards.py`. Services index: `scripts/encode-services-stage.py`. All three write their hashes to `public/media/klippet/provenance.json`, which the tests check.
 - Menu: `scripts/encode-menu-films.py` cuts the three films behind the menu's words from the finished ones, by frame number: the ring from Lalux, the lens and the perfume, each in a wide cut and one for phones and upright tablets. The hashes go in `public/media/menu/manifest.json`, which the tests check.
 - Homepage split screen: `scripts/encode-work-split.py` cuts four passages and the four stills they stand on from the finished films, by frame number, with a 4:5 phone reframe of each.

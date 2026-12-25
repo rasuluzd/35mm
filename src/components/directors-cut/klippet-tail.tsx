@@ -1,11 +1,30 @@
 "use client";
 
+import { useEffect, useRef } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { company, contactEmail, contactPhone, contactPhoneHref } from "@/lib/site";
 import { BookMeeting } from "../book-meeting";
 import { LanguageSwitch, useLanguage } from "../language-provider";
 import { Mark } from "./shared";
 import "./klippet-tail.css";
+
+const YEAR = new Date().getFullYear();
+
+/** The page's last lines, the same as on syntaxstudio.no: who made the site, the company the law asks for, the privacy notice. */
+function Credits() {
+  const { t } = useLanguage(); const root = useRef<HTMLDivElement>(null);
+  // Past the page's end Safari shows the body's own ground behind its floating bar. It is black as long as these lines are in view.
+  useEffect(() => {
+    const body = document.body; const observer = new IntersectionObserver(([entry]) => { body.toggleAttribute("data-page-end", entry.isIntersecting); });
+    observer.observe(root.current!);
+    return () => { observer.disconnect(); body.removeAttribute("data-page-end"); };
+  }, []);
+  return <div ref={root} className="klp-credits">
+    <a href="https://nyfane.no" target="_blank" rel="noreferrer"><span>{t("Designed and developed by", "Designet og utviklet av")}</span><Image src="/brand/nyfane.svg" alt="Nyfane" width={1000} height={334} unoptimized /></a>
+    <p><span>© <span suppressHydrationWarning>{YEAR}</span> {company.name} ·</span> <span>{t("Org. no.", "Org.nr.")} {company.orgNumber.replace(/ MVA$/, "")}</span><i> · </i><Link href="/privacy">{t("Privacy", "Personvern")}</Link></p>
+  </div>;
+}
 
 export function SiteClose({ type, compact = false }: { type?: string; compact?: boolean }) {
   const { t } = useLanguage();
@@ -23,7 +42,7 @@ export function SiteClose({ type, compact = false }: { type?: string; compact?: 
     </>}
     <div className="klp-footer-base">
       <Link href="/" className="klp-footer-mark" aria-label={t("35MM home", "35MM forside")}><Mark /></Link>
-      <p className="klp-footer-family">{t("Film and VFX studio", "Film- og VFX-studio")}</p>
+      <p className="klp-footer-family">{t("Film and VFX studio", "Film- og VFX-studio")} · {company.street}, {company.postal}</p>
       <nav aria-label={t("Footer", "Bunnmeny")}>
         <Link href="/work">{t("Work", "Arbeid")}</Link>
         <Link href="/services">{t("Services", "Tjenester")}</Link>
@@ -31,6 +50,6 @@ export function SiteClose({ type, compact = false }: { type?: string; compact?: 
       </nav>
       <LanguageSwitch />
     </div>
-    <p className="klp-footer-legal"><span>{company.name}</span><span>{t("Org. no.", "Org.nr.")} {company.orgNumber}</span><span>{company.street}, {company.postal}</span><Link href="/privacy">{t("Privacy", "Personvern")}</Link></p>
+    <Credits />
   </footer>;
 }

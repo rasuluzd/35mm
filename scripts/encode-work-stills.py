@@ -10,7 +10,9 @@ eye, frame by frame, from the finished films in public/media/films/<id>-full.mp4
   motion blur, no subtitle over a film, and no two neighbours on the page showing the same thing. (Lettering set in a reel
   is part of its look.)
 
-Pauserommet and Utoya use the frames the owner chose for the homepage's split screen.
+Pauserommet and Utoya use the frames the owner chose for the homepage's split screen. Savastan, in the large place, plays the
+barber, the film's first scene (the owner's choice), and nothing from the street after it: a loop of its own, <id>.mp4, whole
+shots in turn. It opens on its still, so the picture simply starts to move.
 Each still is written twice: <id>.webp for wide screens, <id>-mobile.webp for phones. The records go into
 public/media/work/provenance.json; the tests check them against src/lib/work-groups.ts.
 
@@ -34,14 +36,15 @@ if not FF:
     import imageio_ffmpeg
     FF = imageio_ffmpeg.get_ffmpeg_exe()
 
-# id: frame, or a dict with `crop` (w:h:x:y in the film's own pixels), `wide` (width of the large still) or `source`.
+# id: frame, or a dict with `crop` (w:h:x:y in the film's own pixels), `wide` (width of the large still), `source`, or `loop`
+# (the passages of its own loop, each: first frame, frame after the last; the first one begins on `frame`).
 FILMS = {
     # Commercials
     'pakken': dict(frame=1178, wide=1440),     # the varsity jacket, pointing
     'the-team': 513,                           # the two in the cut-out yellow
     'megamo': 95,                              # a straight left in the ring
     'lalux': 346,                              # the grin against the purple wall
-    'savastan': dict(frame=35, wide=1440),     # the jacket's script, legible
+    'savastan': dict(frame=17, wide=1440, loop=[(17, 143), (0, 17)]),   # the barber, the jacket's script legible; the street begins at 143
     'flamme': 45,                              # the newspaper on fire
     'glans': 337,                              # the ring
     # Short films
@@ -79,10 +82,23 @@ STUDIES = {
 WIDE, PHONE = 960, 640            # films, in px across
 REEL_WIDE, REEL_PHONE = 480, 288
 PAIR_WIDE, PAIR_LOOP = 1440, 1152
+LOOP, LOOP_RATE = 960, '24000/1001'
 
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def small(path):
+    return subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-i', str(path), '-frames:v', '1', '-vf', 'scale=64:40:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], check=True, capture_output=True).stdout
+
+
+def opens_on(loop, path):
+    """The loop opens on its still, or the picture jumps when playback starts."""
+    a, b = small(loop), small(path)
+    difference = sum(abs(x - y) for x, y in zip(a, b)) / len(a)
+    if difference > 6:
+        raise SystemExit(f'{path.name} differs from the loop\'s first frame by {difference:.1f}')
 
 
 def still(job):
@@ -98,6 +114,15 @@ def still(job):
                         '-vf', f"select='eq(n,{spec['frame']})',{crop}scale={width}:-2:flags=lanczos,setsar=1", '-frames:v', '1',
                         '-c:v', 'libwebp', '-quality', '82', '-compression_level', '6', str(path)], check=True)
         record['mobile' if name.endswith('-mobile') else 'wide'] = dict(file=path.name, sha256=digest(path), bytes=path.stat().st_size)
+    if 'loop' in spec:
+        path, parts = OUT / f'{work}.mp4', spec['loop']
+        graph = ';'.join([*(f'[{n}:v]trim=start_frame={first}:end_frame={end},scale={LOOP}:-2:flags=lanczos,setsar=1,format=yuv420p,setpts=N/({LOOP_RATE})/TB[part{n}]' for n, (first, end) in enumerate(parts)),
+                          ''.join(f'[part{n}]' for n in range(len(parts))) + f'concat=n={len(parts)}:v=1:a=0,setpts=N/({LOOP_RATE})/TB[out]'])
+        subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-y', *(item for _ in parts for item in ('-i', str(source))), '-filter_complex', graph, '-map', '[out]', '-an',
+                        '-r', LOOP_RATE, '-fps_mode', 'cfr', '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '22', '-maxrate', '2.4M', '-bufsize', '4.8M', '-profile:v', 'high', '-level:v', '4.0',
+                        '-movflags', '+faststart', str(path)], check=True)
+        opens_on(path, OUT / f'{work}.webp')
+        record['loop'] = dict(file=path.name, passages=parts, frames=sum(end - first for first, end in parts), sha256=digest(path), bytes=path.stat().st_size)
     return work, record
 
 
@@ -120,9 +145,6 @@ def pair(job):
     def run(width, *output):
         subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-y', *inputs, '-filter_complex', graph(width), '-map', '[out]', '-an', *output], check=True)
 
-    def small(path):
-        return subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-i', str(path), '-frames:v', '1', '-vf', 'scale=64:40:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], check=True, capture_output=True).stdout
-
     loop = OUT / f'{work}.mp4'
     run(PAIR_LOOP, '-r', '24', '-fps_mode', 'cfr', '-frames:v', str(frames), '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '23', '-maxrate', '2.4M', '-bufsize', '4.8M',
         '-profile:v', 'high', '-level:v', '4.0', '-movflags', '+faststart', str(loop))
@@ -132,11 +154,7 @@ def pair(job):
         path = OUT / f'{name}.webp'
         run(width, '-frames:v', '1', '-c:v', 'libwebp', '-quality', '82', '-compression_level', '6', str(path))
         record[key] = dict(file=path.name, sha256=digest(path), bytes=path.stat().st_size)
-        # The loop opens on its still, or the picture jumps when playback starts.
-        a, b = small(loop), small(path)
-        difference = sum(abs(x - y) for x, y in zip(a, b)) / len(a)
-        if difference > 6:
-            raise SystemExit(f'{path.name} differs from the loop\'s first frame by {difference:.1f}')
+        opens_on(loop, path)
     return work, record
 
 

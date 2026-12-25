@@ -13,6 +13,8 @@ const instrument = localFont({ src: [{ path: "./fonts/instrument-sans.woff2", we
 // Patched subset: the supplied file gave Ø/ø oversized advances (visible gaps in "Brødre"). The .woff2 files are the
 // same fonts recompressed (identical outlines and metrics); social-image.tsx keeps reading the .woff, which next/og needs.
 const display = localFont({ src: "./fonts/barlow-condensed-latin-600-fixed.woff2", weight: "600", variable: "--font-display", display: "swap" });
+// Mona Sans, the few letters the credit at the foot of every page needs (klippet-tail.css). It loads when the foot does.
+const credit = localFont({ src: "./fonts/credit-400.woff2", weight: "400", variable: "--font-credit", display: "swap", preload: false });
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLanguage();
@@ -30,6 +32,6 @@ export const viewport: Viewport = { themeColor: "#101b1e", width: "device-width"
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const locale = await getLanguage();
-  return <html lang={locale} className={`${instrument.variable} ${display.variable}`} data-scroll-behavior="smooth"><body><LanguageProvider initialLocale={locale}><MotionProvider><a href="#main" className="skip-link">{locale === "nb" ? "Hopp til innholdet" : "Skip to content"}</a>{children}</MotionProvider></LanguageProvider><JsonLd data={siteGraph(locale)} /></body></html>;
+  return <html lang={locale} className={`${instrument.variable} ${display.variable} ${credit.variable}`} data-scroll-behavior="smooth"><body><LanguageProvider initialLocale={locale}><MotionProvider><a href="#main" className="skip-link">{locale === "nb" ? "Hopp til innholdet" : "Skip to content"}</a>{children}</MotionProvider></LanguageProvider><JsonLd data={siteGraph(locale)} /></body></html>;
 }
 
