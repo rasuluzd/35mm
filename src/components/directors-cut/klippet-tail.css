@@ -100,3 +100,8 @@
 /* What shows past the page's two ends: the ink it starts in, the black it stops in. */
 body:has(.kf-site) { background: #101b1e; }
 body[data-page-end]:has(.kf-site) { background: #000; }
+/* A phone on its side is too low for the change: the header would stand over the black. There the ink goes all the way. */
+@media (max-height: 540px) {
+  .kf-site .klp-footer { background: #101b1e; }
+  body[data-page-end]:has(.kf-site) { background: #101b1e; }
+}
