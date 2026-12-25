@@ -8,30 +8,29 @@
 /* Shared parts: kicker, lead line, the phone. */
 .kf-site .jw-kicker { margin: 0; font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--kf-muted); font-variant-numeric: tabular-nums; }
 .kf-site .jw-lead { margin: 0; max-width: 16ch; font-size: clamp(22px, 5.6vw, 38px); font-weight: 500; line-height: 1.08; letter-spacing: -.01em; }
-.kf-site .jw-clip { display: grid; align-content: start; gap: 12px; color: #fff; text-decoration: none; }
+.kf-site .jw-clip { display: block; color: #fff; text-decoration: none; }
 .kf-site .jw-screen {
-  /* The disc scales with the phone's own width (cqi). */
+  /* The caption and disc scale with the phone's own width (cqi), so a long title never runs into the disc. */
   container-type: inline-size;
   position: relative;
   display: block;
   aspect-ratio: 9 / 16;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 16px;
   background: #0b1416;
   box-shadow: 0 0 0 1px #ffffff1f, 0 24px 40px -26px #000;
   transition: transform 420ms cubic-bezier(.16, 1, .3, 1), box-shadow 240ms;
 }
 .kf-site .jw-media.motion-media,
 .kf-site .jw-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+.kf-site .jw-clip .jw-screen::after { content: ""; position: absolute; inset: 55% 0 0; background: linear-gradient(180deg, transparent, #0b1416e0); pointer-events: none; }
 .kf-site .jw-bar { position: absolute; z-index: 1; top: 10px; left: 10px; right: 10px; height: 2px; overflow: hidden; border-radius: 2px; background: #ffffff47; }
 .kf-site .jw-bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; transition: transform 300ms linear; }
 /* The disc keeps to the corner, off the picture's subject. */
-.kf-site .jw-play { --disc: clamp(30px, 15cqi, 38px); position: absolute; z-index: 1; right: 8px; bottom: 10px; }
-/* The menu line sits under the picture, so nothing is laid over a clip's own graphics but the disc; it stands over the phone's shadow. */
-.kf-site .jw-clip .jw-caption { z-index: 1; display: flex; align-items: baseline; gap: 8px; color: var(--kf-paper); }
-.kf-site .jw-caption strong { min-width: 0; overflow: hidden; font-family: var(--font-display), sans-serif; font-size: clamp(16px, 1.4vw, 20px); font-weight: 600; line-height: 1.1; text-transform: uppercase; letter-spacing: .005em; white-space: nowrap; text-overflow: ellipsis; }
-.kf-site .jw-caption i { flex: 1; min-width: 10px; border-bottom: 2px dotted #ffffff4d; translate: 0 -3px; }
-.kf-site .jw-caption span { display: inline-flex; flex: none; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; color: var(--j-yellow); font-variant-numeric: tabular-nums; }
+.kf-site .jw-play { --disc: clamp(28px, 19cqi, 38px); position: absolute; z-index: 1; right: 8px; bottom: 10px; }
+.kf-site .jw-clip .jw-caption { position: absolute; z-index: 1; left: 10px; right: calc(clamp(28px, 19cqi, 38px) + 14px); bottom: 10px; display: grid; gap: 3px; color: #fff; }
+.kf-site .jw-caption strong { font-family: var(--font-display), sans-serif; font-size: clamp(14px, 11.5cqi, 22px); font-weight: 600; line-height: .95; text-transform: uppercase; letter-spacing: -.01em; overflow-wrap: anywhere; text-wrap: balance; }
+.kf-site .jw-caption span { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: #dce2df; font-variant-numeric: tabular-nums; }
 .kf-site .jw-caption .play-glyph { width: 14px; height: 14px; }
 .kf-site .jw-clip:focus-visible { outline: none; }
 .kf-site .jw-clip:is(:hover, :focus-visible) .jw-screen { box-shadow: 0 0 0 2px var(--j-yellow), 0 24px 40px -26px #000; }
@@ -163,8 +162,16 @@
 }
 .kf-site .jw-rail::-webkit-scrollbar { display: none; }
 .kf-site .jw-rail > .jw-clip { flex: none; width: min(56vw, 250px); scroll-snap-align: start; }
-.kf-site .jw-views { display: inline-flex; align-items: center; gap: 6px; margin-top: -6px; color: #ffffffa6; font-size: 13px; font-variant-numeric: tabular-nums; }
-.kf-site .jw-views svg { width: 15px; height: 15px; }
+/* The menu line sits under the picture, so nothing is laid over a clip's own graphics but the disc. */
+.kf-site .jw-caption i { display: none; }
+.kf-site .jw-clip-below { display: grid; align-content: start; gap: 12px; }
+.kf-site .jw-clip-below .jw-screen { border-radius: 12px; }
+.kf-site .jw-clip-below .jw-screen::after { content: none; }
+.kf-site .jw-clip-below .jw-play { --disc: clamp(30px, 15cqi, 38px); }
+.kf-site .jw-clip-below .jw-caption { position: static; display: flex; align-items: baseline; gap: 8px; color: var(--kf-paper); }
+.kf-site .jw-clip-below .jw-caption strong { min-width: 0; overflow: hidden; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.1; letter-spacing: .005em; white-space: nowrap; text-overflow: ellipsis; }
+.kf-site .jw-clip-below .jw-caption i { display: block; flex: 1; min-width: 10px; border-bottom: 2px dotted #ffffff4d; translate: 0 -3px; }
+.kf-site .jw-clip-below .jw-caption span { flex: none; color: var(--j-yellow); font-size: 13px; font-weight: 500; }
 /* The ask cuts back in on the seam, in 35MM petrol. */
 .kf-site .jw-page .pf-cta { position: relative; margin-top: calc(-1 * var(--cut)); padding-top: calc(var(--cut) + 44px); clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%); }
 

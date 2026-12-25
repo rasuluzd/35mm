@@ -2,10 +2,11 @@ import type { Locale } from "./language";
 import { siteDescription } from "./language";
 import { services } from "./services";
 import { company, contactEmail, contactPhone, siteUrl } from "./site";
+import { studioPeople } from "./studio";
 import { workPath } from "./work-paths";
 
 // schema.org descriptions of the studio for search engines and AI answers. Everything here is already on the
-// site: company register details, contact and services. Nothing names a person, a client or a result.
+// site: company register details, contact, people and services. Nothing names a client or a result.
 const url = (path: string) => new URL(path, siteUrl).href;
 const organizationId = url("/#organization");
 const websiteId = url("/#website");
@@ -30,6 +31,7 @@ export function siteGraph(locale: Locale) {
         address: { "@type": "PostalAddress", streetAddress: company.street, postalCode: company.postalCode, addressLocality: company.city, addressCountry: "NO" },
         areaServed: [{ "@type": "City", name: "Oslo" }, { "@type": "Country", name: "Norway" }],
         contactPoint: { "@type": "ContactPoint", contactType: "sales", telephone: phone, email: contactEmail, availableLanguage: ["Norwegian", "English"] },
+        employee: studioPeople.map(person => ({ "@type": "Person", name: person.name })),
         knowsAbout: locale === "nb"
           ? ["Reklamefilm", "Filmproduksjon", "Videoproduksjon", "VFX", "3D-animasjon", "CGI", "Kampanjefilm", "Produktfilm", "Innhold til sosiale medier"]
           : ["Commercials", "Film production", "Video production", "VFX", "3D animation", "CGI", "Campaign films", "Product films", "Social media content"],

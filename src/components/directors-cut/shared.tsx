@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { displayFilmTitle } from "@/lib/display-film-title";
-import { homeDirectory } from "@/lib/home-program";
+import { jonkWall } from "@/lib/jonk";
+import { reels, workOrder } from "@/lib/work-groups";
 import { originalFilm, originalFilms } from "@/lib/original-films";
 import { serviceForWork } from "@/lib/services";
 import { contactEmail } from "@/lib/site";
@@ -26,11 +27,10 @@ export function FilmTrigger({ id, children, className = "", label, href, start }
   const open = useContext(Viewing); const { t } = useLanguage();
   return <a aria-label={label} aria-haspopup="dialog" className={`dc-film-trigger ${className}`} href={href || workPath(id)} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); open(id, event.currentTarget, start); }}>{children || <><PlayIcon /><span>{id === "selection" ? t("Watch video", "Se video") : t("Watch film", "Se filmen")}</span></>}</a>;
 }
-/** The film after this one, in the order the work is presented across the site. */
+const clips = jonkWall.flatMap(chapter => chapter.ids);
+/** The film after this one: a JØNK clip plays on to the next on its wall (any other reel to the first), a film to the next on the work page. */
 function nextFilmId(id: string): string {
-  // A wall clip plays on to the next clip of its wall; everything else follows the archive order, skipping walls.
-  const archive: readonly string[] = homeDirectory;
-  const order = archive.includes(id) ? archive : originalFilms.map(film => film.id);
+  const order = reels.includes(id) ? clips : workOrder;
   const next = order[(order.indexOf(id) + 1) % order.length];
   return playable(next) ? next : nextFilmId(next);
 }
@@ -158,7 +158,7 @@ export function DirectorsShell({ concept, children, baseHref = "", navigation, p
       <div className="dc-menu-top"><Mark /><button autoFocus onClick={() => closeMenu(true)}>{t("Close", "Lukk")}{bildefelt ? <CloseIcon /> : <span aria-hidden="true">×</span>}</button></div>
       <div className="dc-menu-layout">
         <nav aria-label={t("Main navigation", "Hovedmeny")}>
-          {focusedDepth ? <>{[["/work", t("Work", "Arbeid")], ["/services", t("Services", "Tjenester")], ["/studio", "Studio"], ["/contact", t("Contact", "Kontakt")]].map(([href, label]) => <Link href={href} key={href} onClick={() => closeMenu()}><span>{label}</span>{bildefelt && <small>{href === "/work" ? t("All the films", "Alle filmene") : href === "/services" ? t("What we make", "Det vi lager") : href === "/studio" ? t("About 35MM", "Om 35MM") : t("Start a project", "Start et prosjekt")}</small>}</Link>)}</> : <>{[["#work",t("The work", "Arbeidet")],["#approach",t("Working together", "Samarbeidet")],["#contact",t("Your next idea", "Din neste idé")]].map(([href,label]) => <a href={`${baseHref}${href}`} key={href} onClick={() => { menuDestination.current = !baseHref ? href : null; closeMenu(); if (!baseHref) requestAnimationFrame(() => document.querySelector(href)?.scrollIntoView()); }}>{label}</a>)}<div className="dc-menu-secondary"><Link href="/work" onClick={() => closeMenu()}>{t("Complete work index", "Alle arbeider")}</Link><Link href="/studio" onClick={() => closeMenu()}>{t("The company", "Selskapet")}</Link></div></>}
+          {focusedDepth ? <>{[["/work", t("Work", "Arbeid")], ["/services", t("Services", "Tjenester")], ["/studio", "Studio"], ["/contact", t("Contact", "Kontakt")]].map(([href, label]) => <Link href={href} key={href} onClick={() => closeMenu()}><span>{label}</span>{bildefelt && <small>{href === "/work" ? t("All the films", "Alle filmene") : href === "/services" ? t("What we make", "Det vi lager") : href === "/studio" ? t("The people behind 35MM", "Folka bak 35MM") : t("Start a project", "Start et prosjekt")}</small>}</Link>)}</> : <>{[["#work",t("The work", "Arbeidet")],["#approach",t("Working together", "Samarbeidet")],["#contact",t("Your next idea", "Din neste idé")]].map(([href,label]) => <a href={`${baseHref}${href}`} key={href} onClick={() => { menuDestination.current = !baseHref ? href : null; closeMenu(); if (!baseHref) requestAnimationFrame(() => document.querySelector(href)?.scrollIntoView()); }}>{label}</a>)}<div className="dc-menu-secondary"><Link href="/work" onClick={() => closeMenu()}>{t("Complete work index", "Alle arbeider")}</Link><Link href="/studio" onClick={() => closeMenu()}>{t("The company", "Selskapet")}</Link></div></>}
         </nav>
         <div className="dc-menu-film">
           {bildefelt && <div className="bf-menu-image"><img src="/media/bildefelt/new-cut/lokern-night.webp" alt={t("A night scene from Lokern", "En nattscene fra Lokern")} width="1440" height="810" loading="lazy" decoding="async" /></div>}

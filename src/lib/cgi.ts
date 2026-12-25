@@ -40,3 +40,6 @@ export const cgiStudies: CgiStudy[] = [
     alt: "An outfit that changes in a spin, a diamond ring, and a road sign whose figure walks.",
   },
 ];
+
+/** The studio's own studies. Lalux is cut from a film with a place of its own on /work, so that page shows these three. */
+export const ownStudies = cgiStudies.filter(({ id }) => id !== "lalux");

@@ -1,0 +1,806 @@
+{
+  "pakken": {
+    "source": "films/pakken-full.mp4",
+    "frame": 1178,
+    "wide": {
+      "file": "pakken.webp",
+      "sha256": "73bf2efde0831b0061d2951c711daaa36f9675a682a7da4527ae539611a24e65",
+      "bytes": 73408
+    },
+    "mobile": {
+      "file": "pakken-mobile.webp",
+      "sha256": "99e8a6b940773e10bdc2a20fa5d0971eca91a22eb31076066029d955783bee5f",
+      "bytes": 30188
+    }
+  },
+  "the-team": {
+    "source": "films/the-team-full.mp4",
+    "frame": 513,
+    "wide": {
+      "file": "the-team.webp",
+      "sha256": "565add9ded6f32da7d10f674ca0fee46cdbbb3801e7ad18e061e205b77321fb3",
+      "bytes": 58536
+    },
+    "mobile": {
+      "file": "the-team-mobile.webp",
+      "sha256": "30713e1af8d98bda0683bac11467586229714a0fa33a655ad70dd8d77c555dd5",
+      "bytes": 30584
+    }
+  },
+  "megamo": {
+    "source": "films/megamo-full.mp4",
+    "frame": 95,
+    "wide": {
+      "file": "megamo.webp",
+      "sha256": "93e2aa6bf11299f61e35764e14d753b4c52ae059f02824b0162b0a64e0c02a49",
+      "bytes": 20546
+    },
+    "mobile": {
+      "file": "megamo-mobile.webp",
+      "sha256": "8d385d1f361173ed626a484680e683ac76fa44e416f1ba324a74e886bdbeee9c",
+      "bytes": 12672
+    }
+  },
+  "lalux": {
+    "source": "films/lalux-full.mp4",
+    "frame": 346,
+    "wide": {
+      "file": "lalux.webp",
+      "sha256": "5bb0aa4cf5bbabd8bfd670fd0975dd93588ddb01157d92c3545f5567c070d89f",
+      "bytes": 31980
+    },
+    "mobile": {
+      "file": "lalux-mobile.webp",
+      "sha256": "c9b3fe29090024f622897615d0049199a67630e57ad5b6c77b46ae5c8336a47b",
+      "bytes": 19640
+    }
+  },
+  "savastan": {
+    "source": "films/savastan-full.mp4",
+    "frame": 35,
+    "wide": {
+      "file": "savastan.webp",
+      "sha256": "78eca6f98d9c525bf53c575b0fbdd769225d646b7b425b49e00318bc15874547",
+      "bytes": 24936
+    },
+    "mobile": {
+      "file": "savastan-mobile.webp",
+      "sha256": "a0d8b645bb6abff18435208540bdac9440cea979759e937af9a20fabb2f59f45",
+      "bytes": 15204
+    }
+  },
+  "flamme": {
+    "source": "films/flamme-full.mp4",
+    "frame": 45,
+    "wide": {
+      "file": "flamme.webp",
+      "sha256": "c039571869371c80e550285f16d8fe39e20b899b32e646b16628607ff2179edf",
+      "bytes": 57648
+    },
+    "mobile": {
+      "file": "flamme-mobile.webp",
+      "sha256": "9f1ef772cff593dfa6352d88c07a909dc7c683b03a7110b8b4df1aaa73716e97",
+      "bytes": 36294
+    }
+  },
+  "glans": {
+    "source": "films/glans-full.mp4",
+    "frame": 337,
+    "wide": {
+      "file": "glans.webp",
+      "sha256": "0078ffd6b56176bb9600284cc4abf790482dd53fd3045fa1b722257c37b8f7ee",
+      "bytes": 17306
+    },
+    "mobile": {
+      "file": "glans-mobile.webp",
+      "sha256": "b9278cccfe4997a7b4f586b7cfa85337a36aa59bbc11fa49f3491bd7536a2446",
+      "bytes": 9912
+    }
+  },
+  "ilden": {
+    "source": "films/ilden-full.mp4",
+    "frame": 322,
+    "wide": {
+      "file": "ilden.webp",
+      "sha256": "20667e56440177d7b1b892b71e777c0c6aff7e031769fc48e6e623ad855d45f7",
+      "bytes": 58690
+    },
+    "mobile": {
+      "file": "ilden-mobile.webp",
+      "sha256": "6af8adfdc263c4a8969c247d3164183eef13356a65b29791b40868ba62a8796d",
+      "bytes": 22320
+    }
+  },
+  "pauserommet": {
+    "source": "films/pauserommet-full.mp4",
+    "frame": 793,
+    "wide": {
+      "file": "pauserommet.webp",
+      "sha256": "4521fa54b00aea0ebb6c1013f7169fd01fad3e3f767fed9ba9bf0dd1f6584467",
+      "bytes": 11138
+    },
+    "mobile": {
+      "file": "pauserommet-mobile.webp",
+      "sha256": "f39ffec74f0efb958eff8d7aad05698b147b7599fbcbf336868d03ac910a7a64",
+      "bytes": 6776
+    }
+  },
+  "grasrota": {
+    "source": "films/grasrota-full.mp4",
+    "frame": 1250,
+    "wide": {
+      "file": "grasrota.webp",
+      "sha256": "f5c39511ee7308afbfacbc4ff23efc0d72828f0c7712456badd021b8c08cb158",
+      "bytes": 48758
+    },
+    "mobile": {
+      "file": "grasrota-mobile.webp",
+      "sha256": "107ea9cc21bf7d13dd017aa34b9f83fd342153473db2afba88f173332e3a7549",
+      "bytes": 30238
+    }
+  },
+  "brodre": {
+    "source": "films/brodre-full.mp4",
+    "frame": 337,
+    "wide": {
+      "file": "brodre.webp",
+      "sha256": "dd9549920b6ebf054bbc8a640454961f36d113d594c82d3167bc7fc81df55a8a",
+      "bytes": 44070
+    },
+    "mobile": {
+      "file": "brodre-mobile.webp",
+      "sha256": "8f6eee1de498c4093dd7930963b0fdb749a8e3f95db04f9f7cf18ceda5a288ba",
+      "bytes": 26274
+    }
+  },
+  "darlig-taper": {
+    "source": "films/darlig-taper-full.mp4",
+    "frame": 676,
+    "wide": {
+      "file": "darlig-taper.webp",
+      "sha256": "e3c00abe29acf2586a76c0076f8dc74d430e47651fab4a6f440ab09244a45417",
+      "bytes": 39320
+    },
+    "mobile": {
+      "file": "darlig-taper-mobile.webp",
+      "sha256": "3df9c929dfa9b12796f1a2ce8779622e6622c3f4a126f29d299674a73d6f945a",
+      "bytes": 24694
+    }
+  },
+  "lokern": {
+    "source": "films/lokern-full.mp4",
+    "frame": 269,
+    "wide": {
+      "file": "lokern.webp",
+      "sha256": "69f322611ce817650a95a722d75c59c1b0cdac8e4aedeafd3a1046f9f87f40c5",
+      "bytes": 14738
+    },
+    "mobile": {
+      "file": "lokern-mobile.webp",
+      "sha256": "c593d272491e9795deba807f454e59e9211d6a6ad9271c2081cf5bac4c97ea58",
+      "bytes": 8730
+    }
+  },
+  "utoya": {
+    "source": "films/utoya-full.mp4",
+    "frame": 185,
+    "wide": {
+      "file": "utoya.webp",
+      "sha256": "b6072e48ba3f6743a8bcc281256fe3283cf32b65123219c731758e4ec9719513",
+      "bytes": 48948
+    },
+    "mobile": {
+      "file": "utoya-mobile.webp",
+      "sha256": "13312004b1155cfc5d2a58bdf94f07ecfd7f89129edeffe24ec1d199d27ceb8d",
+      "bytes": 30050
+    }
+  },
+  "spillervinne": {
+    "source": "films/spillervinne-full.mp4",
+    "frame": 40,
+    "wide": {
+      "file": "spillervinne.webp",
+      "sha256": "3850ecdfb1d58f0216bc1d628a25dca865d01f6a037458c4b0885fb5420e8093",
+      "bytes": 20772
+    },
+    "mobile": {
+      "file": "spillervinne-mobile.webp",
+      "sha256": "4c9379296a6870d5623dac2835d8d0ed6666c5c718cb8b2bc7d541016ecccfb9",
+      "bytes": 12782
+    }
+  },
+  "hoang": {
+    "source": "films/hoang-full.mp4",
+    "frame": 368,
+    "wide": {
+      "file": "hoang.webp",
+      "sha256": "4d9e2780da9f7ad39e5e7c3d3e31d624151c6893b4f1bfce9295ea90083e0f7e",
+      "bytes": 38656
+    },
+    "mobile": {
+      "file": "hoang-mobile.webp",
+      "sha256": "1e9198b5025c87e068399052772ae3ac262c933d16894e78ef8981b338471757",
+      "bytes": 22710
+    }
+  },
+  "fairlane": {
+    "source": "films/fairlane-full.mp4",
+    "frame": 130,
+    "wide": {
+      "file": "fairlane.webp",
+      "sha256": "fe61a3d44d77d31ea5c8f2523511f9d3f1a7e6e9095a5f6af01fec07aa7187a5",
+      "bytes": 50760
+    },
+    "mobile": {
+      "file": "fairlane-mobile.webp",
+      "sha256": "609894f2d2e8d3cd5cdbf0d302498276f23320c130f923459c93bf9630f753af",
+      "bytes": 30204
+    }
+  },
+  "gatelys": {
+    "source": "films/gatelys-full.mp4",
+    "frame": 195,
+    "crop": "1788:1006:66:37",
+    "wide": {
+      "file": "gatelys.webp",
+      "sha256": "d75c3cb338f95ad0ef9eaa009cb31f14e7a3569ca871a43ad55ca82904e76efc",
+      "bytes": 7458
+    },
+    "mobile": {
+      "file": "gatelys-mobile.webp",
+      "sha256": "783ab2ea1151ca85baed54ea8d963ff5622d8b3fda64fa8757042e8c5b9cc37e",
+      "bytes": 4418
+    }
+  },
+  "tokyo": {
+    "source": "films/tokyo-full.mp4",
+    "frame": 354,
+    "wide": {
+      "file": "tokyo.webp",
+      "sha256": "1ba9be68dda2a3c62f87bc5d1c690827c76d020e726026e7c3e7dee1cdaf0279",
+      "bytes": 142638
+    },
+    "mobile": {
+      "file": "tokyo-mobile.webp",
+      "sha256": "ee856f3399b8329b4b4e91c09add253f48bbc2d4fc665add6e5d68f8ff7f9ea8",
+      "bytes": 78388
+    }
+  },
+  "osaka": {
+    "source": "films/osaka-full.mp4",
+    "frame": 280,
+    "wide": {
+      "file": "osaka.webp",
+      "sha256": "16d5524b6bec18cec5b318843453fb46cef0ba07b54a5e22ac4bb2d493452c79",
+      "bytes": 59502
+    },
+    "mobile": {
+      "file": "osaka-mobile.webp",
+      "sha256": "3407e0a6c64d6d268d3e20f1481e3645016f8f993a4fa32841017e4c5bf3ee94",
+      "bytes": 37028
+    }
+  },
+  "passages": {
+    "source": "films/passages-full.mp4",
+    "frame": 225,
+    "wide": {
+      "file": "passages.webp",
+      "sha256": "a2f0ca2e63a8de665a990f59581e97184fea36f6f693c2a87996a77735044bda",
+      "bytes": 65106
+    },
+    "mobile": {
+      "file": "passages-mobile.webp",
+      "sha256": "2da7f34c0c0d8462178249f4cc12f76e6af24600e4211dea474421a2d5beb379",
+      "bytes": 35400
+    }
+  },
+  "guangzhou": {
+    "source": "guangzhou/09.mp4",
+    "frame": 0,
+    "wide": {
+      "file": "guangzhou.webp",
+      "sha256": "49e2f55956c3f6085f8f109e679a4ab19db4b5c30779f66373ea904db013fa79",
+      "bytes": 42122
+    },
+    "mobile": {
+      "file": "guangzhou-mobile.webp",
+      "sha256": "147899a1fb9ec13430b01a9b5e6c8229e7149c5ae78abbe0e062f09abe9fdb9b",
+      "bytes": 23686
+    }
+  },
+  "in-the-matrix": {
+    "source": "films/in-the-matrix-full.mp4",
+    "frame": 372,
+    "wide": {
+      "file": "in-the-matrix.webp",
+      "sha256": "9ca3a6f1d35c86c61286cd0b7fe1a628b88e87cbe0ed286358ff648983cb351d",
+      "bytes": 23734
+    },
+    "mobile": {
+      "file": "in-the-matrix-mobile.webp",
+      "sha256": "6071a4e1e5f324e585ed0494ef7d277aa8489c92759f8d8ec8cff86fecfdf003",
+      "bytes": 12938
+    }
+  },
+  "texyy": {
+    "source": "films/texyy-full.mp4",
+    "frame": 211,
+    "wide": {
+      "file": "texyy.webp",
+      "sha256": "25c544ed5f420a5edd04a0b63fe55bd82b16959ca5e1502957b5cd2269078619",
+      "bytes": 26168
+    },
+    "mobile": {
+      "file": "texyy-mobile.webp",
+      "sha256": "dada9baaf5eedd62ef13ac9463a37d830bf2b48683ebe99a56d2efade7c23eda",
+      "bytes": 13422
+    }
+  },
+  "jonk-oskar-mathea": {
+    "source": "films/jonk-oskar-mathea-full.mp4",
+    "frame": 24,
+    "wide": {
+      "file": "jonk-oskar-mathea.webp",
+      "sha256": "5cf3decc7dddad490a07bcbb02278cb66fd4d03047184fc3a8d2f82ea9c9f6a1",
+      "bytes": 57724
+    },
+    "mobile": {
+      "file": "jonk-oskar-mathea-mobile.webp",
+      "sha256": "39ed071649b6d45c63031cccdd908868bb14181a656992bff257feb4ea00ed82",
+      "bytes": 29030
+    }
+  },
+  "jonk-sheriff": {
+    "source": "films/jonk-sheriff-full.mp4",
+    "frame": 206,
+    "wide": {
+      "file": "jonk-sheriff.webp",
+      "sha256": "0e5706de70cfb93717f6edc8fdda9b3985b7bc1f0926faed97e698bb37f86fff",
+      "bytes": 12152
+    },
+    "mobile": {
+      "file": "jonk-sheriff-mobile.webp",
+      "sha256": "7c81627db96ec9b19dd7512ca8c270346fcabdffca687d20e2d903bbc816a479",
+      "bytes": 6970
+    }
+  },
+  "jonk-oskar": {
+    "source": "films/jonk-oskar-full.mp4",
+    "frame": 91,
+    "wide": {
+      "file": "jonk-oskar.webp",
+      "sha256": "d3cebb5c29e9ff1695624d472329433c4c90d1a658fb56e3d01a29398c042969",
+      "bytes": 26320
+    },
+    "mobile": {
+      "file": "jonk-oskar-mobile.webp",
+      "sha256": "b1e47d634f6862f369c88d0a239c0cdbcf15c54a0018bff43bdfe0d39c677ba2",
+      "bytes": 14242
+    }
+  },
+  "jonk-mathea": {
+    "source": "films/jonk-mathea-full.mp4",
+    "frame": 102,
+    "wide": {
+      "file": "jonk-mathea.webp",
+      "sha256": "29f2ccb0522bd5d5390567d5ab3f95eed7423ca3418f04aa23a5f0c33cab776d",
+      "bytes": 22806
+    },
+    "mobile": {
+      "file": "jonk-mathea-mobile.webp",
+      "sha256": "09a6f2dea948d199204838a695b37764470303451e2c5bfd2844b120baf6dd77",
+      "bytes": 12494
+    }
+  },
+  "jonk-smakstest": {
+    "source": "films/jonk-smakstest-full.mp4",
+    "frame": 78,
+    "wide": {
+      "file": "jonk-smakstest.webp",
+      "sha256": "02c89cd65eda20d157b56a4d5101b4c07e595bcb83bd6c6fd69fd417088b8245",
+      "bytes": 37238
+    },
+    "mobile": {
+      "file": "jonk-smakstest-mobile.webp",
+      "sha256": "0ee559fac0befe4fba3a274c6aae8f62dfc4125c4952ae091bfd7d51063b3042",
+      "bytes": 19218
+    }
+  },
+  "jonk-brasil": {
+    "source": "films/jonk-brasil-full.mp4",
+    "frame": 267,
+    "wide": {
+      "file": "jonk-brasil.webp",
+      "sha256": "947e140216f6dae6c0a0fbee81bece588b6b792be34b4859a12348cf3a6f9b2e",
+      "bytes": 45818
+    },
+    "mobile": {
+      "file": "jonk-brasil-mobile.webp",
+      "sha256": "665ed5ffabeb0eeaeb9a78f87b816d4a0a15fa77c2654bd4daab22112e341d86",
+      "bytes": 25734
+    }
+  },
+  "jonk-mal": {
+    "source": "films/jonk-mal-full.mp4",
+    "frame": 222,
+    "wide": {
+      "file": "jonk-mal.webp",
+      "sha256": "db9b838ec8dc61d4feddb7745cd367bd0d249cad40228c849d76468e20765de8",
+      "bytes": 34760
+    },
+    "mobile": {
+      "file": "jonk-mal-mobile.webp",
+      "sha256": "529d19b7a870b2dd789d14a8900524c9cd32d02331bb7e72b5fcef4b6de0061e",
+      "bytes": 17542
+    }
+  },
+  "jonk-premien": {
+    "source": "films/jonk-premien-full.mp4",
+    "frame": 46,
+    "wide": {
+      "file": "jonk-premien.webp",
+      "sha256": "87f81e925365420df30444d832a53d2dcf1ba7ec0d5ec4348fcce31ec93ef7c7",
+      "bytes": 24896
+    },
+    "mobile": {
+      "file": "jonk-premien-mobile.webp",
+      "sha256": "7fcf7fe7f05e807da1ac11968ae7cbdd11e18764600feeec15e4e017b4655fe5",
+      "bytes": 12196
+    }
+  },
+  "jonk-apent": {
+    "source": "films/jonk-apent-full.mp4",
+    "frame": 93,
+    "wide": {
+      "file": "jonk-apent.webp",
+      "sha256": "441ac94272c3cc2d3288d8d6cf6f90843109eea0672e7b4dd8f248ffe9edf104",
+      "bytes": 32120
+    },
+    "mobile": {
+      "file": "jonk-apent-mobile.webp",
+      "sha256": "2790d8f172de4b14f1ec0b098635e5e023d4838f2565d78e16639d01cc054b1c",
+      "bytes": 17734
+    }
+  },
+  "jonk-grorud": {
+    "source": "films/jonk-grorud-full.mp4",
+    "frame": 321,
+    "wide": {
+      "file": "jonk-grorud.webp",
+      "sha256": "798780c892717bb9393f64525253e69ff49dca04bdaf0e7f1ff0f73569827c56",
+      "bytes": 27960
+    },
+    "mobile": {
+      "file": "jonk-grorud-mobile.webp",
+      "sha256": "9f71e397a50101139b3c2b394d72f0fee1233827a4d33825c69bd2e3f23c491a",
+      "bytes": 15566
+    }
+  },
+  "jonk-10kr": {
+    "source": "films/jonk-10kr-full.mp4",
+    "frame": 228,
+    "wide": {
+      "file": "jonk-10kr.webp",
+      "sha256": "6d33975b72a6d38a074aaf1bf685e888a53391c484ec500b8b894af670d14f1e",
+      "bytes": 36094
+    },
+    "mobile": {
+      "file": "jonk-10kr-mobile.webp",
+      "sha256": "327c9e8b4b041bfdb3e92feab5b3a431ea5ba47083e6f02a94ae0e7b596db02e",
+      "bytes": 19962
+    }
+  },
+  "jonk-gulldressen": {
+    "source": "films/jonk-gulldressen-full.mp4",
+    "frame": 843,
+    "wide": {
+      "file": "jonk-gulldressen.webp",
+      "sha256": "80fba1eac9e9b37de659bf53453984fa29555621b55427b69354e7c1f523f35b",
+      "bytes": 36640
+    },
+    "mobile": {
+      "file": "jonk-gulldressen-mobile.webp",
+      "sha256": "c43454e09b2d248181b244728cc597d0545f2a7738bcdade6a2768a45244cd90",
+      "bytes": 20908
+    }
+  },
+  "jonk-intervju": {
+    "source": "films/jonk-intervju-full.mp4",
+    "frame": 12,
+    "wide": {
+      "file": "jonk-intervju.webp",
+      "sha256": "048467020d29d1e312228bdc4c62aa15372bca9df93015b5799086c48a44bf29",
+      "bytes": 28012
+    },
+    "mobile": {
+      "file": "jonk-intervju-mobile.webp",
+      "sha256": "c931cd05d148257f5e3140f7afed133937f843c201ee9c9378d05c9f842d454d",
+      "bytes": 16266
+    }
+  },
+  "jonk-bjorvika": {
+    "source": "films/jonk-bjorvika-full.mp4",
+    "frame": 175,
+    "wide": {
+      "file": "jonk-bjorvika.webp",
+      "sha256": "4096bccd172c01feb25f168621cff983cd90dc55339a62e02ba549d7c9dff29f",
+      "bytes": 34776
+    },
+    "mobile": {
+      "file": "jonk-bjorvika-mobile.webp",
+      "sha256": "740af2c19182371379026f8cdcad0d1d4ca12b9f320cc869949763c7ab5725c5",
+      "bytes": 18524
+    }
+  },
+  "jonk-wingman": {
+    "source": "films/jonk-wingman-full.mp4",
+    "frame": 47,
+    "wide": {
+      "file": "jonk-wingman.webp",
+      "sha256": "18602383fdedb9a204694acadc5f9cb7baedad5e6fb87a2c1a4f0e39ca802da1",
+      "bytes": 26094
+    },
+    "mobile": {
+      "file": "jonk-wingman-mobile.webp",
+      "sha256": "3c0bda1e35c29b5a51cea2961f47d5f851f7051095118dc20c8f0342aacb6806",
+      "bytes": 13290
+    }
+  },
+  "jonk-villain": {
+    "source": "films/jonk-villain-full.mp4",
+    "frame": 223,
+    "wide": {
+      "file": "jonk-villain.webp",
+      "sha256": "b2ec99a146184dd549adf939b7022e2bb3ccf592de690ffb7109779a772c4e82",
+      "bytes": 20620
+    },
+    "mobile": {
+      "file": "jonk-villain-mobile.webp",
+      "sha256": "83a376ad4cd4a4dea3bfff2a595a23e9b353ce00efa8563702ebb6696be5409d",
+      "bytes": 10734
+    }
+  },
+  "jonk-appen": {
+    "source": "films/jonk-appen-full.mp4",
+    "frame": 182,
+    "wide": {
+      "file": "jonk-appen.webp",
+      "sha256": "bb5a1f30b64c1d2ea1c23bc23fda157d2c33b34d3397188ec9c18f8b682a4660",
+      "bytes": 35742
+    },
+    "mobile": {
+      "file": "jonk-appen-mobile.webp",
+      "sha256": "eb666a5daeab29e774cc197401c1feedd342ae99862a22cd3d0e49d20317954a",
+      "bytes": 17824
+    }
+  },
+  "jonk-kombo": {
+    "source": "films/jonk-kombo-full.mp4",
+    "frame": 202,
+    "wide": {
+      "file": "jonk-kombo.webp",
+      "sha256": "bdffeba855c76012d24a3bf6961c48cc325148a5009d015ca484e1dfc87174a2",
+      "bytes": 27990
+    },
+    "mobile": {
+      "file": "jonk-kombo-mobile.webp",
+      "sha256": "613a2a9db8c358826b42b1025e3ac9914f659f19f3b48b86b4b2a578e31c451d",
+      "bytes": 14424
+    }
+  },
+  "jonk-milkshake": {
+    "source": "films/jonk-milkshake-full.mp4",
+    "frame": 132,
+    "wide": {
+      "file": "jonk-milkshake.webp",
+      "sha256": "9e20dc4836a24dbff90e5a38cbb798ea972f15c2ff9da2696d0fb1757a5ff8c1",
+      "bytes": 15708
+    },
+    "mobile": {
+      "file": "jonk-milkshake-mobile.webp",
+      "sha256": "f9fa36e4f18089391527df731bf0be117206b8b974ae05837c4cedba11c393c2",
+      "bytes": 8848
+    }
+  },
+  "jonk-chicken": {
+    "source": "films/jonk-chicken-full.mp4",
+    "frame": 120,
+    "wide": {
+      "file": "jonk-chicken.webp",
+      "sha256": "f86e986714b689d3622440bbc307fdb6c3e6a65d98b79261bed147ca8757ada2",
+      "bytes": 29588
+    },
+    "mobile": {
+      "file": "jonk-chicken-mobile.webp",
+      "sha256": "01f33c111c4c5a818027d347d1707d2d16480086f011ff5f4c20e58abed39b1d",
+      "bytes": 16434
+    }
+  },
+  "jonk-gunshot": {
+    "source": "films/jonk-gunshot-full.mp4",
+    "frame": 313,
+    "wide": {
+      "file": "jonk-gunshot.webp",
+      "sha256": "933f92d12eb0f923833a18f0cf74be32057802c7be9e1bdfda326f28c2fc460a",
+      "bytes": 20588
+    },
+    "mobile": {
+      "file": "jonk-gunshot-mobile.webp",
+      "sha256": "43f12a68b8579a4a7cce44e04b649782202d13a94b9d20698bec92f3999931f1",
+      "bytes": 11068
+    }
+  },
+  "jonk-kjokken": {
+    "source": "films/jonk-kjokken-full.mp4",
+    "frame": 415,
+    "wide": {
+      "file": "jonk-kjokken.webp",
+      "sha256": "aff7fba6c62d5053abc748f2af6fe14a46cb77938cc28f15b0e55213b79ad014",
+      "bytes": 21664
+    },
+    "mobile": {
+      "file": "jonk-kjokken-mobile.webp",
+      "sha256": "a3cdd36d90be77ecb37b68d7398f8da861d48255ab4a8a17a03c6b61ad4aad49",
+      "bytes": 12056
+    }
+  },
+  "jonk-burgerbygg": {
+    "source": "films/jonk-burgerbygg-full.mp4",
+    "frame": 110,
+    "wide": {
+      "file": "jonk-burgerbygg.webp",
+      "sha256": "5547dc322344fe6ff0d51d6974b71b3292d5bd9b5bbcfe663382085de4af8e72",
+      "bytes": 32058
+    },
+    "mobile": {
+      "file": "jonk-burgerbygg-mobile.webp",
+      "sha256": "2eea8a865710ee744fab2dabd3a0d6185c6bb802d57c0417b91fe896087bb6b5",
+      "bytes": 15158
+    }
+  },
+  "jonk-brettet": {
+    "source": "films/jonk-brettet-full.mp4",
+    "frame": 45,
+    "crop": "608:1080:190:0",
+    "wide": {
+      "file": "jonk-brettet.webp",
+      "sha256": "9a97f8b55728e61d8072b238f388a8c6c8bdbc77e628db57a65be499492a7488",
+      "bytes": 39728
+    },
+    "mobile": {
+      "file": "jonk-brettet-mobile.webp",
+      "sha256": "4a37798a1457d2028fdf40bd8f400cc4156afd1bd5675ddcb59a921aa240da9e",
+      "bytes": 21850
+    }
+  },
+  "lens": {
+    "halves": [
+      {
+        "source": "cgi-cases/lens.mp4",
+        "frames": [
+          [
+            96,
+            192
+          ],
+          [
+            0,
+            96
+          ]
+        ]
+      },
+      {
+        "source": "cgi-cases/lens-open-720.mp4",
+        "frames": [
+          [
+            0,
+            192
+          ]
+        ]
+      }
+    ],
+    "loop": {
+      "file": "lens.mp4",
+      "frames": 192,
+      "sha256": "34df5c6efe485ac9adf29acb04f4509707d409a87a10c966d5431f0f6d7e8b93",
+      "bytes": 1012718
+    },
+    "wide": {
+      "file": "lens.webp",
+      "sha256": "78cf4603adfd67cb8c7592db9a45ab80230a046894a96912c307eeedc0a33b9d",
+      "bytes": 43068
+    },
+    "mobile": {
+      "file": "lens-mobile.webp",
+      "sha256": "f400f3515504b0719bcc9d54f33620696e7c298c37f95a42a669e9469f150cc1",
+      "bytes": 15798
+    }
+  },
+  "perfume": {
+    "halves": [
+      {
+        "source": "cgi-cases/perfume.mp4",
+        "frames": [
+          [
+            0,
+            192
+          ]
+        ]
+      },
+      {
+        "source": "cgi-cases/perfume-made.mp4",
+        "frames": [
+          [
+            0,
+            129
+          ],
+          [
+            64,
+            1
+          ]
+        ]
+      }
+    ],
+    "loop": {
+      "file": "perfume.mp4",
+      "frames": 192,
+      "sha256": "afc8bdda68123e375d3609157c75088938f2c5b44738b5dfd49c6dd771636602",
+      "bytes": 1456882
+    },
+    "wide": {
+      "file": "perfume.webp",
+      "sha256": "aa6076f9ba477b181bc74f0d5f761f60d2b39c87af1415d3e85ab07cce02e3bb",
+      "bytes": 82018
+    },
+    "mobile": {
+      "file": "perfume-mobile.webp",
+      "sha256": "7fc4f0a6b3bd4a4eab33c16877d674d68788045b5ea22775bbd2e198f6d6a603",
+      "bytes": 26112
+    }
+  },
+  "grillz": {
+    "halves": [
+      {
+        "source": "cgi-cases/grillz.mp4",
+        "frames": [
+          [
+            48,
+            192
+          ],
+          [
+            0,
+            48
+          ]
+        ]
+      },
+      {
+        "source": "cgi-cases/grillz.mp4",
+        "frames": [
+          [
+            192,
+            288
+          ],
+          [
+            288,
+            192
+          ]
+        ]
+      }
+    ],
+    "loop": {
+      "file": "grillz.mp4",
+      "frames": 192,
+      "sha256": "f34ce51cb839dc2acbd2adfa1318b28d23bc818995842fd8c2c8d91c5e269ec3",
+      "bytes": 2309036
+    },
+    "wide": {
+      "file": "grillz.webp",
+      "sha256": "d9c28e1f8feb3f9378591ff50e5b939468f8988207baa717e5890c9730bb24b5",
+      "bytes": 196010
+    },
+    "mobile": {
+      "file": "grillz-mobile.webp",
+      "sha256": "89728e6f3104277f36394abc6fdf4c9a57e25c3b54f80e48fd8cecdf5ca255a1",
+      "bytes": 66060
+    }
+  }
+}

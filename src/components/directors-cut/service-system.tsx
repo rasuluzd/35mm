@@ -4,7 +4,6 @@ import Link from "next/link";
 import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import type { MediaAsset } from "@/lib/projects";
 import { displayFilmTitle } from "@/lib/display-film-title";
-import { jonkViews, viewsLabel } from "@/lib/jonk";
 import { originalFilm } from "@/lib/original-films";
 import { services } from "@/lib/services";
 import { contactEmail, contactPhone, contactPhoneHref } from "@/lib/site";
@@ -80,21 +79,19 @@ export function Loop({ media, title, line, sizes = "100vw", className = "" }: { 
   </figure>;
 }
 
-/** A vertical clip as a phone: the small cut on every screen (a phone here is never wide), its name and length under it,
- *  and its Instagram views where they are known (src/lib/jonk.ts). `role` names what the clip does in its campaign. */
+/** A vertical clip as a phone: the small cut on every screen (a phone here is never wide), its name and length under it.
+ *  `role` names what the clip does in its campaign. */
 export function Phone({ id, role, className = "" }: { id: string; role?: string; className?: string }) {
-  const { locale, t } = useLanguage(); const film = originalFilm(id); const title = displayFilmTitle(id);
+  const { t } = useLanguage(); const film = originalFilm(id); const title = displayFilmTitle(id);
   const { slot, active } = usePlace();
-  const seen = jonkViews[id] ? viewsLabel(jonkViews[id], locale) : null;
   const media = useMemo<MediaAsset>(() => ({ ...film.media, src: film.media.mobileSrc, poster: film.media.mobilePoster ?? film.media.poster, mobilePoster: undefined }), [film]);
   return <div className={`sv-phone ${className}`} style={{ "--sv-ratio": film.ratio } as CSSProperties}>
     {role && <span className="sv-phone-role">{role}</span>}
-    <FilmTrigger id={id} className="sv-phone-screen" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`) + (seen ? t(`, ${seen} views on Instagram`, `, ${seen} visninger på Instagram`) : "")}>
+    <FilmTrigger id={id} className="sv-phone-screen" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
       <span className="sv-phone-picture" data-preview-slot={slot}><MotionMedia media={media} active={active} className="sv-media" sizes="(max-width: 699px) 46vw, 220px" /></span>
       <PlayDisc size="small" className="sv-phone-play play-disc-hover" />
     </FilmTrigger>
     <span className="sv-phone-line"><strong>{title}</strong><span>{film.duration}</span></span>
-    {seen && <span className="sv-phone-seen">{seen} {t("views", "visninger")}</span>}
   </div>;
 }
 

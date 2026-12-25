@@ -1,30 +1,68 @@
-/* /services: four bands. Each takes the ground of its own page and shows its work in that work's own shape. */
-.kf-site .si-page { --sv-ground: #101b1e; }
-.kf-site .si-head { display: grid; gap: 14px; padding: calc(var(--kf-header) + 22px) var(--sv-gutter) clamp(28px, 3.2vw, 48px); }
-.kf-site .si-head h1 { font-size: clamp(64px, 11vw, 190px); line-height: .82; letter-spacing: -.025em; }
-.kf-site .si-head .sv-say { max-width: 21em; }
-.kf-site .si-head a { color: var(--sv-ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* /services: four words on one screen, and the one that is lit gives the screen its work and that work's colour. */
+.kf-site .tj-page { padding-top: var(--kf-header); }
+.kf-site .tj { position: relative; }
+.kf-site .tj-head a, .kf-site .tj-head u { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.kf-site .tj-words { margin: 0; padding: 0; list-style: none; }
+.kf-site .tj-words :is(a, li > span) { display: block; color: inherit; text-decoration: none; }
+.kf-site .tj-words strong { display: block; font-family: var(--font-display), sans-serif; font-weight: 600; line-height: .8; letter-spacing: -.022em; text-transform: uppercase; white-space: nowrap; }
+.kf-site .tj-words strong + span { display: block; line-height: 1.25; }
+.kf-site .tj-words .sx-arrow { display: inline-block; width: .3em; height: .3em; margin-left: .16em; }
+.kf-site .tj-layer { background: var(--ground); color: var(--type); }
+.kf-site .tj-film .sv-media.motion-media, .kf-site .tj-film .sv-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+/* The words the visitor reads are the layers'; these carry the links, the focus and the reading order. */
+.kf-site .tj-links { color: transparent; }
+.kf-site .tj-links a:focus-visible { outline: 3px solid var(--type); outline-offset: 6px; }
+.kf-site .tj-open { position: absolute; }
 
-.kf-site .si-band > a { display: grid; gap: 20px; padding: clamp(28px, 3.6vw, 58px) var(--sv-gutter); background: var(--sv-ground); color: var(--sv-ink); }
-/* Ink and petrol in turn, as the rest of the site changes its bands. */
-.kf-site :is(.si-kampanje, .si-cgi) { --sv-ground: var(--sv-band); }
-.kf-site .si-copy { display: grid; align-content: center; gap: 12px; min-width: 0; }
-.kf-site .si-copy strong { font-family: var(--font-display), sans-serif; font-size: clamp(46px, 5.5vw, 96px); font-weight: 600; line-height: .86; letter-spacing: -.022em; text-transform: uppercase; hyphens: manual; overflow-wrap: break-word; }
-.kf-site .si-copy strong .sx-arrow { display: inline-block; width: .34em; height: .34em; margin-left: .2em; transition: transform 260ms var(--sv-ease); }
-.kf-site .si-copy > span { max-width: 23em; font-size: clamp(17px, 1.5vw, 22px); line-height: 1.35; color: var(--sv-soft); }
-.kf-site .si-picture { display: flex; align-items: flex-end; gap: var(--sv-gap); min-width: 0; }
-/* Each frame takes width in proportion to its ratio (--a), so a band's frames stand at one height. */
-.kf-site .si-frame { position: relative; flex: var(--a) 1 0; overflow: hidden; background: #172226; }
-
+/* One screen. The seam leans a fifth of the height, the angle the reels in the loop are cut on. */
 @media (min-width: 900px) {
-  .kf-site .si-head { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: 5vw; }
-  .kf-site .si-head .sv-say { margin-bottom: .45em; }
-  .kf-site .si-band > a { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4vw, 64px); align-items: center; }
-  /* The tall pictures keep to about the height of the wide ones. */
-  .kf-site .si-sosialt .si-picture { width: min(100%, 600px); }
+  .kf-site .tj-stage { --x: 43cqw; --lean: 20cqh; container-type: size; position: relative; height: min(calc(100svh - var(--kf-header)), 68vw); min-height: 500px; overflow: hidden; }
+  .kf-site .tj > .tj-head { position: absolute; inset: 0; z-index: 4; color: transparent; pointer-events: none; }
+  .kf-site .tj > .tj-head a { color: transparent; pointer-events: auto; }
+  .kf-site .tj > .tj-head a:focus-visible { outline: 2px solid var(--type); outline-offset: 4px; }
+  .kf-site .tj-head { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(16px, 2vw, 40px) var(--sv-gutter) clamp(18px, 1.9vw, 38px); font-size: clamp(15px, 1vw, 23px); line-height: 1.3; }
+  .kf-site .tj-head :is(h1, .tj-title) { font-family: var(--font-display), sans-serif; font-size: clamp(20px, 1.5vw, 34px); font-weight: 600; line-height: 1; letter-spacing: 0; text-transform: uppercase; }
+
+  .kf-site .tj-layer { position: absolute; inset: 0; z-index: 0; }
+  .kf-site .tj-layer[data-state="was"] { z-index: 1; }
+  .kf-site .tj-layer[data-state="on"] { z-index: 2; }
+  .kf-site .tj-layer[data-state="on"][data-cut] { animation: tj-cut 620ms cubic-bezier(.7, 0, .18, 1) both; }
+  .kf-site .tj-film { position: absolute; inset: 0 0 0 var(--x); overflow: hidden; clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
+  .kf-site .tj-open { inset: 0 0 0 var(--x); z-index: 3; clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
+
+  .kf-site .tj-words { position: absolute; inset: 11.5cqh auto 10.5cqh var(--sv-gutter); display: grid; grid-template-rows: repeat(4, minmax(0, 1fr)); align-items: center; }
+  .kf-site .tj-links { z-index: 3; }
+  .kf-site .tj-words strong { font-size: min(18cqh, 10.4cqw); }
+  .kf-site .tj-words strong + span { margin-top: .8em; font-size: clamp(16px, 1.1cqw, 26px); }
+  /* Only the lit word has its arrow and its line; the rest are the work's second colour. */
+  .kf-site .tj-layer .tj-words li[data-on="false"] { color: var(--rest); }
+  .kf-site .tj-words li[data-on="false"] :is(.sx-arrow, strong + span) { opacity: 0; }
 }
-/* Four abreast would be stamps on a phone: two and two. */
-@media (max-width: 599px) {
-  .kf-site .si-cgi .si-picture { flex-wrap: wrap; }
-  .kf-site .si-cgi .si-frame { flex-basis: calc(50% - var(--sv-gap)); }
+@keyframes tj-cut {
+  from { clip-path: polygon(calc(100% + 20cqh) 0, calc(100% + 20cqh) 0, calc(100% + 20cqh) 100%, 100% 100%); }
+  to { clip-path: polygon(0 0, calc(100% + 20cqh) 0, calc(100% + 20cqh) 100%, -20cqh 100%); }
 }
+
+/* Stacked: a square each, the picture above and the colour below, met on a slope. Tablets stand them two and two. */
+@media (max-width: 899px) {
+  .kf-site .tj > .tj-head { display: grid; gap: 16px; padding: 20px var(--sv-gutter) 24px; font-size: 16px; line-height: 1.35; color: var(--sv-soft); }
+  .kf-site .tj > .tj-head a { color: var(--sv-ink); }
+  .kf-site .tj > .tj-head h1 { font-family: var(--font-display), sans-serif; font-size: clamp(64px, 18.5vw, 132px); font-weight: 600; line-height: .78; letter-spacing: -.025em; text-transform: uppercase; color: var(--sv-ink); }
+  .kf-site .tj-layer .tj-head, .kf-site .tj-open { display: none; }
+  .kf-site .tj-stage { position: relative; display: grid; }
+  .kf-site .tj-layer { container-type: inline-size; position: relative; aspect-ratio: 1; overflow: hidden; }
+  .kf-site .tj-film { position: absolute; inset: 0 0 auto; height: 73cqw; overflow: hidden; clip-path: polygon(0 0, 100% 0, 100% 59cqw, 0 73cqw); }
+  .kf-site .tj-film .sv-media.motion-media :is(img, video) { object-position: 50% 30%; }
+  .kf-site .tj-layer .tj-words li:not([data-on="true"]) { display: none; }
+  .kf-site .tj-layer .tj-words { position: absolute; inset: auto 5.4cqw 5cqw; }
+  .kf-site .tj-words strong { font-size: 18cqw; }
+  .kf-site .tj-words strong + span { margin-top: 2.2cqw; font-size: max(15px, 4.1cqw); }
+  .kf-site .tj-links { position: absolute; inset: 0; display: grid; grid-auto-rows: 1fr; }
+  .kf-site .tj-links a { height: 100%; overflow: hidden; font-size: 0; }
+  .kf-site .tj-links a :is(strong, span) { font-size: inherit; }
+  .kf-site .tj-links a:focus-visible { outline-offset: -6px; }
+}
+@media (min-width: 600px) and (max-width: 899px) { .kf-site .tj-stage, .kf-site .tj-links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+@media (prefers-reduced-motion: reduce) { .kf-site .tj-layer[data-state="on"][data-cut] { animation: none; } }
+:root[data-motion-user-paused="true"] .kf-site .tj-layer[data-state="on"][data-cut] { animation: none; }

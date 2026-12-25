@@ -21,14 +21,16 @@
 .kf-site .sm-all { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; font-size: 14px; font-weight: 500; }
 .kf-site .sm-all svg { width: 18px; height: 18px; }
 
-/* Two rows on wide screens, a wide card beside a tall one; widths follow the shapes, so both pictures share a height. */
+/* Two rows on wide screens; widths follow the shapes, so the pictures in a row share a height: Film beside two reels
+   (16:9 + 9:16 + 9:16), Campaign beside 3D (5:4 + 4:5). */
 .kf-site .sm-cards { display: flex; flex-wrap: wrap; gap: 28px var(--sm-gap); margin: 0; padding: 0; list-style: none; }
 .kf-site .sm-card { min-width: 0; }
-.kf-site .sm-card-film { width: calc((100% - var(--sm-gap)) * 1.7778 / 2.3403); }
-.kf-site .sm-card-sosialt { width: calc((100% - var(--sm-gap)) * .5625 / 2.3403); }
-.kf-site .sm-card-kampanje { width: calc((100% - var(--sm-gap)) * 1.3333 / 2.1333); }
-.kf-site .sm-card-cgi { width: calc((100% - var(--sm-gap)) * .8 / 2.1333); }
+.kf-site .sm-card-film { width: calc((100% - 2 * var(--sm-gap)) * 1.7778 / 2.9028); }
+.kf-site .sm-card-sosialt { width: calc((100% - 2 * var(--sm-gap)) * 1.125 / 2.9028 + var(--sm-gap)); }
+.kf-site .sm-card-kampanje { width: calc((100% - var(--sm-gap)) * 1.25 / 2.05); }
+.kf-site .sm-card-cgi { width: calc((100% - var(--sm-gap)) * .8 / 2.05); }
 .kf-site .sm-card-link { display: grid; gap: 14px; color: inherit; }
+.kf-site .sm-card-pictures { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sm-gap); }
 .kf-site .sm-card-picture { position: relative; aspect-ratio: var(--ratio); overflow: hidden; background: #0b1416; }
 .kf-site .sm-media.motion-media,
 .kf-site .sm-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }

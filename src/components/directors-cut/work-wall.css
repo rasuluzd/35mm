@@ -1,0 +1,100 @@
+/* /work: all the work on one page. The kind's name runs up the margin, so the pictures keep the page's own left edge and
+   need no headings between them. Phones and tablets: a sideways rail per kind. From 1000 px: rows that fill the page,
+   every frame in a row at one height because each column is as wide as its film's own shape. */
+.kf-site .ww-page { --ww-gutter: clamp(22px, 4vw, 76px); --ww-g: 8px; --ww-muted: #9fb0b0; }
+
+.kf-site .ww-head { display: grid; gap: 16px; padding: calc(var(--kf-header) + 20px) var(--ww-gutter) 20px; }
+.kf-site .ww-head h1 { margin: 0; font-family: var(--font-display), sans-serif; font-size: clamp(64px, 18.5vw, 132px); font-weight: 600; line-height: .78; letter-spacing: -.025em; text-transform: uppercase; }
+.kf-site .ww-head nav { display: flex; flex-wrap: wrap; gap: 0 18px; margin-left: -4px; }
+.kf-site .ww-head nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 4px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; line-height: 1; text-decoration: none; text-transform: uppercase; }
+.kf-site .ww-head nav small { font-family: var(--font-instrument), sans-serif; font-size: 11px; font-weight: 400; color: var(--ww-muted); font-variant-numeric: tabular-nums; }
+
+.kf-site .ww { display: grid; gap: 22px; padding-bottom: 48px; }
+.kf-site .ww-kind { --h: clamp(136px, 37vw, 250px); display: grid; grid-template-columns: var(--ww-gutter) minmax(0, 1fr); scroll-margin-top: calc(var(--kf-header) + 14px); }
+.kf-site .ww-margin h2 { margin: 0 auto; writing-mode: vertical-rl; rotate: 180deg; font-family: var(--font-display), sans-serif; font-size: 16px; font-weight: 600; line-height: var(--ww-gutter); letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; }
+
+/* The rail. The rows' wrappers step aside, so a kind's films follow each other in one line. */
+.kf-site .ww-rail { display: flex; gap: var(--ww-g); padding-right: var(--ww-gutter); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; }
+.kf-site .ww-rail::-webkit-scrollbar { display: none; }
+.kf-site :is(.ww-rows, .ww-row) { display: contents; }
+.kf-site .ww-work { flex: none; width: calc(var(--h) * var(--a)); scroll-snap-align: start; }
+
+.kf-site .ww-link { position: relative; display: block; text-decoration: none; }
+.kf-site .ww-link:focus-visible { outline: 3px solid var(--kf-paper); outline-offset: -3px; z-index: 1; }
+.kf-site .ww-frame { position: relative; display: block; aspect-ratio: var(--a); overflow: hidden; background: #0b1416; }
+.kf-site .ww-media.motion-media, .kf-site .ww-media.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+/* Out of play the still stands, also after the loop has run: a hard cut back, as on the homepage's split screen. */
+.kf-site .ww-work[data-on="false"] .ww-media.motion-media video { opacity: 0; }
+.kf-site .ww-caption { display: flex; align-items: baseline; gap: 7px; padding-top: 7px; font-size: 12px; line-height: 1.25; color: var(--ww-muted); font-variant-numeric: tabular-nums; }
+.kf-site .ww-caption strong { min-width: 0; overflow: hidden; font-family: var(--font-display), sans-serif; font-size: 17px; font-weight: 600; line-height: 1.1; color: var(--kf-paper); text-overflow: ellipsis; text-transform: uppercase; white-space: nowrap; }
+.kf-site .ww-caption :is(strong, time) { flex: none; max-width: 100%; }
+.kf-site .ww-caption span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.kf-site .ww-caption time { margin-left: auto; }
+
+/* Reels are phones: rounded, two rows of them to a rail. Their pictures carry their own lettering, so a title only
+   comes up on the one that plays. */
+.kf-site .ww-kind-reels { --h: clamp(158px, 43vw, 300px); }
+.kf-site .ww-kind-reels .ww-rail { display: grid; grid-template-rows: repeat(2, auto); grid-auto-flow: column; grid-auto-columns: max-content; }
+.kf-site :is(.ww-reel .ww-frame, .ww-jonk a) { border-radius: 10px; }
+.kf-site .ww-reel .ww-link:focus-visible { border-radius: 10px; }
+.kf-site .ww-reel .ww-caption { position: absolute; inset: auto 0 0; display: grid; gap: 2px; padding: 34px 9px 8px; border-radius: 0 0 10px 10px; background: linear-gradient(180deg, transparent, #0b1416e6); color: #fff; opacity: 0; }
+.kf-site .ww-reel .ww-caption strong { font-size: 16px; line-height: 1; color: #fff; white-space: normal; text-wrap: balance; }
+.kf-site .ww-reel .ww-caption time { margin: 0; }
+.kf-site .ww-reel[data-on="true"] .ww-caption { opacity: 1; }
+/* The wall's last place: JØNK's petrol and green, and the way to the whole project. In the two-row rail it stands the full
+   height at the end; on the wide wall it is the twenty-seventh cell. */
+.kf-site .ww-jonk { grid-row: span 2; }
+.kf-site .ww-jonk a { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; width: calc(var(--h) * 9 / 16); height: 100%; padding: 12px 8px; overflow: hidden; background: #243739; color: #dce2df; text-decoration: none; }
+.kf-site .ww-jonk a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #05513e; clip-path: polygon(100% 44%, 100% 100%, 0 100%, 0 82%); }
+.kf-site .ww-jonk strong { font-family: var(--font-display), sans-serif; font-size: 40px; font-weight: 600; line-height: .8; letter-spacing: -.02em; text-shadow: .045em .045em 0 #05513e; }
+.kf-site .ww-jonk span { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; font-size: 12px; line-height: 1.2; }
+.kf-site .ww-jonk svg { flex: none; width: 11px; height: 11px; }
+
+@media (min-width: 1000px) {
+  .kf-site .ww-page { --ww-g: clamp(6px, .55vw, 12px); }
+  .kf-site .ww-head { grid-template-columns: auto minmax(0, 1fr); align-items: last baseline; column-gap: 5vw; padding-top: calc(var(--kf-header) + 32px); padding-bottom: clamp(24px, 2.2vw, 42px); }
+  .kf-site .ww-head h1 { font-size: clamp(104px, 8.6vw, 190px); }
+  .kf-site .ww-head nav { justify-content: flex-end; gap: 0 clamp(14px, 1.7vw, 40px); margin: 0 -4px 0 0; }
+  .kf-site .ww-head nav a { font-size: clamp(18px, 1.45vw, 32px); }
+  .kf-site .ww-head nav small { font-size: clamp(11px, .75vw, 15px); }
+
+  .kf-site .ww { gap: clamp(26px, 2.5vw, 54px); padding-bottom: clamp(56px, 5vw, 110px); }
+  .kf-site .ww-kind { --c: clamp(30px, 2.15vw, 46px); --r: clamp(6px, .6vw, 14px); container-type: inline-size; position: relative; display: block; padding-inline: var(--ww-gutter); }
+  .kf-site .ww-margin { position: absolute; inset: 0 auto 0 0; width: var(--ww-gutter); }
+  .kf-site .ww-margin h2 { position: sticky; top: calc(var(--kf-header) + 14px); font-size: clamp(19px, 1.62vw, 36px); }
+
+  .kf-site .ww-rail { display: block; padding: 0; overflow: visible; }
+  .kf-site .ww-rows { display: grid; row-gap: var(--r); }
+  .kf-site .ww-row { display: grid; grid-template-columns: var(--cols); column-gap: var(--ww-g); }
+  .kf-site .ww-work { width: auto; }
+  .kf-site .ww-caption { height: var(--c); padding-top: clamp(6px, .5vw, 11px); font-size: clamp(12px, .78vw, 16px); }
+  .kf-site .ww-caption strong { font-size: clamp(16px, 1.12vw, 25px); }
+  /* The lead is as wide as makes it exactly as tall as the rows beside it: H = ((W - g)·k - g·m + c + r) / (1 + lead·k). */
+  .kf-site .ww-rail[data-lead="true"] { display: grid; grid-template-columns: calc(var(--lead) * ((100cqi - var(--ww-g)) * var(--k) - var(--ww-g) * var(--m) + var(--c) + var(--r)) / (1 + var(--lead) * var(--k))) minmax(0, 1fr); gap: var(--r) var(--ww-g); }
+  .kf-site .ww-rail > .ww-row { grid-column: 1 / -1; }
+
+  .kf-site .ww-kind-reels .ww-rail { grid-template-rows: none; grid-template-columns: repeat(9, minmax(0, 1fr)); grid-auto-flow: row; grid-auto-columns: auto; gap: var(--ww-g); }
+  .kf-site .ww-kind-reels { padding-bottom: clamp(8px, .6vw, 14px); }
+  .kf-site .ww-reel .ww-caption { height: auto; padding: 5cqi .8cqi .8cqi; }
+  .kf-site .ww-reel .ww-caption strong { font-size: clamp(15px, 1.12vw, 25px); }
+  .kf-site .ww-jonk { grid-row: auto; }
+  .kf-site .ww-jonk a { width: 100%; padding: 1cqi .8cqi; }
+  .kf-site .ww-jonk strong { font-size: 4.6cqi; }
+  .kf-site .ww-jonk span { font-size: clamp(14px, 1.05cqi, 22px); }
+  .kf-site .ww-jonk svg { width: 1.1cqi; height: 1.1cqi; }
+
+  .kf-site .ww-kind-3d .ww-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ww-g); }
+}
+
+/* The film in play holds; everything else steps back. */
+.kf-site .ww-frame::after { content: ""; position: absolute; inset: 0; background: var(--kf-ink); opacity: 0; pointer-events: none; transition: opacity 260ms; }
+@media (hover: hover) {
+  .kf-site :is(.ww-film, .ww-study) .ww-caption, .kf-site .ww-jonk { transition: opacity 260ms; }
+  .kf-site .ww:has(.ww-work[data-on="true"]) .ww-work[data-on="false"] .ww-frame::after { opacity: .56; }
+  .kf-site .ww:has(.ww-work[data-on="true"]) :is(.ww-film, .ww-study)[data-on="false"] .ww-caption, .kf-site .ww:has(.ww-work[data-on="true"]) .ww-jonk { opacity: .44; }
+  .kf-site .ww-head nav a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 6px; }
+  .kf-site .ww-jonk a:hover::before { clip-path: polygon(100% 0, 100% 100%, 0 100%, 0 38%); }
+  .kf-site .ww-jonk a::before { transition: clip-path 420ms cubic-bezier(.16, 1, .3, 1); }
+}
+/* A narrow window with a mouse has no finger to swipe with, so its rails show their scrollbar. */
+@media (max-width: 999px) and (hover: hover) { .kf-site .ww-rail { padding-bottom: 6px; scrollbar-width: thin; scrollbar-color: #4b6265 transparent; } }

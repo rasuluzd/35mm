@@ -17,11 +17,11 @@ function readArchiveOrigin() {
   try {
     const origin = sessionStorage.getItem("35mm:archive-origin");
     if (origin && /^\/work(?:[?#]|$)/.test(origin)) return origin;
-  } catch { /* The plain archive remains usable when browser storage is blocked. */ }
-  return "/work#archive";
+  } catch { /* The plain page remains usable when browser storage is blocked. */ }
+  return "/work";
 }
 export function BackLink({ href, children, archive = false }: { href: string; children: ReactNode; archive?: boolean }) {
-  const origin = useSyncExternalStore(subscribeToOrigin, readArchiveOrigin, () => "/work#archive");
+  const origin = useSyncExternalStore(subscribeToOrigin, readArchiveOrigin, () => "/work");
   return <Link className="ss-back" href={archive ? origin : href} prefetch={false} onNavigate={() => { if (archive) { try { sessionStorage.setItem("35mm:archive-restore", origin); } catch { /* Navigation still works without storage. */ } } }}><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7" stroke="currentColor" strokeWidth="1.6" /></svg>{children}</Link>;
 }
 

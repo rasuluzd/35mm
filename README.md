@@ -12,16 +12,17 @@ npm run dev          # http://127.0.0.1:3000
 npm run check        # typecheck + lint
 node --test tests/site-content.test.mjs
 npm run build
+AUDIT_ORIGIN=http://127.0.0.1:3000 node scripts/site-content-audit.mjs   # every route, in both languages, on a running site
 ```
 
 Before changing Next.js code, read the relevant guide in `node_modules/next/dist/docs/` (see `AGENTS.md`).
 
 ## Routes
 
-- `/` — Kryssfelt hero, Klippet film programme, a split screen of four works with the way to all of them, the services mixer (Film, Kampanje, Sosialt, 3D og CGI), contact.
-- `/work`, `/work/[slug]` — editorial archive (filters, search, list view, pagination) and project pages.
-- `/services`, `/services/[slug]`, `/services/3d-modellering` — service index, service pages, 3D and CGI (a perfume from drawing to picture, a lens that comes apart, and four examples).
-- `/studio` — what 35MM is, the 35MM mark in 3D and links into the services.
+- `/` — the reel over the whole screen, three films in one picture, the projects shelf, four service cards (Film, Sosialt, Kampanje, 3D og CGI), a split screen of four works with the way to all of them, contact.
+- `/work`, `/work/[slug]` — all the work on one page, by kind (`src/lib/work-groups.ts`), and project pages.
+- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (a perfume from drawing to picture, a lens that comes apart, and four examples).
+- `/studio` — what 35MM is, the people behind it (`src/lib/studio.ts`; portraits go in `public/media/studio/`) and links into the services.
 - `/contact` — phone, address, "Book et møte" (Cal.com) and the enquiry form (sent through Formspree; without a form ID it opens an email draft instead).
 - `/privacy` — the privacy notice (GDPR art. 13/14) and the storage the site uses. It lists only the services that are switched on. Every page's close carries the company line (Syntax Studio AS, org. no., address) that ehandelsloven § 8 requires.
 
@@ -29,13 +30,15 @@ Norwegian and English are supported.
 
 ## Where things live
 
-- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `work-split` (four works on one screen), `services-mixer` (homepage services), `format-family`, `illustrations/` (service process scenes), `archive-reel`, `project-film`, `services-parts` + one module per services route (`services-index`, `services-pages`, `cgi-page`), `studio-page`, `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
-- Content: `src/lib/original-films.ts` (film registry), `services.ts`, `cgi.ts` (the 3D page's examples and films), `work-notes.ts` (one line per film for link previews), `home-program.ts` (placements, checked by the tests).
-- Media: `public/media/films` (previews and full films), `klippet` (homepage clips), `frames` (stills decoded from the films, used as posters), `cgi-cases` (the 3D page's films and the 35MM mark, each full size and 720 px, with frame-0 posters), `process` (the service figures' footage, storyboard panels and thumbnail sprites), `social` (one 1200 × 630 JPEG per film for link previews).
+- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `work-split` (four works on one screen), `project-shelf` (JØNK, PUMA, Guangzhou), `services-mixer` (homepage services), `work-wall` (the work page), `project-film`, `service-system` and `service-kit` + one module per services route (`services-index`, `service-film`, `service-social`, `service-campaign`, `cgi-page`), `studio-page`, `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
+- Content: `src/lib/original-films.ts` (film registry), `services.ts`, `cgi.ts` (the 3D page's examples and films), `work-notes.ts` (one line per film for link previews), `studio.ts` (the people behind 35MM), `work-groups.ts` (the work page's order), `home-program.ts` (placements, checked by the tests).
+- Media: `public/media/films` (previews and full films), `klippet` (the homepage's and the service pages' clips), `work` (one chosen still per work for the work page, and the loops of its three 3D pairs), `frames` (stills decoded from the films, used as posters), `cgi-cases` (the 3D page's films and the 35MM mark, each full size and 720 px, with frame-0 posters), `process` (the service figures' footage, storyboard panels and thumbnail sprites), `social` (one 1200 × 630 JPEG per film for link previews).
 
 ## Media pipelines
 
-- Films: `scripts/encode-monolith.py` from the supplied source folder; audit in `assets/footage-audit/`.
+- Films: `scripts/encode-monolith.py` and `scripts/encode-films.py` from the supplied source files; audit in `assets/footage-audit/`. They cut by the second, so run `scripts/encode-clean-edges.py` after them: it re-cuts the loops by frame number, so none opens or closes on a sliver of another shot.
+- Work page: `scripts/encode-work-stills.py` cuts the still each film and reel stands on, and the three 3D pairs with their loops.
+- Homepage films: `scripts/encode-klippet.py`. Service cards, and the scene and reels on the film and social pages: `scripts/encode-service-cards.py`. Services index: `scripts/encode-services-stage.py`. All three write their hashes to `public/media/klippet/provenance.json`, which the tests check.
 - Homepage split screen: `scripts/encode-work-split.py` cuts four passages and the four stills they stand on from the finished films, by frame number, with a 4:5 phone reframe of each.
 - Project stills: `scripts/extract-film-frames.py`.
 - CGI: `assets/cgi-cases/`. One script per study builds its scene in Blender 5.2 with the shared `studio.py`; the scenes are not kept, the scripts are. The commands stand at the top of each file:
@@ -51,7 +54,7 @@ Norwegian and English are supported.
 
 ## Performance
 
-Measure Lighthouse on a production build (`npm run build`, then `npm start`), not on `next dev`: the dev server ships unminified code and its own tooling, and scores tens of points lower. Keep what helped: no font preload that the first screen does not use, below-the-fold posters that wait for hydration (`MotionMedia deferPoster`), GSAP behind `loadScrollMotion()`, one page module per services route so the process illustrations stay on the service pages, and no CSS for classes that no longer exist.
+Measure Lighthouse on a production build (`npm run build`, then `npm start`), not on `next dev`: the dev server ships unminified code and its own tooling, and scores tens of points lower. Keep what helped: no font preload that the first screen does not use, below-the-fold posters that wait for hydration (`MotionMedia deferPoster`), GSAP behind `loadScrollMotion()`, one page module per services route, and no CSS for classes that no longer exist.
 
 ## Configuration
 

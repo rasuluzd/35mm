@@ -1,10 +1,9 @@
 // Display titles in natural casing for the public editorial surfaces.
-// Ids, slugs and media paths keep their original working names (solstreif, jewels, passages …),
+// Ids, slugs and media paths keep their original working names (megamo, passages, the-team …),
 // so links and files stay stable while the visible title changes.
 const titles: Record<string, string> = {
   ilden: "Ilden puster liv",
   tokyo: "Døgnåpent",
-  jewels: "Iskaldt",
   megamo: "Overhand",
   texyy: "Helt Texas",
   "the-team": "Motionview",
@@ -51,6 +50,7 @@ const titles: Record<string, string> = {
   utoya: "Utøya",
   flamme: "Flamme",
   lalux: "Lalux",
+  "in-the-matrix": "In the Matrix",
 };
 
 export function displayFilmTitle(id: string, fallback?: string): string {

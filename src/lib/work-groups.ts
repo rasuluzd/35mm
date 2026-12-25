@@ -1,0 +1,32 @@
+import type { Copy } from "./services";
+
+// /work: all the work on one page, each kind standing together. Client work first, then the studio's own films.
+// Every film, every reel and every 3D study is here exactly once (the tests check it), so a new work gets a place in one
+// of these lists and a still in scripts/encode-work-stills.py.
+//
+// `lead` stands large beside `rows`, and `last` is a row of its own under them; a group without a lead is its rows alone.
+// A film is filed as a commercial or a short film: the owner wants no other names for the kinds of film. On wide screens every row is as wide as the
+// page and its frames share one height, so a row of films is a sentence: three to five of them, never two alike side by side.
+export type WorkGroup = { id: string; name: Copy; lead?: string; rows: string[][]; last?: string[] };
+
+export const filmGroups: WorkGroup[] = [
+  { id: "reklame", name: { nb: "Reklame", en: "Commercials" }, lead: "pakken", rows: [["the-team", "megamo", "lalux"], ["savastan", "flamme", "glans"]] },
+  { id: "kortfilm", name: { nb: "Kortfilm", en: "Short films" }, lead: "ilden", rows: [["pauserommet", "grasrota", "brodre"], ["darlig-taper", "lokern", "utoya"]], last: ["spillervinne", "hoang", "fairlane", "gatelys"] },
+  { id: "reise", name: { nb: "Reise", en: "Travel" }, rows: [["tokyo", "osaka", "passages", "guangzhou"]] },
+];
+
+/** What a title alone doesn't say: who the film is for, or where it was shot. The words are the films' own categories. */
+export const details: Record<string, string> = { pakken: "PUMA", flamme: "Espoil Hope", glans: "Lalux", tokyo: "Tokyo", passages: "Japan" };
+
+// The reels in reading order, nine to a row on wide screens: people, food and lettering take turns, so the wall never
+// shows two burgers side by side. The first is an ad for an album, the other twenty-five are JØNK's; the wall ends on the way
+// to that project's own page.
+export const reels = [
+  "in-the-matrix", "jonk-burgerbygg", "jonk-oskar-mathea", "jonk-wingman", "jonk-villain", "jonk-grorud", "jonk-gulldressen", "texyy", "jonk-bjorvika",
+  "jonk-10kr", "jonk-appen", "jonk-apent", "jonk-kjokken", "jonk-smakstest", "jonk-premien", "jonk-oskar", "jonk-gunshot", "jonk-intervju",
+  "jonk-kombo", "jonk-milkshake", "jonk-mathea", "jonk-brasil", "jonk-sheriff", "jonk-mal", "jonk-chicken", "jonk-brettet",
+];
+
+export const filmsOf = ({ lead, rows, last }: WorkGroup) => [...(lead ? [lead] : []), ...rows.flat(), ...(last ?? [])];
+/** Every film in the page's order, with JØNK where its reels stand: what comes after a film on its page and in the player. */
+export const workOrder: string[] = [...filmGroups.slice(0, 2).flatMap(filmsOf), "jonk", ...filmGroups.slice(2).flatMap(filmsOf)];

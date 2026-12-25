@@ -16,7 +16,7 @@ FILMS = os.path.join(ROOT, "public", "media", "films")
 OUT = os.path.join(ROOT, "public", "media", "frames")
 FFMPEG = r"C:\Users\rasul\AppData\Local\Programs\Python\Python313\Lib\site-packages\imageio_ffmpeg\binaries\ffmpeg-win-x86_64-v7.1.exe"
 os.makedirs(OUT, exist_ok=True)
-ids = {"ilden": "ilden", "tokyo": "tokyo", "oslo": "oslo", "jewels": "jewels", "megamo": "megamo", "texyy": "texyy",
+ids = {"ilden": "ilden", "tokyo": "tokyo", "oslo": "oslo", "megamo": "megamo", "texyy": "texyy",
        "the-team": "the-team", "hoang": "hoang", "brodre": "brodre", "darlig-taper": "darlig-taper",
        "spillervinne": "spillervinne", "lokern": "lokern", "pauserommet": "pauserommet", "passages": "passages",
        "solstreif": "shadows-of-evil"}

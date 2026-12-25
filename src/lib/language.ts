@@ -21,13 +21,11 @@ const strings: Record<string, string> = {
   "A figure in warm light stands before a blue gate, surrounded by fire.": "En person i varmt lys står foran en blå port, omgitt av ild.",
   "People and illuminated signs on a street in Tokyo.": "Mennesker og lysende skilt i en gate i Tokyo.",
   "A man looks up in an Oslo street, warm buildings behind him.": "En mann ser opp i en gate i Oslo, med varme fasader bak seg.",
-  "A close-up of silver, diamond-set dental jewellery on a pink cast.": "Nærbilde av sølvfargede tannsmykker med diamanter på en rosa avstøpning.",
   "A boxer in headgear in the darkness of a boxing gym.": "En bokser med hjelm i en mørk boksehall.",
   "A freshly assembled burger filmed up close in a kitchen.": "En nylaget burger filmet på nært hold på et kjøkken.",
   "An eye and a face in warm amber light.": "Et øye og et ansikt i varmt ravfarget lys.",
   "Pedestrians passing the camera in Tokyo.": "Fotgjengere passerer kameraet i Tokyo.",
   "A man walks toward the camera in an Oslo street.": "En mann går mot kameraet i en gate i Oslo.",
-  "A macro view of the stones and metal in dental jewellery.": "Makrobilde av steinene og metallet i tannsmykker.",
   "A gloved boxer waits beside the red ring ropes.": "En bokser med hansker venter ved de røde ringtauene.",
   "A burger held in a gloved hand in a kitchen.": "En burger holdes i en hånd med hanske på et kjøkken.",
   "A face in warm light in Ilden puster liv.": "Et ansikt i varmt lys i Ilden puster liv.",
@@ -83,9 +81,10 @@ const strings: Record<string, string> = {
   "A burger, a milkshake and chicken fries swap places on a tray.": "En burger, en milkshake og chicken fries bytter plass på et brett.",
   "Three milkshakes in a row on a counter.": "Tre milkshakes på rad på en disk.",
   "A gloved hand holds a box of loaded chicken fries.": "En hånd med hanske holder en boks med chicken fries.",
-  "City portrait": "Byportrett", "Product": "Produkt", "Culture": "Kultur", "Portrait": "Portrett", "Landscape": "Liggende",
+  "A man in a beanie and wired earphones looks up on a lit street at night, with sound waves in the air around him.": "En mann med lue og ledning i ørene ser opp på en opplyst gate om kvelden, med lydbølger i lufta rundt seg.",
+  "Short film": "Kortfilm", "Commercial": "Reklame", "City portrait": "Byportrett", "Product": "Produkt", "Culture": "Kultur", "Portrait": "Portrett", "Landscape": "Liggende",
   "Sport / Apparel": "Sport / Bekledning", "Food / Social": "Mat / Social", "Fashion / Campaign": "Mote / Kampanje",
-  "Short-form": "Kortformat", "Music / Culture": "Musikk / Kultur", "Visual essay": "Visuelt essay",
+  "Short-form": "Kortformat", "Visual essay": "Visuelt essay",
 };
 const englishStrings = Object.fromEntries(Object.entries(strings).map(([en, nb]) => [nb, en]));
 export function localizedText(value: string, locale: Locale) {
@@ -103,7 +102,4 @@ export function localizedProject(project: Project, locale: Locale): Project {
     bts: project.bts.map((item) => ({ ...item, title: localizedText(item.title, locale), media: localizedMedia(item.media, locale) })),
     credits: project.credits.map((credit) => ({ ...credit, role: localizedText(credit.role, locale), name: localizedText(credit.name, locale) })),
   };
-}
-export function categoryLabel(category: string, locale: Locale): string {
-  return locale === "en" ? ({ Atmosphere: "Travel" }[category] || category) : ({ All: "Alle", Fashion: "Mote", Movement: "Bevegelse", Atmosphere: "Reise", Portrait: "Portrett", Commercial: "Reklame", "Music video": "Musikkvideo", Culture: "Kultur", Documentary: "Dokumentar", "Post-production": "Etterarbeid", Experiment: "Eksperiment", Campaign: "Kampanje", Content: "Innhold", Product: "Produkt", "Social content": "Sosialt innhold" }[category] || localizedText(category, locale));
 }

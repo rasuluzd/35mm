@@ -32,6 +32,11 @@
 .kf-site .sv-head h2 { font-size: clamp(42px, 5.8vw, 100px); line-height: .86; letter-spacing: -.022em; text-wrap: balance; }
 .kf-site .sv-head p { max-width: 33em; }
 
+/* Under an opening: what the service is, in two sentences, and the two ways on. */
+.kf-site .sv-intro { display: grid; gap: 14px clamp(28px, 4vw, 64px); padding: clamp(28px, 3.4vw, 60px) var(--sv-gutter) clamp(30px, 3.6vw, 64px); }
+.kf-site .sv-intro .sv-say { max-width: 27em; }
+@media (min-width: 900px) { .kf-site .sv-intro { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; } .kf-site .sv-intro .sv-actions { justify-content: flex-end; } }
+
 /* The services as tabs, under the header. */
 .kf-site .sv-tabs { display: flex; align-items: center; gap: 0 clamp(14px, 1.8vw, 26px); padding: calc(var(--kf-header) + 4px) var(--sv-gutter) 0; font-family: var(--font-display), sans-serif; font-size: 16px; font-weight: 600; line-height: 1; letter-spacing: .05em; text-transform: uppercase; }
 .kf-site .sv-tabs ul { display: flex; flex-wrap: wrap; gap: 0 clamp(14px, 1.8vw, 26px); }
@@ -71,7 +76,6 @@
 .kf-site .sv-phone-play { --disc: 36px; position: absolute; z-index: 2; right: 8px; bottom: 8px; }
 .kf-site .sv-phone-line { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 12px; line-height: 1.2; font-variant-numeric: tabular-nums; }
 .kf-site .sv-phone-line strong { min-width: 0; overflow: hidden; font-family: var(--font-display), sans-serif; font-size: 16px; font-weight: 600; letter-spacing: .01em; text-transform: uppercase; white-space: nowrap; text-overflow: ellipsis; }
-.kf-site .sv-phone-seen { margin-top: -4px; font-size: 12px; line-height: 1.2; opacity: .85; font-variant-numeric: tabular-nums; }
 @media (hover: hover) {
   .kf-site :is(.sv-frame-play, .sv-phone-play) { opacity: 0; transition: opacity 200ms; }
   .kf-site :is(.sv-frame-screen, .sv-phone-screen):is(:hover, :focus-visible) :is(.sv-frame-play, .sv-phone-play) { opacity: 1; }

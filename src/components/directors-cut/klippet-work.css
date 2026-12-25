@@ -1,138 +1,68 @@
-.kf-site .kp-body { --kp-gutter:clamp(22px,4vw,76px); position:relative; background:#101b1e; color:#dce2df; padding-top:clamp(24px,5svh,54px); }
-.kf-site .kp-work { position:relative; scroll-margin-top:var(--kf-header); }
-.kf-site .kp-stage { position:relative; background:#101b1e; }
-.kf-site .kp-shot { position:relative; margin:0; background:#101b1e; }
-.kf-site .kp-shot-attention { position:relative; overflow:hidden; isolation:isolate; }
-.kf-site .kp-screen { position:absolute; inset:0; display:block; overflow:hidden; background:#243739; }
-.kf-site .kp-footage.motion-media { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; }
-.kf-site .kp-footage.motion-media :is(picture,img,video) { width:100%; height:100%; object-fit:cover; }
-.kf-site .kp-screen-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 45%,#101b1e18 65%,#101b1ed9 100%); }
-.kf-site .kp-screen-trigger { position:absolute; inset:0; z-index:1; display:block; }
-.kf-site .kp-screen-trigger:focus-visible { outline-offset:-6px; }
-.kf-site .kp-caption { position:absolute; z-index:2; inset:auto var(--kp-gutter) 24px; pointer-events:none; }
-.kf-site .kp-caption h3 { margin:0; max-width:100%; font-family:var(--font-display),sans-serif; font-size:clamp(52px,12.4vw,112px); font-weight:600; line-height:.88; letter-spacing:-.025em; text-transform:uppercase; text-wrap:balance; }
-.kf-site .kp-about { display:inline-flex; align-items:center; gap:8px; min-height:44px; margin-top:14px; font-size:13px; pointer-events:auto; text-decoration:underline; text-underline-offset:5px; }
-.kf-site .kp-about svg { width:14px; height:14px; flex-shrink:0; }
-/* The shared play disc (player/play.css) with its own hover and focus; only its place is set here. */
-.kf-site .kp-play { position:absolute; z-index:1; right:var(--kp-gutter); top:26px; }
-.kf-site .kp-shot-pauserommet .kp-footage.motion-media :is(img,video) { object-position:54% center; }
-.kf-site .kp-sensor { position:absolute; left:0; width:100%; pointer-events:none; }
-.kf-site .kp-dim { position:absolute; inset:0; z-index:3; background:#0a1214; opacity:0; pointer-events:none; }
+/* The homepage's three films stand together in one picture, cut in three on the 35mm seam. One is open and takes half the
+   width; the other two wait beside it, each on the middle of its own still. The picture is lower than the window, so the
+   next section shows under it. Phones, and tablets held upright: one over the other, all three on one screen. */
+.kf-site .kp-body { --kp-gutter: clamp(22px, 4vw, 76px); position: relative; background: #101b1e; color: #dce2df; }
+.kf-site .kp-work { scroll-margin-top: var(--kf-header); }
+.kf-site .kp-strip { --kp-gap: 1.5px; position: relative; overflow: hidden; }
+.kf-site .kp-film { margin: 0; }
+.kf-site .kp-trigger { position: absolute; inset: 0; display: block; color: #fff; }
+.kf-site .kp-footage.motion-media { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; }
+.kf-site .kp-footage.motion-media :is(picture, img, video) { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; object-fit: cover; }
+/* What a low picture loses goes from the foot, under the title, before it goes from the heads. */
+.kf-site .kp-footage.motion-media :is(img, video) { object-position: 50% 35%; }
+.kf-site .kp-megamo .kp-footage.motion-media :is(img, video) { object-position: 50% 0; }
+.kf-site .kp-ilden .kp-footage.motion-media :is(img, video) { object-position: 50% 22%; }
+.kf-site .kp-shade { position: absolute; inset: 0; background: linear-gradient(0deg, #0a1214d9 0, #0a121499 18%, #0a121400 52%); }
+.kf-site .kp-caption { position: absolute; pointer-events: none; }
+.kf-site .kp-caption :is(h3, p) { margin: 0; padding: 0; }
+.kf-site .kp-caption h3 { font-family: var(--font-display), sans-serif; font-size: clamp(40px, 7vw, 58px); font-weight: 600; line-height: .88; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; color: #eef2f0; }
+.kf-site .kp-caption p { margin-top: 9px; font-size: 13px; line-height: 1.2; color: #dce2df; }
+.kf-site .kp-caption p span { margin-left: 12px; font-variant-numeric: tabular-nums; color: #dce2dfb3; }
+.kf-site .kp-about { display: none; }
+/* The slices' edges would cut an outline off, so the ring stands on the disc. */
+.kf-site .kp-trigger:focus-visible { outline: none; }
+.kf-site .kp-trigger:focus-visible .kp-play { outline: 2px solid #dce2df; outline-offset: 4px; }
 
-/* Screenings: phones, tablets, short screens, reduced motion and the manual pause.
-   Each film fills the frame under the header and holds there before the next one arrives over it.
-   --kp-lift is how much taller the screen gets when a mobile toolbar retracts: the picture bleeds into it,
-   the caption stays on the small viewport, and the hold keeps the next film out of that strip. */
-.kf-site .kp-work:not([data-cinema="true"]) { --kp-sv:100vh; --kp-lv:100vh; --kp-h:calc(var(--kp-sv) - var(--kf-header)); --kp-lift:calc(var(--kp-lv) - var(--kp-sv)); --kp-hold:calc(var(--kp-sv) * .46); --kp-slant:min(36vw,24svh); }
-@supports (height:100svh) { .kf-site .kp-work:not([data-cinema="true"]) { --kp-sv:100svh; --kp-lv:100lvh; } }
-/* Phones and short screens: the first film follows the hero directly, with no band of ink between them. */
-@media (max-width:900px), (max-height:599px) { .kf-site .kp-body[data-cinema="false"] { padding-top:0; } }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-shot { position:sticky; top:var(--kf-header); height:var(--kp-h); }
-/* The hold sits above the incoming film: a sticky box is released by its margin box, so a bottom margin would let the pinned films go early. */
-.kf-site .kp-work:not([data-cinema="true"]) .kp-shot:not(:first-of-type) { margin-top:var(--kp-hold); }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-shot:focus-within { z-index:1; }
-/* Attention reads these in-flow sensors: a film keeps the frame through its hold and hands over halfway through the cut. */
-.kf-site .kp-work:not([data-cinema="true"]) .kp-sensor { top:calc(var(--i) * (var(--kp-h) + var(--kp-hold))); height:calc(var(--kp-h) + var(--kp-hold)); }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-sensor:last-child { height:var(--kp-h); }
-.kf-site .kp-work[data-quiet="true"]:not([data-cinema="true"]) .kp-shot { position:relative; top:auto; margin-top:0; }
-.kf-site .kp-work[data-quiet="true"]:not([data-cinema="true"]) .kp-sensor { top:calc(var(--i) * var(--kp-h)); height:var(--kp-h); }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-shot-attention { height:100%; overflow:visible; }
-.kf-site .kp-work:not([data-cinema="true"]) :is(.kp-screen,.kp-dim) { bottom:calc(-1 * var(--kp-lift)); }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-shot:last-of-type :is(.kp-screen,.kp-dim),
-.kf-site .kp-work[data-quiet="true"]:not([data-cinema="true"]) :is(.kp-screen,.kp-dim) { bottom:0; }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-screen { overflow:clip; }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-footage.motion-media :is(img,video) { object-position:var(--kp-focus,50% 50%); }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-shot-pauserommet[data-frame="landscape"] { --kp-focus:54% 50%; }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-shot-megamo[data-frame="portrait"] { --kp-focus:50% 30%; }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-screen-shade { background:linear-gradient(180deg,#0a121473 0,#0a121400 min(120px,18%)),linear-gradient(0deg,#0a1214f2 0,#0a1214ea var(--kp-lift),#0a1214c4 calc(var(--kp-lift) + 21%),#0a121452 calc(var(--kp-lift) + 41%),#0a121400 calc(var(--kp-lift) + 60%)); }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-play { display:none; }
-.kf-site .kp-slate { position:absolute; z-index:2; top:18px; left:var(--kp-gutter); right:var(--kp-gutter); display:flex; justify-content:space-between; gap:16px; margin:0; pointer-events:none; font:600 12px/1 var(--font-display),sans-serif; letter-spacing:.14em; text-transform:uppercase; color:#dce2dfd9; text-shadow:0 1px 10px #0a121499; }
-.kf-site .kp-slate b { font-weight:inherit; color:#d4aa75; }
-.kf-site .kp-slate-rule { display:none; }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-caption { bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px)); }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-caption h3 { font-size:clamp(46px,min(17.5vw,15svh),150px); line-height:.86; letter-spacing:-.02em; color:#eef2f0; }
-.kf-site .kp-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 20px; margin-top:20px; }
-.kf-site .kf-page a.kp-watch,.kf-site a.kp-watch { display:inline-flex; align-items:center; gap:12px; min-height:52px; padding:0 18px 0 9px; background:#dce2df; color:#101b1e; font-size:15px; font-weight:500; line-height:1; text-decoration:none; pointer-events:auto; transition:background 200ms; }
-/* The play mark sits in the pill's own disc (player/play.css), inset evenly on three sides. */
-.kf-site .kp-watch:hover { background:#fff; }
-.kf-site .kp-watch:hover .play-pill-disc { transform:scale(1.08); }
-.kf-site .kp-watch:focus-visible { outline-offset:3px; }
-.kf-site .kp-runtime { margin-left:2px; padding-left:12px; border-left:1px solid #101b1e40; font-variant-numeric:tabular-nums; color:#101b1eb3; line-height:18px; }
-.kf-site .kp-work:not([data-cinema="true"]) .kp-about { min-height:52px; margin:0; font-size:15px; color:#dce2df; text-decoration-thickness:1px; text-underline-offset:5px; }
-
-/* The next screening arrives on the site's diagonal seam, flattens as it lands, and its caption rises last;
-   its slate appears only once the seam is flat. Beneath it the previous film dims under its title: the description
-   and the actions leave before the seam reaches them, the title and slate stay until the picture is wiped over them.
-   The first film follows the hero on a straight edge; the seam is kept for the cuts between films. */
-@keyframes kp-seam {
- 0%,45% { clip-path:polygon(0 var(--kp-slant),100% 0,100% calc(100% + var(--kp-lift)),0 calc(100% + var(--kp-lift))); }
- 90%,100% { clip-path:polygon(0 0,100% 0,100% calc(100% + var(--kp-lift)),0 calc(100% + var(--kp-lift))); }
-}
-@keyframes kp-settle { from { transform:scale(1.08); } 90%,to { transform:none; } }
-@keyframes kp-arrive { 0%,50% { opacity:0; transform:translateY(16px); } 88%,to { opacity:1; transform:none; } }
-@keyframes kp-slate-in { 0%,92% { opacity:0; } to { opacity:1; } }
-@keyframes kp-leave { to { opacity:0; transform:translateY(-12px); } }
-@keyframes kp-fade-out { to { opacity:0; } }
-@keyframes kp-dim { to { opacity:.7; } }
-@keyframes kp-reel { from { transform:scaleX(0); } }
-@supports (animation-timeline:view()) {
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot { view-timeline:--kp-card block; animation:kp-seam linear both; animation-timeline:view(); animation-range:entry 0% entry 100%; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-footage { animation:kp-settle linear both; animation-timeline:--kp-card; animation-range:entry 0% entry 100%; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:first-of-type { animation:none; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-caption>* { animation:kp-arrive linear both; animation-timeline:--kp-card; animation-range:entry 0% entry 100%; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-slate>* { animation:kp-slate-in linear both; animation-timeline:--kp-card; animation-range:entry 0% entry 100%; }
-}
-@supports (animation-timeline:view()) and (timeline-scope:--kp) {
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-stage { timeline-scope:--kp-2,--kp-3,--kp-s1,--kp-s2; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-sensor:nth-of-type(1) { view-timeline:--kp-s1 block; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-sensor:nth-of-type(2) { view-timeline:--kp-s2 block; }
- /* The slate rule measures the hold: empty as the film lands, full as the next one starts to arrive. */
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-slate-rule { display:block; position:relative; flex:1; align-self:center; height:1px; overflow:hidden; background:#dce2df2b; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-slate-rule::after { content:""; position:absolute; inset:0; background:#d4aa75; transform-origin:0 50%; animation:kp-reel linear both; animation-range:exit-crossing calc(-1 * var(--kf-header)) exit-crossing calc(var(--kp-hold) - var(--kf-header)); }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(1) .kp-slate-rule::after { animation-timeline:--kp-s1; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) .kp-slate-rule::after { animation-timeline:--kp-s2; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) { view-timeline:--kp-card block,--kp-2 block; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(3) { view-timeline:--kp-card block,--kp-3 block; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-actions>* { animation:kp-leave linear both; animation-range:entry -72px entry 24px; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-slate { animation:kp-fade-out linear both; animation-range:entry 70% entry 92%; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(-n+2) .kp-dim { animation:kp-dim linear both; animation-range:entry 0% entry 100%; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(1) :is(.kp-dim,.kp-actions>*,.kp-slate) { animation-timeline:--kp-2; }
- .kf-site .kp-work[data-cinema="false"][data-quiet="false"] .kp-shot:nth-of-type(2) :is(.kp-dim,.kp-actions>*,.kp-slate) { animation-timeline:--kp-3; }
+/* Three bands. The seams rise to the right, and each band reaches over the next by as much as its seam climbs. */
+@media (max-width: 900px) and (orientation: portrait) {
+  .kf-site .kp-strip { --kp-climb: 7vw; --kp-band: max(190px, calc((100svh - var(--kf-header)) / 3)); }
+  .kf-site .kp-film { position: relative; height: calc(var(--kp-band) + var(--kp-climb)); clip-path: polygon(0 calc(var(--kp-climb) + var(--kp-gap)), 100% var(--kp-gap), 100% calc(100% - var(--kp-climb) - var(--kp-gap)), 0 calc(100% - var(--kp-gap))); }
+  .kf-site .kp-film + .kp-film { margin-top: calc(-1 * var(--kp-climb)); }
+  .kf-site .kp-film:first-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--kp-climb) - var(--kp-gap)), 0 calc(100% - var(--kp-gap))); }
+  .kf-site .kp-film:last-child { height: var(--kp-band); clip-path: polygon(0 calc(var(--kp-climb) + var(--kp-gap)), 100% var(--kp-gap), 100% 100%, 0 100%); }
+  .kf-site .kp-caption { left: var(--kp-gutter); bottom: calc(var(--kp-climb) + 14px); }
+  .kf-site .kp-play { position: absolute; right: var(--kp-gutter); bottom: calc(var(--kp-climb) + 14px); }
 }
 
-@media (max-width:380px) {
- .kf-site .kp-actions { column-gap:16px; }
- .kf-site .kp-work:not([data-cinema="true"]) :is(.kp-watch,.kp-about) { font-size:14px; }
- .kf-site a.kp-watch { padding:0 15px 0 9px; }
+/* Side by side. The two seams are positions, not columns: they move when another film is opened, and each picture is
+   drawn back like a curtain around its own middle. Every film is laid over the whole strip and cut to its slice, which also
+   keeps the pointer to the slice it is over. The open slice always holds the one it was, so nothing flickers at a seam. */
+@property --kp-a { syntax: "<percentage>"; inherits: true; initial-value: 50%; }
+@property --kp-b { syntax: "<percentage>"; inherits: true; initial-value: 75%; }
+@media (min-width: 901px), (orientation: landscape) {
+  .kf-site .kp-strip { --kp-h: max(280px, min(70svh, max(44vw, 440px))); --kp-lean: calc(.247 * var(--kp-h)); --kp-a: 50%; --kp-b: 75%; height: var(--kp-h); transition: --kp-a 760ms cubic-bezier(.16, 1, .3, 1), --kp-b 760ms cubic-bezier(.16, 1, .3, 1); }
+  .kf-site .kp-strip[data-open="1"] { --kp-a: 25%; }
+  .kf-site .kp-strip[data-open="2"] { --kp-a: 25%; --kp-b: 50%; }
+  /* --from and --to are the slice's sides at mid-height; at the foot a seam stands half the lean further left. */
+  .kf-site .kp-film { position: absolute; inset: 0; --half: calc(var(--kp-lean) / 2); --from: 0%; --to: 100%; }
+  .kf-site .kp-film:nth-child(1) { --to: var(--kp-a); --foot: 0px; --side: var(--kp-gutter); --end: calc(100% - var(--kp-a) + var(--half) + var(--kp-inset)); --top: calc(100% - var(--kp-a) - var(--half) + var(--kp-inset) + 20px); clip-path: polygon(0 0, calc(var(--kp-a) + var(--half) - var(--kp-gap)) 0, calc(var(--kp-a) - var(--half) - var(--kp-gap)) 100%, 0 100%); }
+  .kf-site .kp-film:nth-child(2) { --from: var(--kp-a); --to: var(--kp-b); --foot: calc(var(--kp-a) - var(--half)); --end: calc(100% - var(--kp-b) + var(--half) + var(--kp-inset)); --top: calc(100% - var(--kp-b) - var(--half) + var(--kp-inset) + 20px); clip-path: polygon(calc(var(--kp-a) + var(--half) + var(--kp-gap)) 0, calc(var(--kp-b) + var(--half) - var(--kp-gap)) 0, calc(var(--kp-b) - var(--half) - var(--kp-gap)) 100%, calc(var(--kp-a) - var(--half) + var(--kp-gap)) 100%); }
+  .kf-site .kp-film:nth-child(3) { --from: var(--kp-b); --foot: calc(var(--kp-b) - var(--half)); --end: var(--kp-gutter); --top: var(--kp-gutter); clip-path: polygon(calc(var(--kp-b) + var(--half) + var(--kp-gap)) 0, 100% 0, 100% 100%, calc(var(--kp-b) - var(--half) + var(--kp-gap)) 100%); }
+  .kf-site .kp-strip { --kp-inset: clamp(14px, 1.6vw, 34px); }
+  /* A picture is as wide as its slice at its widest, or as tall as the strip at 3:2, whichever is more. */
+  .kf-site .kp-footage.motion-media { inset: 0 auto 0 calc((var(--from) + var(--to)) / 2); width: max(calc(1.5 * var(--kp-h)), calc(50% + var(--kp-lean) + 8px)); translate: -50% 0; }
+  .kf-site .kp-film[data-open="false"] .kp-footage.motion-media video { opacity: 0; }
+  .kf-site .kp-shade { background: linear-gradient(0deg, #0a1214e0 0, #0a1214a8 14%, #0a121400 46%), #0a121400; transition: background-color 420ms; }
+  .kf-site .kp-film[data-open="false"] .kp-shade { background-color: #0a121459; }
+  .kf-site .kp-caption { left: calc(var(--foot) + var(--side, calc(var(--kp-inset) + 24px))); right: var(--end); bottom: clamp(16px, 2vw, 40px); }
+  .kf-site .kp-caption h3 { font-size: min(3.1vw, 112px); }
+  .kf-site .kp-caption p { margin-top: clamp(7px, .7vw, 14px); font-size: clamp(12px, .85vw, 17px); }
+  .kf-site .kp-trigger .kp-play { --disc: clamp(44px, 3.2vw, 72px); position: absolute; top: clamp(14px, 2vw, 40px); right: var(--top); }
 }
-
-/* Landscape phones and very short windows: the same screening, compressed. */
-@media (max-height:520px) {
- .kf-site .kp-work:not([data-cinema="true"]) .kp-slate { top:12px; }
- .kf-site .kp-work:not([data-cinema="true"]) .kp-actions { margin-top:12px; }
- .kf-site .kp-work:not([data-cinema="true"]) :is(.kp-watch,.kp-about) { min-height:44px; }
- .kf-site .kp-work:not([data-cinema="true"]) a.kp-watch { padding-left:7px; }
- .kf-site .kp-work:not([data-cinema="true"]) .kp-watch .play-pill-disc { width:30px; height:30px; }
- .kf-site .kp-work:not([data-cinema="true"]) .kp-caption { bottom:14px; }
+/* The way to the project's page stands across from the title in the open slice, once there is room for it. */
+@media (min-width: 901px) and (min-height: 600px) {
+  .kf-site .kp-about { position: absolute; right: 0; bottom: -13px; display: inline-flex; align-items: center; gap: 9px; min-height: 44px; font-size: clamp(13px, .85vw, 17px); color: #dce2df; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; pointer-events: auto; transition: opacity 420ms 240ms; }
+  .kf-site .kp-about svg { width: 13px; height: 13px; flex-shrink: 0; }
+  .kf-site .kp-film[data-open="false"] .kp-about { visibility: hidden; opacity: 0; transition: none; }
 }
-
-/* Desktop cinema: one sticky stage, scrubbed diagonal cuts between the three films. */
-@media(min-width:901px) and (min-height:600px) {
- .kf-site .kp-work[data-cinema="true"] { height:calc(280svh - var(--kf-header)); }
- .kf-site .kp-work[data-cinema="true"] .kp-stage { position:sticky; top:var(--kf-header); height:calc(100svh - var(--kf-header)); }
- .kf-site .kp-work[data-cinema="true"] .kp-shot { visibility:hidden; position:absolute; inset:0; margin:0; pointer-events:none; }
- .kf-site .kp-work[data-cinema="true"] .kp-shot:first-child { visibility:visible; }
- .kf-site .kp-work[data-cinema="true"] .kp-shot[data-current="true"] { pointer-events:auto; }
- .kf-site .kp-work[data-cinema="true"] .kp-sensor { inset:0; }
- .kf-site .kp-work[data-cinema="true"] :is(.kp-slate,.kp-watch,.kp-dim,.kp-about svg) { display:none; }
- .kf-site .kp-stage[data-transitioning="true"] .kp-shot { will-change:clip-path; }
- .kf-site .kp-stage[data-transitioning="true"] .kp-footage { will-change:transform; }
- .kf-site .kp-work[data-cinema="true"] .kp-shot-attention { height:100%; min-height:0; }
- .kf-site .kp-work[data-cinema="true"] .kp-caption { bottom:40px; display:flex; align-items:flex-end; justify-content:space-between; gap:32px; }
- .kf-site .kp-work[data-cinema="true"] .kp-caption h3 { font-size:clamp(78px,10vw,176px); white-space:nowrap; }
- .kf-site .kp-work[data-cinema="true"] .kp-actions { flex-shrink:0; margin:0; }
- .kf-site .kp-work[data-cinema="true"] .kp-about { margin:0 0 5px; }
- .kf-site .kp-work[data-cinema="true"] .kp-play { top:36px; }
- .kf-site .kp-work[data-cinema="true"] .kp-shot-megamo .kp-caption h3 { font-size:clamp(110px,15vw,244px); }
-}
-@media(prefers-reduced-motion:reduce) { .kf-site .kp-body * { transition:none!important; animation:none!important; } }
+@media (prefers-reduced-motion: reduce) { .kf-site .kp-body * { transition: none !important; animation: none !important; } }

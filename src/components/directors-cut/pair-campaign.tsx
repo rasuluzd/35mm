@@ -28,7 +28,7 @@ const pair = { start: 54, media: loop("pakken-paret", "A shoebox opens on a pair
 const PINNED = "(min-width: 1000px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)";
 
 /** PUMA's mark as the film's own end card shows it (public/brand/puma.png is cut from that frame); it takes the text colour. */
-function PumaMark({ className = "" }: { className?: string }) { return <span className={`ep-mark ${className}`} role="img" aria-label="PUMA" />; }
+export function PumaMark({ className = "" }: { className?: string }) { return <span className={`ep-mark ${className}`} role="img" aria-label="PUMA" />; }
 
 /** A passage of the film, in its own ratio; a press plays the film from there. */
 function Passage({ item, label, className }: { item: typeof chase; label: string; className: string }) {

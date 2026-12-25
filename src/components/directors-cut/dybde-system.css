@@ -17,7 +17,6 @@
 .dy-system .nv-live .nv-destination[aria-current=page] .nv-word>span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:10px}
 .dy-system .nv-live .nv-header{background:#101b1e}
 .dy-system.ss-system .ss-content section{scroll-margin-top:20px}
-.dy-system.ss-system .poster-image-fallback{background:#243739;color:#dce2df}
 
 /* Silver is the existing Dybde counter-surface. No moss/lilac identity. */
 .dy-system.ss-system :is(.ss-production,.ss-discipline-kampanje,.ss-service-scope,.ss-project-related){--ss-paper:#dce2df;--ss-ink:#172628;--ss-moss:#c4ceca;background:#dce2df;color:#172628}

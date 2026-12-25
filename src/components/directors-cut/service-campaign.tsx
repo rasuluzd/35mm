@@ -3,7 +3,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import type { MediaAsset } from "@/lib/projects";
-import { jonkViewsOf } from "@/lib/jonk";
 import { originalFilm } from "@/lib/original-films";
 import type { Service } from "@/lib/services";
 import { workPath } from "@/lib/work-paths";
@@ -21,12 +20,8 @@ import "./service-campaign.css";
 // duel on the diagonal of its own end card, the World Cup offer is a team sheet, PUMA is its line, and Motionview ×
 // Festningen is the magazine it was handed out as. Every fact in the copy is read off the videos.
 
-// Where each line of the headline comes to rest, in hundredths of the measure: on a wide screen, and on a phone.
-const STAIR = { nb: [[0, 0], [14, 9], [30, 4], [50, 40]], en: [[0, 0], [14, 9], [30, 4], [50, 30]] };
-// Views read off Instagram (src/lib/jonk.ts), rounded down to the thousand so the line stays true as counts are updated.
-const seen = (ids: string[], locale: string) => (Math.floor(jonkViewsOf(ids) / 1000) * 1000).toLocaleString(locale === "nb" ? "nb-NO" : "en-GB");
-const loop = (name: string, ratio: string, alt: string, mobile = true): MediaAsset => ({
-  src: `/media/${name}.mp4`, poster: `/media/${name}.webp`, ...(mobile ? { mobileSrc: `/media/${name}-mobile.mp4`, mobilePoster: `/media/${name}-mobile.webp` } : {}),
+const loop = (name: string, ratio: string, alt: string): MediaAsset => ({
+  src: `/media/${name}.mp4`, poster: `/media/${name}.webp`, mobileSrc: `/media/${name}-mobile.mp4`, mobilePoster: `/media/${name}-mobile.webp`,
   aspectRatio: ratio, position: "50% 50%", mobilePosition: "50% 50%", alt, status: "final",
 });
 
@@ -42,9 +37,10 @@ function Passage({ id, media, start, label, sizes }: { id: string; media: MediaA
   </figure>;
 }
 
-/** The facts under a campaign: how many videos and how many watched, in display numerals. */
-function Facts({ items }: { items: { n: string; label: string }[] }) {
-  return <p className="cc-facts">{items.map(item => <span key={item.label}><b>{item.n}</b>{item.label}</span>)}</p>;
+/** How many videos the campaign is, in a display numeral. */
+function Count({ n }: { n: number }) {
+  const { t } = useLanguage();
+  return <p className="cc-count"><b>{n}</b>{t("videos", "videoer")}</p>;
 }
 
 function Case({ id, className, children }: { id: string; className: string; children: ReactNode }) {
@@ -54,7 +50,7 @@ function Case({ id, className, children }: { id: string; className: string; chil
 /** Oskar mot Mathea (JØNK). The key visual is the campaign's own end card: JØNK green and yellow on a diagonal, the name
  *  cut by it (yellow on green, green on yellow). The five videos stand in front of it on a cream shelf, on the campaign's line. */
 function Duel() {
-  const { locale, t } = useLanguage(); const track = useArrived<HTMLDivElement>();
+  const { t } = useLanguage(); const track = useArrived<HTMLDivElement>();
   const phases = [
     { label: t("Teaser", "Teaser"), ids: ["jonk-sheriff"] },
     { label: t("Launch 8 April", "Lansering 8. april"), ids: ["jonk-oskar-mathea"] },
@@ -80,7 +76,7 @@ function Duel() {
       <div className="cc-copy">
         <p className="cc-say">{t("Oskar and Mathea each get their own burger at JØNK, and for a month they compete over who sells more. Anyone who buys can win a golden ticket.", "Oskar og Mathea får hver sin burger på JØNK, og i en måned konkurrerer de om hvem som selger flest. Den som kjøper, kan vinne en gullbillett.")}</p>
         <p>{t("Five videos carry it: a teaser before the start, the launch, a film for each burger and a taste test while it runs.", "Fem videoer bærer den: en teaser før start, lanseringen, en film per burger og en smakstest mens den pågår.")}</p>
-        <Facts items={[{ n: String(ids.length), label: t("videos", "videoer") }, { n: `${seen(ids, locale)}+`, label: t("views on Instagram", "visninger på Instagram") }]} />
+        <Count n={ids.length} />
         <Link className="sv-go" href={workPath("jonk")}>{t("All the JØNK videos", "Alle JØNK-videoene")}<Arrow /></Link>
       </div>
     </div>
@@ -90,7 +86,7 @@ function Duel() {
 /** Vinner Norge, vinner du (JØNK, the World Cup). The offer's own line in the red of the Norway shirt, then the five videos
  *  as a team sheet: each with its number and its position, standing on the halfway line. */
 function TeamSheet() {
-  const { locale, t } = useLanguage(); const pitch = useArrived<HTMLDivElement>();
+  const { t } = useLanguage(); const pitch = useArrived<HTMLDivElement>();
   const team = [
     { id: "jonk-brasil", role: t("The offer", "Tilbudet") },
     { id: "jonk-premien", role: t("The prize", "Premien") },
@@ -106,7 +102,7 @@ function TeamSheet() {
       <div className="cc-copy">
         <p className="cc-say">{t("Buy a Helt Texas in the JØNK app on match day, and you get a free burger if Norway wins.", "Kjøp en Helt Texas i JØNK-appen på kampdagen, så får du en gratis burger hvis Norge vinner.")}</p>
         <p>{t("Around the offer: a host in the national shirt, a goal on a phone, an animated prize, the burger itself, and opening until two, Friday to Sunday.", "Rundt tilbudet: en vert i landslagsdrakt, et mål på mobilen, en animert premie, burgeren selv, og åpent til klokka to fredag til søndag.")}</p>
-        <Facts items={[{ n: String(ids.length), label: t("videos", "videoer") }, { n: `${seen(ids, locale)}+`, label: t("views on Instagram", "visninger på Instagram") }]} />
+        <Count n={ids.length} />
       </div>
     </div>
     <div className="cc-vm-pitch" ref={pitch}>
@@ -159,7 +155,7 @@ function Spread() {
     <Together className="cc-mv-spread">
       <div className="cc-mv-page"><p className="cc-mv-run"><span>STHU Magazine</span><span>2</span></p><Frame id="the-team" sizes="(max-width: 899px) 100vw, 42vw" /></div>
       <div className="cc-mv-page"><p className="cc-mv-run"><span>{t("4–5 September", "4.–5. september")}</span><span>3</span></p>
-        <Passage id="the-team" start={16} media={loop("klippet/the-team-campaign", "5 / 4", "Magazine pages, a product board and the Motionview title.", false)} label={t("The magazine and the graphics", "Magasinet og grafikken")} sizes="(max-width: 899px) 100vw, 42vw" />
+        <Passage id="the-team" start={16} media={loop("klippet/the-team-campaign", "5 / 4", "The magazine's cover and pages, a product board and a Motionview shirt.")} label={t("The magazine and the graphics", "Magasinet og grafikken")} sizes="(max-width: 899px) 100vw, 42vw" />
       </div>
     </Together>
     <div className="cc-copy">
@@ -172,13 +168,15 @@ function Spread() {
 
 export function CampaignService({ service }: { service: Service }) {
   const { locale, t } = useLanguage();
-  const headline = locale === "nb" ? ["Gi folk", "noe å", "bli med", "på."] : ["Give people", "something", "to be", "part of."];
+  // One line across the page (two on phones). It is set twice and cut through on a slant, as the 35MM mark is.
+  const [first, last] = locale === "nb" ? ["Få folk", "med."] : ["Get people", "in on it."];
+  const line = <>{first} <span>{last}</span></>;
   return <SiteFrame className="sv-page sc-page" invite={false}>
     <header className="sc-open">
       <ServiceTabs current={service.slug} />
       <div className="sc-intro">
         <h1 className="sv-name">{service.title[locale]}</h1>
-        <p className="sc-headline">{headline.map((line, index) => <span key={line} style={{ "--x": STAIR[locale][index][0], "--xm": STAIR[locale][index][1] } as CSSProperties}>{line}</span>)}</p>
+        <div className="sc-headline"><p>{line}</p><p aria-hidden="true">{line}</p></div>
         <div className="sc-lead"><p className="sv-say">{service.lead[locale]}</p><div className="sv-actions"><a className="sv-go" href="#oskar-mot-mathea">{t("See four campaigns", "Se fire kampanjer")}</a><Call /></div></div>
       </div>
     </header>

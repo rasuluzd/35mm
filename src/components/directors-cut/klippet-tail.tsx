@@ -5,7 +5,6 @@ import { company, contactEmail, contactPhone, contactPhoneHref } from "@/lib/sit
 import { BookMeeting } from "../book-meeting";
 import { LanguageSwitch, useLanguage } from "../language-provider";
 import { Mark } from "./shared";
-import { ServicesMixer } from "./services-mixer";
 import "./klippet-tail.css";
 
 export function SiteClose({ type, compact = false }: { type?: string; compact?: boolean }) {
@@ -35,11 +34,4 @@ export function SiteClose({ type, compact = false }: { type?: string; compact?: 
     </div>
     <p className="klp-footer-legal"><span>{company.name}</span><span>{t("Org. no.", "Org.nr.")} {company.orgNumber}</span><span>{company.street}, {company.postal}</span><Link href="/privacy">{t("Privacy", "Personvern")}</Link></p>
   </footer>;
-}
-
-export function KlippetTail() {
-  return <div className="klp-tail">
-    <ServicesMixer />
-    <SiteClose />
-  </div>;
 }
