@@ -207,7 +207,7 @@ test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
 });
 test("the menu's three films are what scripts/encode-menu-films.py cut", () => {
   const films = JSON.parse(readFileSync(publicFile("/media/menu/manifest.json"), "utf8"));
-  assert.deepEqual(Object.keys(films), ["ring", "lens", "perfume"]);
+  assert.deepEqual(Object.keys(films), ["lalux-ring", "lens-parts", "perfume-bottle"]);
   assert.deepEqual(readdirSync(publicFile("/media/menu")).sort(), ["manifest.json", ...Object.values(films).flatMap(film => Object.keys(film.files))].sort(), "A file in the menu's folder that nothing uses");
   for (const [name, { passages, files }] of Object.entries(films)) {
     for (const [file, { sha256: recorded }] of Object.entries(files)) assert.equal(sha256(`/media/menu/${file}`), recorded, `${file} changed; re-run scripts/encode-menu-films.py`);

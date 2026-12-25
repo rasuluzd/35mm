@@ -16,9 +16,9 @@ const film = (name: string, label: string): MenuMedia => ({ src: `/media/menu/${
 // Three things that catch the light, one behind each word and each from the studio's own work: the diamond ring from Lalux,
 // the 3D lens in parts, and the bottle with 35MM on its label, whose perfume changes colour (scripts/encode-menu-films.py).
 const destinations = [
-  { href: "/work", nb: "Arbeid", en: "Work", detailNb: "Alle filmene", detailEn: "All the films", media: film("ring", "Lalux") },
-  { href: "/services", nb: "Tjenester", en: "Services", detailNb: "Film, kampanje, sosialt og 3D", detailEn: "Film, campaign, social and 3D", media: film("lens", "3D") },
-  { href: "/contact", nb: "Kontakt", en: "Contact", detailNb: "Få et tilbud", detailEn: "Get a quote", media: film("perfume", "3D") },
+  { href: "/work", nb: "Arbeid", en: "Work", detailNb: "Alle filmene", detailEn: "All the films", media: film("lalux-ring", "Lalux") },
+  { href: "/services", nb: "Tjenester", en: "Services", detailNb: "Film, kampanje, sosialt og 3D", detailEn: "Film, campaign, social and 3D", media: film("lens-parts", "3D") },
+  { href: "/contact", nb: "Kontakt", en: "Contact", detailNb: "Få et tilbud", detailEn: "Get a quote", media: film("perfume-bottle", "3D") },
 ];
 const ROTATE_MS = 3600;
 /** Phones and tablets held upright get the taller cut, where the lens is never behind its word (the same rule is in navigation-lab.css). */
