@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState, type CSSProperties } from "react";
-import { originalFilm } from "@/lib/original-films";
 import { contactEmail, contactPhone, contactPhoneHref } from "@/lib/site";
 import { useLanguage, LanguageSwitch } from "../language-provider";
 import { useMotion } from "../motion-provider";
@@ -12,29 +11,25 @@ import { Mark } from "./shared";
 
 export type NavigationVariant = "splitt" | "lysrom" | "sekvens";
 const variants: { id: NavigationVariant; name: string }[] = [{ id: "splitt", name: "Splitt" }, { id: "lysrom", name: "Lysrom" }, { id: "sekvens", name: "Sekvens" }];
-type MenuMedia = { src: string; mobileSrc: string; poster: string; mobilePoster?: string; label: string; position?: string };
-const reel = (name: string, label: string): MenuMedia => ({ src: `/media/menu/${name}.mp4`, mobileSrc: `/media/menu/${name}-mobile.mp4`, poster: `/media/menu/${name}.webp`, label });
-const single = (id: string, poster?: string): MenuMedia => { const media = originalFilm(id).media; return { src: media.src!, mobileSrc: media.mobileSrc || media.src!, poster: poster || media.poster, label: originalFilm(id).title }; };
-// Each destination previews footage that fits it: a cut across the archive, one shot per discipline,
-// the studio's own CGI for Studio (no stranger's face where the people behind 35MM belong), and people
-// meeting the camera for Contact.
-// The mark sits in the right of this wide cut, clear of the shade the menu lays over the left of every picture.
-const studioReel: MenuMedia = { src: "/media/cgi-cases/logo-metal-menu.mp4", mobileSrc: "/media/cgi-cases/logo-metal-menu-mobile.mp4", poster: "/media/cgi-cases/logo-metal-menu.webp", mobilePoster: "/media/cgi-cases/logo-metal-menu-mobile.webp", label: "35MM", position: "100% 50%" };
+type MenuMedia = { src: string; mobileSrc: string; poster: string; mobilePoster: string; label: string };
+const film = (name: string, label: string): MenuMedia => ({ src: `/media/menu/${name}.mp4`, mobileSrc: `/media/menu/${name}-mobile.mp4`, poster: `/media/menu/${name}.webp`, mobilePoster: `/media/menu/${name}-mobile.webp`, label });
+// Three things that catch the light, one behind each word and each from the studio's own work: the diamond ring from Lalux,
+// the 3D lens in parts, and the bottle with 35MM on its label, whose perfume changes colour (scripts/encode-menu-films.py).
 const destinations = [
-  { href: "/work", nb: "Arbeid", en: "Work", detailNb: "Alle filmene", detailEn: "All the films", media: reel("work", "35MM") },
-  { href: "/services", nb: "Tjenester", en: "Services", detailNb: "Film, kampanje, sosialt og 3D", detailEn: "Film, campaign, social and 3D", media: reel("services", "Film · Kampanje · Sosialt") },
-  { href: "/studio", nb: "Studio", en: "Studio", detailNb: "Folka bak 35MM", detailEn: "The people behind 35MM", media: studioReel },
-  { href: "/contact", nb: "Kontakt", en: "Contact", detailNb: "Få et tilbud", detailEn: "Get a quote", media: single("tokyo") },
+  { href: "/work", nb: "Arbeid", en: "Work", detailNb: "Alle filmene", detailEn: "All the films", media: film("ring", "Lalux") },
+  { href: "/services", nb: "Tjenester", en: "Services", detailNb: "Film, kampanje, sosialt og 3D", detailEn: "Film, campaign, social and 3D", media: film("lens", "3D") },
+  { href: "/contact", nb: "Kontakt", en: "Contact", detailNb: "Få et tilbud", detailEn: "Get a quote", media: film("perfume", "3D") },
 ];
 const ROTATE_MS = 3600;
+/** Phones and tablets held upright get the taller cut, where the lens is never behind its word (the same rule is in navigation-lab.css). */
+const UPRIGHT = "(max-width: 700px), (max-width: 1100px) and (orientation: portrait)";
 
 /** Menu previews have their own playback state: opening the menu pauses the page beneath it. */
 function MenuFootage({ media, active, quiet }: { media: MenuMedia; active: boolean; quiet: boolean }) {
   const video = useRef<HTMLVideoElement>(null); const [ready, setReady] = useState(false);
-  const poster = media.poster;
   useEffect(() => {
     const player = video.current; if (!player) return;
-    const mobile = window.matchMedia("(max-width: 700px)");
+    const mobile = window.matchMedia(UPRIGHT);
     const sync = () => {
       if (!active || quiet || document.hidden) { player.pause(); return; }
       const source = mobile.matches ? media.mobileSrc : media.src;
@@ -44,7 +39,7 @@ function MenuFootage({ media, active, quiet }: { media: MenuMedia; active: boole
     sync(); mobile.addEventListener("change", sync); document.addEventListener("visibilitychange", sync);
     return () => { mobile.removeEventListener("change", sync); document.removeEventListener("visibilitychange", sync); player.pause(); player.removeAttribute("src"); player.load(); };
   }, [active, quiet, media]);
-  return <div className={`nv-footage${active && ready && !quiet ? " is-playing" : ""}`} aria-hidden="true" style={media.position ? { "--nv-position": media.position } as CSSProperties : undefined}><Image src={poster} alt="" fill sizes="(max-width: 700px) 90vw, 70vw" className={media.mobilePoster ? "nv-poster-wide" : undefined} />{media.mobilePoster && <Image src={media.mobilePoster} alt="" fill sizes="90vw" className="nv-poster-narrow" />}<video ref={video} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" onPlaying={() => setReady(true)} onEmptied={() => setReady(false)} /></div>;
+  return <div className={`nv-footage${active && ready && !quiet ? " is-playing" : ""}`} aria-hidden="true"><Image src={media.poster} alt="" fill sizes="(max-width: 1100px) 120vw, 60vw" className="nv-poster-wide" /><Image src={media.mobilePoster} alt="" fill sizes="110vw" className="nv-poster-narrow" /><video ref={video} muted loop playsInline preload="none" tabIndex={-1} aria-hidden="true" onPlaying={() => setReady(true)} onEmptied={() => setReady(false)} /></div>;
 }
 
 function VariantChoice({ value, onChange }: { value: NavigationVariant; onChange: (value: NavigationVariant) => void }) {

@@ -168,15 +168,14 @@ function Spread() {
 
 export function CampaignService({ service }: { service: Service }) {
   const { locale, t } = useLanguage();
-  // One line across the page (two on phones). It is set twice and cut through on a slant, as the 35MM mark is.
+  // One line across the page, two on phones.
   const [first, last] = locale === "nb" ? ["Få folk", "med."] : ["Get people", "in on it."];
-  const line = <>{first} <span>{last}</span></>;
   return <SiteFrame className="sv-page sc-page" invite={false}>
     <header className="sc-open">
       <ServiceTabs current={service.slug} />
       <div className="sc-intro">
         <h1 className="sv-name">{service.title[locale]}</h1>
-        <div className="sc-headline"><p>{line}</p><p aria-hidden="true">{line}</p></div>
+        <div className="sc-headline"><p>{first} <span>{last}</span></p></div>
         <div className="sc-lead"><p className="sv-say">{service.lead[locale]}</p><div className="sv-actions"><a className="sv-go" href="#oskar-mot-mathea">{t("See four campaigns", "Se fire kampanjer")}</a><Call /></div></div>
       </div>
     </header>

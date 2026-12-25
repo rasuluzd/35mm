@@ -6,7 +6,7 @@ The previews were first cut by the second (encode-films.py, encode-monolith.py),
 closed on one to nine frames of another shot: a flicker each time the loop came round. Here every edge is a frame number of
 the finished film, public/media/films/<id>-full.mp4, read frame by frame: a loop opens on a shot with time to be seen and
 stops on a shot's last frame. Some passages are turned, so they begin on the picture that has been the film's face in the
-archive; the shots keep their order round the loop. The JØNK card and the menu's two reels are put together from whole shots.
+archive; the shots keep their order round the loop. The JØNK card is put together from whole shots.
 
 Run this after any of the scripts above: it writes over their loops and posters and updates the records in
 public/media/films/provenance.json. Sizes are kept; the frame rate is the film's own.
@@ -21,7 +21,6 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 FILMS = ROOT / 'public/media/films'
-MENU = ROOT / 'public/media/menu'
 FF = shutil.which('ffmpeg')
 if not FF:
     import imageio_ffmpeg
@@ -61,12 +60,6 @@ PREVIEWS = {
 # One second from each of ten clips, one shot each, played at 25 frames a second (a 24 or 30 fps clip keeps every frame).
 MONTAGE = [('jonk-gulldressen', 160), ('jonk-mathea', 190), ('jonk-milkshake', 168), ('jonk-brasil', 118), ('jonk-grorud', 232),
            ('jonk-bjorvika', 501), ('jonk-chicken', 84), ('jonk-oskar-mathea', 250), ('jonk-mal', 12), ('jonk-wingman', 48)]
-# The menu's silent reels: one shot from each of eight films behind Work; a moment of film, sport, social and product behind Services.
-REELS = {
-    'work': [('ilden', 304, 326), ('the-team', 572, 597), ('megamo', 458, 486), ('pauserommet', 1097, 1126),
-             ('fairlane', 733, 763), ('hoang', 98, 128), ('darlig-taper', 877, 900), ('tokyo', 322, 342)],
-    'services': [('pauserommet', 1397, 1447), ('megamo', 309, 359), ('texyy', 187, 237), ('glans', 53, 101)],
-}
 
 
 def digest(path):
@@ -118,33 +111,18 @@ def montage():
     return 'jonk', {'montage': [{'from': f'{film}-full.mp4', 'frames': [first, end]} for film, first, end in parts], 'script': 'scripts/encode-clean-edges.py'}, written
 
 
-def reel(name):
-    records = {}
-    for size, suffix, crf in (((1280, 720), '', 25), ((854, 480), '-mobile', 26)):
-        mp4 = MENU / f'{name}{suffix}.mp4'
-        cut(REELS[name], '24', size, crf, 4, mp4, MENU / f'{name}{suffix}.webp', quality=78, still=7)
-        records[f'{name}{suffix}'] = {'bytes': mp4.stat().st_size, 'frames': REELS[name]}
-    return f'menu/{name}', records, []
-
-
-names = sys.argv[1:] or [*PREVIEWS, 'jonk', *(f'menu/{name}' for name in REELS)]
+names = sys.argv[1:] or [*PREVIEWS, 'jonk']
 record_path = FILMS / 'provenance.json'
 with ThreadPoolExecutor(4) as pool:
-    jobs = [pool.submit(*([montage] if name == 'jonk' else [reel, name[5:]] if name.startswith('menu/') else [preview, name])) for name in names]
+    jobs = [pool.submit(*([montage] if name == 'jonk' else [preview, name])) for name in names]
     results = []
     for job in jobs:
         results.append(job.result()); print(results[-1][0], 'cut', flush=True)
 record = json.loads(record_path.read_text(encoding='utf-8'))
-manifest_path = MENU / 'manifest.json'
-manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
 for film_id, entry, written in results:
-    if film_id.startswith('menu/'):
-        manifest.update(entry)
-        continue
     delivery = record['deliveries'][film_id]
     delivery.update(entry)
     for path in written:
         # Older records also carry sizes and lengths; keep only what still holds.
         delivery['artifacts'][path.name] = {'bytes': path.stat().st_size, 'sha256': digest(path)}
 record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')
-manifest_path.write_text(json.dumps(manifest, indent=2) + '\n', encoding='utf-8', newline='\n')

@@ -42,7 +42,7 @@
 .kf-site .ww-reel .ww-caption time { margin: 0; }
 .kf-site .ww-reel[data-on="true"] .ww-caption { opacity: 1; }
 /* The wall's last place: JØNK's petrol and green, and the way to the whole project. In the two-row rail it stands the full
-   height at the end; on the wide wall it is the twenty-seventh cell. */
+   height at the end; on the wide wall it is three cells wide and ends the third row of nine. */
 .kf-site .ww-jonk { grid-row: span 2; }
 .kf-site .ww-jonk a { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: space-between; width: calc(var(--h) * 9 / 16); height: 100%; padding: 12px 8px; overflow: hidden; background: #243739; color: #dce2df; text-decoration: none; }
 .kf-site .ww-jonk a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #05513e; clip-path: polygon(100% 44%, 100% 100%, 0 100%, 0 82%); }
@@ -77,7 +77,7 @@
   .kf-site .ww-kind-reels { padding-bottom: clamp(8px, .6vw, 14px); }
   .kf-site .ww-reel .ww-caption { height: auto; padding: 5cqi .8cqi .8cqi; }
   .kf-site .ww-reel .ww-caption strong { font-size: clamp(15px, 1.12vw, 25px); }
-  .kf-site .ww-jonk { grid-row: auto; }
+  .kf-site .ww-jonk { grid-row: auto; grid-column: span 3; }
   .kf-site .ww-jonk a { width: 100%; padding: 1cqi .8cqi; }
   .kf-site .ww-jonk strong { font-size: 4.6cqi; }
   .kf-site .ww-jonk span { font-size: clamp(14px, 1.05cqi, 22px); }
