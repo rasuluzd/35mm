@@ -20,8 +20,9 @@ function Credits() {
     observer.observe(root.current!);
     return () => { observer.disconnect(); body.removeAttribute("data-page-end"); };
   }, []);
+  // The mark comes with the page, last in line, so it is there however fast someone gets to the end.
   return <div ref={root} className="klp-credits">
-    <a href="https://nyfane.no" target="_blank" rel="noreferrer"><span>{t("Designed and developed by", "Designet og utviklet av")}</span><Image src="/brand/nyfane.svg" alt="Nyfane" width={1000} height={334} unoptimized /></a>
+    <a href="https://nyfane.no" target="_blank" rel="noreferrer"><span>{t("Designed and developed by", "Designet og utviklet av")}</span><Image src="/brand/nyfane.svg" alt="Nyfane" width={1000} height={334} unoptimized loading="eager" fetchPriority="low" /></a>
     <p><span>© <span suppressHydrationWarning>{YEAR}</span> {company.name} ·</span> <span>{t("Org. no.", "Org.nr.")} {company.orgNumber.replace(/ MVA$/, "")}</span><i> · </i><Link href="/privacy">{t("Privacy", "Personvern")}</Link></p>
   </div>;
 }
