@@ -4,28 +4,31 @@
    there, and the ink is already in place as the hero's edge leaves. */
 .kf-site.kf-front .nv-splitt .nv-header { background:none; }
 .kf-site .kf-home::before { content:""; position:fixed; z-index:40; inset:0 0 auto; height:var(--kf-header); background:var(--kf-ink); }
-.kf-site .kf-opening { position:relative; z-index:41; height:100svh; min-height:640px; background:var(--kf-ink); }
+/* On a phone the screen is taller than the page is told. Safari's address bar floats over the film: 100svh ends where the bar
+   begins, and 100lvh still stops 58px short of the screen's foot (714, 754 and 812px on an iPhone 17). So --kf-fold is what
+   stands over the bar, for the words, and --kf-seen the whole screen, for the film and the mark. Below the screen the film
+   goes into the ink (--kf-out). At the top it comes out of it: Safari gives the strip behind the clock one flat colour, taken
+   from the page's top edge, and no page can draw there. */
+.kf-site .kf-opening { --kf-fold:max(100svh,570px); --kf-bar:0px; --kf-seen:calc(max(100lvh,var(--kf-fold)) + var(--kf-bar)); --kf-out:72px; position:relative; z-index:41; height:calc(var(--kf-seen) + var(--kf-out)); background:var(--kf-ink); }
+@supports (-webkit-touch-callout:none) { .kf-site .kf-opening { --kf-bar:64px; } }
 .kf-site .kf-opening-frame { position:relative; height:100%; overflow:hidden; isolation:isolate; background:var(--kf-petrol); }
 .kf-site .kf-opening-pictures { position:absolute; inset:0; }
 .kf-site .kf-opening-media.motion-media { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; }
 .kf-site .kf-opening-media.motion-media :is(picture,video),.kf-site .kf-opening-media.motion-media picture img { width:100%; height:100%; object-fit:cover; }
 .kf-site .kf-opening-media picture img { object-position:var(--media-position,50% 50%); }
-.kf-site .kf-opening-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,#101b1ed9 0,#101b1e8c calc(var(--kf-header) * .7),#101b1e00 calc(var(--kf-header) * 2.4)),linear-gradient(180deg,#101b1e38 0%,#101b1e30 55%,#101b1e80 83%,#101b1e 100%); }
-.kf-site h1.kf-opening-mark { position:absolute; z-index:1; top:calc(34% + var(--kf-header) * .66); left:7%; width:86%; margin:0; pointer-events:none; }
+.kf-site .kf-opening-shade { position:absolute; inset:0; pointer-events:none; background:linear-gradient(180deg,#101b1e 0,#101b1e8c calc(var(--kf-header) * .7),#101b1e00 calc(var(--kf-header) * 2.4)),linear-gradient(180deg,#101b1e38 0,#101b1e30 calc(var(--kf-fold) * .55),#101b1e94 calc(var(--kf-fold) * .9),#101b1e94 var(--kf-seen),#101b1e 100%); }
+.kf-site h1.kf-opening-mark { position:absolute; z-index:1; top:calc(var(--kf-seen) * .32 + var(--kf-header) * .68); left:8%; width:84%; margin:0; pointer-events:none; }
 .kf-site .kf-opening-mark .dc-mark { width:100%; height:auto; filter:brightness(0) invert(1) drop-shadow(0 3px 12px #101b1e40); }
-.kf-site .kf-opening-caption { position:absolute; z-index:1; left:22px; right:22px; bottom:20px; display:flex; align-items:flex-end; justify-content:space-between; gap:18px; color:#fff; }
+.kf-site .kf-opening-caption { position:absolute; z-index:1; left:22px; right:22px; bottom:calc(100% - var(--kf-fold) + 20px); display:flex; align-items:flex-end; justify-content:space-between; gap:18px; color:#fff; }
 .kf-site .kf-opening-caption p { max-width:26ch; margin:0; font-size:14px; line-height:1.4; text-shadow:0 1px 14px #101b1e80; }
 .kf-site .kf-opening-caption a { display:inline-flex; align-items:center; gap:8px; flex-shrink:0; min-height:44px; font-size:13px; font-weight:500; }
 .kf-site .kf-opening-caption svg { width:16px; height:16px; }
 @media (hover:hover) { .kf-site .kf-opening-caption a:hover { text-decoration:underline; text-underline-offset:5px; } }
 @media(min-width:701px) {
- .kf-site .kf-opening-caption { left:4vw; right:4vw; bottom:20px; align-items:center; }
+ .kf-site .kf-opening { --kf-fold:max(100svh,650px); --kf-seen:var(--kf-fold); --kf-out:0px; }
+ .kf-site .kf-opening-shade { background:linear-gradient(180deg,#101b1ed9 0,#101b1e8c calc(var(--kf-header) * .7),#101b1e00 calc(var(--kf-header) * 2.4)),linear-gradient(180deg,#101b1e38 0%,#101b1e30 55%,#101b1e80 83%,#101b1e 100%); }
+ .kf-site .kf-opening-caption { left:4vw; right:4vw; align-items:center; }
  .kf-site .kf-opening-caption p { max-width:none; font-size:15px; }
- .kf-site .kf-opening { min-height:650px; }
- .kf-site h1.kf-opening-mark { top:calc(17% + var(--kf-header) * .83); left:0; right:0; width:min(66%,88svh); max-width:1250px; margin-inline:auto; }
-}
-@media(max-width:700px) and (max-height:740px) {
- .kf-site .kf-opening { min-height:570px; }
- .kf-site h1.kf-opening-mark { top:calc(32% + var(--kf-header) * .68); width:84%; left:8%; }
+ .kf-site h1.kf-opening-mark { top:calc(var(--kf-seen) * .17 + var(--kf-header) * .83); left:0; right:0; width:min(66%,88svh); max-width:1250px; margin-inline:auto; }
 }
 @media(prefers-reduced-motion:reduce) { .kf-site .kf-opening * { animation:none!important; transition:none!important; } }
