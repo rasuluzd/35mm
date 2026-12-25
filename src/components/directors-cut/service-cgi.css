@@ -1,15 +1,52 @@
-/* 3D and CGI (/services/3d-modellering): the kinds of work, each with the picture that explains it. */
-.kf-site .cg-kind { display: grid; gap: clamp(20px, 2.4vw, 36px); padding: clamp(52px, 6.4vw, 108px) var(--sv-gutter) 0; scroll-margin-top: var(--kf-header); }
-.kf-site .cg-scope { margin: 0 calc(-1 * var(--sv-gutter)); }
-.kf-site .cg-scope figcaption { padding: 0 var(--sv-gutter); }
-.kf-site .cg-page .sv-run { margin-top: clamp(60px, 7vw, 120px); border-top: 1px solid var(--sv-rule); }
-/* Pictures, not phones: the upright screen keeps its corners here. */
-.kf-site .cg-page .sv-seq[data-shape="tall"] .sv-stage-picture { border-radius: 0; }
+/* 3D and CGI (/services/3d-modellering): questions in paper, answers in amber, and the picture that settles each. */
+/* The question and the answer fill the room they have: --em is the longest line's width in its own ems, and --room that room. */
+.kf-site .cg-title { --room: calc(100vw - 2 * var(--sv-gutter)); margin: 0 0 0 -.035em; font-family: var(--font-display), sans-serif; font-size: calc(var(--room) / var(--em)); font-weight: 600; line-height: .84; letter-spacing: -.025em; text-transform: uppercase; white-space: nowrap; }
+.kf-site .cg-title > span:not(.sr-only) { display: block; }
+.kf-site .cg-page .cg-no { --em: 1.62; color: var(--sv-mark); }
 
+/* The opening: the piece stands in the page's own dark, with no edge round it. Phones: the picture, the question on one line
+   and the answer large, all on the first screen. */
+.kf-site .cg-piece { position: relative; aspect-ratio: 4 / 3.2; --down: linear-gradient(transparent, #000 12%, #000 84%, transparent); -webkit-mask: var(--down); mask: var(--down); }
+.kf-site .cg-piece .sv-media.motion-media :is(img, video) { object-position: 50% 37%; }
+.kf-site .cg-page h1.cg-title { --em: 4.72; }
+.kf-site .cg-page h1.cg-title:lang(en) { --em: 4.86; }
+.kf-site .cg-words { display: grid; padding: 0 var(--sv-gutter) clamp(20px, 3vw, 40px); }
+.kf-site .cg-words .sv-say { max-width: 25em; margin-top: 18px; }
+.kf-site .cg-words .sv-actions { margin-top: 14px; }
+
+/* A question and its answer, the answer a step in, as it comes from the other side. */
+.kf-site .cg-talk { display: grid; gap: 16px; }
+.kf-site .cg-talk h2 { font-size: clamp(46px, 5vw, 92px); line-height: .88; letter-spacing: -.022em; text-wrap: balance; }
+.kf-site .cg-talk h2 span { display: block; margin-top: .18em; padding-left: 1em; color: var(--sv-mark); }
+.kf-site .cg-talk p { max-width: 30em; }
+
+.kf-site .cg-pair { display: grid; gap: clamp(64px, 8vw, 120px) clamp(28px, 5vw, 90px); padding: clamp(56px, 7vw, 120px) var(--sv-gutter) 0; }
+.kf-site .cg-pair section { display: grid; align-content: start; gap: clamp(24px, 2.4vw, 40px); }
+.kf-site .cg-inside { display: grid; gap: clamp(20px, 2.4vw, 40px); padding: clamp(72px, 9vw, 150px) var(--sv-gutter) 0; }
+.kf-site .cg-scope { margin: 0 calc(-1 * var(--sv-gutter)); }
+.kf-site .cg-some { display: grid; gap: clamp(24px, 2.6vw, 44px); padding: clamp(64px, 8vw, 130px) var(--sv-gutter) clamp(64px, 7vw, 120px); }
+/* "Ikke ekte." answers the heading, so it reads like the rest of the talk. */
+.kf-site .cg-some figcaption span { font-size: 16px; color: var(--sv-ink); }
+
+@media (max-width: 699px) {
+  .kf-site .cg-page h1.cg-title > span:not(.sr-only) { display: inline; }
+  /* The film stands large, and the two that never were stand side by side under it. */
+  .kf-site .cg-some .sv-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 12px; }
+  .kf-site .cg-some .sv-row > :nth-child(2) { grid-column: 1 / -1; order: -1; margin: 0 calc(-1 * var(--sv-gutter)); }
+  .kf-site .cg-some .sv-row > :nth-child(2) figcaption { padding: 0 var(--sv-gutter); }
+}
 /* On phones the lens comes apart from top to bottom, in a shot of its own. */
 @media (max-width: 700px) { .kf-site .cg-scope .sv-frame-screen { aspect-ratio: 4 / 5; } }
-/* From 900 px the words stand beside the pictures they explain: the title at their top edge, the text at their foot. */
-@media (min-width: 900px) {
-  .kf-site .cg-pictures { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(28px, 4vw, 64px); }
-  .kf-site .cg-pictures .sv-head { grid-template-columns: minmax(0, 1fr); align-content: space-between; }
+@media (min-width: 700px) {
+  /* One screen: the piece on the left, melting into the dark where the words begin. */
+  .kf-site .cg-open { container-type: size; position: relative; display: grid; grid-template-columns: 57% minmax(0, 1fr); height: clamp(520px, calc(100svh - var(--kf-header) - 48px), 60vw); }
+  .kf-site .cg-piece { aspect-ratio: auto; --side: linear-gradient(90deg, #000 78%, transparent); -webkit-mask: var(--down), var(--side); -webkit-mask-composite: source-in; mask: var(--down), var(--side); mask-composite: intersect; }
+  .kf-site .cg-page .cg-words .cg-title { --em: 2.31; --room: min(calc(43cqw - var(--sv-gutter) - 2vw), 25cqh * var(--em)); }
+  .kf-site .cg-page .cg-words .cg-title:lang(en) { --em: 2.47; }
+  .kf-site .cg-words { align-content: center; padding: 0 var(--sv-gutter) 0 2vw; }
+  .kf-site .cg-words .sv-say { font-size: clamp(18px, 1.7vw, 27px); }
+  .kf-site .cg-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* The second question comes after the first. */
+  .kf-site .cg-pair > :last-child { margin-top: 13vw; }
+  .kf-site .cg-inside .cg-talk { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: clamp(28px, 4vw, 64px); }
 }

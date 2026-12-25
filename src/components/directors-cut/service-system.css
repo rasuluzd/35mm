@@ -58,7 +58,7 @@
 .kf-site .sv-frame figcaption { display: flex; flex-wrap: wrap; align-items: baseline; font-size: 12px; line-height: 1.35; color: var(--sv-quiet); font-variant-numeric: tabular-nums; }
 .kf-site .sv-frame figcaption :is(a, strong) { display: inline-flex; align-items: center; min-height: 30px; margin-right: 12px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; line-height: 1; letter-spacing: -.004em; text-transform: uppercase; color: var(--sv-ink); }
 /* The dot belongs to the item before it, so a wrapped line never starts with one. */
-.kf-site :is(.sv-frame figcaption, .sv-credit) span:not(:last-child)::after { content: "·"; margin: 0 .55em; }
+.kf-site .sv-frame figcaption span:not(:last-child)::after { content: "·"; margin: 0 .55em; }
 @media (pointer: coarse) { .kf-site .sv-frame figcaption a { min-height: 40px; } }
 @media (prefers-reduced-motion: no-preference) {
   .kf-site .sv-frame[data-arrived] .sv-frame-screen { animation: sv-gate 900ms var(--sv-ease) both; }
@@ -81,30 +81,6 @@
   .kf-site :is(.sv-frame-screen, .sv-phone-screen):is(:hover, :focus-visible) :is(.sv-frame-play, .sv-phone-play) { opacity: 1; }
   .kf-site .sv-phone-screen:hover { transform: translateY(-4px); }
 }
-
-/* The title sequence. Phones: the name, the kinds, the screen, then the lead and the actions. */
-.kf-site .sv-seq { display: grid; padding: 16px var(--sv-gutter) 0; }
-.kf-site .sv-kinds { margin-top: 12px; font-family: var(--font-display), sans-serif; font-size: min(15.6vw, 132px); font-weight: 600; line-height: .9; letter-spacing: -.02em; text-transform: uppercase; }
-.kf-site .sv-kinds a { position: relative; display: inline-block; color: #56696d; transition: color 140ms; }
-.kf-site .sv-kinds [data-on="true"] a { color: var(--sv-ink); }
-/* The line under the kind on screen runs for as long as the screen holds its passage. */
-.kf-site .sv-kinds a::after { content: ""; position: absolute; left: 0; right: 0; bottom: .03em; height: 2px; background: var(--sv-mark); transform: scaleX(0); transform-origin: left; }
-.kf-site .sv-kinds [data-on="true"] a::after { transform: none; }
-.kf-site .sv-seq[data-running="true"] .sv-kinds [data-on="true"] a::after { animation: sv-hold var(--hold) linear both; }
-@keyframes sv-hold { from { transform: scaleX(0); } }
-.kf-site .sv-screen { margin: 20px calc(-1 * var(--sv-gutter)) 0; }
-.kf-site .sv-stage { position: relative; display: block; height: calc(100vw / 1.448); color: #fff; }
-.kf-site .sv-seq[data-shape="tall"] .sv-stage { height: min(112vw, 560px); }
-.kf-site .sv-stage-box { position: absolute; inset: 0; container-type: size; }
-.kf-site .sv-stage-picture { position: absolute; inset: 0; margin: auto; width: min(100cqw, calc(100cqh * var(--r))); aspect-ratio: var(--r); visibility: hidden; }
-.kf-site .sv-seq[data-shape="tall"] .sv-stage-picture { border-radius: 12px; overflow: hidden; }
-.kf-site .sv-stage-picture[data-on="true"] { visibility: visible; }
-.kf-site .sv-stage-play { --disc: 44px; position: absolute; z-index: 2; left: 12px; bottom: 12px; }
-.kf-site .sv-credit { display: flex; flex-wrap: wrap; align-items: baseline; padding: 8px var(--sv-gutter) 0; font-size: 12px; line-height: 1.35; color: var(--sv-quiet); font-variant-numeric: tabular-nums; }
-.kf-site .sv-seq[data-shape="tall"] .sv-credit { justify-content: center; }
-.kf-site .sv-credit strong { margin-right: 12px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; line-height: 1.5; text-transform: uppercase; color: var(--sv-ink); }
-.kf-site .sv-lead { margin-top: 22px; max-width: 25em; }
-.kf-site .sv-seq .sv-actions { margin-top: 18px; }
 
 /* Work as one line. */
 .kf-site .sv-run { display: grid; gap: clamp(26px, 3vw, 46px); padding: clamp(44px, 5vw, 80px) var(--sv-gutter) clamp(48px, 5.4vw, 84px); }
@@ -142,15 +118,6 @@
   .kf-site .sv-ask { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: clamp(28px, 4vw, 64px); align-items: start; }
 }
 @media (min-width: 900px) {
-  .kf-site .sv-seq { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); grid-template-rows: auto auto auto 1fr; column-gap: clamp(28px, 4vw, 64px); padding-top: 26px; }
-  .kf-site .sv-seq > :not(.sv-screen) { grid-column: 1; }
-  .kf-site .sv-screen { grid-column: 2; grid-row: 1 / -1; align-self: start; margin: 0; }
-  .kf-site .sv-kinds { font-size: clamp(56px, 7.2vw, 132px); }
-  .kf-site .sv-stage { height: clamp(260px, 31.5vw, 520px); }
-  .kf-site .sv-seq[data-shape="tall"] .sv-stage { height: clamp(420px, 40vw, 620px); }
-  .kf-site .sv-seq[data-shape="wide"] .sv-stage-picture { margin: auto 0 0 auto; }
-  .kf-site .sv-credit { justify-content: flex-end; padding: 8px 0 0; }
-  .kf-site .sv-lead { margin-top: clamp(22px, 2.6vw, 40px); }
   .kf-site .sv-line { --from: 0 1; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: var(--sv-gap); padding: 34px 0 0; }
   .kf-site .sv-line::before, .kf-site .sv-line::after { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 1px; }
   .kf-site .sv-line li::before { left: 0; top: -34px; }

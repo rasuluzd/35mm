@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { createContext, useContext, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useId, useMemo, useRef, type CSSProperties, type ReactNode } from "react";
 import type { MediaAsset } from "@/lib/projects";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { originalFilm } from "@/lib/original-films";
@@ -11,7 +11,6 @@ import { workPath } from "@/lib/work-paths";
 import { BookMeeting } from "../book-meeting";
 import { useLanguage } from "../language-provider";
 import { MotionMedia } from "../motion-media";
-import { useMotion } from "../motion-provider";
 import { PlayDisc } from "../player/play-glyph";
 import { FilmTrigger } from "./shared";
 import { Arrow, cgiHref, useSlot } from "./service-kit";
@@ -71,11 +70,11 @@ export function Frame({ id, sizes = "100vw", priority = false, className = "", m
 }
 
 /** A loop in the same frame as the films. It is all there is to see, so it is no link. */
-export function Loop({ media, title, line, sizes = "100vw", className = "" }: { media: MediaAsset; title: string; line: string; sizes?: string; className?: string }) {
+export function Loop({ media, title, line, sizes = "100vw", className = "" }: { media: MediaAsset; title?: string; line?: string; sizes?: string; className?: string }) {
   const { slot, active } = usePlace(); const arrived = useArrived<HTMLElement>();
   return <figure ref={arrived} className={`sv-frame ${className}`} style={{ "--sv-ratio": media.aspectRatio, "--sv-aspect": media.aspectRatio.split("/").map(Number).reduce((w, h) => w / h) } as CSSProperties}>
     <div className="sv-frame-screen"><span className="sv-frame-picture" data-preview-slot={slot}><MotionMedia media={media} active={active} className="sv-media" sizes={sizes} /></span></div>
-    <figcaption><strong>{title}</strong><span>{line}</span></figcaption>
+    {title && <figcaption><strong>{title}</strong><span>{line}</span></figcaption>}
   </figure>;
 }
 
@@ -92,45 +91,6 @@ export function Phone({ id, role, className = "" }: { id: string; role?: string;
       <PlayDisc size="small" className="sv-phone-play play-disc-hover" />
     </FilmTrigger>
     <span className="sv-phone-line"><strong>{title}</strong><span>{film.duration}</span></span>
-  </div>;
-}
-
-/** One passage of a title sequence: the kind it stands for, the film it is cut from, the cut, and how long it holds (ms).
- *  A passage of our own 3D has no film to open: it brings its title and what it shows. One page uses one or the other. */
-export type Passage = Words & { id: string; media: MediaAsset; hold: number } & ({ film: string; shows?: undefined } | { film?: undefined; shows: { title: Words; line: Words } });
-
-/** A page's opening as a title sequence: the kinds stand as a list (each a link to its section) and the screen beside them
- *  plays one passage of one film per kind, once, then cuts to the next. Each passage is masked to its own ratio inside a
- *  screen of fixed height, as a cinema masks its screen. The pointer or keyboard focus on a kind takes the cut. */
-export function Sequence({ name, kinds, lead, actions, shape = "wide" }: { name: string; kinds: Passage[]; lead: string; actions: ReactNode; shape?: "wide" | "tall" }) {
-  const { locale, t } = useLanguage(); const { playing } = useMotion(); const { slot, active } = useSlot();
-  const [current, setCurrent] = useState(0);
-  const videos = useRef<(HTMLVideoElement | null)[]>([]);
-  const attach = useMemo(() => kinds.map((_, index) => (video: HTMLVideoElement | null) => { videos.current[index] = video; }), [kinds]);
-  const running = active && playing;
-  useEffect(() => {
-    // A passage that has left the screen is wound back, so it starts on its first frame (its poster) next time.
-    videos.current.forEach((video, index) => { if (video && index !== current && video.readyState > 0) video.currentTime = 0; });
-    if (!running) return;
-    const timer = setTimeout(() => setCurrent(value => (value + 1) % kinds.length), kinds[current].hold);
-    return () => clearTimeout(timer);
-  }, [running, current, kinds]);
-  const passage = kinds[current]; const film = passage.film ? originalFilm(passage.film) : null; const title = film ? displayFilmTitle(film.id) : passage.shows?.title[locale];
-  const pictures = <span className="sv-stage-box" data-preview-slot={slot}>{kinds.map((kind, index) => <span key={kind.id} className="sv-stage-picture" data-on={index === current} style={{ "--r": kind.media.aspectRatio.split("/").map(Number).reduce((w, h) => w / h) } as CSSProperties}>
-    <MotionMedia media={kind.media} active={active && index === current} cue={index === (current + 1) % kinds.length} priority={index === 0} className="sv-media" sizes={shape === "wide" ? "(max-width: 899px) 100vw, 58vw" : "(max-width: 899px) 70vw, 30vw"} onVideo={attach[index]} />
-    {kind.film && <PlayDisc size="small" className="sv-stage-play play-disc-hover" />}
-  </span>)}</span>;
-  return <div className="sv-seq" data-shape={shape} data-running={running} style={{ "--hold": `${passage.hold}ms` } as CSSProperties}>
-    <h1 className="sv-name">{name}</h1>
-    <ol className="sv-kinds">{kinds.map((kind, index) => <li key={kind.id} data-on={index === current}>
-      <a href={`#${kind.id}`} onPointerEnter={event => { if (event.pointerType === "mouse") setCurrent(index); }} onFocus={() => setCurrent(index)}>{kind[locale]}</a>
-    </li>)}</ol>
-    <div className="sv-screen">
-      {film ? <FilmTrigger id={film.id} className="sv-stage" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>{pictures}</FilmTrigger> : <div className="sv-stage">{pictures}</div>}
-      <p className="sv-credit"><strong>{title}</strong>{film ? <><span>{t(film.category, film.categoryNb)}</span><span>{film.duration}</span><span>{ratioLabel(passage.media.aspectRatio)}</span></> : <span>{passage.shows?.line[locale]}</span>}</p>
-    </div>
-    <p className="sv-say sv-lead">{lead}</p>
-    <div className="sv-actions">{actions}</div>
   </div>;
 }
 

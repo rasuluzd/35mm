@@ -1,7 +1,8 @@
 # Cuts the web media for the 3D page from the frames render.py leaves in render/<camera>/:
 #   lens, perfume, grillz      8 s loops: the camera swings over on frames 1-97 and back on the same frames; the grillz
 #                              then cut to 4 s of the stones up close
-#   lens-close, perfume-close  4 s: the close shots that open the page
+#   grillz-turn                8 s: the swing alone, which opens the page
+#   lens-close                 8 s: the focus goes in to the iris and out again
 #   perfume-made               8 s: the same swing, first as a drawing, then as a grey model, then finished (looks.py)
 #   perfume-colours            4 s: the close shot in four colours, a second each (looks.py)
 #   lens-open                  8 s: the lens goes together and comes apart (lens_open.py), in scope and upright for phones
@@ -28,9 +29,9 @@ SCOPE = (1920, 810, 22)
 BACK = range(96, 1, -1)
 SWING = [*range(1, 98), *BACK]
 FRAMES = {study: [(f"{study}-hero", f) for f in SWING] for study in ("lens", "perfume", "grillz")}
-CLOSE = {study: [(f"{study}-macro", f) for f in range(101, 197)] for study in ("lens", "perfume", "grillz")}
-FRAMES["grillz"] += CLOSE["grillz"]
-FRAMES |= {f"{study}-close": CLOSE[study] for study in ("lens", "perfume")}
+FRAMES["grillz"] += [("grillz-macro", f) for f in range(101, 197)]
+FRAMES["grillz-turn"] = [("grillz-hero", f) for f in SWING]
+FRAMES["lens-close"] = [("lens-macro", f) for f in (*range(101, 197), *range(195, 101, -1))]
 FRAMES["perfume-made"] = [("perfume-hero-lines" if f < 33 else "perfume-hero-clay" if f < 65 else "perfume-hero", f) for f in range(1, 98)] + [("perfume-hero", f) for f in BACK]
 FRAMES["perfume-colours"] = [("perfume-macro" + colour, f) for colour, start in (("-green", 101), ("-rose", 125), ("-blue", 149), ("", 173)) for f in range(start, start + 24)]
 FRAMES["lens-open"] = [("lens-open", f) for f in SWING]
@@ -39,7 +40,7 @@ FRAMES["lens-open"] = [("lens-open", f) for f in SWING]
 FILM = os.path.expanduser("~/Downloads/uten ai.mp4")
 EFFECTS = [(165, 271, "1728:2160:720:0"), (526, 619, "1728:2160:576:0"), (619, 632, "1728:2160:706:0"), (632, 638, "1728:2160:576:0"),
            (734, 918, "1104:1380:1024:270")]
-LEANER = {"grillz": 5, "lalux": 5}  # crf steps up: stones that glitter from edge to edge make heavy files, and nobody sees these
+LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5}  # crf steps up: stones that glitter from edge to edge make heavy files, and nobody sees these
 
 
 def pictures(name, suffix):

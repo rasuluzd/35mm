@@ -11,6 +11,22 @@
    "bytes": 77940,
    "sha256": "9fb22c0fedce6bc7d9556928f6c397f99fac3418a65fa5da6f8822654911c0d9"
   },
+  "grillz-turn-720.mp4": {
+   "bytes": 1109142,
+   "sha256": "34938f50344e3c4ccfdc5faea9126fb520db6c92804e10e5e39efe22dd74da66"
+  },
+  "grillz-turn-720.webp": {
+   "bytes": 77940,
+   "sha256": "9fb22c0fedce6bc7d9556928f6c397f99fac3418a65fa5da6f8822654911c0d9"
+  },
+  "grillz-turn.mp4": {
+   "bytes": 2950757,
+   "sha256": "19db4c03c0370230bbf23b51f6445d686bafa11bc6b7f06fa075d529569a7c2e"
+  },
+  "grillz-turn.webp": {
+   "bytes": 134130,
+   "sha256": "00d746144c4a56f6a3fb68bff0c5a78619bdd36a60085c5d31ac3ee092f6eaa7"
+  },
   "grillz.mp4": {
    "bytes": 4984877,
    "sha256": "c99b2b9e2f35c87f70f1292c46d69493325734c5b8805eabd74dda6ca3858330"
@@ -44,16 +60,16 @@
    "sha256": "c850f016120c8925357de0b94995e4911c44adf72173a63519c9dc04901d27aa"
   },
   "lens-close-720.mp4": {
-   "bytes": 366532,
-   "sha256": "843da0b7394eb65d7b28f02a01bc75a8e884aae762f447f404ded1990459edac"
+   "bytes": 732749,
+   "sha256": "0da43d60a017bc133576cb021eeb14bfbdf57b4afc599953fda09e720771d255"
   },
   "lens-close-720.webp": {
    "bytes": 27102,
    "sha256": "c7bf3a0c4a4e8be688ad9496d62adf02dcfc7c06d248bbeb0f5a20e7e8cf3173"
   },
   "lens-close.mp4": {
-   "bytes": 921281,
-   "sha256": "348f9dff2827b6843d58e012c4a51925197550b393d29cc76aefd8eab8ffe326"
+   "bytes": 1841417,
+   "sha256": "c867ddace71886632baae352e9fd45961679d8e2d0f94d3e02cca0da9e27d4c3"
   },
   "lens-close.webp": {
    "bytes": 42490,
@@ -122,22 +138,6 @@
   "perfume-720.webp": {
    "bytes": 54548,
    "sha256": "09d82b8b1680ee1b643fa7657184573d90fb0f0e3460ebdbe21df1496abe310f"
-  },
-  "perfume-close-720.mp4": {
-   "bytes": 526692,
-   "sha256": "6a205a95723e00fa9ab429e110eb109f267ac11b26ae983fd43a137d8ec9e3b0"
-  },
-  "perfume-close-720.webp": {
-   "bytes": 42578,
-   "sha256": "c2cfc91a675bed7b3374a85115eb572040dc0eed431c6fc2152fdae3ddf0f395"
-  },
-  "perfume-close.mp4": {
-   "bytes": 1403148,
-   "sha256": "ff6bb627997c263d1d2aaddeeebf3b1c6c24f34d33e4dd329cd3459e69e50ab7"
-  },
-  "perfume-close.webp": {
-   "bytes": 67940,
-   "sha256": "c3a6a56fd11d24e7f816f08d2e366fe73cf9b0d376adfc14f8f0b4f8f88b060e"
   },
   "perfume-colours-720.mp4": {
    "bytes": 536204,
