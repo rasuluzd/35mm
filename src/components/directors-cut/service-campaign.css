@@ -1,19 +1,33 @@
 /* Campaigns (/services/kampanje): 35MM ink, and each campaign in its own client's colours, sampled from its videos. */
 .kf-site .sc-page { --om-green: #075341; --om-yellow: #f5ab07; --om-cream: #fbeecc; --vm-red: #d01234; --vm-deep: #9b1220; --vm-cream: #fbeecc; --mv-orange: #db7c06; --mv-paper: #f5f7ec; --mv-ink: #14181c; }
 
-/* The opening: the headline cut into its lines, which stand as a block for a moment and slide apart into a stair. */
+/* The opening: one line in the page's whole width (two on phones), cut through on a slant as the 35MM mark is. The upper
+   half stands a little further along, and slides into place once. --em is the line's own width in ems, so it ends on the
+   margin; the first letter is drawn back by its own side bearing, so it starts on it. The cut runs from --a at the left
+   edge to --b at the right (--c to --d on a phone's second line): measured on the letters, so it leaves no slivers. */
 .kf-site .sc-intro { display: grid; padding: 16px var(--sv-gutter) clamp(44px, 5vw, 80px); }
-.kf-site .sc-headline { container-type: inline-size; margin-top: 14px; font-family: var(--font-display), sans-serif; font-size: min(18.4vw, 112px); font-weight: 600; line-height: .9; letter-spacing: -.025em; text-transform: uppercase; }
-.kf-site .sc-headline:lang(en) { font-size: min(16vw, 112px); }
-.kf-site .sc-headline span { display: block; width: fit-content; translate: calc(var(--xm) * 1cqw) 0; white-space: nowrap; }
-@media (prefers-reduced-motion: no-preference) {
-  .kf-site .sc-headline span { animation: sc-cut 1000ms var(--sv-ease) 420ms both; }
+.kf-site .sc-headline { --em: 2.78; --a: .69em; --b: .5em; --c: 1.62em; --d: 1.46em; container-type: inline-size; position: relative; margin-top: 28px; font-family: var(--font-display), sans-serif; font-weight: 600; letter-spacing: -.025em; text-transform: uppercase; }
+.kf-site .sc-headline:lang(en) { --em: 4.2; --a: .684em; --b: .59em; --c: 1.648em; --d: 1.545em; }
+.kf-site .sc-headline p { margin: 0 0 0 -.045em; font-size: calc(100cqw / var(--em)); line-height: 1; white-space: nowrap; }
+.kf-site .sc-headline p span { display: block; margin-top: -.1em; text-align: right; }
+.kf-site .sc-headline p:first-child { clip-path: polygon(-5% calc(var(--a) + .008em), 105% calc(var(--b) + .008em), 105% 1em, -5% 1em, -5% calc(var(--c) + .008em), 105% calc(var(--d) + .008em), 105% 2.2em, -5% 2.2em); }
+.kf-site .sc-headline p:last-child { position: absolute; inset: 0; translate: .045em -.022em; clip-path: polygon(-5% -.2em, 110% -.2em, 110% var(--b), -5% var(--a), -5% 1em, 110% 1em, 110% var(--d), -5% var(--c), -5% 1em, -5% var(--a)); }
+@media (min-width: 760px) {
+  .kf-site .sc-headline { --em: 4.56; --a: .715em; --b: .39em; margin-top: clamp(24px, 2vw, 40px); }
+  .kf-site .sc-headline:lang(en) { --em: 7.22; --a: .72em; --b: .51em; }
+  .kf-site .sc-headline p { font-size: min(calc(100cqw / var(--em)), 50svh); }
+  .kf-site .sc-headline p span { display: inline; }
+  .kf-site .sc-headline p:first-child { clip-path: polygon(-5% calc(var(--a) + .008em), 105% calc(var(--b) + .008em), 105% 1.2em, -5% 1.2em); }
+  .kf-site .sc-headline p:last-child { clip-path: polygon(-5% -.2em, 110% -.2em, 110% var(--b), -5% var(--a)); }
 }
-@keyframes sc-cut { from { translate: 0 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .kf-site .sc-headline p:last-child { animation: sc-cut 900ms var(--sv-ease) 300ms both; }
+}
+@keyframes sc-cut { from { translate: .5em -.02em; } }
 .kf-site .sc-lead { display: grid; gap: 16px; margin-top: clamp(22px, 2.6vw, 40px); }
 .kf-site .sc-lead .sv-say { max-width: 27em; }
 
-/* Shared by the four: tags as JØNK titles its people (two stacked chips), a big sentence, facts in display numerals. */
+/* Shared by the four: tags as JØNK titles its people (two stacked chips), a big sentence, and the count of videos in a display numeral. */
 .kf-site .cc { position: relative; isolation: isolate; scroll-margin-top: var(--kf-header); }
 .kf-site .cc-tags { display: grid; justify-items: start; font-family: var(--font-display), sans-serif; font-size: clamp(15px, 1.4vw, 20px); font-weight: 600; line-height: 1; letter-spacing: .04em; text-transform: uppercase; font-variant-numeric: tabular-nums; }
 .kf-site .cc-tags span { padding: .38em .66em .3em; }
@@ -22,9 +36,8 @@
 .kf-site .cc-copy { display: grid; align-content: start; gap: 12px; }
 .kf-site .cc-copy p { max-width: 34em; font-size: clamp(16px, 1.2vw, 18px); line-height: 1.5; }
 .kf-site .cc-copy .cc-say { font-size: clamp(20px, 1.8vw, 27px); font-weight: 500; line-height: 1.22; letter-spacing: -.012em; text-wrap: balance; }
-.kf-site .cc-facts { display: flex; flex-wrap: wrap; gap: 6px 28px; margin-top: 6px; }
-.kf-site .cc-facts span { display: grid; gap: 4px; font-size: 13px; line-height: 1.2; }
-.kf-site .cc-facts b { font-family: var(--font-display), sans-serif; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; line-height: .82; letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+.kf-site .cc-copy .cc-count { display: grid; justify-items: start; gap: 4px; margin-top: 6px; font-size: 13px; line-height: 1.2; }
+.kf-site .cc-count b { font-family: var(--font-display), sans-serif; font-size: clamp(40px, 4.4vw, 68px); font-weight: 600; line-height: .82; letter-spacing: -.01em; }
 .kf-site .cc .sv-go { width: fit-content; }
 .kf-site .cc-passage { display: grid; align-content: start; gap: 8px; min-width: 0; }
 .kf-site .cc-passage-screen { position: relative; display: block; aspect-ratio: var(--cc-ratio); overflow: hidden; background: #172226; color: #fff; }
@@ -57,7 +70,6 @@
 .kf-site .cc-phase-phones { display: flex; gap: 14px; }
 .kf-site .cc-phase-phones .sv-phone { width: min(40vw, 200px); }
 .kf-site .cc-om .sv-phone-line { color: var(--om-green); }
-.kf-site .cc-om .sv-phone-seen { color: var(--om-green); }
 /* The line: a green rule under the row, a tick at each phase, and the phase on a green tag. */
 .kf-site .cc-track-row::before { content: ""; position: absolute; left: 0; right: 0; bottom: 30px; height: 2px; background: var(--om-green); transform-origin: left; }
 .kf-site .cc-phase-mark, .kf-site .cc-phase-end { position: absolute; bottom: 0; padding: .4em .6em .32em; background: var(--om-green); color: var(--om-cream); font-family: var(--font-display), sans-serif; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .05em; text-transform: uppercase; white-space: nowrap; translate: 0 -2px; }

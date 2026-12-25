@@ -1,15 +1,15 @@
 import type { Copy } from "./services";
 
 /**
- * The people behind 35MM, in the owner's order. A portrait is a 4:5 picture in public/media/studio/
- * (for example photo: "/media/studio/rasul-uzdijev.jpg"); until one is set, the card shows the initials.
+ * The people behind 35MM, in the owner's order. A portrait is a 4:5 picture in public/media/studio/, cropped so the eyes
+ * stand on one line across the three; without one, the card shows the initials.
  * Roles are left out until the owner supplies them.
  */
 export type Person = { name: string; photo?: string; role?: Copy };
 export const studioPeople: Person[] = [
-  { name: "Khamzat Dudaev" },
-  { name: "Rasul Uzdijev" },
-  { name: "Gunder Rollufson" },
+  { name: "Khamzat Dudaev", photo: "/media/studio/khamzat-dudaev.webp" },
+  { name: "Rasul Uzdijev", photo: "/media/studio/rasul-uzdijev.webp" },
+  { name: "Gunder Rollufson", photo: "/media/studio/gunder-rollufson.webp" },
 ];
 
 /** "A, B and C" in the page's language. */

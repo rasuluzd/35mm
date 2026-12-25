@@ -1,5 +1,7 @@
 # Klippet: selected preview footage
 
+> **25 December 2026:** this is the record of the first edits, from September. The homepage's three films are now Pauserommet, Overhand and Ilden puster liv, standing in one picture as `<id>-strip` loops (`scripts/encode-klippet.py`). The `pauserommet` and `megamo` loops below are no longer on the site; `hoang` is still in the folder but no page uses it. The rest of `public/media/klippet` is cut by `encode-work-split.py` (`split-*`), `encode-service-cards.py` (`*-card`, `*-feed`, `the-team-campaign`, `savastan-scene`) and `encode-services-stage.py` (`services-*`), and every loop is recorded in `public/media/klippet/provenance.json`.
+
 Date: 2026-09-22. These are short, silent delivery edits of footage already supplied for 35mm. No synthetic imagery, invented production, recolouring, or retiming is added. Original source files remain unchanged. The current selection is **Pauserommet → Overhand → Operation Deichman**. The user rejected Helt texyy for this homepage sequence; its files remain historical assets, not the selected third film.
 
 ## Edit decisions

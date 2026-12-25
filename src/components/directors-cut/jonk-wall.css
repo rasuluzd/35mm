@@ -172,8 +172,6 @@
 .kf-site .jw-clip-below .jw-caption strong { min-width: 0; overflow: hidden; font-size: clamp(16px, 1.4vw, 20px); line-height: 1.1; letter-spacing: .005em; white-space: nowrap; text-overflow: ellipsis; }
 .kf-site .jw-clip-below .jw-caption i { display: block; flex: 1; min-width: 10px; border-bottom: 2px dotted #ffffff4d; translate: 0 -3px; }
 .kf-site .jw-clip-below .jw-caption span { flex: none; color: var(--j-yellow); font-size: 13px; font-weight: 500; }
-.kf-site .jw-views { display: inline-flex; align-items: center; gap: 6px; margin-top: -6px; color: #ffffffa6; font-size: 13px; font-variant-numeric: tabular-nums; }
-.kf-site .jw-views svg { width: 15px; height: 15px; }
 /* The ask cuts back in on the seam, in 35MM petrol. */
 .kf-site .jw-page .pf-cta { position: relative; margin-top: calc(-1 * var(--cut)); padding-top: calc(var(--cut) + 44px); clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%); }
 

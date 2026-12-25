@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useContext, useId, useState, ViewTransition, type CSSProperties } from "react";
 import { originalFilm } from "@/lib/original-films";
 import { displayFilmTitle } from "@/lib/display-film-title";
-import { homeDirectory } from "@/lib/home-program";
+import { workOrder } from "@/lib/work-groups";
 import { serviceForWork } from "@/lib/services";
 import { useLanguage } from "../language-provider";
 import { MotionMedia } from "../motion-media";
@@ -43,11 +43,10 @@ export function FilmAsk({ id }: { id: string }) {
   </section>;
 }
 
-/** The film after this one in the site's order, as a teaser. */
+/** The film after this one on the work page, as a teaser. A reel with its own page leads to JØNK. */
 export function NextFilm({ id }: { id: string }) {
   const { t } = useLanguage();
-  const order = homeDirectory as readonly string[];
-  const nextId = order[(order.indexOf(id) + 1) % order.length] || order[0];
+  const place = workOrder.indexOf(id); const nextId = place < 0 ? "jonk" : workOrder[(place + 1) % workOrder.length];
   const next = originalFilm(nextId);
   // The teaser only claims the morph once the visitor reaches for it, so arrivals from the archive never pair with it off-screen.
   const [armed, setArmed] = useState(false);

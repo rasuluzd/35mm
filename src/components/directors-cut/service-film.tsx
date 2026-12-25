@@ -1,56 +1,101 @@
 "use client";
 
+import Link from "next/link";
+import { useCallback, useEffect, useRef } from "react";
 import type { MediaAsset } from "@/lib/projects";
-import { openingEdits, programmeMedia } from "@/lib/home-program";
+import { displayFilmTitle } from "@/lib/display-film-title";
 import { originalFilm } from "@/lib/original-films";
 import type { Service } from "@/lib/services";
 import { useLanguage } from "../language-provider";
+import { MotionMedia } from "../motion-media";
+import { useMotion } from "../motion-provider";
+import { PlayDisc } from "../player/play-glyph";
+import { FilmTrigger } from "./shared";
 import { SiteFrame } from "./site-content";
-import { PlayPill } from "./service-kit";
-import { Ask, Call, Frame, Run, Sequence, ServiceTabs, Together, type Passage } from "./service-system";
+import { Arrow, useSlot } from "./service-kit";
+import { Ask, Call, Run, ServiceTabs, type Words } from "./service-system";
 import "./service-film.css";
 
-// Film production (/services/film). The opening is a title sequence over the three kinds of film we make, each shown by a
-// passage of one film; then each kind with its films, a production as one line, and the ask.
-// The passages are other shots than the frames further down: the homepage programme's cuts of Overhand and Pauserommet,
-// and the hero's detail cut of Fairlane (scripts/encode-klippet.py). Each plays once: `hold` is its length in ms less a
-// few frames, so the screen cuts on the last frame and never shows a loop restart.
-const cut = (id: string, edit: { src: string; poster: string }): MediaAsset => ({ ...originalFilm(id).media, src: edit.src, poster: edit.poster, mobileSrc: undefined, mobilePoster: undefined });
-const KINDS: Passage[] = [
-  { id: "reklamefilm", en: "Commercials", nb: "Reklamefilm", film: "megamo", media: cut("megamo", programmeMedia.megamo.landscape), hold: 4760 },
-  { id: "produktfilm", en: "Product films", nb: "Produktfilm", film: "fairlane", media: cut("fairlane", openingEdits.fairlane), hold: 7600 },
-  { id: "kortfilm", en: "Short films", nb: "Kortfilm", film: "pauserommet", media: cut("pauserommet", programmeMedia.pauserommet.landscape), hold: 5170 },
+// Film production (/services/film). One scene stands here twice: as it is written, on paper, and as it was filmed, on the
+// other side of the 35mm seam. Under it the three kinds of film as words, each opening one film; a production as one line;
+// and the ask. The films themselves are on the work page.
+
+// The car scene of Savastan with its own cuts (scripts/encode-service-cards.py), and the same scene set as a script. What is
+// said is what is said in the film, which has it as subtitles. `from` is the frame of the loop where the picture gets there.
+const scene = "/media/klippet/savastan-scene";
+const SCENE: MediaAsset = { ...originalFilm("savastan").media, src: `${scene}.mp4`, poster: `${scene}.webp`, mobileSrc: `${scene}-mobile.mp4`, mobilePoster: `${scene}-mobile.webp` };
+const FPS = 24000 / 1001;
+const FRAMES = 160;
+const LINES: (Words & { who?: Words; from: number })[] = [
+  { nb: "En bil bremser ved fortauet.", en: "A car pulls up at the kerb.", from: 0 },
+  { who: { nb: "Sjåføren", en: "The driver" }, nb: "Yo Patz! Hopp inn!", en: "Yo Patz! Get in!", from: 18 },
+  { who: { nb: "Patz", en: "Patz" }, nb: "Aiaa, hva skjeee –", en: "Aiaa, what's uuup –", from: 42 },
+  { nb: "På brystet til sjåføren: SAVASTAN.", en: "On the driver's chest: SAVASTAN.", from: 91 },
+  { nb: "Patz peker på jakka. Så på seg selv.", en: "Patz points at it. Then at himself.", from: 143 },
+];
+
+function Scene({ name }: { name: string }) {
+  const { locale, t } = useLanguage(); const { playing } = useMotion(); const { slot, active } = useSlot();
+  const film = originalFilm("savastan"); const title = displayFilmTitle(film.id);
+  const script = useRef<HTMLDivElement>(null); const video = useRef<HTMLVideoElement | null>(null);
+  const attach = useCallback((element: HTMLVideoElement | null) => { video.current = element; }, []);
+  const running = active && playing;
+  // A marker pen follows the script while the scene plays: it crosses a line as the picture reaches it, and rests on it
+  // until the picture moves on.
+  useEffect(() => {
+    if (!running) return;
+    const lines = [...script.current?.querySelectorAll("mark") ?? []]; const drawn = lines.map(() => "");
+    const draw = (index: number, read: string) => { if (drawn[index] !== read) lines[index].style.setProperty("--read", drawn[index] = read); };
+    let frame = 0;
+    const follow = () => {
+      const player = video.current; const at = player && !player.paused && player.readyState > 1 ? player.currentTime * FPS : -1;
+      LINES.forEach(({ from }, index) => {
+        const to = LINES[index + 1]?.from ?? FRAMES;
+        draw(index, at < from || at >= to ? "0" : Math.min(1, (at - from) / Math.min(to - from, 15)).toFixed(3));
+      });
+      frame = requestAnimationFrame(follow);
+    };
+    frame = requestAnimationFrame(follow);
+    return () => { cancelAnimationFrame(frame); lines.forEach(line => line.style.removeProperty("--read")); };
+  }, [running]);
+  return <div className="sf-stage">
+    <div className="sf-paper">
+      <h1 className="sv-name">{name}</h1>
+      <p className="sf-headline">{t("From words", "Fra ord")} <br />{t("to film.", "til film.")}</p>
+      <div ref={script} className="sf-script">
+        <p>{t("EXT. STREET, OSLO – DAY", "EXT. GATE, OSLO – DAG")}</p>
+        {LINES.map(line => <p key={line.from} className={line.who && "sf-says"}>{line.who && <span>{line.who[locale]}</span>}<mark>{line[locale]}</mark></p>)}
+      </div>
+    </div>
+    <FilmTrigger id={film.id} className="sf-film" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
+      <span className="sf-picture" data-preview-slot={slot}><MotionMedia media={SCENE} active={active} priority className="sv-media" sizes="(max-width: 699px) 100vw, 57vw" onVideo={attach} /></span>
+      <span className="sf-tag"><span><strong>{title}</strong>{film.duration}</span><PlayDisc size="small" /></span>
+    </FilmTrigger>
+  </div>;
+}
+
+// The three kinds, each with one film to see.
+const KINDS: (Words & { id: string; film: string; text: Words })[] = [
+  { id: "reklamefilm", film: "megamo", nb: "Reklamefilm", en: "Commercials", text: { nb: "Ett poeng og kort tid. Det som ikke hjelper, klipper vi bort.", en: "One point and not much time. What doesn't help is cut." } },
+  { id: "produktfilm", film: "fairlane", nb: "Produktfilm", en: "Product films", text: { nb: "Så tett på at man ser hva det er laget av.", en: "Close enough to see what it is made of." } },
+  { id: "kortfilm", film: "ilden", nb: "Kortfilm", en: "Short films", text: { nb: "For historier som trenger mer enn tretti sekunder.", en: "For stories that need more than thirty seconds." } },
 ];
 
 export function FilmService({ service }: { service: Service }) {
   const { locale, t } = useLanguage();
   return <SiteFrame className="sv-page sf-page" invite={false}>
-    <header><ServiceTabs current={service.slug} /><Sequence name={service.title[locale]} kinds={KINDS} lead={service.lead[locale]} actions={<><PlayPill id="megamo" /><Call /></>} /></header>
+    <header>
+      <ServiceTabs current={service.slug} />
+      <Scene name={service.title[locale]} />
+      <div className="sv-intro"><p className="sv-say">{service.lead[locale]}</p><div className="sv-actions"><Link className="sv-go" href="/work">{t("See the films", "Se filmene")}<Arrow /></Link><Call /></div></div>
+    </header>
 
-    <section id="reklamefilm" className="sf-kind" aria-labelledby="sf-ad-title">
-      <div className="sv-head">
-        <h2 id="sf-ad-title">{t("Commercials", "Reklamefilm")}</h2>
-        <p className="sv-text">{t("A commercial has one point and not much time. We settle the point first. Then light, pace and sound are chosen to serve it, and whatever doesn't help is cut.", "En reklamefilm har ett poeng og kort tid på seg. Vi bestemmer poenget først. Så velger vi lys, tempo og lyd etter det, og kutter alt som ikke hjelper.")}</p>
-      </div>
-      <Together className="sv-row"><Frame id="megamo" sizes="(max-width: 699px) 100vw, 52vw" /><Frame id="savastan" sizes="(max-width: 699px) 100vw, 46vw" /></Together>
-    </section>
-
-    <section id="produktfilm" className="sf-kind" aria-labelledby="sf-product-title">
-      <div className="sv-head">
-        <h2 id="sf-product-title">{t("Product films", "Produktfilm")}</h2>
-        <p className="sv-text">{t("When the product is the main character. We film it close enough to see what it is made of: the stones in a piece of jewellery, the chrome on a car.", "Når produktet er hovedpersonen. Vi filmer det tett nok til at man ser hva det er laget av: steinene i et smykke, kromen på en bil.")}</p>
-      </div>
-      <Together className="sv-row"><Frame id="jewels" sizes="(max-width: 699px) 100vw, 32vw" /><Frame id="glans" sizes="(max-width: 699px) 100vw, 32vw" /><Frame id="fairlane" sizes="(max-width: 699px) 100vw, 32vw" /></Together>
-    </section>
-
-    <section id="kortfilm" className="sf-kind sf-short" aria-labelledby="sf-short-title">
-      <Frame id="pauserommet" className="sf-scope" sizes="100vw" />
-      <div className="sv-head">
-        <h2 id="sf-short-title">{t("Short films", "Kortfilm")}</h2>
-        <p className="sv-text">{t("For stories that need more than thirty seconds. Fiction with a script and a cast, or documentary where people are themselves in front of the camera.", "For historier som trenger mer enn tretti sekunder. Fiksjon med manus og roller, eller dokumentar der folk er seg selv foran kamera.")}</p>
-      </div>
-      <Together className="sv-row"><Frame id="ilden" sizes="(max-width: 699px) 100vw, 46vw" /><Frame id="grasrota" sizes="(max-width: 699px) 100vw, 46vw" /></Together>
-    </section>
+    <ul className="sf-kinds">{KINDS.map(kind => { const film = originalFilm(kind.film); return <li key={kind.id} id={kind.id}>
+      <FilmTrigger id={film.id} className="sf-kind">
+        <h2><mark>{kind[locale]}</mark></h2><p>{kind.text[locale]}</p>
+        <span className="sf-see"><PlayDisc /><span><span className="sr-only">{t("Play", "Spill")} </span><strong>{displayFilmTitle(film.id)}</strong> {film.duration}</span></span>
+      </FilmTrigger>
+    </li>; })}</ul>
 
     <Run title={t("How a production runs", "Slik går en produksjon")} steps={[
       { name: t("The conversation", "Samtalen"), text: t("What the film should do, where it will be shown and when it has to be out.", "Hva filmen skal gjøre, hvor den skal vises og når den må være ute."), you: t("You tell us", "Dere forteller") },

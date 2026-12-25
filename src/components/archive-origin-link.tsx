@@ -38,3 +38,24 @@ export function ArchiveScrollRestore() {
   }, []);
   return null;
 }
+
+// Browser Back (or an iOS/Android back swipe) into an archive URL that carries a #fragment
+// makes the router jump to the anchor. The last traversal time lets the archive return the
+// visitor to where they were instead. Recorded at module level: /work is unmounted when it fires.
+let traversedAt = -Infinity;
+if (typeof window !== "undefined") window.addEventListener("popstate", () => { traversedAt = performance.now(); });
+
+export function ArchiveReturn() {
+  useEffect(() => {
+    if (performance.now() - traversedAt > 3000) return;
+    let top: number;
+    try {
+      if (sessionStorage.getItem("35mm:archive-origin") !== location.pathname + location.search + location.hash) return;
+      top = Number(sessionStorage.getItem("35mm:archive-scroll"));
+    } catch { return; }
+    if (!Number.isFinite(top) || top <= 0) return;
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(() => { if (Math.abs(window.scrollY - top) > 2) window.scrollTo({ top, behavior: "instant" }); }); });
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return null;
+}

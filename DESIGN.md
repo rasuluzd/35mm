@@ -1,6 +1,6 @@
 ---
 name: 35MM
-description: Retained Kryssfelt hero and Klippet film programme, extended with an editing-grammar system: services mixer, CGI reel and studies, editorial archive, film-like project pages and a shared shell with diagonal page cuts. Petrol/silver, Barlow Condensed and Instrument Sans.
+description: Retained Kryssfelt hero and Klippet film programme, extended with an editing-grammar system: service cards, CGI reel and studies, one page with all the work, film-like project pages and a shared shell with diagonal page cuts. Petrol/silver, Barlow Condensed and Instrument Sans.
 colors:
   carbon: "#101b1e"
   silver: "#dce2df"
@@ -18,6 +18,27 @@ spacing:
 ---
 
 # Design System: 35mm
+
+## Current surface — 25 December 2026 (all the work on one page, services in colour, new film and social pages)
+
+The owner went through the site section by section on 24 and 25 December. What runs through all of it: simple, cool and creative at the same time, never too much for the head; no frame of the next scene in any loop; phones first. This supersedes the service-page (film, social) and services-index bullets of 13 November, the film programme's scroll-driven wipes and the paged archive further down.
+
+- **Hero (`kryssfelt-home`)**: the reel fills the whole screen at every size and runs up behind the header. On the homepage the header's ground is a strip of its own under the hero, so the ink is in place as the hero's edge leaves.
+- **Three films in one picture (`klippet-work`)**: Pauserommet, Overhand and Ilden puster liv stand side by side, cut in three on the seam. One is open, takes half the width and plays; the pointer or the keyboard opens another, and it stays open. The picture is lower than the window. Phones get the three one over the other on one screen. The wipe that followed the scroll, and a whole screen for each film, are gone: the owner didn't like a transition that takes half the picture away as you scroll.
+- **Projects shelf (`project-shelf`)**: the JØNK phones fill their panel. Its height sets their size; there are three of them, four from 2000 px.
+- **"Det vi lager" (`services-mixer`)**: four cards that each play their own work, uncropped. Film is Gatelys; Social is two reels side by side, the first nine seconds of Villain and In the Matrix from 0:14 to 0:20; Campaign is Motionview's newspaper, from the cover on; 3D is the can.
+- **Work (`work-wall`, `src/lib/work-groups.ts`)**: every film, reel and 3D study once, on one page, each kind standing together: Reklame, Kortfilm, Reels, Reise, 3D. The kind's name runs up the margin, so no headings break the pictures. From 1000 px every row fills the page and its frames share one height; phones and tablets swipe one rail per kind, so the page is two and a half screens long. Each work stands on a still picked by eye (`scripts/encode-work-stills.py`) and plays under the pointer, or on a phone when it is nearest the middle of the screen. No search, filters or second page; the old addresses (`?page=`, `?category=`, `?q=`) land here. A new work gets a place in `work-groups.ts` and a still; the tests check that nothing is missing or shown twice.
+- **Services index (`services-index`)**: four words on one screen, one of them lit. Its work plays on the right of the seam and the rest of the screen takes that work's own colour: Ilden's blue, Motionview's orange, JØNK's green, the can's rhubarb. Another word cuts in along the seam, and the type changes colour as the cut passes. Each loop plays once and gives way; the pointer or the keyboard holds it. Phones stand the four on top of each other, each in its colour, and the one mid-screen plays.
+- **Film (`service-film`)**: "Fra ord til film." One scene stands on the page twice: written, as a script on paper, and filmed, on the other side of the seam. A yellow marker follows the script, driven by the video's own time. The scene is the car in Savastan; what is said is what is said in the film, and the action lines describe what the picture shows (the studio's own script has not been supplied). Then the three kinds of film as words, each opening one film, the marker crossing the word under the pointer; the production as one line; the ask.
+- **Social (`service-social`)**: "Stopp tommelen." A feed: the thumb flicks past two empty posts and stops on a JØNK reel, and the reel's colours take the room. Three reels for the three things that stop a thumb: the first second, no sound, the last second. The line over each fills as its reel plays, as a story's does; a press moves the feed there and the pointer on the reel holds it. Then a month as thirty small screens in four parts (plan, shoot, edit, out), and the ask. The rows of phones, the title sequence and the dial are gone: the owner had seen the same videos all the way there.
+- **Campaign (`service-campaign`)**: the owner likes it as it is. Only the headline is new, "Få folk med." / "Get people in on it.": one line across the page (two on phones), set twice and cut through on a slant as the mark is. In the old stair the ring of the Å ran into the line above.
+- **No view counts, anywhere.** `src/lib/jonk.ts` no longer keeps them.
+- **Kinds of film**: a film is filed as Reklame or Kortfilm. The site has no music category and doesn't use the word.
+- **Pauserommet has two versions.** Everything silent uses the one without lettering; the player opens the one with subtitles (`player: "pauserommet-text"` in `original-films.ts`).
+- **In the Matrix** (id `in-the-matrix`, 9:16, 0:21) is new and stops before its last cut. **Iskaldt** (id `jewels`) is off the site at the owner's request.
+- **Studio**: portraits on the blue ground, cropped so the eyes stand on one line across the three.
+- **Loops**: every edge is a frame number, read frame by frame. `scripts/encode-clean-edges.py` re-cut the previews that opened or closed on a sliver of another shot; run it after `encode-films.py` or `encode-monolith.py`, which cut by the second.
+- **Removed**: `archive-reel`, `work-index`, `work-archive.css`, `poster-image`, `Sequence` and `Passage` in `service-system`, `scripts/encode-menu-reels.py` (the menu's reels are cut by `encode-clean-edges.py`).
 
 ## Current surface — 23 December 2026 (homepage: selected work)
 
@@ -130,15 +151,15 @@ One set of film-production graphics runs through every page (`src/components/dir
 - **EditTimeline**: program monitor + one V1 track with the film's four decoded frames placed at their real timecodes; the playhead runs only when visible; each clip opens the film from that moment (`FilmTrigger start`).
 - **ShotList / ShotFrame / RatioGuides / DeliverySheet / WeekRhythm / SafeZone**: the per-service process graphics. Stills carry shot size and subject from `src/lib/shot-notes.ts` (read from the picture, nothing inferred). Delivery sheet and week rhythm are labelled as examples.
 
-Menu: opens on the current page's destination; on touch devices it rotates the previews every 3.6 s with a progress line. Work and Services have their own reels (`public/media/menu`, `scripts/encode-menu-reels.py`). The "reduce motion" toggle is gone; the OS setting is respected.
+Menu: opens on the current page's destination; on touch devices it rotates the previews every 3.6 s with a progress line. Work and Services have their own reels (`public/media/menu`, `scripts/encode-clean-edges.py`). The "reduce motion" toggle is gone; the OS setting is respected.
 
 ## Retained behaviour
 
-- **Hero (Kryssfelt):** two real film planes meet at a diagonal seam under the supplied master mark; one field changes every eight seconds; scroll withdraws the mark. One caption line states what 35mm is.
-- **Film programme (Klippet):** Pauserommet, Overhand and Operation Deichman with reversible diagonal wipes on a native sticky stage (>=901px wide, >=600px high); linear on phones, short screens, reduced motion and manual pause. Clip provenance: [KLIPPET-MEDIA.md](docs/KLIPPET-MEDIA.md).
+- **Hero (Kryssfelt):** the studio's reel fills the screen under the supplied master mark; scroll withdraws the mark. One caption line states what 35mm is.
+- **Film programme (Klippet):** Pauserommet, Overhand and Ilden puster liv in one picture (25 December). Clip provenance: `public/media/klippet/provenance.json`; the first edits are in [KLIPPET-MEDIA.md](docs/KLIPPET-MEDIA.md).
 - **Attention:** one ambient preview plays per attention field; menu and player suspend playback; hidden tabs pause.
 - **Player:** the screening (see Current surface): sound from the press, true fullscreen, next film and the ask at the end; shared URLs (`?film=`) open paused; full films keep original colour and ratio and always play the full-resolution encode.
-- **Archive:** server-rendered filters, search, list view and 24-item pagination; archive return position is restored.
+- **Work:** one page, by kind (25 December); coming back from a film restores the place on it.
 - **Contact:** the phone (944 43 355), post@trettifem.no and a paper-coloured "Book et møte" button (Cal.com popup, dark theme) first, then a one-step form (phone required, email optional). "Send forespørsel" sends through Formspree and the form gives way to "Takk, den er sendt."; if it fails, the email draft and a copy of the message take its place. One line under the button links to the privacy notice.
 - **Privacy (`legal-page.css`):** the studio page's petrol and type: a display title and the date, then six short sections on rules, the heading left from 900 px and one paragraph of at most 62ch beside it. The close ends with the company line in 12 px muted type and a "Personvern" link. Nothing is sent by the site. Header and every close carry a filled "Start et prosjekt" action.
 - **Menu:** Splitt navigation (Work, Services, Studio, Contact) with language and Reduce motion controls.

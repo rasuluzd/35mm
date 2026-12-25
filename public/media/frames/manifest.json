@@ -90,36 +90,6 @@
       }
     ]
   },
-  "jewels": {
-    "source": "/media/films/jewels-full.mp4",
-    "duration": 20.07,
-    "frames": [
-      {
-        "src": "/media/frames/jewels-1.webp",
-        "time": 3.61,
-        "width": 1600,
-        "height": 900
-      },
-      {
-        "src": "/media/frames/jewels-2.webp",
-        "time": 8.91,
-        "width": 1600,
-        "height": 900
-      },
-      {
-        "src": "/media/frames/jewels-3.webp",
-        "time": 13.68,
-        "width": 1600,
-        "height": 900
-      },
-      {
-        "src": "/media/frames/jewels-4.webp",
-        "time": 18.38,
-        "width": 1600,
-        "height": 900
-      }
-    ]
-  },
   "megamo": {
     "source": "/media/films/megamo-full.mp4",
     "duration": 30.87,

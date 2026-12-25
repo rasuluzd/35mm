@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useMemo, useRef, type CSSProperties } from "react";
 import { originalFilm } from "@/lib/original-films";
 import { displayFilmTitle } from "@/lib/display-film-title";
-import { jonkViews, jonkWall, viewsLabel as views } from "@/lib/jonk";
+import { jonkWall } from "@/lib/jonk";
 import { serviceForWork } from "@/lib/services";
 import { contactEmail, contactPhone, contactPhoneHref } from "@/lib/site";
 import type { MediaAsset } from "@/lib/projects";
@@ -29,9 +29,8 @@ function Arrow() { return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true
  *  `below` sets the title under the picture (the wall); otherwise it lies over it (the homepage shelf).
  *  `active` holds it still while its panel on the shelf is closed. */
 export function Clip({ id, below = false, active = true }: { id: string; below?: boolean; active?: boolean }) {
-  const { locale, t } = useLanguage(); const film = originalFilm(id); const title = displayFilmTitle(id);
-  const seen = below && jonkViews[id] ? views(jonkViews[id], locale) : null;
-  // The small cut everywhere: a phone is never wider than about 300 px.
+  const { t } = useLanguage(); const film = originalFilm(id); const title = displayFilmTitle(id);
+  // The small cut everywhere: a phone is never wider than about 310 px.
   const media = useMemo<MediaAsset>(() => ({ ...film.media, src: film.media.mobileSrc, poster: film.media.mobilePoster ?? film.media.poster, mobilePoster: undefined }), [film]);
   const bar = useRef<HTMLElement>(null);
   // A story-style bar follows the loop; it snaps back when the loop wraps.
@@ -46,7 +45,7 @@ export function Clip({ id, below = false, active = true }: { id: string; below?:
     });
   }, []);
   const caption = <span className="jw-caption"><strong>{title}</strong><i aria-hidden="true" /><span>{film.duration}{!film.silent && <SoundGlyph />}</span></span>;
-  return <FilmTrigger id={id} className={`jw-clip${below ? " jw-clip-below" : ""}`} label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`) + (seen ? t(`, ${seen} views on Instagram`, `, ${seen} visninger på Instagram`) : "")}>
+  return <FilmTrigger id={id} className={`jw-clip${below ? " jw-clip-below" : ""}`} label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
     <span className="jw-screen">
       <MotionMedia media={media} active={active} className="jw-media" sizes="(max-width: 700px) 60vw, 240px" onVideo={follow} />
       <span className="jw-bar" aria-hidden="true"><i ref={bar} /></span>
@@ -54,7 +53,6 @@ export function Clip({ id, below = false, active = true }: { id: string; below?:
       {!below && caption}
     </span>
     {below && caption}
-    {seen && <span className="jw-views" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z" stroke="currentColor" strokeWidth="1.8" /><circle cx="12" cy="12" r="3" fill="currentColor" /></svg>{seen} {t("views", "visninger")}</span>}
   </FilmTrigger>;
 }
 

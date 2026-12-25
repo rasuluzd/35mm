@@ -1,58 +1,96 @@
-/* Social content (/services/sosialt): the kinds of short-form, each with its videos, and a month as a dial. */
-.kf-site .so-kind { display: grid; gap: clamp(20px, 2.4vw, 36px); padding: clamp(52px, 6.4vw, 108px) var(--sv-gutter) 0; scroll-margin-top: var(--kf-header); }
-.kf-site .so-kind .sv-go { width: fit-content; margin-top: -8px; }
+/* Social content (/services/sosialt): a feed that stops on our reels, and a month as thirty small screens. */
 
-/* JØNK's phones: a swiped row on phones, five across from 700 px. */
-.kf-site .so-rail { display: flex; gap: 14px; margin: 0 calc(-1 * var(--sv-gutter)); padding: 0 var(--sv-gutter) 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--sv-gutter); }
-.kf-site .so-rail::-webkit-scrollbar { display: none; }
-.kf-site .so-rail .sv-phone { flex: none; width: min(40vw, 210px); scroll-snap-align: start; }
-.kf-site .so-rail .sv-phone-seen { color: var(--sv-mark); opacity: 1; }
+/* The feed. The room has the colours of the reel that is on, and everything in it is drawn in its type colour. A stop is three
+   posts from the last, so the track is one post high and moves by its own height; the colours cut as the reel lands. */
+.kf-site .so-stage { --card: 86vw; --peek: 30px; --gap: 10px; --flick: 1250ms; position: relative; display: grid; grid-template-columns: minmax(0, 1fr) calc(var(--card) * 9 / 16); align-items: center; column-gap: 20px; overflow: hidden; padding: 16px var(--sv-gutter) 0; background: var(--ground); color: var(--type); transition: background-color 0s calc(var(--flick) * .84), color 0s calc(var(--flick) * .84); }
+.kf-site .so-stage > :is(.sv-name, .so-headline) { grid-column: 1 / -1; color: inherit; }
+/* --em: the longest line's width in its own ems, so it fills the screen. */
+.kf-site .so-headline { --em: 3.79; margin: 14px 0 16px -.04em; font-family: var(--font-display), sans-serif; font-size: calc((100vw - 2 * var(--sv-gutter)) / var(--em)); font-weight: 600; line-height: .84; letter-spacing: -.025em; text-transform: uppercase; white-space: nowrap; }
+.kf-site .so-headline:lang(en) { --em: 3.96; }
 
-/* A month as a dial. */
-.kf-site .so-month { display: grid; gap: clamp(30px, 4vw, 64px); margin-top: clamp(60px, 7vw, 120px); padding: clamp(48px, 5.4vw, 88px) var(--sv-gutter); border-top: 1px solid var(--sv-rule); }
-.kf-site .so-dial { position: relative; justify-self: center; width: min(100%, 360px); aspect-ratio: 1; }
-.kf-site .so-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.kf-site .so-tick { stroke: var(--sv-rule); stroke-width: 1.5; }
-.kf-site .so-tick-week { stroke: var(--sv-quiet); stroke-width: 2; }
-.kf-site .so-arc { fill: none; stroke-width: 12; }
-.kf-site .so-arc-plan { stroke: var(--sv-quiet); }
-.kf-site .so-arc-shoot { stroke: var(--sv-mark); }
-.kf-site .so-arc-edit { stroke: var(--sv-ink); }
-.kf-site .so-arc-out { stroke: #4f7c78; }
-.kf-site .so-post { fill: var(--sv-ink); opacity: .45; }
-.kf-site .so-hand { position: absolute; left: calc(50% - 1px); top: 3%; width: 2px; height: 47%; transform-origin: 50% 100%; }
-/* The hand turns about the centre but is drawn only across the rim, so the words inside stay clear. */
-.kf-site .so-hand::before { content: ""; position: absolute; top: 0; left: 0; width: 2px; height: 46%; background: var(--sv-mark); }
-.kf-site .so-hand::after { content: ""; position: absolute; top: -5px; left: -5px; width: 12px; height: 12px; border-radius: 50%; background: var(--sv-mark); }
-.kf-site .so-dial-label { position: absolute; translate: -50% -50%; font-family: var(--font-display), sans-serif; font-size: 15px; font-weight: 600; line-height: 1; letter-spacing: .07em; text-transform: uppercase; color: var(--sv-soft); }
-.kf-site .so-dial strong { position: absolute; left: 50%; top: 50%; width: 3em; translate: -50% -50%; font-family: var(--font-display), sans-serif; font-size: clamp(24px, 2.4vw, 34px); font-weight: 600; line-height: .9; letter-spacing: -.01em; text-align: center; text-transform: uppercase; pointer-events: none; }
-.kf-site .so-month-copy { display: grid; align-content: center; gap: clamp(16px, 1.8vw, 26px); }
-.kf-site .so-month h2 { font-size: clamp(36px, 4.4vw, 72px); line-height: .9; letter-spacing: -.016em; }
-.kf-site .so-month ol { border-bottom: 1px solid var(--sv-rule); }
-.kf-site .so-month li { display: grid; grid-template-columns: 5.4em minmax(0, 1fr); align-items: baseline; gap: 0 14px; padding: 13px 0 14px; border-top: 1px solid var(--sv-rule); }
-.kf-site .so-month h3 { font-size: 25px; line-height: 1; letter-spacing: 0; }
-.kf-site .so-month li p { font-size: 16px; line-height: 1.42; color: var(--sv-soft); }
-.kf-site .so-incl { max-width: 36em; font-size: 14px; line-height: 1.45; color: var(--sv-quiet); }
-@media (prefers-reduced-motion: no-preference) {
-  /* One turn every sixteen seconds; the stretch the hand is in lights in the list, and each video lights as it is passed. */
-  .kf-site .so-hand { animation: so-turn 16s linear infinite; }
-  .kf-site .so-post { animation: so-post 16s linear var(--at) infinite; }
-  .kf-site .so-month li { animation: 16s linear infinite; }
-  .kf-site .so-month .so-plan { animation-name: so-plan; }
-  .kf-site .so-month .so-shoot { animation-name: so-shoot; }
-  .kf-site .so-month .so-edit { animation-name: so-edit; }
-  .kf-site .so-month .so-out { animation-name: so-out; }
+.kf-site .so-rules { display: grid; gap: 24px; }
+.kf-site .so-rules button { display: grid; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.kf-site .so-rules i { position: relative; height: 3px; margin-bottom: 11px; background: color-mix(in srgb, currentColor 28%, transparent); }
+.kf-site .so-rules i::after { content: ""; position: absolute; inset: 0; background: currentColor; transform: scaleX(0); transform-origin: left; }
+.kf-site .so-rules [data-past] i::after { transform: none; }
+.kf-site .so-rules [data-on="true"] i::after { transform: scaleX(var(--now, 0)); }
+.kf-site .so-rules strong { font-family: var(--font-display), sans-serif; font-size: min(6vw, 26px); font-weight: 600; line-height: .95; letter-spacing: 0; text-transform: uppercase; }
+.kf-site .so-rules span { margin-top: 5px; font-size: 15px; line-height: 1.3; }
+
+.kf-site .so-feed { position: relative; height: calc(var(--card) + 2 * var(--peek)); overflow: hidden; }
+.kf-site .so-track { position: absolute; inset: calc(var(--peek) - var(--gap) / 2) 0 auto; height: calc(var(--card) + var(--gap)); transform: translateY(calc(var(--at) * -300%)); transition: transform var(--flick) cubic-bezier(.45, 0, .1, 1);
+  /* Three flicks of a thumb, each let go and slowing down; the last one stops. */
+  transition-timing-function: linear(0, .09 2.6%, .163 5.3%, .242 9.2%, .292 13.2%, .324 18.5%, .333 26.4%, .333 32%, .424 34.6%, .496 37.3%, .575 41.2%, .625 45.2%, .658 50.5%, .667 58.4%, .667 64%, .757 67.6%, .829 71.2%, .909 76.6%, .958 82%, .991 89.2%, 1); }
+.kf-site .so-post { position: absolute; inset: 0; display: block; padding: calc(var(--gap) / 2) 0; transform: translateY(calc(var(--post) * 100%)); }
+.kf-site .so-post[data-wait] { visibility: hidden; }
+.kf-site :is(.so-reel, .so-blank) { position: relative; display: block; height: 100%; overflow: hidden; border-radius: 14px; }
+.kf-site .so-reel .motion-media { background: none; }
+.kf-site .so-blank { background: color-mix(in srgb, currentColor 13%, transparent); }
+/* An empty post: a name, a line and three buttons. */
+.kf-site .so-blank::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: .2; --post-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 160'%3E%3Ccircle cx='79' cy='92' r='4.4'/%3E%3Ccircle cx='79' cy='106' r='4.4'/%3E%3Ccircle cx='79' cy='120' r='4.4'/%3E%3Ccircle cx='12' cy='136' r='5'/%3E%3Crect x='20.5' y='133.6' width='24' height='4.8' rx='2.4'/%3E%3Crect x='7' y='146' width='52' height='4.4' rx='2.2'/%3E%3C/svg%3E") center / 100% 100% no-repeat; -webkit-mask: var(--post-mask); mask: var(--post-mask); }
+.kf-site .so-open { position: absolute; inset: var(--peek) 0 auto; height: var(--card); border-radius: 14px; }
+.kf-site .so-open:focus-visible { outline: 3px solid var(--type); outline-offset: -3px; }
+.kf-site .so-open .play-disc { --disc: 40px; position: absolute; right: 9px; bottom: 9px; opacity: 0; }
+.kf-site [data-still="true"] .so-open .play-disc { opacity: 1; }
+/* The thumb on the glass: three flicks, then it rests, and lifts. */
+.kf-site .so-thumb { position: absolute; left: 52%; top: calc(var(--peek) + var(--card) * .6); width: 42px; height: 42px; border-radius: 50%; background: #ffffff8c; box-shadow: 0 0 0 2px #ffffffd9, 0 4px 16px #0000004d; opacity: 0; pointer-events: none; animation: so-thumb calc(var(--flick) * 1.36) linear both; }
+.kf-site [data-first] :is(.so-track, .so-thumb) { transition-delay: 450ms; animation-delay: 450ms; }
+@starting-style { .kf-site .so-track { transform: translateY(200%); } }
+@keyframes so-thumb {
+  0%, 23.5%, 47% { opacity: 0; transform: translateY(60%); }
+  3%, 26.5%, 50% { opacity: 1; transform: translateY(60%); }
+  14%, 37.5% { opacity: 1; transform: translateY(-190%); }
+  19%, 42.5% { opacity: 0; transform: translateY(-240%); }
+  65%, 72% { opacity: 1; transform: translateY(-160%); }
+  86%, 100% { opacity: 0; transform: translateY(-160%) scale(1.5); }
 }
-@keyframes so-turn { to { rotate: 360deg; } }
-@keyframes so-post { 0% { opacity: 1; } 25%, 100% { opacity: .45; } }
-@keyframes so-plan { 0%, 16.6% { opacity: 1; } 16.7%, 100% { opacity: .42; } }
-@keyframes so-shoot { 0%, 16.6% { opacity: .42; } 16.7%, 23.2% { opacity: 1; } 23.3%, 100% { opacity: .42; } }
-@keyframes so-edit { 0%, 23.2% { opacity: .42; } 23.3%, 39.9% { opacity: 1; } 40%, 100% { opacity: .42; } }
-@keyframes so-out { 0%, 39.9% { opacity: .42; } 40%, 100% { opacity: 1; } }
 
 @media (min-width: 700px) {
-  .kf-site .so-rail { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; padding: 0; overflow: visible; }
-  .kf-site .so-rail .sv-phone { width: auto; }
-  .kf-site .so-month { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; }
-  .kf-site .so-dial { width: min(100%, 440px); }
+  /* One screen: the words on the left, and the feed runs through it from top to bottom. */
+  .kf-site .so-stage { --card: 84cqh; --peek: 8cqh; --gap: 2.2cqh; --side: 10.5cqw; container-type: size; display: block; height: clamp(480px, calc(100svh - var(--kf-header) - 48px), 62vw); padding: 0; }
+  .kf-site .so-stage > :is(.sv-name, .so-headline, .so-rules) { position: absolute; left: var(--sv-gutter); }
+  .kf-site .so-stage > .sv-name { top: clamp(18px, 3cqh, 34px); }
+  .kf-site .so-headline { --room: calc(100cqw - var(--sv-gutter) - var(--side) - var(--card) * 9 / 16 - 3.4cqw); top: calc(clamp(18px, 3cqh, 34px) + 15px + 1.8cqh); margin-block: 0; font-size: min(31cqh, var(--room) / var(--em)); }
+  .kf-site .so-rules { right: calc(var(--side) + var(--card) * 9 / 16 + 3.4cqw); bottom: clamp(22px, 5cqh, 56px); grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.8cqw, 34px); }
+  .kf-site .so-rules button { align-content: start; height: 100%; }
+  .kf-site .so-rules strong { font-size: clamp(21px, 1.9cqw, 38px); }
+  .kf-site .so-rules span { margin-top: .4em; font-size: clamp(14px, 1.2cqw, 23px); }
+  .kf-site .so-feed { position: absolute; top: 0; right: var(--side); width: calc(var(--card) * 9 / 16); height: 100%; }
+  .kf-site :is(.so-reel, .so-blank, .so-open) { border-radius: 2.4cqh; }
+  .kf-site .so-open .play-disc { --disc: 52px; right: 14px; bottom: 14px; }
+  .kf-site .so-thumb { width: 8.4cqh; height: 8.4cqh; }
+}
+
+/* A month: thirty small screens, coloured by what the day is for; the lit ones are videos going out. */
+.kf-site .so-month { display: grid; gap: clamp(22px, 2.4vw, 38px); padding: clamp(44px, 5vw, 80px) var(--sv-gutter) clamp(48px, 5.4vw, 84px); border-top: 1px solid var(--sv-rule); }
+.kf-site .so-month h2 { font-size: clamp(30px, 3.4vw, 52px); line-height: .92; letter-spacing: -.012em; }
+.kf-site .so-days { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 5px; }
+.kf-site .so-day { --fill: transparent; --edge: transparent; position: relative; display: block; aspect-ratio: 9 / 16; border-radius: 4px; padding: 4px 5px; background: var(--fill); box-shadow: inset 0 0 0 1.5px var(--edge); font-family: var(--font-display), sans-serif; font-size: 12px; font-weight: 600; line-height: 1; color: var(--sv-soft); }
+.kf-site .so-plan { --edge: #5f7679; }
+.kf-site .so-shoot { --fill: var(--sv-mark); color: #101b1e; }
+.kf-site .so-edit { --fill: #47696b; color: var(--sv-ink); }
+.kf-site .so-out { --fill: #1d2d30; color: #7d9092; }
+.kf-site .so-sent { --fill: var(--sv-ink); color: #101b1e; }
+.kf-site .so-sent .play-glyph { position: absolute; inset: 0; width: 46%; margin: auto; }
+.kf-site .so-parts { display: grid; border-bottom: 1px solid var(--sv-rule); }
+.kf-site .so-parts li { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); align-items: baseline; gap: 0 14px; padding: 13px 0 14px; border-top: 1px solid var(--sv-rule); }
+.kf-site .so-parts h3 { display: flex; align-items: center; gap: 10px; font-size: 25px; line-height: 1; letter-spacing: 0; }
+.kf-site .so-parts .so-day { flex: none; width: 12px; border-radius: 2.5px; padding: 0; }
+.kf-site .so-parts p { font-size: 16px; line-height: 1.42; color: var(--sv-soft); }
+.kf-site .so-incl { font-size: 14px; line-height: 1.45; color: var(--sv-quiet); }
+@media (prefers-reduced-motion: no-preference) { .kf-site .so-days[data-arrived] .so-day { animation: so-day 360ms both; animation-delay: calc(var(--i) * 45ms); } }
+@keyframes so-day { from { opacity: .12; } }
+@media (min-width: 600px) { .kf-site .so-days { grid-template-columns: repeat(15, minmax(0, 1fr)); } }
+@media (min-width: 900px) {
+  .kf-site .so-days { grid-template-columns: repeat(30, minmax(0, 1fr)); gap: clamp(4px, .5vw, 9px); }
+  .kf-site .so-day { border-radius: 5px; }
+  .kf-site .so-parts { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.4vw, 44px); border: 0; }
+  .kf-site .so-parts li { grid-template-columns: none; align-content: start; gap: 8px; padding: 0; border: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kf-site .so-stage, .kf-site .so-track { transition: none; }
+  .kf-site .so-thumb { display: none; }
+  .kf-site .so-rules [data-past] i::after { transform: scaleX(0); }
+  .kf-site .so-rules [data-on="true"] i::after { transform: none; }
 }

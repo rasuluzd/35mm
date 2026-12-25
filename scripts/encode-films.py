@@ -7,6 +7,8 @@ Per film, into public/media/films/:
   <id>.webp / <id>-mobile.webp  posters, each the decoded frame 0 of its loop
   <id>-full.mp4                 the whole film with its own sound, for the player
 LOOPS are extra passages for a film's own page: the loop and its posters only.
+FULLS are films for the player alone, where the previews are cut from another version.
+Previews cut here open and close on the second, not on a cut: run scripts/encode-clean-edges.py afterwards.
 The JØNK card loop is a montage of one-second cuts from the wall's clips; it has no full film.
 Every video is H.264 High level 4.0 at its source's constant frame rate, so iPhones decode it.
 Source and output hashes are recorded in public/media/films/provenance.json under "deliveries".
@@ -16,15 +18,17 @@ from datetime import datetime, timezone
 from pathlib import Path
 import hashlib
 import json
+import shutil
 import subprocess
 import sys
 import tempfile
 
-import imageio_ffmpeg
-
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'public/media/films'
-FF = imageio_ffmpeg.get_ffmpeg_exe()
+FF = shutil.which('ffmpeg')
+if not FF:
+    import imageio_ffmpeg
+    FF = imageio_ffmpeg.get_ffmpeg_exe()
 SOURCE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / 'Downloads/nye videoer'
 ONLY = set(sys.argv[2:])
 
@@ -68,6 +72,9 @@ FILMS = {
     'lalux': ('uten ai.mp4', 13.64, 10.8, False, None),  # the grin, the portrait, the drawing, the ring; ends on a cut
     # Supplied loose in Downloads, 24 December 2026. The guest turns in the green light, then the counter seen past him; ends on a cut.
     'jonk-villain': ('DOOM-uten stemme.mp4', 8.42, 5.5, True, None),
+    # Supplied 24 December 2026 (run with ~/OneDrive/Skrivebord/kaos as the source). The master ends on a shot with lettering; the
+    # owner's film stops on the last frame before that cut, frame 506.
+    'in-the-matrix': ('forenlivsstilfinale5.mp4', 14.1, 6.9, True, 21.14),
 }
 # A centred 9:16 crop before scaling, for a landscape source shown in a phone.
 CROP = {'jonk-brettet': 'crop=ih*9/16:ih,'}
@@ -79,6 +86,10 @@ LOOPS = {
     'pakken-jakten': ('PUMA utkast 6.mp4', 29.15, 9.21),
     'pakken-paret': ('PUMA utkast 6.mp4', 54.17, 7.12),
 }
+# The player's own version of a film whose previews come from another: (source file, crop before scaling).
+# Pauserommet (supplied 24 December 2026): the edit with its text. The previews play without sound and stay on the textless
+# master, pauserommet-full.mp4, which the other scripts cut from. Same edit, frame for frame; only the baked black bars go.
+FULLS = {'pauserommet-text': ('trailer.mp4', 'crop=3840:1620:0:270,')}
 # The JØNK card: (source file, start), one second each, 9:16 at 25 fps.
 MONTAGE = [('18 pluss.mp4', 6.0), ('Junk style Mathea.mp4', 7.6), ('final shhaakkeeeeeeeeeeeeeeee.mp4', 7.0), ('brasil3.mp4', 4.4),
            ('grorud.mp4', 7.4), ('BJØRVIKA.mp4', 19.0), ('finale chies.mp4', 3.5), ('oscarxmathea3.0.mp4', 10.0), ('mål.mp4', 0.5), ('wingman4.mp4', 1.6)]
@@ -140,6 +151,12 @@ def encode(film_id):
     return film_id, {**record, 'artifacts': {name: {'bytes': (OUT / name).stat().st_size, 'sha256': digest(OUT / name)} for name in [*names, full.name]}}
 
 
+def player(film_id):
+    file, crop = FULLS[film_id]; src = SOURCE / file; info = probe(src); full = OUT / f'{film_id}-full.mp4'
+    run('-i', src, '-vf', crop + frame((1920, 1080)), '-r', info['fps'], '-fps_mode', 'cfr', *H264, '-crf', 23, '-maxrate', '8M', '-bufsize', '16M', '-c:a', 'aac', '-b:a', '160k', '-ac', '2', full)
+    return film_id, {'source': {'file': file, 'sha256': digest(src), **info}, 'artifacts': {full.name: {'bytes': full.stat().st_size, 'sha256': digest(full)}}}
+
+
 def hero():
     file, name = HERO; src = SOURCE / file; info = probe(src)
     for suffix, vf in [('', frame((1920, 1080))), ('-mobile', 'crop=ih*9/16:ih,' + frame((720, 1280)))]:
@@ -169,9 +186,9 @@ def montage():
                     'artifacts': {n: {'bytes': (OUT / n).stat().st_size, 'sha256': digest(OUT / n)} for n in names}}
 
 
-jobs = [film for film in [*FILMS, *LOOPS] if not ONLY or film in ONLY]
+jobs = [film for film in [*FILMS, *LOOPS, *FULLS] if not ONLY or film in ONLY]
 with ThreadPoolExecutor(3) as pool:
-    futures = [pool.submit(encode, film) for film in jobs]
+    futures = [pool.submit(player if film in FULLS else encode, film) for film in jobs]
     if not ONLY or 'jonk' in ONLY:
         futures.append(pool.submit(montage))
     if not ONLY or HERO[1] in ONLY:
@@ -182,7 +199,8 @@ with ThreadPoolExecutor(3) as pool:
 
 record_path = OUT / 'provenance.json'
 record = json.loads(record_path.read_text(encoding='utf-8'))
+folder = 'User-provided; originals unchanged' if 'AppData' in SOURCE.parts else f'User-provided {SOURCE.relative_to(Path.home()).as_posix()}; originals unchanged'
 for film_id, entry in results:
-    record['deliveries'][film_id] = {'source_folder': f'User-provided {SOURCE.relative_to(Path.home()).as_posix()}; originals unchanged', 'script': 'scripts/encode-films.py', **entry}
+    record['deliveries'][film_id] = {'source_folder': folder, 'script': 'scripts/encode-films.py', **entry}
 record['updated_utc'] = datetime.now(timezone.utc).isoformat()
-record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+record_path.write_text(json.dumps(record, indent=2, ensure_ascii=False) + '\n', encoding='utf-8', newline='\n')

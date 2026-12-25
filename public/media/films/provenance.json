@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-12-24T20:27:07.420512+00:00",
+  "updated_utc": "2026-12-24T22:53:04.907098+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -61,15 +61,6 @@
       "length": 10,
       "poster": 14.5,
       "detail": 24.69,
-      "portrait": false
-    },
-    {
-      "id": "jewels",
-      "file": "Timeline 1.mp4",
-      "start": 3,
-      "length": 9,
-      "poster": 5.02,
-      "detail": 13.85,
       "portrait": false
     },
     {
@@ -208,44 +199,20 @@
       ],
       "artifacts": {
         "ilden.mp4": {
-          "bytes": 1243955,
-          "sha256": "e2107e97ab0d85f5237a072753a6381b38cc9ddf6d45aac357c571d3bc0d8a0f",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": 7.0,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 911122,
+          "sha256": "67c3f86558ed23e1347c050e407bdabce5dd228eeb2988275fc789bd337a831c"
         },
         "ilden-mobile.mp4": {
-          "bytes": 396827,
-          "sha256": "b0344e629e7b09459f0ae7e0d786e02e6ce289fb75b47274142eb078b78176dd",
-          "width": 720,
-          "height": 406,
-          "ratio": 1.7733990147783252,
-          "duration_seconds": 7.0,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 271389,
+          "sha256": "179653923b702ef0c10926501e51b3541178456cffe3b56614329630a4691ecf"
         },
         "ilden.webp": {
-          "bytes": 74700,
-          "sha256": "a8b4a1da63a7dd66ca4867826e72f4a2777f014a99e8177e279b926e1871e68f",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 40742,
+          "sha256": "d3160ee1ae1902a7d7a1c439e6dd055f0fcf5dea7a706c1e7bd6052c15bca22f"
         },
         "ilden-mobile.webp": {
-          "bytes": 30658,
-          "sha256": "07c4dae89f99352809feae35fd94e6ab902f75f2cb7e8c73c7abb0d557708125",
-          "width": 720,
-          "height": 406,
-          "ratio": 1.7733990147783252,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 19246,
+          "sha256": "0abdb7f0290376bd49aee6b12886e9a8b2efcfc21589d2b15b14cb545c4597cd"
         },
         "ilden-detail.webp": {
           "bytes": 34954,
@@ -277,6 +244,20 @@
           "fps": 23.98,
           "has_audio": true
         }
+      },
+      "preview": {
+        "from": "ilden-full.mp4",
+        "frames": [
+          [
+            304,
+            417
+          ],
+          [
+            252,
+            277
+          ]
+        ],
+        "script": "scripts/encode-clean-edges.py"
       }
     },
     "tokyo": {
@@ -297,44 +278,20 @@
       ],
       "artifacts": {
         "tokyo.mp4": {
-          "bytes": 5340572,
-          "sha256": "875c77afc5b4d254e46c60d29f968bdc703c3c2c00d53fd0d2de752abdf0bf85",
-          "width": 1440,
-          "height": 994,
-          "ratio": 1.448692152917505,
-          "duration_seconds": 8.0,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 5177257,
+          "sha256": "d3e7d1a4382ece6213e5b639808c552b3b97abea45fede30a00b9cda4838d8b6"
         },
         "tokyo-mobile.mp4": {
-          "bytes": 1773684,
-          "sha256": "f3ea0eb7a9c8f92f5e994f6a49711f8cac6473aae5be9a5e4b4593a69bbbbc78",
-          "width": 720,
-          "height": 498,
-          "ratio": 1.4457831325301205,
-          "duration_seconds": 8.0,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 1786051,
+          "sha256": "0ade544254b47d56ef0600d14f359d1964f50ebedeb2dcfc67716249ec2055a3"
         },
         "tokyo.webp": {
-          "bytes": 122986,
-          "sha256": "493c172fc379df5463bb255ff6d87cd4f3ba816d03c1ca8e189f90e95eba25ae",
-          "width": 1440,
-          "height": 994,
-          "ratio": 1.448692152917505,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 139316,
+          "sha256": "83d420a177780d6fee43ee4c6fefb33127fb8be94f5ba59811ef2d6e0f0706b7"
         },
         "tokyo-mobile.webp": {
-          "bytes": 57114,
-          "sha256": "0893d6f48632229594b53346c5f59751acd346b14ba0b780df8b377585413827",
-          "width": 720,
-          "height": 498,
-          "ratio": 1.4457831325301205,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 65410,
+          "sha256": "9267767bc1960d1cc3eb1f22072bf33463d1ee717f2662a0d3b647e7caa7e5d3"
         },
         "tokyo-detail.webp": {
           "bytes": 152352,
@@ -366,6 +323,20 @@
           "fps": 25.0,
           "has_audio": true
         }
+      },
+      "preview": {
+        "from": "tokyo-full.mp4",
+        "frames": [
+          [
+            346,
+            404
+          ],
+          [
+            198,
+            346
+          ]
+        ],
+        "script": "scripts/encode-clean-edges.py"
       }
     },
     "oslo": {
@@ -564,44 +535,20 @@
       ],
       "artifacts": {
         "megamo.mp4": {
-          "bytes": 3462230,
-          "sha256": "c8bb3efc532f7ce19de92cd248f2f4b351661a1bedd325410f404d543b9a51d7",
-          "width": 1440,
-          "height": 994,
-          "ratio": 1.448692152917505,
-          "duration_seconds": 10.0,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 3718092,
+          "sha256": "5587e034be9be274ae9da47878cd85f2691ea6e49ab54440830f4caf05039248"
         },
         "megamo-mobile.mp4": {
-          "bytes": 1246398,
-          "sha256": "28c17604f37ce8c98a72d8fb23c59fbf8dfe59e233469bbf05d90e6d5754a948",
-          "width": 720,
-          "height": 498,
-          "ratio": 1.4457831325301205,
-          "duration_seconds": 10.0,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 1229636,
+          "sha256": "0a2e7f76815432f65661848bd4a7375b88f3fc1f8c60582bdbe965712232f79a"
         },
         "megamo.webp": {
-          "bytes": 33298,
-          "sha256": "3504b23f25962f0fe1e5c6a4cffff060994c5e86111a40aa3c3b8ac51a698d7c",
-          "width": 1440,
-          "height": 994,
-          "ratio": 1.448692152917505,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 28936,
+          "sha256": "222ca1a34ed5387ef5ab5e03409c68446610c719dd341ae6b73013f6ce1130c9"
         },
         "megamo-mobile.webp": {
-          "bytes": 13576,
-          "sha256": "4a6b857631c34de28f7eb793321def007466e633e228bec322ad4ae3629ed8ba",
-          "width": 720,
-          "height": 498,
-          "ratio": 1.4457831325301205,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 11238,
+          "sha256": "74a817b335ee4fe321ef290e6a5d379696817825577eb33b0035a166d6e0311a"
         },
         "megamo-detail.webp": {
           "bytes": 45034,
@@ -633,95 +580,14 @@
           "fps": 23.98,
           "has_audio": true
         }
-      }
-    },
-    "jewels": {
-      "signature": "ee484dbb0ecd8c662c0040d2eb463a13b7ae4639408ea698285dbe87200f0a2c",
-      "sources": [
-        {
-          "file": "Timeline 1.mp4",
-          "bytes": 307946911,
-          "mtime_ns": 1789400366690775700,
-          "sha256": "d0f68723aa55b8a34b4047ababa4bb3976e86636095fef1524dde3f83281ac30",
-          "width": 3840,
-          "height": 2160,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": 20.07,
-          "fps": 29.97,
-          "has_audio": true
-        }
-      ],
-      "artifacts": {
-        "jewels.mp4": {
-          "bytes": 3466820,
-          "sha256": "be2a22abd2fd820a10d2c64ced38a5d79b1a298588bc804c7e7e0272355193c5",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": 9.0,
-          "fps": 24.0,
-          "has_audio": false
-        },
-        "jewels-mobile.mp4": {
-          "bytes": 1189801,
-          "sha256": "ea8be4c171dc3ab04fc5d1910458819d0fad63858e5863819ab1e66edd57841b",
-          "width": 720,
-          "height": 406,
-          "ratio": 1.7733990147783252,
-          "duration_seconds": 9.0,
-          "fps": 24.0,
-          "has_audio": false
-        },
-        "jewels.webp": {
-          "bytes": 316090,
-          "sha256": "613cdac1b946e37d881dce16b8c92796376e30a26d39e913d369b29dac20bb1d",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
-        },
-        "jewels-mobile.webp": {
-          "bytes": 109198,
-          "sha256": "c44f8200a82358815b5f235ae009da01cab0c94f87b12838157ca76c3acb2207",
-          "width": 720,
-          "height": 406,
-          "ratio": 1.7733990147783252,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
-        },
-        "jewels-detail.webp": {
-          "bytes": 278216,
-          "sha256": "f8e6d2201c3ad2e39129c62ab905d6dd154d3dc7b34368f32ffd4006cea7f234",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
-        },
-        "jewels-full.mp4": {
-          "bytes": 15399877,
-          "sha256": "bb82c1c40e70488386355a6d4a2a41c098d74cf82bfc8ffd479a834e4bce00bb",
-          "width": 1920,
-          "height": 1080,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": 20.07,
-          "fps": 29.97,
-          "has_audio": true
-        },
-        "jewels-full-mobile.mp4": {
-          "bytes": 5474054,
-          "sha256": "04db9408e1f35d9efaef04984d2896bf759dfcd97901688b29cecefc0d329b8b",
-          "width": 960,
-          "height": 540,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": 20.07,
-          "fps": 29.97,
-          "has_audio": true
-        }
+      },
+      "preview": {
+        "from": "megamo-full.mp4",
+        "frames": [
+          44,
+          285
+        ],
+        "script": "scripts/encode-clean-edges.py"
       }
     },
     "the-team": {
@@ -742,44 +608,20 @@
       ],
       "artifacts": {
         "the-team.mp4": {
-          "bytes": 2934257,
-          "sha256": "e6a64aa9f37831027047a412161800e6307faf4d7b4b237dd58bf37824caf675",
-          "width": 1350,
-          "height": 1080,
-          "ratio": 1.25,
-          "duration_seconds": 8.33,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 2969324,
+          "sha256": "c87d5c67af0a00940ae0bbaa674e085f795877773c2ae3c6546bee53674f13f2"
         },
         "the-team-mobile.mp4": {
-          "bytes": 1055135,
-          "sha256": "87bef6e56d6a00c39825cf0f2c2d6dafd38e4bcd5a76d08bb59764089ab26546",
-          "width": 720,
-          "height": 576,
-          "ratio": 1.25,
-          "duration_seconds": 8.33,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 1021005,
+          "sha256": "8c1f0468c68af5b37734a0f1257fffd15be8a5d702bfacf8fbb4120d8aeedf4e"
         },
         "the-team.webp": {
-          "bytes": 78572,
-          "sha256": "be421790ac79b6e706023bebc639d77216e7cf73e7fa17a83a0ac5bf1de61b86",
-          "width": 1350,
-          "height": 1080,
-          "ratio": 1.25,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 62124,
+          "sha256": "0f6e95de3b981659d1a866c60e2b1f079a7c6c98591b08663309093cfd6fc016"
         },
         "the-team-mobile.webp": {
-          "bytes": 33684,
-          "sha256": "3bb08e5098113e957f00a13fe98d0e6c2642f729b82edda7d3d35127e25709f2",
-          "width": 720,
-          "height": 576,
-          "ratio": 1.25,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 29940,
+          "sha256": "1e7a31bd98b5677948ae4f4f151fd0e88d9d503fbb26cd5e0c8771a2607801d5"
         },
         "the-team-detail.webp": {
           "bytes": 41286,
@@ -811,6 +653,20 @@
           "fps": 23.98,
           "has_audio": true
         }
+      },
+      "preview": {
+        "from": "the-team-full.mp4",
+        "frames": [
+          [
+            576,
+            597
+          ],
+          [
+            402,
+            576
+          ]
+        ],
+        "script": "scripts/encode-clean-edges.py"
       }
     },
     "hoang": {
@@ -1009,44 +865,20 @@
       ],
       "artifacts": {
         "darlig-taper.mp4": {
-          "bytes": 3415115,
-          "sha256": "bebcd87da2bf0d4754cdbf730743dc884e0fa6091ec0b3b67ddb6c8b726e12cf",
-          "width": 1350,
-          "height": 1080,
-          "ratio": 1.25,
-          "duration_seconds": 11.42,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 3776002,
+          "sha256": "6a909e6e3e40d887ad6b6379f9b4e45bdf10a67889f68aba7b557122dba7b52d"
         },
         "darlig-taper-mobile.mp4": {
-          "bytes": 1139255,
-          "sha256": "a8dce801a5861377509c32678ab1f252cae8f033f71b87122f2bae07ff42a492",
-          "width": 720,
-          "height": 576,
-          "ratio": 1.25,
-          "duration_seconds": 11.42,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 1241242,
+          "sha256": "02c482b6634406723db261c29be9e4448cb6cf46140355d2cf84ab556d00a494"
         },
         "darlig-taper.webp": {
-          "bytes": 109870,
-          "sha256": "bdb9e4bbf11c568f4ef23a1b7c498f06d5443b06956a8ffe82025b8ee0204da9",
-          "width": 1350,
-          "height": 1080,
-          "ratio": 1.25,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 91636,
+          "sha256": "0f2e8fc174a4a221b35259e08765b08d32053a73f8f7d607f59c4da9552d63e5"
         },
         "darlig-taper-mobile.webp": {
-          "bytes": 48174,
-          "sha256": "3b695cede2057fc58956aae54f1c49e9f856b67eed00522e7d4eb4d1a3d339ef",
-          "width": 720,
-          "height": 576,
-          "ratio": 1.25,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 42500,
+          "sha256": "d5053d075a2fdc574609ac7988fb4d830c4c3b13e1327911a4b51533890e8d1e"
         },
         "darlig-taper-detail.webp": {
           "bytes": 103126,
@@ -1078,6 +910,20 @@
           "fps": 23.98,
           "has_audio": true
         }
+      },
+      "preview": {
+        "from": "darlig-taper-full.mp4",
+        "frames": [
+          [
+            681,
+            950
+          ],
+          [
+            657,
+            681
+          ]
+        ],
+        "script": "scripts/encode-clean-edges.py"
       }
     },
     "spillervinne": {
@@ -1098,44 +944,20 @@
       ],
       "artifacts": {
         "spillervinne.mp4": {
-          "bytes": 1914541,
-          "sha256": "43343b706e96231e3f58d57b560012ca33abe49a65115bc44f1d3172446fddd8",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": 12.71,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 2147483,
+          "sha256": "d394229f435c53add52fcf5b3aa0fe5a116f9decb307ccb1549c273cf6a4de85"
         },
         "spillervinne-mobile.mp4": {
-          "bytes": 589066,
-          "sha256": "66fa8c9ed60cc878e5cdeb54a0d5ae4d4f8c11e9f5949e57af4ac013f5bb4642",
-          "width": 720,
-          "height": 406,
-          "ratio": 1.7733990147783252,
-          "duration_seconds": 12.71,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 596966,
+          "sha256": "3b275fdb7e96beb9af5ea9aaee097bc0969b772164ca094f9f7463d6134e308c"
         },
         "spillervinne.webp": {
-          "bytes": 21416,
-          "sha256": "65abef6615139428f795ea2545c08817c8ba5f40dc6b2ba087f87d4ddaa0a5dd",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 80974,
+          "sha256": "3966a915503a3eef41255d2902cf84a548fa2c447b26402f9b11058da4f65fa5"
         },
         "spillervinne-mobile.webp": {
-          "bytes": 8502,
-          "sha256": "8175cb38f8db2b55eb7d80f27a5313dc38b7da4f2a364c618127e9350dc1ed4d",
-          "width": 720,
-          "height": 406,
-          "ratio": 1.7733990147783252,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 30188,
+          "sha256": "1bb037ef2222b68d7edfed227c8b732a0706c0ec605538ff6b9cc592be2a9b81"
         },
         "spillervinne-detail.webp": {
           "bytes": 53356,
@@ -1167,6 +989,14 @@
           "fps": 23.98,
           "has_audio": true
         }
+      },
+      "preview": {
+        "from": "spillervinne-full.mp4",
+        "frames": [
+          805,
+          1108
+        ],
+        "script": "scripts/encode-clean-edges.py"
       }
     },
     "lokern": {
@@ -1207,44 +1037,20 @@
           "has_audio": true
         },
         "lokern.mp4": {
-          "bytes": 853779,
-          "sha256": "c05d1ee8b44c557fc618498331a714d82a4b0d3e97a29fb1cdf75212644227e2",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": 5.75,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 1177884,
+          "sha256": "8912d5896d7ecf7af02262783c46e99d062ad736f60f6aea6eba3bd478a9526c"
         },
         "lokern-mobile.mp4": {
-          "bytes": 278531,
-          "sha256": "02de5f6e0c5c22dc8b2eac5694456028808bc3a3c96c47fe844b3cf8b46906b8",
-          "width": 720,
-          "height": 406,
-          "ratio": 1.7733990147783252,
-          "duration_seconds": 5.75,
-          "fps": 24.0,
-          "has_audio": false
+          "bytes": 327915,
+          "sha256": "b1b295c0b25bbef7861d8bb2e3a9abdad054b9ee361b4ad3d3ec391a7e8465ec"
         },
         "lokern.webp": {
-          "bytes": 75226,
-          "sha256": "a7746e95cf91ee3794b556e93a844b74e17209ebf3235f36b9988c1ab57b2bac",
-          "width": 1440,
-          "height": 810,
-          "ratio": 1.7777777777777777,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 77192,
+          "sha256": "bf2798da01e72e329fbeb94a23193c9fb0ba21505a57a390ebea0b3a514bf592"
         },
         "lokern-mobile.webp": {
-          "bytes": 26122,
-          "sha256": "42d633c2baca948c3017801437ddafe9e42a8a5ec51d571da6b3cdbf02afe1b0",
-          "width": 720,
-          "height": 406,
-          "ratio": 1.7733990147783252,
-          "duration_seconds": null,
-          "fps": 25.0,
-          "has_audio": false
+          "bytes": 25660,
+          "sha256": "f6aca4d460ef8012b8d2742863a98ccd38af16e31874a15d24a45fa94ab58544"
         },
         "lokern-detail.webp": {
           "bytes": 56140,
@@ -1256,6 +1062,20 @@
           "fps": 25.0,
           "has_audio": false
         }
+      },
+      "preview": {
+        "from": "lokern-full.mp4",
+        "frames": [
+          [
+            275,
+            337
+          ],
+          [
+            184,
+            275
+          ]
+        ],
+        "script": "scripts/encode-clean-edges.py"
       }
     },
     "pauserommet": {
@@ -1679,26 +1499,30 @@
         "duration": 76.79
       },
       "preview": {
-        "start": 44.0,
-        "length": 10.0
+        "from": "pakken-full.mp4",
+        "frames": [
+          1055,
+          1284
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "pakken.mp4": {
-          "bytes": 3617932,
-          "sha256": "7c1c2774693b11e6ed8b6dbea5c9423b0a075bf5de34e9f7709dd9588fda4b4a"
+          "bytes": 3493350,
+          "sha256": "551b6a2b4061716c5dad5ba722bc00be091be96372d297b3607e0c13a23b99d4"
         },
         "pakken.webp": {
-          "bytes": 136596,
-          "sha256": "0978235df3233fa32c9f8efcca14c6ef77acba83a92ebda10d7abcb0faae9334"
+          "bytes": 146678,
+          "sha256": "4029241865f2507411e1cf4355bd3e27ea6a255d3cb99e99c8adb3fc3096fb18"
         },
         "pakken-mobile.mp4": {
-          "bytes": 1104823,
-          "sha256": "3f125843a67c991be072b882aff521d6286aaf359bab9103a2d131c9f1729a99"
+          "bytes": 1171358,
+          "sha256": "0e1811b6e91addb1fa845bed704912b7959e2b8afe50f6dbb41c0963b3f95f30"
         },
         "pakken-mobile.webp": {
-          "bytes": 51716,
-          "sha256": "a55d142d0d024dbf9bbb05185aebeca491c7d11c5fa4b0e8c742a675eb4827cb"
+          "bytes": 58836,
+          "sha256": "fa2d9125b3ceeafd0fdbf353e2d0454c5a96d490e659cc180857bd72620ec70d"
         },
         "pakken-full.mp4": {
           "bytes": 30791000,
@@ -1717,26 +1541,30 @@
         "duration": 57.81
       },
       "preview": {
-        "start": 6.0,
-        "length": 10.0
+        "from": "savastan-full.mp4",
+        "frames": [
+          144,
+          379
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "savastan.mp4": {
-          "bytes": 3269861,
-          "sha256": "c5e5a9608cb6ba3c4a3ab326d6bf88293ef0d45ca69b6c5e11b92bd11580b478"
+          "bytes": 3049461,
+          "sha256": "69f10f90ef0ecc0b9bbb907d5932e70e921393a4049fd1c3c3b7bb830881128d"
         },
         "savastan.webp": {
-          "bytes": 49884,
-          "sha256": "a941e5aee487571a4fad81b57fd2abc0033c9eddd5db8958878f88eb645a5b49"
+          "bytes": 50668,
+          "sha256": "8e3a8b51ecd0c2ac9bfb285a1a997b9da51dd88cffe70b04a9544ee5c912ab66"
         },
         "savastan-mobile.mp4": {
-          "bytes": 1006802,
-          "sha256": "69b5c26a9001bfbf3468684e36276f9ce8ef9fc7489c7629365d640a379ea52c"
+          "bytes": 1092220,
+          "sha256": "d7f5850e6c8c48af5c556adadbd6936bd3372d69ee2f6708013082f2b9e38a85"
         },
         "savastan-mobile.webp": {
-          "bytes": 21596,
-          "sha256": "2d3cf567965696700aa49de820da8df3781cc43e09e8fd47043ca71abcd6c38d"
+          "bytes": 22992,
+          "sha256": "3cadb6fb3791bf8be3cc175c41fcdd7ce1a07f9e95fe55c6cad7f2c904b8416d"
         },
         "savastan-full.mp4": {
           "bytes": 13775413,
@@ -1755,26 +1583,30 @@
         "duration": 96.39
       },
       "preview": {
-        "start": 39.0,
-        "length": 10.0
+        "from": "grasrota-full.mp4",
+        "frames": [
+          935,
+          1171
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": 89.0,
       "artifacts": {
         "grasrota.mp4": {
-          "bytes": 2720399,
-          "sha256": "b93de72c6bfea78ec032ed157a6c7c65aa17e277463344ade78ced39e2f7bf48"
+          "bytes": 2890456,
+          "sha256": "f809ae3b6e35291d2c11c28317495488bb217e61c8e21f6059c5f0dd0e19b10d"
         },
         "grasrota.webp": {
-          "bytes": 122166,
-          "sha256": "a1a593909e98d7d5fa62c067316cf62bfb2c07a121b94e8779cfe5bea74cd209"
+          "bytes": 124840,
+          "sha256": "06428c48ed4082bdd90e546e47035d5dbfd873c2ec436a49876396fa219cbf2b"
         },
         "grasrota-mobile.mp4": {
-          "bytes": 839168,
-          "sha256": "63531590f3d162fce4eac76de11f46bbfcaf825572faa38b72f04e1c80022457"
+          "bytes": 929626,
+          "sha256": "fae19807ebdacd748c1ca1787f2090be88de7fc5cc9f40ecb4c5a6038beca6fd"
         },
         "grasrota-mobile.webp": {
-          "bytes": 43022,
-          "sha256": "e37c88d0d9e45e8d062715ae8adfc66898dc529b37e696dd8fb24872a96fcfa2"
+          "bytes": 48694,
+          "sha256": "6375929c3f936e3aa0828b726ca75472b3ae13b54667b5be18c31b9a90874674"
         },
         "grasrota-full.mp4": {
           "bytes": 34729206,
@@ -1793,26 +1625,30 @@
         "duration": 16.6
       },
       "preview": {
-        "start": 3.2,
-        "length": 10.0
+        "from": "glans-full.mp4",
+        "frames": [
+          72,
+          313
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "glans.mp4": {
-          "bytes": 1767617,
-          "sha256": "3f2ac3b97649d0916e7657a7279123d2dd2274376c3ad454d6496faedd38495b"
+          "bytes": 1980112,
+          "sha256": "ff41b9d902405deda836fcb3044f49eb9ba0fe262e552afdf26b54837d4e701d"
         },
         "glans.webp": {
-          "bytes": 20650,
-          "sha256": "ac0644a813be316aace8f8c49c94cc99574aff3d41856733aee90c92df7ec1ee"
+          "bytes": 22548,
+          "sha256": "21b8aadf77386316596b1311328243e88f331187c944280c3fe59bd2b71a3257"
         },
         "glans-mobile.mp4": {
-          "bytes": 475895,
-          "sha256": "8f4159dc5acfd7bfc268e4a0e41357d2ccececffced0d30dc1fa4970192f5f7e"
+          "bytes": 541435,
+          "sha256": "7286ffb82c6ae842d8e4c06f9a26cb9e4d1eb113525834352ae3e7b614ffa5db"
         },
         "glans-mobile.webp": {
-          "bytes": 7746,
-          "sha256": "04cea869fd7d6e3476777247907c755474b51c5b4fff4c90c280521eb380c203"
+          "bytes": 8696,
+          "sha256": "ee89d9d0b3ecc5d29448f25e84837d258ec3ae57b8ea15078dc51e8eae4f731f"
         },
         "glans-full.mp4": {
           "bytes": 4343094,
@@ -1937,22 +1773,26 @@
         "duration": 9.0
       },
       "preview": {
-        "start": 1.5,
-        "length": 6.0
+        "from": "jonk-oskar-full.mp4",
+        "frames": [
+          41,
+          188
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "jonk-oskar.webp": {
-          "bytes": 39822,
-          "sha256": "f124ebe4a0211c91e00fd2a69854792ad26d824a6b99b3d9b627867be53a6a66"
+          "bytes": 34044,
+          "sha256": "5bbfffd58d83f4cab9b3c6b6778f9a4de63ba1eb1359ad3f2ad37de208fd65d6"
         },
         "jonk-oskar-mobile.mp4": {
-          "bytes": 315978,
-          "sha256": "ce42d183c30c29bfe8742ff43fe4459842f3bc6d435d343cd2ed7d02c99e6a5a"
+          "bytes": 324256,
+          "sha256": "950ea9132e45f853e87173729a71a9119be13c217ab0a9b1ab80865dae05e314"
         },
         "jonk-oskar-mobile.webp": {
-          "bytes": 17280,
-          "sha256": "8642ce96186fc8fb9193196ffa41487fee5cec31f8ca87380b8763266b45d51f"
+          "bytes": 18016,
+          "sha256": "271b5c7fd006524057b360cde2fe0a7bddfedae37d4b1150f99f712259bbf409"
         },
         "jonk-oskar-full.mp4": {
           "bytes": 1008280,
@@ -2073,22 +1913,26 @@
         "duration": 48.8
       },
       "preview": {
-        "start": 4.0,
-        "length": 6.0
+        "from": "jonk-gulldressen-full.mp4",
+        "frames": [
+          104,
+          250
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "jonk-gulldressen.webp": {
-          "bytes": 41150,
-          "sha256": "4526beb46a121d67b88c62fa1acbc5cf5154f1419f28b149b1bf82aa6e6d85b4"
+          "bytes": 40808,
+          "sha256": "84915f1b63bc3f8777a715db08141dba6f6e1d8e003046abccffab0c9bfb38eb"
         },
         "jonk-gulldressen-mobile.mp4": {
-          "bytes": 464559,
-          "sha256": "18eeefaa51b8b4191e60439e1128382ad349cdcd4b069e84da2d75a60caa5cd8"
+          "bytes": 492241,
+          "sha256": "05970103118381d2588a7fc99c64b679f8ad1f66082b34a930210026f2532e0d"
         },
         "jonk-gulldressen-mobile.webp": {
-          "bytes": 17682,
-          "sha256": "b372c4da2f8899c2f4c9e65dd07d3d2b8ee47f13e894fa83c5d72eafd2dfd88c"
+          "bytes": 23954,
+          "sha256": "15f36c6fb6b3c86dfc5e909467d6ca86ee02298fe851c1a80991bc9d22c08c7c"
         },
         "jonk-gulldressen-full.mp4": {
           "bytes": 11139207,
@@ -2107,22 +1951,26 @@
         "duration": 21.96
       },
       "preview": {
-        "start": 0.0,
-        "length": 5.0
+        "from": "jonk-brasil-full.mp4",
+        "frames": [
+          0,
+          118
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "jonk-brasil.webp": {
-          "bytes": 68272,
-          "sha256": "f5123eb50cc6d5319af22933b1b191b47571939d838e34e7d1b1b6d0e49b5be2"
+          "bytes": 59014,
+          "sha256": "2ee4fd7ee77a0a598b722734792d6425f10fe1faef62a987293907e2fef10716"
         },
         "jonk-brasil-mobile.mp4": {
-          "bytes": 512168,
-          "sha256": "237dceefdc8bb15b345f8469c7e95343876a95fc67442ab233137100a07bc6ec"
+          "bytes": 526851,
+          "sha256": "2ed7fb119ade31ba9a924ffef3e9a738aa3b393932b9b1000b48f542e0bad12c"
         },
         "jonk-brasil-mobile.webp": {
-          "bytes": 33398,
-          "sha256": "05dbcbda8f47de9f524a83676eb2efdf6b34c8fae5848a4615c0fca146ecb51b"
+          "bytes": 37000,
+          "sha256": "be66b546a0eb9134cb0f6ed3ca4562432fc499a3add73e15a9e0387d688d1087"
         },
         "jonk-brasil-full.mp4": {
           "bytes": 4349699,
@@ -2345,22 +2193,26 @@
         "duration": 4.47
       },
       "preview": {
-        "start": 1.3,
-        "length": 3.1
+        "from": "jonk-wingman-full.mp4",
+        "frames": [
+          39,
+          129
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "jonk-wingman.webp": {
-          "bytes": 46960,
-          "sha256": "48670f04436c61b76e653a7f7554bd7f55f522d050872199a82c9a13a751d2bc"
+          "bytes": 46496,
+          "sha256": "925bb5a14ca73bbf8a862166d48ff167c9178bd56df9f159e8ac8b6db81149b5"
         },
         "jonk-wingman-mobile.mp4": {
-          "bytes": 43462,
-          "sha256": "b540be1a40881af97aa33b23c60d0b69f422ee12d4d25e9bc3efe9d6db6e13a1"
+          "bytes": 42629,
+          "sha256": "ea5bec453d9c6ac350701405a5f09590d3823efba7986bb67c8924929dfa97ed"
         },
         "jonk-wingman-mobile.webp": {
-          "bytes": 25812,
-          "sha256": "95c19bfac42de531216e0d16ebf9d6f44fead0b9db8b79d09521ff161543e973"
+          "bytes": 25080,
+          "sha256": "e7c51eea4a7f61774e0a63881928e6ae649a5788fda466b9883cff749956aa0c"
         },
         "jonk-wingman-full.mp4": {
           "bytes": 121929,
@@ -2413,22 +2265,26 @@
         "duration": 10.1
       },
       "preview": {
-        "start": 0.0,
-        "length": 6.0
+        "from": "jonk-kombo-full.mp4",
+        "frames": [
+          2,
+          180
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "jonk-kombo.webp": {
-          "bytes": 25680,
-          "sha256": "ee511c605c12c18a52157469f665957512e8edd2fd93f0e4d51f64f6418130d4"
+          "bytes": 23182,
+          "sha256": "1c27413b87db811f1dc2cdc796406663eb6b5ba29480f3c57f76402e60d0c1af"
         },
         "jonk-kombo-mobile.mp4": {
-          "bytes": 129077,
-          "sha256": "b061cce4c6dd0ccaabe76b62cc27d793ff194150f3c50b0217033cb566b0420c"
+          "bytes": 138144,
+          "sha256": "1360aeb631380fd38c444c631f89e1a35b99626104726a9ea919e1f7fbe11184"
         },
         "jonk-kombo-mobile.webp": {
-          "bytes": 10842,
-          "sha256": "8c0465f6ba503bc07674a0b05e18dfbab9d63eb8c7db80b8e00d00454fade6c4"
+          "bytes": 13484,
+          "sha256": "182bd193de0eb2a7f6b762de9cbbe2b9c3507e86a32791fc092b1da46fce8bde"
         },
         "jonk-kombo-full.mp4": {
           "bytes": 559768,
@@ -2481,22 +2337,26 @@
         "duration": 7.38
       },
       "preview": {
-        "start": 2.9,
-        "length": 4.4
+        "from": "jonk-chicken-full.mp4",
+        "frames": [
+          72,
+          176
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "jonk-chicken.webp": {
-          "bytes": 40186,
-          "sha256": "af8f1d7297c4f8c359f988146af97ff9334973420771bb1f5958d9b78571a6f4"
+          "bytes": 46354,
+          "sha256": "2713ed53aa8bad021d6fa2b526f6a34b24aa24901606eaf33ef05a83e67870c4"
         },
         "jonk-chicken-mobile.mp4": {
-          "bytes": 104591,
-          "sha256": "4864d58f9deea63c621e85945b8f79c633219011d75dc06fcd33e6edf2baedd4"
+          "bytes": 109279,
+          "sha256": "762c38cb7f65cdf4515461d4b30ed87832c9cbde33509efecb5c7e2cf7499684"
         },
         "jonk-chicken-mobile.webp": {
-          "bytes": 21564,
-          "sha256": "bacfbcd61c4d28a71bf4488045b0ceb3ccf9119dcaf4583d31184afa954f4eaa"
+          "bytes": 26580,
+          "sha256": "44471033ddc64682d5fdff154aac9bf61b377d8ebaeb64660d74dae89df91407"
         },
         "jonk-chicken-full.mp4": {
           "bytes": 550638,
@@ -2506,75 +2366,95 @@
     },
     "jonk": {
       "source_folder": "User-provided Downloads/nye videoer; originals unchanged",
-      "script": "scripts/encode-films.py",
+      "script": "scripts/encode-clean-edges.py",
       "montage": [
         {
-          "file": "18 pluss.mp4",
-          "start": 6.0,
-          "length": 1
+          "from": "jonk-gulldressen-full.mp4",
+          "frames": [
+            160,
+            185
+          ]
         },
         {
-          "file": "Junk style Mathea.mp4",
-          "start": 7.6,
-          "length": 1
+          "from": "jonk-mathea-full.mp4",
+          "frames": [
+            190,
+            215
+          ]
         },
         {
-          "file": "final shhaakkeeeeeeeeeeeeeeee.mp4",
-          "start": 7.0,
-          "length": 1
+          "from": "jonk-milkshake-full.mp4",
+          "frames": [
+            168,
+            193
+          ]
         },
         {
-          "file": "brasil3.mp4",
-          "start": 4.4,
-          "length": 1
+          "from": "jonk-brasil-full.mp4",
+          "frames": [
+            118,
+            143
+          ]
         },
         {
-          "file": "grorud.mp4",
-          "start": 7.4,
-          "length": 1
+          "from": "jonk-grorud-full.mp4",
+          "frames": [
+            232,
+            257
+          ]
         },
         {
-          "file": "BJØRVIKA.mp4",
-          "start": 19.0,
-          "length": 1
+          "from": "jonk-bjorvika-full.mp4",
+          "frames": [
+            501,
+            526
+          ]
         },
         {
-          "file": "finale chies.mp4",
-          "start": 3.5,
-          "length": 1
+          "from": "jonk-chicken-full.mp4",
+          "frames": [
+            84,
+            109
+          ]
         },
         {
-          "file": "oscarxmathea3.0.mp4",
-          "start": 10.0,
-          "length": 1
+          "from": "jonk-oskar-mathea-full.mp4",
+          "frames": [
+            250,
+            275
+          ]
         },
         {
-          "file": "mål.mp4",
-          "start": 0.5,
-          "length": 1
+          "from": "jonk-mal-full.mp4",
+          "frames": [
+            12,
+            37
+          ]
         },
         {
-          "file": "wingman4.mp4",
-          "start": 1.6,
-          "length": 1
+          "from": "jonk-wingman-full.mp4",
+          "frames": [
+            48,
+            73
+          ]
         }
       ],
       "artifacts": {
         "jonk.mp4": {
-          "bytes": 1621895,
-          "sha256": "0bdaf673df0fbdf2410d2212c87bd674820fcfef1ff2cc56cfe5ed16019dfd5d"
+          "bytes": 1720358,
+          "sha256": "c374332362ddc2157e072c7d450368887a03c91b96137b39c6326f3d111f812b"
         },
         "jonk.webp": {
-          "bytes": 47006,
-          "sha256": "2cb349b1decc1fa724e7f200fa7f19f99f2e118a6f299589864a1697f42e21a7"
+          "bytes": 57720,
+          "sha256": "206998cc995cf45ee6c732647ca824ea4e19d6cba7a0583a580c5c734bf61c56"
         },
         "jonk-mobile.mp4": {
-          "bytes": 699563,
-          "sha256": "92fef96bb23f9a5b6a07801bd37f4505dbe1597d6aae6742e15a40bdfcd07af2"
+          "bytes": 817062,
+          "sha256": "04c515cbca37e030d9fb0ae3951728056506242a8830d29b94cedca82662b66b"
         },
         "jonk-mobile.webp": {
-          "bytes": 24888,
-          "sha256": "cd1dddf9f31c42a996eae341920a80714f450c89263b2abc3b65e5a723de615f"
+          "bytes": 32496,
+          "sha256": "1dd6c90305a7d7fc093a982485b068b77305a513bbf9a09eb8c46d3f3bd397c7"
         }
       }
     },
@@ -2657,26 +2537,30 @@
         "duration": 28.96
       },
       "preview": {
-        "start": 11.6,
-        "length": 10.0
+        "from": "osaka-full.mp4",
+        "frames": [
+          296,
+          536
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "osaka.mp4": {
-          "bytes": 5926741,
-          "sha256": "b63eef25fc5184e0b1bfd3ac9c3b366e63c3f4faa6b141a2b683ea4e7021406d"
+          "bytes": 5516635,
+          "sha256": "03614fc6108b3c87a5fcca05bade8d09a3ee23decd82ea4d06ef30a4387b594a"
         },
         "osaka.webp": {
-          "bytes": 91232,
-          "sha256": "68b164d352ee67a16277f7a5e522655bf2f2486127e22b18fd42b77416c39407"
+          "bytes": 105214,
+          "sha256": "5248a0bcd1d4ec108f2fedc9e1ffaaadaa6c951adb6a894a15f4fafd6a5648ec"
         },
         "osaka-mobile.mp4": {
-          "bytes": 1783754,
-          "sha256": "99571bf73eff09e92c3acdd26036edf20c035cff4d893529abc77bbd248c7659"
+          "bytes": 1904165,
+          "sha256": "864f5ca203b34e204468bbc849532ef00912168eddab6960d951dd11578f9ff2"
         },
         "osaka-mobile.webp": {
-          "bytes": 38674,
-          "sha256": "8e4c06a9f343ae5846286e02c811af7ee31a34c18b1d4659b7f36741f762fc03"
+          "bytes": 49362,
+          "sha256": "4d636993d14d5fb151e0f36c87fa07315094c00d069e8a7ca7d03f007dffcdeb"
         },
         "osaka-full.mp4": {
           "bytes": 18802855,
@@ -2695,26 +2579,30 @@
         "duration": 18.77
       },
       "preview": {
-        "start": 0.0,
-        "length": 10.0
+        "from": "utoya-full.mp4",
+        "frames": [
+          0,
+          233
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "utoya.mp4": {
-          "bytes": 3848569,
-          "sha256": "dff330d6c4a4efc2ffa4a4a2aed406fe87fe72171771dcca109b3519d262956b"
+          "bytes": 3465523,
+          "sha256": "09c61c767dd2a584ef68d5a2c4d616f563c9778088fc84fbb6b3b86f48d60e58"
         },
         "utoya.webp": {
-          "bytes": 226300,
-          "sha256": "51bb9e04332db697fb5539cacc447e9aac6b062ee59ea2696424dbc5c0097234"
+          "bytes": 234516,
+          "sha256": "030baa7d23f0be4423e37d2ab8b8ca5b84a9b7befa3e1049f0fbf0a07ad62bef"
         },
         "utoya-mobile.mp4": {
-          "bytes": 1087298,
-          "sha256": "bcc1888431080ab7f1f00799481b66d469e91e21497f9495d6f2bf585406391f"
+          "bytes": 1155889,
+          "sha256": "976990d3313e1125dc62703ddcac9734436872ca60e8dd6bda82bc139b353b59"
         },
         "utoya-mobile.webp": {
-          "bytes": 68206,
-          "sha256": "3d8764c30a7e354b4dec90022703c66dd26c0e647626a1ab08a310d9c88d7338"
+          "bytes": 75718,
+          "sha256": "c63ee6e440df57b3fc51d3d28e610408b21a0a5f7f5db07187406c80df659a68"
         },
         "utoya-full.mp4": {
           "bytes": 10378063,
@@ -2767,22 +2655,26 @@
         "duration": 24.36
       },
       "preview": {
-        "start": 4.0,
-        "length": 6.0
+        "from": "jonk-kjokken-full.mp4",
+        "frames": [
+          106,
+          242
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "jonk-kjokken.webp": {
-          "bytes": 28416,
-          "sha256": "60aafba7ba42f5d0810909a07cff4729f60258dad3c106a2e7c858b0bcc2a74e"
+          "bytes": 20412,
+          "sha256": "7ce2d44428c713ebbf79854c434a0111ca2a482153f438169deba5016bbc6fbd"
         },
         "jonk-kjokken-mobile.mp4": {
-          "bytes": 362659,
-          "sha256": "ed95d73d596531a43cf805c13b05d203ca9aba15e32e46f4c993fbad6679ba58"
+          "bytes": 335696,
+          "sha256": "7e224274ec95e88f1555c02499c2ddbeb95518cbcc75261a700e8af3e8d177d5"
         },
         "jonk-kjokken-mobile.webp": {
-          "bytes": 12586,
-          "sha256": "e97515d73be82d92e2a737b020d48fca21392da6823342170709c851935b05ed"
+          "bytes": 10766,
+          "sha256": "d88a259ed2486eb0c9a2ad70a3cd1e2e414590233aab14dd0bab94b678e4650b"
         },
         "jonk-kjokken-full.mp4": {
           "bytes": 4910206,
@@ -2801,22 +2693,26 @@
         "duration": 35.0
       },
       "preview": {
-        "start": 2.9,
-        "length": 6.0
+        "from": "jonk-burgerbygg-full.mp4",
+        "frames": [
+          77,
+          223
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "jonk-burgerbygg.webp": {
-          "bytes": 40564,
-          "sha256": "4f843eb57deefd6e375e2f239de2772074ee137c26ec82c67f42c224a92355c5"
+          "bytes": 42098,
+          "sha256": "52f343f71b5e94c338f34dcb72f4129aab1cfd40ac0e65dbf9857947d6be98d9"
         },
         "jonk-burgerbygg-mobile.mp4": {
-          "bytes": 284076,
-          "sha256": "690aadb576561c72dbcffb03abe7d6a34ef698b7b9146a1908dfc0e9135c09a0"
+          "bytes": 295822,
+          "sha256": "3e909ae34794563cc77c47da1bd6b9bc196496113b69dc026efa44ed7c7c2672"
         },
         "jonk-burgerbygg-mobile.webp": {
-          "bytes": 17378,
-          "sha256": "6034eb9e1b105f498a77757103305a8a38a26a3dc01e6b538586e679ae6b6024"
+          "bytes": 21440,
+          "sha256": "ce6ccb06c18d5b48b320143322772a269054d300d7b7d18f4a690a9a275303da"
         },
         "jonk-burgerbygg-full.mp4": {
           "bytes": 3650203,
@@ -2936,26 +2832,30 @@
         "duration": 45.38
       },
       "preview": {
-        "start": 13.64,
-        "length": 10.8
+        "from": "lalux-full.mp4",
+        "frames": [
+          327,
+          586
+        ],
+        "script": "scripts/encode-clean-edges.py"
       },
       "full_end": null,
       "artifacts": {
         "lalux.mp4": {
-          "bytes": 3422995,
-          "sha256": "0d3e65ae7557f1864a99ade3ffb0d435f0dd3400b405a35a5efe52ad9cd49388"
+          "bytes": 2753226,
+          "sha256": "83bd502e3a89ab241635251ae6e2a2d7967775410aee19d4c3e5d7bbc7def69a"
         },
         "lalux.webp": {
-          "bytes": 40804,
-          "sha256": "4468db2bdcea7850966a790a9a9b8d359420564dc0494f735cc2f902cbe2438c"
+          "bytes": 37298,
+          "sha256": "d9f529d1d4060803482e4c8383f6725e08d0e75322bc43a33849bb4de545868a"
         },
         "lalux-mobile.mp4": {
-          "bytes": 1072973,
-          "sha256": "05975e00deb199aa9c124d4a52dbfcbecbd575e494d839cbdf32cd6ccf3c6435"
+          "bytes": 1118242,
+          "sha256": "ad79136bca46f0c049b783b31d41dc98474489ce5d162990af0b1312d6bf6229"
         },
         "lalux-mobile.webp": {
-          "bytes": 15968,
-          "sha256": "a9b95653c4375722584202509468def51dd3f5904b034deff960e08a71180258"
+          "bytes": 16372,
+          "sha256": "c42fee2d6008cbfa76ec65df15351f89105d0e91cfa02cb4417a3a5aadcd0b49"
         },
         "lalux-full.mp4": {
           "bytes": 11784845,
@@ -2994,6 +2894,67 @@
         "jonk-villain-full.mp4": {
           "bytes": 3984738,
           "sha256": "1c70b7da09aa16448ca2de9c7680402f9e989b0926e86cccdca58d61b0ceba35"
+        }
+      }
+    },
+    "pauserommet-text": {
+      "source_folder": "User-provided; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "trailer.mp4",
+        "sha256": "9cd42b90699efc6bf19dcc6c59108b215d574728ddecef0b163162e8817bd7d3",
+        "fps": "24",
+        "audio": true,
+        "duration": 74.54
+      },
+      "artifacts": {
+        "pauserommet-text-full.mp4": {
+          "bytes": 22161071,
+          "sha256": "26612185856d06facd9a172cd8c850d9aa2531f78bbb2956e17a751ef4cf9c92"
+        }
+      }
+    },
+    "in-the-matrix": {
+      "source_folder": "User-provided OneDrive/Skrivebord/kaos; originals unchanged",
+      "script": "scripts/encode-films.py",
+      "source": {
+        "file": "forenlivsstilfinale5.mp4",
+        "sha256": "ea8acddbd25e911d761bf68b01f166f674093d274cabd585f007900cabf1a83d",
+        "fps": "24000/1001",
+        "audio": true,
+        "duration": 25.86
+      },
+      "preview": {
+        "from": "in-the-matrix-full.mp4",
+        "frames": [
+          [
+            342,
+            504
+          ]
+        ],
+        "script": "scripts/encode-clean-edges.py"
+      },
+      "full_end": 21.14,
+      "artifacts": {
+        "in-the-matrix.mp4": {
+          "bytes": 1247351,
+          "sha256": "5d06868f0abcf9a7a9fa83be155dfaa411f83509b1217ed9e9102842593e8ba3"
+        },
+        "in-the-matrix.webp": {
+          "bytes": 34218,
+          "sha256": "d7a8baffa08389e84f14e50866dad509a441b3a5630bdb45def1b616aabd902b"
+        },
+        "in-the-matrix-mobile.mp4": {
+          "bytes": 795696,
+          "sha256": "572b2d66d800d4626af45c41d5d7711a0a6adaeffb0c509af22c629d7ce450fd"
+        },
+        "in-the-matrix-mobile.webp": {
+          "bytes": 24670,
+          "sha256": "bab0c5b7f8f3e4e8602d6fb626afac052a9277955795b21a41da817335b1f1cf"
+        },
+        "in-the-matrix-full.mp4": {
+          "bytes": 3596267,
+          "sha256": "d3eb104fcee3b0496b879932a9f06f51a18608bdfdd4865d978d5543193bdd81"
         }
       }
     }

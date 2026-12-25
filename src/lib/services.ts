@@ -3,14 +3,14 @@ const copy = (nb: string, en: string): Copy => ({ nb, en });
 
 // What 35MM sells, from the owner's brief. Nothing here names a client, a credit or a result the films don't show.
 // `lead` opens the service's page; `summary` is its line in search results, link previews, llms.txt and the index.
-// `examples` are the films the page shows, in order; no film stands on two service pages.
+// `examples` are the works the page shows, in order; no work stands on two service pages.
 export const services = [
   {
     slug: "film", number: "01", type: "Film production",
     title: copy("Filmproduksjon", "Film production"), short: copy("Film", "Film"),
     lead: copy("Vi skriver, regisserer, filmer og klipper selv. Idéen har de samme folkene rundt seg fra manus til siste klipp.", "We write, direct, shoot and edit in-house. The idea keeps the same people around it from script to final cut."),
     summary: copy("Reklamefilm, produktfilm og kortfilm. Idé, regi, opptak og klipp.", "Commercials, product films and short films. Idea, direction, shoot and edit."),
-    examples: ["megamo", "fairlane", "pauserommet", "savastan", "jewels", "glans", "ilden", "grasrota"],
+    examples: ["savastan", "megamo", "fairlane", "ilden"],
   },
   {
     slug: "kampanje", number: "02", type: "Campaign delivery",
@@ -22,16 +22,18 @@ export const services = [
   {
     slug: "sosialt", number: "03", type: "Ongoing content",
     title: copy("Sosialt innhold", "Social content"), short: copy("Sosialt", "Social"),
-    lead: copy("Sosiale medier belønner den som dukker opp jevnlig. Derfor lager vi innhold i serier: én idé som kan komme igjen uke etter uke, filmet på få opptaksdager og klippet for mobil.", "Social media rewards whoever shows up regularly. So we make content in series: one idea that can return week after week, shot on a few days and cut for the phone."),
+    lead: copy("Folk scroller fort. Vi lager reels og serier de stopper for, måned etter måned.", "People scroll fast. We make reels and series they stop for, month after month."),
     summary: copy("Reels og serier til sosiale medier, måned etter måned.", "Reels and series for social media, month after month."),
-    examples: ["jonk-bjorvika", "darlig-taper", "hoang", "jonk-grorud", "jonk-10kr", "jonk-gulldressen", "jonk-kombo", "jonk-wingman", "brodre", "lokern", "tokyo", "gatelys"],
+    examples: ["jonk-wingman", "jonk-10kr", "jonk-burgerbygg"],
   },
 ] as const;
 export type Service = (typeof services)[number];
 export function serviceBySlug(slug: string) { return services.find(service => service.slug === slug); }
+// Short films made for the feed. Like the JØNK reels, they are social content even though the page doesn't show them.
+const madeForTheFeed = ["darlig-taper", "hoang", "brodre", "lokern", "tokyo", "gatelys", "in-the-matrix"];
 /** The service a film's "something like this?" enquiry is filed under. */
 export function serviceForWork(id: string) {
   if ((services[1].examples as readonly string[]).includes(id)) return services[1];
-  if ((services[2].examples as readonly string[]).includes(id) || id.startsWith("jonk")) return services[2];
+  if (id.startsWith("jonk") || madeForTheFeed.includes(id)) return services[2];
   return services[0];
 }

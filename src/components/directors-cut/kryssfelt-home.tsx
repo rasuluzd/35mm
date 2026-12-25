@@ -73,7 +73,7 @@ function KryssfeltOpening() {
 }
 
 export function KryssfeltExperience() {
-  return <DirectorsShell concept="second fc-cut fc-dybde bf-site ss-system dy-system kf-site" navigation={<SplitNavigation concise />}>
+  return <DirectorsShell concept="second fc-cut fc-dybde bf-site ss-system dy-system kf-site kf-front" navigation={<SplitNavigation concise />}>
     <FilmField className="kf-home"><KryssfeltOpening /><KlippetWork /></FilmField>
   </DirectorsShell>;
 }

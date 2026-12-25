@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { displayFilmTitle } from "@/lib/display-film-title";
-import { homeDirectory } from "@/lib/home-program";
+import { jonkWall } from "@/lib/jonk";
+import { reels, workOrder } from "@/lib/work-groups";
 import { originalFilm, originalFilms } from "@/lib/original-films";
 import { serviceForWork } from "@/lib/services";
 import { contactEmail } from "@/lib/site";
@@ -26,11 +27,10 @@ export function FilmTrigger({ id, children, className = "", label, href, start }
   const open = useContext(Viewing); const { t } = useLanguage();
   return <a aria-label={label} aria-haspopup="dialog" className={`dc-film-trigger ${className}`} href={href || workPath(id)} onClick={event => { if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return; event.preventDefault(); open(id, event.currentTarget, start); }}>{children || <><PlayIcon /><span>{id === "selection" ? t("Watch video", "Se video") : t("Watch film", "Se filmen")}</span></>}</a>;
 }
-/** The film after this one, in the order the work is presented across the site. */
+const clips = jonkWall.flatMap(chapter => chapter.ids);
+/** The film after this one: a JØNK clip plays on to the next on its wall (any other reel to the first), a film to the next on the work page. */
 function nextFilmId(id: string): string {
-  // A wall clip plays on to the next clip of its wall; everything else follows the archive order, skipping walls.
-  const archive: readonly string[] = homeDirectory;
-  const order = archive.includes(id) ? archive : originalFilms.map(film => film.id);
+  const order = reels.includes(id) ? clips : workOrder;
   const next = order[(order.indexOf(id) + 1) % order.length];
   return playable(next) ? next : nextFilmId(next);
 }
