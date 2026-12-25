@@ -3,7 +3,7 @@
 Usage: python scripts/encode-cgi-loops.py [name ...]
 
 Each render is an 8 s orbit whose last frame repeats the first, so frames 1-191 loop without a jump.
-- logo-metal(.mp4, -720.mp4): the 35MM mark in 4:5, for the studio page.
+- logo-metal(.mp4, -720.mp4): the 35MM mark in 4:5. It stood on the studio page, which is off the site; no page shows it now.
 - logo-metal-menu(.mp4, -mobile.mp4): the same loop on a wide canvas with the mark in the right part, because the
   menu darkens the left of its pictures behind the destination names.
 Every file is H.264 High level 4.0 at a constant 24 fps (tests/site-content.test.mjs checks this).

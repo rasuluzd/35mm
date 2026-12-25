@@ -2,7 +2,7 @@
 
 Usage: python scripts/encode-work-stills.py [id ...]     needs ffmpeg on the PATH, or imageio_ffmpeg
 
-Every film and reel stands on one chosen frame and plays only under the pointer (on a phone: when it is nearest the
+Every film and reel on the page stands on one chosen frame and plays only under the pointer (on a phone: when it is nearest the
 middle of the screen). A loop's own first frame is made to start a loop, not to stand for a film, so these are picked by
 eye, frame by frame, from the finished films in public/media/films/<id>-full.mp4:
 
@@ -64,13 +64,11 @@ FILMS = {
     'guangzhou': dict(frame=0, source='guangzhou/09.mp4'),   # the motorcycle: a page of shots has no film of its own
 }
 REELS = {
-    'in-the-matrix': 372,                       # the face under the lights, the sound waves around it
     'texyy': 211, 'jonk-oskar-mathea': 24, 'jonk-sheriff': 206, 'jonk-oskar': 91, 'jonk-mathea': 102, 'jonk-smakstest': 78,
     'jonk-brasil': 267, 'jonk-mal': 222, 'jonk-premien': 46, 'jonk-apent': 93, 'jonk-grorud': 321, 'jonk-10kr': 228,
     'jonk-gulldressen': 843, 'jonk-intervju': 12, 'jonk-bjorvika': 175, 'jonk-wingman': 47, 'jonk-villain': 223,
     'jonk-appen': 182, 'jonk-kombo': 202, 'jonk-milkshake': 132, 'jonk-chicken': 120, 'jonk-gunshot': 313,
     'jonk-kjokken': 415, 'jonk-burgerbygg': 110,
-    'jonk-brettet': dict(frame=45, crop='608:1080:190:0'),   # a 4:3 film: the burger's end of the tray, upright like the rest
 }
 # The two halves of a pair, each with its passages in turn: (first frame, frame after the last), and True where it runs backwards.
 STUDIES = {

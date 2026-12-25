@@ -44,7 +44,5 @@ export const sitePlacements = {
   "/services/sosialt": ["jonk-wingman", "jonk-10kr", "jonk-burgerbygg"],
   // Three effects from the Lalux film in one cut (src/lib/cgi.ts); the other examples are the studio's own studies.
   "/services/3d-modellering": ["lalux"],
-  // The studio page shows the people behind 35MM, not a film.
-  "/studio": [],
   "/contact": [],
 } as const;

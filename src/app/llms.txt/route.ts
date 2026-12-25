@@ -1,7 +1,6 @@
 import { projects } from "@/lib/projects";
 import { services } from "@/lib/services";
 import { company, contactEmail, contactPhone, siteUrl } from "@/lib/site";
-import { peopleList } from "@/lib/studio";
 import { workNotes } from "@/lib/work-notes";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { localizedProject } from "@/lib/language";
@@ -24,7 +23,6 @@ In English: 35MM is a film and VFX studio in Oslo, Norway, making commercials, c
 - Kontakt: ring ${contactPhone} (+47) eller skriv til ${contactEmail}. Forespørselsskjema: ${siteUrl}/contact
 - Adresse: ${company.street}, ${company.postal}
 - Selskap: ${company.name}, org.nr. ${company.orgNumber}
-- Folka bak 35MM: ${peopleList("og")}
 
 ## Tjenester
 
@@ -39,7 +37,6 @@ ${work.join("\n")}
 
 - [Alle tjenester](${siteUrl}/services)
 - [Alt arbeid](${siteUrl}/work)
-- [Studio](${siteUrl}/studio)
 - [Personvern](${siteUrl}/privacy)
 `;
   return new Response(body, { headers: { "Content-Type": "text/plain; charset=utf-8" } });

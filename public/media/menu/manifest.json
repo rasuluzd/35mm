@@ -1,142 +1,120 @@
 {
-  "work": {
-    "bytes": 1444595,
-    "frames": [
-      [
-        "ilden",
-        304,
-        326
-      ],
-      [
-        "the-team",
-        572,
-        597
-      ],
-      [
-        "megamo",
-        458,
-        486
-      ],
-      [
-        "pauserommet",
-        1097,
-        1126
-      ],
-      [
-        "fairlane",
-        733,
-        763
-      ],
-      [
-        "hoang",
-        98,
-        128
-      ],
-      [
-        "darlig-taper",
-        877,
-        900
-      ],
-      [
-        "tokyo",
-        322,
-        342
-      ]
-    ]
+  "ring": {
+    "rate": "24000/1001",
+    "passages": [
+      {
+        "from": "films/lalux-full.mp4",
+        "frames": [
+          553,
+          573
+        ]
+      },
+      {
+        "from": "films/lalux-full.mp4",
+        "frames": [
+          586,
+          612
+        ]
+      },
+      {
+        "from": "films/lalux-full.mp4",
+        "frames": [
+          539,
+          553
+        ]
+      }
+    ],
+    "files": {
+      "ring.mp4": {
+        "bytes": 826772,
+        "sha256": "c3e627e9daba1a4c9b65e084b845fc6583a6a7fafab31434597a1fbd79785dc0"
+      },
+      "ring.webp": {
+        "bytes": 19192,
+        "sha256": "0b4b8d505e090cafd3f210d85c94fb8f7e49d693dca47c23be6bf30d7a89bff9"
+      },
+      "ring-mobile.mp4": {
+        "bytes": 582540,
+        "sha256": "22feb9ce575fe4acca24326d13a34b53c968211772981f7388c246021e3202d0"
+      },
+      "ring-mobile.webp": {
+        "bytes": 16530,
+        "sha256": "2d645026787bcb4dea31f4a511796a80674c2779707558ca1cce9ff85167e80e"
+      }
+    }
   },
-  "work-mobile": {
-    "bytes": 712101,
-    "frames": [
-      [
-        "ilden",
-        304,
-        326
-      ],
-      [
-        "the-team",
-        572,
-        597
-      ],
-      [
-        "megamo",
-        458,
-        486
-      ],
-      [
-        "pauserommet",
-        1097,
-        1126
-      ],
-      [
-        "fairlane",
-        733,
-        763
-      ],
-      [
-        "hoang",
-        98,
-        128
-      ],
-      [
-        "darlig-taper",
-        877,
-        900
-      ],
-      [
-        "tokyo",
-        322,
-        342
-      ]
-    ]
+  "lens": {
+    "rate": "24",
+    "passages": [
+      {
+        "from": "cgi-cases/lens-open.mp4",
+        "frames": [
+          20,
+          192
+        ]
+      },
+      {
+        "from": "cgi-cases/lens-open.mp4",
+        "frames": [
+          0,
+          20
+        ]
+      }
+    ],
+    "files": {
+      "lens.mp4": {
+        "bytes": 633146,
+        "sha256": "13243b031acd959ba26e8c93605ddc078e693ee3f40d85579768e687ef5d0e5a"
+      },
+      "lens.webp": {
+        "bytes": 29568,
+        "sha256": "714e349001acdf13bd30ca3c8ad0ee466229d10ea40eddf9472e568850162075"
+      },
+      "lens-mobile.mp4": {
+        "bytes": 394476,
+        "sha256": "c54428e002bf861cc0681e2a1844f47d1c31005dcfac397b61da42fa5e1ddeb5"
+      },
+      "lens-mobile.webp": {
+        "bytes": 17434,
+        "sha256": "07de0f0e63fe97b7c90b7966b7179eeed94f222f93a1f881b6b7649c03cd87c5"
+      }
+    }
   },
-  "services": {
-    "bytes": 1079746,
-    "frames": [
-      [
-        "pauserommet",
-        1397,
-        1447
-      ],
-      [
-        "megamo",
-        309,
-        359
-      ],
-      [
-        "texyy",
-        187,
-        237
-      ],
-      [
-        "glans",
-        53,
-        101
-      ]
-    ]
-  },
-  "services-mobile": {
-    "bytes": 514871,
-    "frames": [
-      [
-        "pauserommet",
-        1397,
-        1447
-      ],
-      [
-        "megamo",
-        309,
-        359
-      ],
-      [
-        "texyy",
-        187,
-        237
-      ],
-      [
-        "glans",
-        53,
-        101
-      ]
-    ]
+  "perfume": {
+    "rate": "24",
+    "passages": [
+      {
+        "from": "cgi-cases/perfume.mp4",
+        "frames": [
+          40,
+          64
+        ]
+      },
+      {
+        "from": "cgi-cases/perfume-colours.mp4",
+        "frames": [
+          0,
+          96
+        ]
+      }
+    ],
+    "files": {
+      "perfume.mp4": {
+        "bytes": 225474,
+        "sha256": "8ebe60c98d6d79d4ee189433d2f0856b3c9d6545f000a8ad6de1da77620e56d9"
+      },
+      "perfume.webp": {
+        "bytes": 20218,
+        "sha256": "3780194b159cf25412e45c347d0d7e6b460d307977a43d2ecab66149fb12e029"
+      },
+      "perfume-mobile.mp4": {
+        "bytes": 184383,
+        "sha256": "eb31644d89bc4a3bddf0acfba02ea447a70127d5e966df42eb726e43c9528d9d"
+      },
+      "perfume-mobile.webp": {
+        "bytes": 16634,
+        "sha256": "9400afdf9f0a14750407c6b0907d8d217efa19fc692fd4462d771084b3ee5e91"
+      }
+    }
   }
 }

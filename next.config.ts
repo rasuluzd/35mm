@@ -1,9 +1,10 @@
 import type { NextConfig } from "next";
 import { movedWork } from "./src/lib/work-paths";
 
-// A work whose page has taken its project's own name keeps its old address as a permanent redirect.
+// A work whose page has taken its project's own name keeps its old address as a permanent redirect. The studio page is
+// taken off the site and its address leads home; that one is temporary, so no browser remembers it if the page returns.
 const config: NextConfig = {
-  async redirects() { return movedWork.map(([source, destination]) => ({ source, destination, permanent: true })); },
+  async redirects() { return [...movedWork.map(([source, destination]) => ({ source, destination, permanent: true })), { source: "/studio", destination: "/", permanent: false }]; },
   devIndicators: false,
   poweredByHeader: false,
   reactStrictMode: true,

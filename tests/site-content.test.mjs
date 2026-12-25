@@ -10,8 +10,7 @@ import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guan
 import { cgiClips, cgiStudies, ownStudies } from "../src/lib/cgi.ts";
 import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
 import { programmeFilms, programmeMedia, sitePlacements, splitFilms, splitMedia } from "../src/lib/home-program.ts";
-import { filmGroups, reels, workOrder } from "../src/lib/work-groups.ts";
-import { studioPeople } from "../src/lib/studio.ts";
+import { elsewhere, filmGroups, reels, workOrder } from "../src/lib/work-groups.ts";
 
 test("public editorial pages never duplicate a film, and placements refer to supplied work", () => {
   const known = new Set(originalFilms.map(film => film.id));
@@ -21,7 +20,6 @@ test("public editorial pages never duplicate a film, and placements refer to sup
   }
   assert.deepEqual([...programmeFilms], ["pauserommet", "megamo", "ilden"]);
   assert.deepEqual(sitePlacements["/"].slice(0, 3), [...programmeFilms]);
-  assert.deepEqual(sitePlacements["/studio"], []);
   assert.deepEqual(sitePlacements["/contact"], []);
 });
 const publicFile = file => new URL(`../public${file}`, import.meta.url);
@@ -165,7 +163,10 @@ test("the work page holds every film, reel and 3D study once, each on its own st
   const films = workOrder.filter(id => id !== "jonk"); const shown = [...films, ...reels];
   const studies = ownStudies.map(study => study.id);
   assert.equal(new Set([...shown, ...studies]).size, shown.length + studies.length, "A work is on the page twice");
-  assert.deepEqual([...shown].sort(), originalFilms.filter(film => film.id !== "jonk").map(film => film.id).sort(), "Give every work a place in src/lib/work-groups.ts");
+  assert.deepEqual([...shown, ...elsewhere].sort(), originalFilms.filter(film => film.id !== "jonk").map(film => film.id).sort(), "Give every work a place in src/lib/work-groups.ts");
+  const otherPlaces = [...sitePlacements["/"], ...jonkWall.flatMap(group => group.ids)];
+  for (const id of elsewhere) assert.ok(otherPlaces.includes(id), `${id} is not on the work page, so it needs a place on the homepage or JØNK's page`);
+  assert.equal(reels.length % 2, 0, "The phone shows the reels in two rows: an odd one leaves a hole");
   for (const { id, rows } of filmGroups) for (const row of rows) assert.ok(row.length >= 3 && row.length <= 5, `${id}: a row holds three to five films`);
   const stills = JSON.parse(readFileSync(publicFile("/media/work/provenance.json"), "utf8"));
   assert.deepEqual(Object.keys(stills).sort(), [...shown, ...studies].sort(), "Cut the stills with scripts/encode-work-stills.py");
@@ -178,9 +179,6 @@ test("the work page holds every film, reel and 3D study once, each on its own st
     for (const half of halves) assert.equal(half.frames.reduce((sum, [first, end]) => sum + Math.abs(end - first), 0), loop.frames, `${id}: ${half.source}`);
     assert.deepEqual([videoSize(file), posterSize(`/media/work/${wide.file}`)], [[1152, 720], [1440, 900]], `${id}: two 4:5 halves side by side`);
   }
-});
-test("each of the people on the studio page has a portrait, upright 4:5", () => {
-  for (const { name, photo } of studioPeople) assert.deepEqual(posterSize(photo), [1040, 1300], name);
 });
 test("each service has complete content, and no film stands on two service pages", () => {
   const known = new Set(originalFilms.map(film => film.id)); const examples = [];
@@ -204,6 +202,19 @@ test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
       for (const kind of ["mp4", "webp"]) assert.equal(sha256(`/media/cgi-cases/${name}.${kind}`), files[`${name}.${kind}`]?.sha256, `${name}.${kind} is not the one assets/cgi-cases/package.py recorded`);
       assert.deepEqual(videoSize(`/media/cgi-cases/${name}.mp4`), size, `${name}: size`);
       assert.deepEqual(posterSize(`/media/cgi-cases/${name}.webp`), size, `${name}: poster`);
+    }
+  }
+});
+test("the menu's three films are what scripts/encode-menu-films.py cut", () => {
+  const films = JSON.parse(readFileSync(publicFile("/media/menu/manifest.json"), "utf8"));
+  assert.deepEqual(Object.keys(films), ["ring", "lens", "perfume"]);
+  assert.deepEqual(readdirSync(publicFile("/media/menu")).sort(), ["manifest.json", ...Object.values(films).flatMap(film => Object.keys(film.files))].sort(), "A file in the menu's folder that nothing uses");
+  for (const [name, { passages, files }] of Object.entries(films)) {
+    for (const [file, { sha256: recorded }] of Object.entries(files)) assert.equal(sha256(`/media/menu/${file}`), recorded, `${file} changed; re-run scripts/encode-menu-films.py`);
+    const frames = passages.reduce((sum, { frames: [first, end] }) => sum + end - first, 0);
+    for (const [suffix, size] of [["", [1280, 432]], ["-mobile", [720, 384]]]) {
+      assert.equal(videoFrames(`/media/menu/${name}${suffix}.mp4`), frames, `${name}${suffix}: frames`);
+      assert.deepEqual([videoSize(`/media/menu/${name}${suffix}.mp4`), posterSize(`/media/menu/${name}${suffix}.webp`)], [size, size], `${name}${suffix}: size`);
     }
   }
 });

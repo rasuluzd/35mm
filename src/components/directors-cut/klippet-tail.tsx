@@ -27,7 +27,6 @@ export function SiteClose({ type, compact = false }: { type?: string; compact?: 
       <nav aria-label={t("Footer", "Bunnmeny")}>
         <Link href="/work">{t("Work", "Arbeid")}</Link>
         <Link href="/services">{t("Services", "Tjenester")}</Link>
-        <Link href="/studio">Studio</Link>
         <Link href="/contact">{t("Contact", "Kontakt")}</Link>
       </nav>
       <LanguageSwitch />
