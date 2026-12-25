@@ -41,7 +41,7 @@ FILMS = {
     'the-team': 513,                           # the two in the cut-out yellow
     'megamo': 95,                              # a straight left in the ring
     'lalux': 346,                              # the grin against the purple wall
-    'savastan': 35,                            # the jacket's script, legible
+    'savastan': dict(frame=35, wide=1440),     # the jacket's script, legible
     'flamme': 45,                              # the newspaper on fire
     'glans': 337,                              # the ring
     # Short films
