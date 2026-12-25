@@ -13,7 +13,6 @@ import { MotionMedia } from "../motion-media";
 import { PlayDisc } from "../player/play-glyph";
 import { Attention } from "./film-field";
 import { SiteClose } from "./klippet-tail";
-import { ProjectShelf } from "./project-shelf";
 import { ServicesMixer } from "./services-mixer";
 import { FilmTrigger } from "./shared";
 import { WorkSplit } from "./work-split";
@@ -76,7 +75,6 @@ function FilmStrip() {
 export function KlippetWork() {
   return <div className="kp-body">
     <FilmStrip />
-    <ProjectShelf />
     <ServicesMixer />
     <WorkSplit />
     <SiteClose />

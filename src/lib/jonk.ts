@@ -9,5 +9,3 @@ export const jonkWall: { title: Copy; ids: string[] }[] = [
   { title: { nb: "Menyen", en: "The menu" }, ids: ["jonk-villain", "jonk-appen", "jonk-kombo", "jonk-milkshake", "jonk-chicken"] },
   { title: { nb: "Burgerne", en: "The burgers" }, ids: ["jonk-gunshot", "jonk-kjokken", "jonk-burgerbygg", "jonk-brettet", "jonk-wingman"] },
 ];
-// The homepage's fan of phones: one clip from each kind of work, none of them Villain (the services mixer shows it).
-export const jonkFeature = ["jonk-gulldressen", "jonk-mathea", "jonk-oskar-mathea", "jonk-brasil", "jonk-milkshake"];

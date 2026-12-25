@@ -19,7 +19,7 @@ Before changing Next.js code, read the relevant guide in `node_modules/next/dist
 
 ## Routes
 
-- `/` — the reel over the whole screen, three films in one picture, the projects shelf, four service cards (Film, Sosialt, Kampanje, 3D og CGI), a split screen of four works with the way to all of them, contact.
+- `/` — the reel over the whole screen, three films in one picture, four service cards (Film, Sosialt, Kampanje, 3D og CGI), a split screen of four works with the way to all of them, contact.
 - `/work`, `/work/[slug]` — all the work on one page, by kind (`src/lib/work-groups.ts`), and project pages.
 - `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (a perfume from drawing to picture, a lens that comes apart, and four examples).
 - `/contact` — phone, address, "Book et møte" (Cal.com) and the enquiry form (sent through Formspree; without a form ID it opens an email draft instead).
@@ -29,7 +29,7 @@ Norwegian and English are supported.
 
 ## Where things live
 
-- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `work-split` (four works on one screen), `project-shelf` (JØNK, PUMA, Guangzhou), `services-mixer` (homepage services), `work-wall` (the work page), `project-film`, `service-system` and `service-kit` + one module per services route (`services-index`, `service-film`, `service-social`, `service-campaign`, `cgi-page`), `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
+- Components: `src/components/directors-cut/` (`kryssfelt-home`, `klippet-work`, `work-split` (four works on one screen), `services-mixer` (homepage services), `work-wall` (the work page), `project-film`, `service-system` and `service-kit` + one module per services route (`services-index`, `service-film`, `service-social`, `service-campaign`, `cgi-page`), `site-content` for the shared page frame, `shared` for the shell, `scroll-motion` for the on-demand GSAP load); `src/components/player/` holds the film player (`screening`) and the play buttons (`play-glyph`, `play.css`), used everywhere a film opens.
 - Content: `src/lib/original-films.ts` (film registry), `services.ts`, `cgi.ts` (the 3D page's examples and films), `work-notes.ts` (one line per film for link previews), `work-groups.ts` (the work page's order), `home-program.ts` (placements, checked by the tests).
 - Media: `public/media/films` (previews and full films), `klippet` (the homepage's and the service pages' clips), `work` (one chosen still per work for the work page, and the loops of its three 3D pairs), `menu` (the three films behind the menu's words), `frames` (stills decoded from the films, used as posters), `cgi-cases` (the 3D page's films and the 35MM mark, each full size and 720 px, with frame-0 posters), `process` (the service figures' footage, storyboard panels and thumbnail sprites), `social` (one 1200 × 630 JPEG per film for link previews).
 

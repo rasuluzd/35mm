@@ -25,10 +25,8 @@ const seconds = (id: string) => { const [m, s] = originalFilm(id).duration.split
 function runtime(ids: string[]) { const total = ids.reduce((sum, id) => sum + seconds(id), 0); return `${Math.floor(total / 60)}:${String(total % 60).padStart(2, "0")}`; }
 function Arrow() { return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg>; }
 
-/** One phone: the clip loops silently while it is on screen; a press plays it whole, with sound.
- *  `below` sets the title under the picture (the wall); otherwise it lies over it (the homepage shelf).
- *  `active` holds it still while its panel on the shelf is closed. */
-export function Clip({ id, below = false, active = true }: { id: string; below?: boolean; active?: boolean }) {
+/** One phone: the clip loops silently while it is on screen; a press plays it whole, with sound. */
+function Clip({ id }: { id: string }) {
   const { t } = useLanguage(); const film = originalFilm(id); const title = displayFilmTitle(id);
   // The small cut everywhere: a phone is never wider than about 310 px.
   const media = useMemo<MediaAsset>(() => ({ ...film.media, src: film.media.mobileSrc, poster: film.media.mobilePoster ?? film.media.poster, mobilePoster: undefined }), [film]);
@@ -45,14 +43,13 @@ export function Clip({ id, below = false, active = true }: { id: string; below?:
     });
   }, []);
   const caption = <span className="jw-caption"><strong>{title}</strong><i aria-hidden="true" /><span>{film.duration}{!film.silent && <SoundGlyph />}</span></span>;
-  return <FilmTrigger id={id} className={`jw-clip${below ? " jw-clip-below" : ""}`} label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
+  return <FilmTrigger id={id} className="jw-clip" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
     <span className="jw-screen">
-      <MotionMedia media={media} active={active} className="jw-media" sizes="(max-width: 700px) 60vw, 240px" onVideo={follow} />
+      <MotionMedia media={media} className="jw-media" sizes="(max-width: 700px) 60vw, 240px" onVideo={follow} />
       <span className="jw-bar" aria-hidden="true"><i ref={bar} /></span>
       <PlayDisc className="jw-play play-disc-hover" />
-      {!below && caption}
     </span>
-    {below && caption}
+    {caption}
   </FilmTrigger>;
 }
 
@@ -87,7 +84,7 @@ export function JonkWall() {
           <h2 id={`jw-${index}`}>{group.title[locale]}</h2>
           <span className="jw-count">{group.ids.length} {t("videos", "videoer")} · {runtime(group.ids)}</span>
         </div>
-        <div className="jw-rail" style={{ "--n": columns } as CSSProperties}>{group.ids.map(id => <Clip key={id} id={id} below />)}</div>
+        <div className="jw-rail" style={{ "--n": columns } as CSSProperties}>{group.ids.map(id => <Clip key={id} id={id} />)}</div>
       </section>)}
     </div>
     <section className="pf-cta" aria-labelledby="pf-cta-title">

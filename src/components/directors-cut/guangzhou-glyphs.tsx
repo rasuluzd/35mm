@@ -6,17 +6,17 @@ import { MotionMedia } from "../motion-media";
 import "./guangzhou-glyphs.css";
 
 // 广州 as two windows onto the footage: a cinnabar sheet with the city's name cut out of it, the film running behind.
-// The opening of /work/guangzhou and the project's panel on the homepage are the same picture at two sizes.
+// The opening of /work/guangzhou.
 
 // The system's Chinese sans: the same heavy gothic on Apple, Windows and Android.
 const HAN = '"PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", "Noto Sans SC", "Heiti SC", sans-serif';
 
-/** Where the two characters stand: side by side in a wide box, one above the other in a tall one. `centred` sets them in
- *  the middle of the box; otherwise they stand high, leaving the foot for the page's own lines. */
-function setting({ w, h }: { w: number; h: number }, centred: boolean) {
+/** Where the two characters stand: side by side in a wide box, one above the other in a tall one. They stand high, leaving
+ *  the foot for the page's own lines. */
+function setting({ w, h }: { w: number; h: number }) {
   const across = w / h >= 1.15;
-  const size = across ? Math.min(w * (centred ? .42 : .39), h * (centred ? .8 : .7)) : Math.min(w * .8, h * (centred ? .42 : .36));
-  const y = centred ? (across ? h / 2 : h / 2 - size / 2) : across ? h * .43 : h * .27;
+  const size = across ? Math.min(w * .39, h * .7) : Math.min(w * .8, h * .36);
+  const y = across ? h * .43 : h * .27;
   return {
     size, marks: across ? [[w / 2 - size * .53, y], [w / 2 + size * .53, y]] : [[w / 2, y], [w / 2, y + size]],
     // In a tall box the footage only fills the band the characters stand in, so less of each frame is lost at the sides.
@@ -44,7 +44,7 @@ function rise(character: string) {
 }
 
 /** The sheet and the film behind it, filling whatever box it is given; `children` lie over it. */
-export function GlyphStage({ children, className = "", centred = false, priority = false, active, sizes = "100vw" }: { children?: ReactNode; className?: string; centred?: boolean; priority?: boolean; active?: boolean; sizes?: string }) {
+export function GlyphStage({ children, priority = false }: { children?: ReactNode; priority?: boolean }) {
   const stage = useRef<HTMLDivElement>(null); const mask = `gz-glyphs-${useId().replace(/[^a-z0-9]/gi, "")}`;
   const [box, setBox] = useState<{ w: number; h: number } | null>(null);
   useEffect(() => {
@@ -53,9 +53,9 @@ export function GlyphStage({ children, className = "", centred = false, priority
     sizes.observe(element);
     return () => sizes.disconnect();
   }, []);
-  const set = box && box.w > 0 && box.h > 0 ? setting(box, centred) : null;
-  return <div className={`gz-stage ${className}`} ref={stage} data-ready={set ? "" : undefined}>
-    <div className="gz-gate-film" style={set?.film}><MotionMedia media={originalFilm("guangzhou").media} active={active} priority={priority} className="gz-gate-media" sizes={sizes} /></div>
+  const set = box && box.w > 0 && box.h > 0 ? setting(box) : null;
+  return <div className="gz-stage" ref={stage} data-ready={set ? "" : undefined}>
+    <div className="gz-gate-film" style={set?.film}><MotionMedia media={originalFilm("guangzhou").media} priority={priority} className="gz-gate-media" sizes="100vw" /></div>
     {/* The cinnabar sheet, with the two characters cut out of it; each is set by the middle of its ink. */}
     {box && set && <svg className="gz-gate-sheet" viewBox={`0 0 ${box.w} ${box.h}`} aria-hidden="true">
       <defs><mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width={box.w} height={box.h}>

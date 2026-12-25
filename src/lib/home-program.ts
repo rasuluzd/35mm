@@ -31,10 +31,10 @@ export const splitMedia: Record<SplitFilm, ReturnType<typeof splitEdit>> = {
 // The approved selection reel, a project's own detail stills and related-work links
 // are separate presentation roles, not additional principal placements here.
 export const sitePlacements = {
-  // The films programme, the projects shelf (JØNK, PUMA, Guangzhou), the service cards (Film with Gatelys, Social with
+  // The films programme, the service cards (Film with Gatelys, Social with
   // Villain and In the Matrix, Campaign with Motionview's newspaper; 3D is the studio's own lens), then the split screen
   // (its fourth film, Pauserommet, is listed with the programme; the split screen shows another passage of it).
-  "/": [...programmeFilms, "jonk", "pakken", "guangzhou", "gatelys", "jonk-villain", "in-the-matrix", "the-team", "lalux", "utoya", "hoang"],
+  "/": [...programmeFilms, "gatelys", "jonk-villain", "in-the-matrix", "the-team", "lalux", "utoya", "hoang"],
   // The index lights one service at a time in its own work and that work's colour: Film with Ilden puster liv, Campaign with
   // Motionview, Social with three reels side by side; its 3D is the studio's own studies.
   "/services": ["ilden", "the-team", "jonk-gulldressen", "jonk-mathea", "jonk-bjorvika"],
