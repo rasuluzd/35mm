@@ -10,7 +10,7 @@ import type { Copy } from "./services";
 export type WorkGroup = { id: string; name: Copy; lead?: string; rows: string[][]; last?: string[] };
 
 export const filmGroups: WorkGroup[] = [
-  { id: "reklame", name: { nb: "Reklame", en: "Commercials" }, lead: "pakken", rows: [["the-team", "megamo", "lalux"], ["savastan", "flamme", "glans"]] },
+  { id: "reklame", name: { nb: "Reklame", en: "Commercials" }, lead: "pakken", rows: [["flamme", "megamo", "lalux"], ["savastan", "the-team", "glans"]] },
   { id: "kortfilm", name: { nb: "Kortfilm", en: "Short films" }, lead: "ilden", rows: [["pauserommet", "grasrota", "brodre"], ["darlig-taper", "lokern", "utoya"]], last: ["spillervinne", "hoang", "fairlane", "gatelys"] },
   { id: "reise", name: { nb: "Reise", en: "Travel" }, rows: [["tokyo", "osaka", "passages", "guangzhou"]] },
 ];

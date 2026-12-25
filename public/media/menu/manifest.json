@@ -1,5 +1,5 @@
 {
-  "ring": {
+  "lalux-ring": {
     "rate": "24000/1001",
     "passages": [
       {
@@ -25,25 +25,25 @@
       }
     ],
     "files": {
-      "ring.mp4": {
-        "bytes": 826772,
-        "sha256": "c3e627e9daba1a4c9b65e084b845fc6583a6a7fafab31434597a1fbd79785dc0"
+      "lalux-ring.mp4": {
+        "bytes": 839874,
+        "sha256": "bc9b8b52f8ce813ad8137baa702dbe60a84bb61db173fa8fceb348e933cd95a9"
       },
-      "ring.webp": {
-        "bytes": 19192,
-        "sha256": "0b4b8d505e090cafd3f210d85c94fb8f7e49d693dca47c23be6bf30d7a89bff9"
+      "lalux-ring.webp": {
+        "bytes": 19800,
+        "sha256": "95ebd6d5ccd81c167584434b4bc7ead10b08c7cbb8a54113f9e5422a2a8f63ac"
       },
-      "ring-mobile.mp4": {
-        "bytes": 582540,
-        "sha256": "22feb9ce575fe4acca24326d13a34b53c968211772981f7388c246021e3202d0"
+      "lalux-ring-mobile.mp4": {
+        "bytes": 537326,
+        "sha256": "cd633fc37aa11a21c2f3eccd16d1a081badccb8bd23281b834f1f53b50e9e3db"
       },
-      "ring-mobile.webp": {
-        "bytes": 16530,
-        "sha256": "2d645026787bcb4dea31f4a511796a80674c2779707558ca1cce9ff85167e80e"
+      "lalux-ring-mobile.webp": {
+        "bytes": 16990,
+        "sha256": "b3b9e36ffdb833a7c14a7dc85d5f8766a1f742acfe3057b8845ab8930661c500"
       }
     }
   },
-  "lens": {
+  "lens-parts": {
     "rate": "24",
     "passages": [
       {
@@ -62,25 +62,25 @@
       }
     ],
     "files": {
-      "lens.mp4": {
-        "bytes": 633146,
-        "sha256": "13243b031acd959ba26e8c93605ddc078e693ee3f40d85579768e687ef5d0e5a"
+      "lens-parts.mp4": {
+        "bytes": 1098724,
+        "sha256": "b904dc949952901458f9814913b8ff0874b22a263ecb7f2eab37f80c10e989d3"
       },
-      "lens.webp": {
+      "lens-parts.webp": {
         "bytes": 29568,
         "sha256": "714e349001acdf13bd30ca3c8ad0ee466229d10ea40eddf9472e568850162075"
       },
-      "lens-mobile.mp4": {
-        "bytes": 394476,
-        "sha256": "c54428e002bf861cc0681e2a1844f47d1c31005dcfac397b61da42fa5e1ddeb5"
+      "lens-parts-mobile.mp4": {
+        "bytes": 651447,
+        "sha256": "c9b7e4953b219210304cc94bd2821568692c9a8530e750d24f8f3e6820981303"
       },
-      "lens-mobile.webp": {
+      "lens-parts-mobile.webp": {
         "bytes": 17434,
         "sha256": "07de0f0e63fe97b7c90b7966b7179eeed94f222f93a1f881b6b7649c03cd87c5"
       }
     }
   },
-  "perfume": {
+  "perfume-bottle": {
     "rate": "24",
     "passages": [
       {
@@ -99,21 +99,21 @@
       }
     ],
     "files": {
-      "perfume.mp4": {
-        "bytes": 225474,
-        "sha256": "8ebe60c98d6d79d4ee189433d2f0856b3c9d6545f000a8ad6de1da77620e56d9"
+      "perfume-bottle.mp4": {
+        "bytes": 298365,
+        "sha256": "b30ca72fecdb9ff48ca21372f749022937653cc9c5c5f710ac8f9ba9b80a164a"
       },
-      "perfume.webp": {
-        "bytes": 20218,
-        "sha256": "3780194b159cf25412e45c347d0d7e6b460d307977a43d2ecab66149fb12e029"
+      "perfume-bottle.webp": {
+        "bytes": 20204,
+        "sha256": "f5aea3078e846519739c54cdcf10613b70535c23c75963d2d603c3d79f9789ca"
       },
-      "perfume-mobile.mp4": {
-        "bytes": 184383,
-        "sha256": "eb31644d89bc4a3bddf0acfba02ea447a70127d5e966df42eb726e43c9528d9d"
+      "perfume-bottle-mobile.mp4": {
+        "bytes": 226340,
+        "sha256": "6c23748c4e03f9660c3e1ee8c4e46d5666c5bb706001011b412b329a992d28f0"
       },
-      "perfume-mobile.webp": {
-        "bytes": 16634,
-        "sha256": "9400afdf9f0a14750407c6b0907d8d217efa19fc692fd4462d771084b3ee5e91"
+      "perfume-bottle-mobile.webp": {
+        "bytes": 17216,
+        "sha256": "c4ee15bca6d15b8dfd0a5a2196085ef684ee0530f3c015ef22348971df9082f2"
       }
     }
   }

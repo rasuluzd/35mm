@@ -38,7 +38,7 @@ html:has(.kf-site) { scrollbar-color:#506365 #101b1e; scrollbar-width:thin; scro
 .kf-site .nv-menu-contact a { display:flex; align-items:center; min-height:44px; }
 @media (max-width:700px) {
  .kf-site .nv-splitt .nv-destinations { grid-template-rows:repeat(3,minmax(0,1fr)) !important; }
- .kf-site .nv-splitt .nv-picture:after { background:linear-gradient(90deg,#090e12e6 0%,#090e1280 45%,#090e1210 100%); }
+ .kf-site .nv-splitt .nv-picture:after { background:linear-gradient(90deg,#000 0%,#0008 45%,#0000 100%); }
  .kf-site .nv-splitt .is-active .nv-word { transform:none; }
 }
 @media (prefers-reduced-motion:reduce) { .kf-site .nv-splitt .nv-destination.is-active::after { display:none; } }
