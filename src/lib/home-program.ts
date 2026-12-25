@@ -14,7 +14,7 @@ export const programmeMedia: Record<ProgrammeFilm, ReturnType<typeof stripEdit>>
   pauserommet: stripEdit("pauserommet"), megamo: stripEdit("megamo"), ilden: stripEdit("ilden"),
 };
 
-// The split screen after the projects: four works at once, in reading order. Each stands on a still and
+// The split screen, the last thing before the contact: four works at once, in reading order. Each stands on a still and
 // plays its passage under the pointer. Stills and passages are the owner's choice, cut from the finished films by
 // scripts/encode-work-split.py; phones get a 4:5 reframe. A still is a frame from inside its passage, not its frame 0.
 export const splitFilms = ["lalux", "utoya", "hoang", "pauserommet"] as const;
@@ -31,10 +31,10 @@ export const splitMedia: Record<SplitFilm, ReturnType<typeof splitEdit>> = {
 // The approved selection reel, a project's own detail stills and related-work links
 // are separate presentation roles, not additional principal placements here.
 export const sitePlacements = {
-  // The films programme, the projects shelf (JØNK, PUMA, Guangzhou), the split screen (its fourth film, Pauserommet, is
-  // listed with the programme; the split screen shows another passage of it), then the services mixer (Film with Gatelys,
-  // Campaign with Motionview's newspaper, Social with Villain and In the Matrix; its 3D source is the studio's own CGI reel).
-  "/": [...programmeFilms, "jonk", "pakken", "guangzhou", "lalux", "utoya", "hoang", "gatelys", "the-team", "jonk-villain", "in-the-matrix"],
+  // The films programme, the projects shelf (JØNK, PUMA, Guangzhou), the service cards (Film with Gatelys, Social with
+  // Villain and In the Matrix, Campaign with Motionview's newspaper; 3D is the studio's own can), then the split screen
+  // (its fourth film, Pauserommet, is listed with the programme; the split screen shows another passage of it).
+  "/": [...programmeFilms, "jonk", "pakken", "guangzhou", "gatelys", "jonk-villain", "in-the-matrix", "the-team", "lalux", "utoya", "hoang"],
   // The index lights one service at a time in its own work and that work's colour: Film with Ilden puster liv, Campaign with
   // Motionview, Social with three reels side by side; its 3D is the studio's own CGI reel.
   "/services": ["ilden", "the-team", "jonk-gulldressen", "jonk-mathea", "jonk-bjorvika"],
