@@ -36,6 +36,6 @@ Blender 5.3 with an OptiX card, ffmpeg on the PATH, Python with numpy, Pillow an
    python finish.py frames done/close 201 320 1350
    ```
 
-8. The owner graded the wide film, gave it a slow move in and a snap back, and saved it as `SKOG MASTER.mov`. That edit is what the site shows: `python ../package.py forest-wide forest forest-close` cuts it, whole and in two upright parts.
+8. The owner graded the wide film, gave it a slow move in and a snap back, and saved it as `SKOG MASTER 2.mov`. That edit is what the site shows: `python ../package.py forest-wide forest forest-close` cuts it, whole and in two upright parts.
 
 `layout.npz` holds where every plant, stone and twig lies. `models/`, `tex/`, `screens/`, `frames/`, `done/` and the `.blend` are not in the repository.

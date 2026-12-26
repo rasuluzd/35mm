@@ -438,8 +438,8 @@
   "frame0_difference": 2.78,
   "video": {
    "path": "/media/klippet/services-3d.mp4",
-   "bytes": 2613725,
-   "sha256": "5afd3a1a23e4cf93436d241387ec36fa1386bba14c5861912d415fb58785574b"
+   "bytes": 2553139,
+   "sha256": "493dba278d256e050fdebb4d55e57782e00768ce2a8c81ff2d3baa432a6c4f2a"
   },
   "poster": {
    "path": "/media/klippet/services-3d.webp",
@@ -480,8 +480,8 @@
   "frame0_difference": 2.86,
   "video": {
    "path": "/media/klippet/services-3d-mobile.mp4",
-   "bytes": 1130090,
-   "sha256": "64e5161ee0f7d26fd332bc92a3e88eaa3e47eee67812efe9573842034c54e7fd"
+   "bytes": 1232668,
+   "sha256": "e010bf86fa9f95a83eb8923ac8ade45ff28dbe74b30dc61f28c27f3d5a3c5260"
   },
   "poster": {
    "path": "/media/klippet/services-3d-mobile.webp",

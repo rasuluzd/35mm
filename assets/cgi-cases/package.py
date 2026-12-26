@@ -28,7 +28,7 @@ if not FFMPEG:
     FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 W, H, FPS = 1080, 1350, 24
 SIZES = {"": (W, H, 22), "-720": (720, 900, 24)}  # suffix: width, height, crf
-SHAPES = {("forest-wide", ""): (1920, 810, 22), ("forest-wide", "-720"): (1280, 540, 23)}  # everything else is 4:5
+SHAPES = {("forest-wide", ""): (1920, 810, 24), ("forest-wide", "-720"): (1280, 540, 25)}  # everything else is 4:5
 BACK = range(96, 1, -1)
 SWING = [*range(1, 98), *BACK]
 FRAMES = {study: [(f"{study}-hero", f) for f in SWING] for study in ("perfume", "grillz")}
@@ -41,13 +41,13 @@ FRAMES["perfume-colours"] = [("perfume-macro" + colour, f) for colour, start in 
 FILM = os.path.expanduser("~/Downloads/uten ai.mp4")
 EFFECTS = [(165, 271, "1728:2160:720:0"), (526, 619, "1728:2160:576:0"), (619, 632, "1728:2160:706:0"), (632, 638, "1728:2160:576:0"),
            (734, 918, "1104:1380:1024:270")]
-# The forest: the owner graded the film forest/ makes and gave it its move. The focus and the camera go slowly in, and in the last
-# three frames it snaps back to where it began, so it goes round. The page shows it whole and in its own order. The 4:5 parts
-# are as long, but begin where the picture is sharp and strongest: on the eye, and on the finished burger.
-SKOG = os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 SKOGEN/Mastere/SKOG MASTER.mov")
+# The forest: the owner graded the film forest/ makes and gave it its move. The camera goes slowly in, and in the last three
+# frames it snaps back to where it began, so it goes round. The page shows it whole and in its own order. The 4:5 parts
+# are as long, but begin where the picture is strongest: on the eye, and on the finished burger.
+SKOG = os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 SKOGEN/Mastere/SKOG MASTER 2.mov")
 PILE, SIDE = "864:1080:853:0", "864:1080:1600:0"
 FOREST = {"forest-wide": [(0, 336, "2560:1080:0:0")], "forest": [(204, 336, PILE), (0, 204, PILE)], "forest-close": [(168, 336, SIDE), (0, 168, SIDE)]}
-LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 3, "forest-close": 3}  # crf steps up: stones that glitter and moss from edge to edge make heavy files, and nobody sees these
+LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 6, "forest-close": 5}  # crf steps up: stones that glitter and moss from edge to edge make heavy files, and nobody sees these
 
 
 def pictures(name):

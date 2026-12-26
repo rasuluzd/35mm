@@ -4,52 +4,52 @@
  "scripts": "assets/cgi-cases: studio.py, perfume.py, looks.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
  "files": {
   "forest-720.mp4": {
-   "bytes": 1595825,
-   "sha256": "73344b7e39210a506d78588aecd71f2d8ee1ff86a3c1ddeec36e31b7c5f14d2e"
+   "bytes": 1292608,
+   "sha256": "b38233f8c1be3f4798723f29108b36008fcca114c9a829d0278c571b40c6d93e"
   },
   "forest-720.webp": {
-   "bytes": 52328,
-   "sha256": "862c36e4fbed84738769e84e550b5437db7deaf7d87959d889ef4ba88585db57"
+   "bytes": 72760,
+   "sha256": "0034f977bd047460cd60bfcf905489551f1f73c3ca0652344ee55e34b21aeffc"
   },
   "forest-close-720.mp4": {
-   "bytes": 886686,
-   "sha256": "633b549df298169ef8074a05135d03a5bc813dce412dcfa2640c694ff0ac6a5d"
+   "bytes": 919345,
+   "sha256": "4a334d97ce2b258dc387b368e99ac21dd8d8f00dbfaadc5e2a8a6c1e1526b9d2"
   },
   "forest-close-720.webp": {
-   "bytes": 27568,
-   "sha256": "33bd3787d43f37f0050ebf9511a418bd738c7c5eea6ff907a1c50c8ca235c54e"
+   "bytes": 41438,
+   "sha256": "9288985669d03cc7bfd2d5e92895e23cb17337e6034178a6f91529c7d07458a4"
   },
   "forest-close.mp4": {
-   "bytes": 2643834,
-   "sha256": "739b9ed5759d77e85374d9566aa79a8074ba21a04684a8bb2ff5d026ec5fa1ef"
+   "bytes": 2954930,
+   "sha256": "6c4af37c48f0ee41684bd3dd2da49d819890809ad56ecdf9f1634ffdbe117f4c"
   },
   "forest-close.webp": {
-   "bytes": 45810,
-   "sha256": "cd4b7d344a3d376e6f8162901b9d7be9b53a0b2f1e0a3ae469aa0394f305e846"
+   "bytes": 68530,
+   "sha256": "5d43f612a2f09e562f5acfaebe60de2b331595b300b32e50baedbc88dce47a6e"
   },
   "forest-wide-720.mp4": {
-   "bytes": 2888665,
-   "sha256": "2d0ddb94fa185510c2990ae208e943dad4c15fe455d38b51b53dffc619761d81"
+   "bytes": 2715688,
+   "sha256": "bec8e608a0e246cd3fff712241922a9b8d9f637bba5b48a4385f9aa26a19e8d5"
   },
   "forest-wide-720.webp": {
-   "bytes": 42388,
-   "sha256": "66ac7db15de10a8b8cde6cec09027fab9f6590603153f4b9d223b0ee13e37857"
+   "bytes": 82230,
+   "sha256": "7edddaa095d27b3dd9f18066bfdd25f1031eec6198d4ec8a8b6c29469a598d1e"
   },
   "forest-wide.mp4": {
-   "bytes": 8275158,
-   "sha256": "55c7b447b3939e2ed2d93d9ed65735132678fde4c1337f0c8ce79d5dd36cc82d"
+   "bytes": 8475118,
+   "sha256": "28234ddef93e676c831ad4cc01f6654b83af95a1018f73f12fd2c465e0b3514e"
   },
   "forest-wide.webp": {
-   "bytes": 68574,
-   "sha256": "0ae5a04837351cc1678eb051ef863fcc47ce603d5a4472243dce1dc64caa2b56"
+   "bytes": 161228,
+   "sha256": "a3a300874ddd63c7c89ccfa53f7f89ea4f5d60753fe26ef254a732122a657832"
   },
   "forest.mp4": {
-   "bytes": 5229606,
-   "sha256": "651cff86fc7188675c37decf2fce6d977410d6dd62e25167e2ead5ed4f164a95"
+   "bytes": 4495581,
+   "sha256": "302238259a38ef46ddeb6d04136bad8448a8c5a3f3538e63647266946c88db49"
   },
   "forest.webp": {
-   "bytes": 85050,
-   "sha256": "99dccbaf2ec2fe5b14b82ce46f61e424c6d46a980fb3c09ecae137f1d7d31f2a"
+   "bytes": 118820,
+   "sha256": "7b49c21a46f13eedaf5657dcef235676ab659254fc77889bbcf111399f06a4b0"
   },
   "grillz-720.mp4": {
    "bytes": 1803012,
