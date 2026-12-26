@@ -17,8 +17,8 @@ const TYPE = "3D modelling";
 const turn = cgiMedia("grillz-turn", "Diamond grillz on a plaster cast of teeth turn slowly in the dark.");
 const made = cgiMedia("perfume-made", "A perfume bottle as a line drawing, then a grey model, then the finished picture.");
 const colours = cgiMedia("perfume-colours", "The same bottle with green, rose, blue and amber perfume.");
-const forestFilm = cgiMedia("forest-wide", "The camera goes slowly in on a pile of old television sets on a table in a forest at night, each with one of our films on.");
-const forestCamera = cgiMedia("forest-close", "A film camera on a tripod in the forest, beside one television set that hangs in a rope and one that stands on a crate.");
+const forestFilm = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night: as a line drawing, then a grey model, then finished, each with one of our films on.");
+const forestReel = cgiMedia("forest-reel", "Old television sets in a forest at night, and a film camera on a tripod beside them.");
 const [forest, perfume, , lalux] = cgiStudies.map(study => ({ ...study, media: cgiMedia(study.id, study.alt) }));
 
 /** Somebody's question and what we say back; the sentence under it is for the picture beside it. */
@@ -70,7 +70,7 @@ export function ModellingPage() {
         <p className="sv-text">{t("The shop and the street in the film for Lalux are real. The change of clothes, the ring and the man walking on the sign are not.", "Butikken og gata i filmen for Lalux er ekte. Klesbyttet, ringen og mannen som går på skiltet er det ikke.")}</p>
       </div>
       <Together className="sv-row">
-        <Loop media={forestCamera} title={forest.title[locale]} line={t("Not real.", "Ikke ekte.")} sizes="(max-width: 699px) 50vw, 32vw" />
+        <Loop media={forestReel} title={forest.title[locale]} line={t("Not real.", "Ikke ekte.")} sizes="(max-width: 699px) 50vw, 32vw" />
         <Frame id="lalux" media={lalux.media} line={t("A bit real.", "Litt ekte.")} sizes="(max-width: 699px) 100vw, 32vw" />
         <Loop media={perfume.media} title={perfume.title[locale]} line={t("Not real.", "Ikke ekte.")} sizes="(max-width: 699px) 50vw, 32vw" />
       </Together>

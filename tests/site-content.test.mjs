@@ -205,9 +205,11 @@ test("each service has complete content, and no film stands on two service pages
 });
 test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
+  // Everything is 4:5 but the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
+  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [540, 960] };
   for (const id of [...cgiStudies.map(study => study.id), ...cgiClips]) {
-    for (const [suffix, size] of [["", id === "forest-wide" ? [1920, 810] : [1080, 1350]], ["-720", id === "forest-wide" ? [1280, 540] : [720, 900]]]) {
-      const name = `${id}${suffix}`;
+    for (const [suffix, upright] of [["", [1080, 1350]], ["-720", [720, 900]]]) {
+      const name = `${id}${suffix}`; const size = shapes[name] ?? upright;
       for (const kind of ["mp4", "webp"]) assert.equal(sha256(`/media/cgi-cases/${name}.${kind}`), files[`${name}.${kind}`]?.sha256, `${name}.${kind} is not the one assets/cgi-cases/package.py recorded`);
       assert.deepEqual(videoSize(`/media/cgi-cases/${name}.mp4`), size, `${name}: size`);
       assert.deepEqual(posterSize(`/media/cgi-cases/${name}.webp`), size, `${name}: poster`);
