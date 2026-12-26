@@ -179,13 +179,14 @@ test("the work page holds every film, reel and 3D study once, each on its own st
   assert.deepEqual([videoFrames(barberFile), barber.frames, barber.passages[0][0], ...videoSize(barberFile)], [143, 143, frame, 960, 720]);
   assert.deepEqual(barber.passages.map(([first, end]) => end - first).reduce((sum, length) => sum + length, 0), Math.max(...barber.passages.flat()), "The whole scene, once");
   assert.ok(readFileSync(new URL("../src/components/directors-cut/work-wall.tsx", import.meta.url), "utf8").includes(`savastan: "${barberFile}"`), "The work page plays another loop");
-  // A 3D study is a loop of its own: two 4:5 halves in one picture, both as long as the loop.
+  // A 3D study is a loop of its own: two 4:5 halves in one picture, both as long as the loop. The forest is one film and stands whole.
   for (const id of studies) {
     const { loop, halves, wide } = stills[id]; const file = `/media/work/${loop.file}`;
     assert.equal(sha256(file), loop.sha256, `${loop.file} changed; re-run scripts/encode-work-stills.py`);
     assert.equal(videoFrames(file), loop.frames, `${loop.file}: frames`);
     for (const half of halves) assert.equal(half.frames.reduce((sum, [first, end]) => sum + Math.abs(end - first), 0), loop.frames, `${id}: ${half.source}`);
-    assert.deepEqual([videoSize(file), posterSize(`/media/work/${wide.file}`)], [[1152, 720], [1440, 900]], `${id}: two 4:5 halves side by side`);
+    assert.equal(halves.length, id === "forest" ? 1 : 2, `${id}: halves`);
+    assert.deepEqual([videoSize(file), posterSize(`/media/work/${wide.file}`)], id === "forest" ? [[1280, 540], [1600, 675]] : [[1152, 720], [1440, 900]], `${id}: two 4:5 halves side by side, or the whole film`);
   }
 });
 test("each service has complete content, and no film stands on two service pages", () => {
@@ -205,7 +206,7 @@ test("each service has complete content, and no film stands on two service pages
 test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
   for (const id of [...cgiStudies.map(study => study.id), ...cgiClips]) {
-    for (const [suffix, size] of [["", id === "lens-open" ? [1920, 810] : [1080, 1350]], ["-720", [720, 900]]]) {
+    for (const [suffix, size] of [["", id === "forest-wide" ? [1920, 810] : [1080, 1350]], ["-720", id === "forest-wide" ? [1280, 540] : [720, 900]]]) {
       const name = `${id}${suffix}`;
       for (const kind of ["mp4", "webp"]) assert.equal(sha256(`/media/cgi-cases/${name}.${kind}`), files[`${name}.${kind}`]?.sha256, `${name}.${kind} is not the one assets/cgi-cases/package.py recorded`);
       assert.deepEqual(videoSize(`/media/cgi-cases/${name}.mp4`), size, `${name}: size`);
@@ -215,7 +216,7 @@ test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
 });
 test("the menu's three films are what scripts/encode-menu-films.py cut", () => {
   const films = JSON.parse(readFileSync(publicFile("/media/menu/manifest.json"), "utf8"));
-  assert.deepEqual(Object.keys(films), ["lalux-ring", "lens-parts", "perfume-bottle"]);
+  assert.deepEqual(Object.keys(films), ["lalux-ring", "forest-set", "perfume-bottle"]);
   assert.deepEqual(readdirSync(publicFile("/media/menu")).sort(), ["manifest.json", ...Object.values(films).flatMap(film => Object.keys(film.files))].sort(), "A file in the menu's folder that nothing uses");
   for (const [name, { passages, files }] of Object.entries(films)) {
     for (const [file, { sha256: recorded }] of Object.entries(files)) assert.equal(sha256(`/media/menu/${file}`), recorded, `${file} changed; re-run scripts/encode-menu-films.py`);

@@ -416,12 +416,12 @@
     "crop": "1080:900:0:330"
    },
    {
-    "source": "lens.mp4",
+    "source": "forest.mp4",
     "frames": [
-     72,
-     120
+     0,
+     48
     ],
-    "crop": "1080:900:0:200"
+    "crop": "1080:900:0:0"
    },
    {
     "source": "grillz.mp4",
@@ -438,8 +438,8 @@
   "frame0_difference": 2.78,
   "video": {
    "path": "/media/klippet/services-3d.mp4",
-   "bytes": 2364753,
-   "sha256": "f87b8c536638550b7fc83f0c24c01f3adca69926ad6fc018d32f688af213b6d5"
+   "bytes": 2613725,
+   "sha256": "5afd3a1a23e4cf93436d241387ec36fa1386bba14c5861912d415fb58785574b"
   },
   "poster": {
    "path": "/media/klippet/services-3d.webp",
@@ -458,12 +458,12 @@
     "crop": "1080:900:0:330"
    },
    {
-    "source": "lens.mp4",
+    "source": "forest.mp4",
     "frames": [
-     72,
-     120
+     0,
+     48
     ],
-    "crop": "1080:900:0:200"
+    "crop": "1080:900:0:0"
    },
    {
     "source": "grillz.mp4",
@@ -480,8 +480,8 @@
   "frame0_difference": 2.86,
   "video": {
    "path": "/media/klippet/services-3d-mobile.mp4",
-   "bytes": 952323,
-   "sha256": "87e4d19c2d09052b64784a7a8a985a342604d5c1b53ba95f6e8314fe7f79e02a"
+   "bytes": 1130090,
+   "sha256": "64e5161ee0f7d26fd332bc92a3e88eaa3e47eee67812efe9573842034c54e7fd"
   },
   "poster": {
    "path": "/media/klippet/services-3d-mobile.webp",

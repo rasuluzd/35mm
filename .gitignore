@@ -27,3 +27,12 @@ assets/cgi-cases/*.blend1
 
 # Retired CGI render frames (intermediates, not used by the site)
 assets/cgi-cases/render-v2-old/
+
+# The forest: fetched models, drawn pictures, frames and the scene are made again from the scripts
+assets/cgi-cases/forest/models/
+assets/cgi-cases/forest/tex/
+assets/cgi-cases/forest/screens/
+assets/cgi-cases/forest/frames/
+assets/cgi-cases/forest/done/
+assets/cgi-cases/forest/*.blend
+assets/cgi-cases/forest/cuts.jpg

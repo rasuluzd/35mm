@@ -83,7 +83,7 @@
   .kf-site .ww-jonk span { font-size: clamp(14px, 1.05cqi, 22px); }
   .kf-site .ww-jonk svg { width: 1.1cqi; height: 1.1cqi; }
 
-  .kf-site .ww-kind-3d .ww-rail { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--ww-g); }
+  .kf-site .ww-kind-3d .ww-rail { display: grid; grid-template-columns: var(--cols); gap: var(--ww-g); }
 }
 
 /* The film in play holds; everything else steps back. */

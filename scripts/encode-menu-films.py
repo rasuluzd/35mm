@@ -5,14 +5,14 @@ Usage: python scripts/encode-menu-films.py [name ...]     needs ffmpeg on the PA
 Three things that catch the light, one behind each word, all from the studio's own work:
 
   lalux-ring      Work: the diamond ring from Lalux, whole, then so close that the stones fill the strip, then out of the dark again.
-  lens-parts      Services: the 3D lens in parts, put together and taken apart (the 3D page's lens-open, which goes round without a jump).
+  forest-set      Services: the pile of television sets in the 3D forest, from the 3D page's own film, whole; it begins on the eye.
   perfume-bottle  Contact: the 3D bottle, whole, then close on its 35MM label while the perfume goes green, red, blue and amber.
 
 An unlit field shows the same picture, only dimmed, so each film opens on its subject whole and standing free of the edges: the
 ring and the bottle stand on black and never meet the frame. The menu is black too, and has to be: black is the one colour that is
 the same in a film, a still and a style sheet on every screen, so nothing shows where a film begins. The strip is about three times as wide as it is
 high and shaded on the left behind the word, so the subject stands two thirds in. Phones have a strip of their own, a little
-under twice as wide as high; there the lens is followed as it closes, or it would come together behind the word.
+under twice as wide as high.
 
 Every edge is a frame number of the finished film, read frame by frame, and each loop opens on its own poster. The records go
 into public/media/menu/manifest.json; the tests check them.
@@ -48,6 +48,13 @@ def soften(left, right=0):
     return 'geq=' + ':'.join(f"{name}='{name}(X,Y)*({edge})'" for name in 'rgb')
 
 
+def melt(left, top, bottom):
+    """Let the picture's left side, its top and its bottom go to black over so many pixels."""
+    ease = 'ld(0)*ld(0)*(3-2*ld(0))'
+    edges = '*'.join(f'(st(0,clip({way},0,1))*0+{ease})' for way in (f'X/{left}', f'Y/{top}', f'(H-1-Y)/{bottom}'))
+    return 'geq=' + ':'.join(f"{name}='{name}(X,Y)*{edges}'" for name in 'rgb')
+
+
 def draw_on(width, height, more):
     """Carry the picture's last column on to the right."""
     return f'pad={width + more}:{height}:0:0,fillborders=right={more}:mode=smear'
@@ -58,9 +65,8 @@ BLACK = 'lutrgb=' + ':'.join(f"{name}='max(val-4,0)*255/251'" for name in 'rgb')
 RING = {'': f'scale=540:405{RGB},{BLACK},{on_black(1280, 432, 610, 14)}', '-mobile': f'scale=480:360{RGB},{BLACK},{on_black(720, 384, 293, 12)}'}
 STONES = {'': f'scale=1280:960{RGB},{BLACK},crop=1280:432:0:211', '-mobile': f'scale=720:540{RGB},{BLACK},crop=720:384:0:80'}
 # n is the film's own frame. Moving crops are made at twice the size, or they would step from pixel to pixel.
-# 0 while the lens is in parts, 1 while it is whole, and an even ease between them.
-WHOLE = 'st(0,clip(min((n-46)/34,(146-n)/34),0,1))*0+ld(0)*ld(0)*(3-2*ld(0))'
-LENS = {'': f'crop=1920:648:0:81,scale=1280:432{RGB}', '-mobile': f"scale=3840:1620{RGB},crop=2640:1408:'2*(544-533*({WHOLE}))':106,scale=720:384:flags=lanczos"}
+# The forest round the sets goes to black on every side but the right, so the strip has no edge above, below or beside the word.
+SETS = {'': f"crop=1300:600:330:20,scale=936:432{RGB},{melt(330, 50, 90)},{on_black(1280, 432, 344)}", '-mobile': f"crop=960:640:500:30,scale=576:384{RGB},{melt(190, 50, 80)},{on_black(720, 384, 144)}"}
 BOTTLE = {'': f'crop=1080:1176:0:66,scale=396:432{RGB},{soften(120, 120)},{on_black(1280, 432, 682)}',
           '-mobile': f'crop=1080:1176:0:66,scale=352:384{RGB},{soften(100, 100)},{on_black(720, 384, 357)}'}
 # The camera sinks through the shot; the crop goes with it, so the name on the label stands still and only the colour changes.
@@ -69,10 +75,10 @@ LABEL = 'st(0,n/95)*0+997-207*ld(0)*ld(0)*(3-2*ld(0))'
 COLOURS = {'': f"scale=2160:2700{RGB},crop=2160:1332:0:'2*({LABEL})-666',scale=700:432:flags=lanczos,{draw_on(700, 432, 60)},{soften(240, 60)},{on_black(1280, 432, 520)}",
            '-mobile': f"scale=2160:2700{RGB},crop=2160:1338:0:'2*({LABEL})-669',scale=620:384:flags=lanczos,{draw_on(620, 384, 44)},{soften(220, 44)},{on_black(720, 384, 56)}"}
 
-# name: rate, quality (the lens stands in a dark haze that breaks into blocks at less), and the passages in order: (film, first frame, frame after the last, the picture in each strip)
+# name: rate, quality (the forest stands in a dark haze that breaks into blocks at less), and the passages in order: (film, first frame, frame after the last, the picture in each strip)
 FILMS = {
     'lalux-ring': ('24000/1001', 23, [('films/lalux-full.mp4', 553, 573, RING), ('films/lalux-full.mp4', 586, 612, STONES), ('films/lalux-full.mp4', 539, 553, RING)]),
-    'lens-parts': ('24', 20, [('cgi-cases/lens-open.mp4', 20, 192, LENS), ('cgi-cases/lens-open.mp4', 0, 20, LENS)]),
+    'forest-set': ('24000/1001', 23, [('cgi-cases/forest-wide.mp4', 204, 336, SETS), ('cgi-cases/forest-wide.mp4', 0, 204, SETS)]),
     'perfume-bottle': ('24', 22, [('cgi-cases/perfume.mp4', 40, 64, BOTTLE), ('cgi-cases/perfume-colours.mp4', 0, 96, COLOURS)]),
 }
 

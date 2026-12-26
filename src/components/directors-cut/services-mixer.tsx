@@ -30,7 +30,7 @@ const cards: Card[] = [
     line: text("Reels and short videos every month. One shoot day gives you content for weeks.", "Reels og korte videoer hver måned. Én opptaksdag gir innhold til flere uker.") },
   { id: "kampanje", href: "/services/kampanje", ratio: 5 / 4, title: text("Campaign", "Kampanje"), media: [cut("the-team-campaign", "5 / 4")],
     line: text("One main film and shorter cuts for web, social media and screens in store.", "En hovedfilm og kortere klipp til nett, sosiale medier og skjermer i butikk.") },
-  { id: "cgi", href: "/services/3d-modellering", ratio: 4 / 5, title: text("3D and CGI", "3D og CGI"), media: [cgiMedia("lens")],
+  { id: "cgi", href: "/services/3d-modellering", ratio: 4 / 5, title: text("3D and CGI", "3D og CGI"), media: [cgiMedia("forest")],
     line: text("Products and logos in 3D. No photo shoot, and every angle is possible.", "Produkter og logoer i 3D. Ingen fotografering, og produktet kan vises fra alle kanter.") },
 ];
 const Arrow = () => <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26 26 6M6 6h20v20" stroke="currentColor" strokeWidth="1.6" /></svg>;

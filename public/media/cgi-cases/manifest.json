@@ -1,8 +1,56 @@
 {
  "title": "35MM CGI studies",
- "kind": "Original studio CGI studies made in Blender 5.2 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux.",
- "scripts": "assets/cgi-cases: studio.py, lens.py, lens_open.py, perfume.py, looks.py, grillz.py, render.py, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
+ "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven.",
+ "scripts": "assets/cgi-cases: studio.py, perfume.py, looks.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
  "files": {
+  "forest-720.mp4": {
+   "bytes": 1595825,
+   "sha256": "73344b7e39210a506d78588aecd71f2d8ee1ff86a3c1ddeec36e31b7c5f14d2e"
+  },
+  "forest-720.webp": {
+   "bytes": 52328,
+   "sha256": "862c36e4fbed84738769e84e550b5437db7deaf7d87959d889ef4ba88585db57"
+  },
+  "forest-close-720.mp4": {
+   "bytes": 886686,
+   "sha256": "633b549df298169ef8074a05135d03a5bc813dce412dcfa2640c694ff0ac6a5d"
+  },
+  "forest-close-720.webp": {
+   "bytes": 27568,
+   "sha256": "33bd3787d43f37f0050ebf9511a418bd738c7c5eea6ff907a1c50c8ca235c54e"
+  },
+  "forest-close.mp4": {
+   "bytes": 2643834,
+   "sha256": "739b9ed5759d77e85374d9566aa79a8074ba21a04684a8bb2ff5d026ec5fa1ef"
+  },
+  "forest-close.webp": {
+   "bytes": 45810,
+   "sha256": "cd4b7d344a3d376e6f8162901b9d7be9b53a0b2f1e0a3ae469aa0394f305e846"
+  },
+  "forest-wide-720.mp4": {
+   "bytes": 2888665,
+   "sha256": "2d0ddb94fa185510c2990ae208e943dad4c15fe455d38b51b53dffc619761d81"
+  },
+  "forest-wide-720.webp": {
+   "bytes": 42388,
+   "sha256": "66ac7db15de10a8b8cde6cec09027fab9f6590603153f4b9d223b0ee13e37857"
+  },
+  "forest-wide.mp4": {
+   "bytes": 8275158,
+   "sha256": "55c7b447b3939e2ed2d93d9ed65735132678fde4c1337f0c8ce79d5dd36cc82d"
+  },
+  "forest-wide.webp": {
+   "bytes": 68574,
+   "sha256": "0ae5a04837351cc1678eb051ef863fcc47ce603d5a4472243dce1dc64caa2b56"
+  },
+  "forest.mp4": {
+   "bytes": 5229606,
+   "sha256": "651cff86fc7188675c37decf2fce6d977410d6dd62e25167e2ead5ed4f164a95"
+  },
+  "forest.webp": {
+   "bytes": 85050,
+   "sha256": "99dccbaf2ec2fe5b14b82ce46f61e424c6d46a980fb3c09ecae137f1d7d31f2a"
+  },
   "grillz-720.mp4": {
    "bytes": 1803012,
    "sha256": "c754706d9b63c3c5dd8969a3687d69154d248273f3f3f597f449805e6f825d86"
@@ -50,54 +98,6 @@
   "lalux.webp": {
    "bytes": 35374,
    "sha256": "bd208bb74cbf4b3ae60e7ac7f2fdd198e66dd5778806a6a53759da4c7cfbfa52"
-  },
-  "lens-720.mp4": {
-   "bytes": 1058087,
-   "sha256": "263dcf54fd24df7b471887bc219fa8887c46745be3323a696ef8b0c7b948bcde"
-  },
-  "lens-720.webp": {
-   "bytes": 40714,
-   "sha256": "c850f016120c8925357de0b94995e4911c44adf72173a63519c9dc04901d27aa"
-  },
-  "lens-close-720.mp4": {
-   "bytes": 732749,
-   "sha256": "0da43d60a017bc133576cb021eeb14bfbdf57b4afc599953fda09e720771d255"
-  },
-  "lens-close-720.webp": {
-   "bytes": 27102,
-   "sha256": "c7bf3a0c4a4e8be688ad9496d62adf02dcfc7c06d248bbeb0f5a20e7e8cf3173"
-  },
-  "lens-close.mp4": {
-   "bytes": 1841417,
-   "sha256": "c867ddace71886632baae352e9fd45961679d8e2d0f94d3e02cca0da9e27d4c3"
-  },
-  "lens-close.webp": {
-   "bytes": 42490,
-   "sha256": "c7de4c89bbc662c80e5b732446dafb0942ac704037cf491b6e56eac5db55c25b"
-  },
-  "lens-open-720.mp4": {
-   "bytes": 643400,
-   "sha256": "5f6f5060106f95ed1aa8947fae2d0e2fa7680e25360e188c7e1cbbf2748dc163"
-  },
-  "lens-open-720.webp": {
-   "bytes": 16170,
-   "sha256": "31e785af334b7aac248243754c80d19ff8b409b6a59d27a6cc937e9986e299fe"
-  },
-  "lens-open.mp4": {
-   "bytes": 2172365,
-   "sha256": "5abbdc4c788856dcf9b7ff8d83077f38689edd436ddb1f91a288a907e45799de"
-  },
-  "lens-open.webp": {
-   "bytes": 49986,
-   "sha256": "28c2d079d0e4fb26f364526bd8952c91d02c6392216693310b9e7cd3e1baea97"
-  },
-  "lens.mp4": {
-   "bytes": 2689193,
-   "sha256": "8265dd1ef18d31440d38d57be84dea24ac2955229ebccab944c4f0b0b6a59119"
-  },
-  "lens.webp": {
-   "bytes": 66510,
-   "sha256": "7b2ecd6cff4d3b798ea721c4710ecf59005ef2f1b860e5ae916df0ac512203ff"
   },
   "logo-metal-720.mp4": {
    "bytes": 545334,
