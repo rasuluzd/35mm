@@ -12,7 +12,7 @@ sound. Every edge is a frame number, read frame by frame, so no shot opens or cl
   services-sosialt   Three reels side by side, cut on the seam's own angle and shown at their own size: Gulldressen from the
                      frame where its caption has gone, Matheas burger, and Bjørvika.
   services-3d        The studio's own studies: the perfume from the frame where it turns rose (the page's ground is that rose), blue
-                     and amber, the lens as the light comes through it, and the grillz.
+                     and amber, the pile of television sets in the forest, and the grillz.
 
 Ilden is cut from its master (ILDENPUSTERLIV.mp4), which lies in the masters directory (default: Downloads); it counts its
 frames like the site's own copy. The rest come from the finished films in public/media.
@@ -38,7 +38,7 @@ arguments = sys.argv[1:]
 MASTERS = Path(arguments.pop(0)) if arguments and Path(arguments[0]).is_dir() else Path.home() / 'Downloads'
 
 ILDEN, TEAM = MASTERS / 'ILDENPUSTERLIV.mp4', MEDIA / 'films/the-team-full.mp4'
-COLOURS, LENS, GRILLZ = (MEDIA / f'cgi-cases/{name}.mp4' for name in ('perfume-colours', 'lens', 'grillz'))
+COLOURS, FOREST, GRILLZ = (MEDIA / f'cgi-cases/{name}.mp4' for name in ('perfume-colours', 'forest', 'grillz'))
 GOLD, BURGER, PINK = (MEDIA / f'films/jonk-{name}-full.mp4' for name in ('gulldressen', 'mathea', 'bjorvika'))
 LEAN = 1 / 5        # the seam leans a fifth of the height, as in services-index.css
 GROUND = '0x05513e'  # JØNK's green, between the reels
@@ -54,7 +54,7 @@ PICTURES = {
         [(BURGER, 177, 228, '720:1200:0:60'), (BURGER, 228, 262, '720:1200:0:60'), (BURGER, 146, 177, '720:1200:0:60')],
         [(PINK, 155, 178, '520:1200:200:60'), (PINK, 178, 200, '520:1200:200:80'), (PINK, 200, 222, '520:1200:100:80'), (PINK, 528, 577, '520:1200:100:60')]]),
     'services-3d': dict(rate='24', size=(1080, 900), crf=20, cap=5, parts=[
-        (COLOURS, 24, 96, '1080:900:0:330'), (LENS, 72, 120, '1080:900:0:200'), (GRILLZ, 24, 72, '1080:900:0:190')]),
+        (COLOURS, 24, 96, '1080:900:0:330'), (FOREST, 0, 48, '1080:900:0:0'), (GRILLZ, 24, 72, '1080:900:0:190')]),
 }
 PHONE = (720, 600)
 

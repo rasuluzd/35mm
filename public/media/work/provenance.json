@@ -660,46 +660,37 @@
       "bytes": 15158
     }
   },
-  "lens": {
+  "forest": {
     "halves": [
       {
-        "source": "cgi-cases/lens.mp4",
+        "source": "cgi-cases/forest-wide.mp4",
         "frames": [
           [
-            96,
-            192
+            204,
+            336
           ],
           [
             0,
-            96
-          ]
-        ]
-      },
-      {
-        "source": "cgi-cases/lens-open-720.mp4",
-        "frames": [
-          [
-            0,
-            192
+            204
           ]
         ]
       }
     ],
     "loop": {
-      "file": "lens.mp4",
-      "frames": 192,
-      "sha256": "34df5c6efe485ac9adf29acb04f4509707d409a87a10c966d5431f0f6d7e8b93",
-      "bytes": 1012718
+      "file": "forest.mp4",
+      "frames": 336,
+      "sha256": "52e9176142f45e97dc6405eeaa0130d7d37cb8f530fc10439ac82812679d8da4",
+      "bytes": 1880084
     },
     "wide": {
-      "file": "lens.webp",
-      "sha256": "78cf4603adfd67cb8c7592db9a45ab80230a046894a96912c307eeedc0a33b9d",
-      "bytes": 43068
+      "file": "forest.webp",
+      "sha256": "5ef2717d00755c6c66c4a8bfbeee00feb6af2e0b3c3254c7f861500e1857ba60",
+      "bytes": 67640
     },
     "mobile": {
-      "file": "lens-mobile.webp",
-      "sha256": "f400f3515504b0719bcc9d54f33620696e7c298c37f95a42a669e9469f150cc1",
-      "bytes": 15798
+      "file": "forest-mobile.webp",
+      "sha256": "a67764eb26c869a05edb704733a9a5409f61cdc94a0f5a14d840edf6b6c28b19",
+      "bytes": 35312
     }
   },
   "perfume": {

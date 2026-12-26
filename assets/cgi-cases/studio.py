@@ -1,5 +1,5 @@
 # The studio the 3D studies share: a short way to write materials, revolved parts, softboxes and camera moves.
-# Imported by grillz.py, lens.py and perfume.py inside Blender 5.2.
+# Imported by grillz.py and perfume.py inside Blender 5.2.
 import math
 
 import bpy

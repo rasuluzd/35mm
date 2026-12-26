@@ -35,8 +35,6 @@
   .kf-site .cg-some .sv-row > :nth-child(2) { grid-column: 1 / -1; order: -1; margin: 0 calc(-1 * var(--sv-gutter)); }
   .kf-site .cg-some .sv-row > :nth-child(2) figcaption { padding: 0 var(--sv-gutter); }
 }
-/* On phones the lens comes apart from top to bottom, in a shot of its own. */
-@media (max-width: 700px) { .kf-site .cg-scope .sv-frame-screen { aspect-ratio: 4 / 5; } }
 @media (min-width: 700px) {
   /* One screen: the piece on the left, melting into the dark where the words begin. */
   .kf-site .cg-open { container-type: size; position: relative; display: grid; grid-template-columns: 57% minmax(0, 1fr); height: clamp(520px, calc(100svh - var(--kf-header) - 48px), 60vw); }

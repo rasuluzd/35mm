@@ -43,40 +43,40 @@
       }
     }
   },
-  "lens-parts": {
-    "rate": "24",
+  "forest-set": {
+    "rate": "24000/1001",
     "passages": [
       {
-        "from": "cgi-cases/lens-open.mp4",
+        "from": "cgi-cases/forest-wide.mp4",
         "frames": [
-          20,
-          192
+          204,
+          336
         ]
       },
       {
-        "from": "cgi-cases/lens-open.mp4",
+        "from": "cgi-cases/forest-wide.mp4",
         "frames": [
           0,
-          20
+          204
         ]
       }
     ],
     "files": {
-      "lens-parts.mp4": {
-        "bytes": 1098724,
-        "sha256": "b904dc949952901458f9814913b8ff0874b22a263ecb7f2eab37f80c10e989d3"
+      "forest-set.mp4": {
+        "bytes": 1149897,
+        "sha256": "68164c174c9cd9a9bb244b6cc7ad751f1f80742b1fe95ef7c4ceb7c955780ffc"
       },
-      "lens-parts.webp": {
-        "bytes": 29568,
-        "sha256": "714e349001acdf13bd30ca3c8ad0ee466229d10ea40eddf9472e568850162075"
+      "forest-set.webp": {
+        "bytes": 31958,
+        "sha256": "9defc3d15583c54aa66942d7ce15e8685e5b08b556fe281697079e78feea646c"
       },
-      "lens-parts-mobile.mp4": {
-        "bytes": 651447,
-        "sha256": "c9b7e4953b219210304cc94bd2821568692c9a8530e750d24f8f3e6820981303"
+      "forest-set-mobile.mp4": {
+        "bytes": 745566,
+        "sha256": "c6395b124304a018c0b188dc73f4740278bbf1de0865bb7c9ff01e8a17412043"
       },
-      "lens-parts-mobile.webp": {
-        "bytes": 17434,
-        "sha256": "07de0f0e63fe97b7c90b7966b7179eeed94f222f93a1f881b6b7649c03cd87c5"
+      "forest-set-mobile.webp": {
+        "bytes": 23076,
+        "sha256": "1c0d81e5784fdfe527c162e89952ce41ab5e746b5dbcab452ade6177f11aa9a5"
       }
     }
   },

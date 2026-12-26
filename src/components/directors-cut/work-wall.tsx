@@ -35,16 +35,19 @@ function film(id: string): Work {
 }
 // Every reel is a phone, so the wall is one grid: the few that aren't quite 9:16 are cut to it.
 const reel = (id: string): Work => ({ ...film(id), aspect: 9 / 16 });
-// A study is a pair, two 4:5 halves in one picture: the finished one, and how it is built or its stones close up.
-const study = ({ id, title }: (typeof ownStudies)[number]): Work => ({
-  id, title, aspect: 8 / 5,
-  media: { ...originalFilm("ilden").media, ...still(id), src: `/media/work/${id}.mp4`, mobileSrc: `/media/work/${id}.mp4`, aspectRatio: "8 / 5", alt: "" },
-});
+// A study is a pair, two 4:5 halves in one picture: the finished one, and how it is built or its stones close up. The forest is
+// a film, so it stands whole in its own scope.
+const study = ({ id, title }: (typeof ownStudies)[number]): Work => {
+  const aspectRatio = id === "forest" ? "64 / 27" : "8 / 5";
+  return { id, title, aspect: aspectOf(aspectRatio), media: { ...originalFilm("ilden").media, ...still(id), src: `/media/work/${id}.mp4`, mobileSrc: `/media/work/${id}.mp4`, aspectRatio, alt: "" } };
+};
 const works = new Map<string, Work>([
   ...filmGroups.flatMap(filmsOf).map(id => [id, film(id)] as const),
   ...reels.map(id => [id, reel(id)] as const),
   ...ownStudies.map(item => [item.id, study(item)] as const),
 ]);
+/** Each column as wide as its work's own shape, so the frames in a row share one height. */
+const columns = (row: string[]) => row.map(id => `minmax(0, ${works.get(id)!.aspect.toFixed(4)}fr)`).join(" ");
 const kinds: { id: string; name: Copy; count: number }[] = [
   ...filmGroups.slice(0, 2).map(group => ({ ...group, count: filmsOf(group).length })),
   { id: "reels", name: { nb: "Reels", en: "Reels" }, count: reels.length },
@@ -155,7 +158,7 @@ export function WorkWall() {
     const frame = (id: string) => <Frame key={id} id={id} live={live === id} near={near} point={point} kind="film" />;
     // The lead's width that makes it exactly as tall as the rows beside it (work-wall.css): Σ 1/sum, and Σ gaps/sum.
     const style = group.lead ? { "--lead": works.get(group.lead)!.aspect.toFixed(4), "--k": sums.reduce((k, sum) => k + 1 / sum, 0).toFixed(5), "--m": group.rows.reduce((m, row, index) => m + (row.length - 1) / sums[index], 0).toFixed(5) } as CSSProperties : undefined;
-    const line = (row: string[]) => <div className="ww-row" key={row[0]} style={{ "--cols": row.map(id => `minmax(0, ${works.get(id)!.aspect.toFixed(4)}fr)`).join(" ") } as CSSProperties}>{row.map(frame)}</div>;
+    const line = (row: string[]) => <div className="ww-row" key={row[0]} style={{ "--cols": columns(row) } as CSSProperties}>{row.map(frame)}</div>;
     return <div className="ww-rail" role="list" data-lead={Boolean(group.lead)} style={style}>
       {group.lead && frame(group.lead)}
       <div className="ww-rows">{group.rows.map(line)}</div>
@@ -175,7 +178,7 @@ export function WorkWall() {
         <div role="listitem" className="ww-jonk"><Link href={workPath("jonk")}><strong>JØNK</strong><span>{t("The whole project", "Hele prosjektet")}<Arrow /></span></Link></div>
       </div>}</Kind>
       {group(2)}
-      <Kind id="3d" name="3D" first={false}>{near => <div className="ww-rail" role="list">
+      <Kind id="3d" name="3D" first={false}>{near => <div className="ww-rail" role="list" style={{ "--cols": columns(ownStudies.map(({ id }) => id)) } as CSSProperties}>
         {ownStudies.map(item => <Frame key={item.id} id={item.id} live={live === item.id} near={near} point={point} kind="study" />)}
       </div>}</Kind>
     </div>

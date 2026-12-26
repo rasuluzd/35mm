@@ -21,7 +21,7 @@ Before changing Next.js code, read the relevant guide in `node_modules/next/dist
 
 - `/` — the reel over the whole screen, three films in one picture, four service cards (Film, Sosialt, Kampanje, 3D og CGI), a split screen of four works with the way to all of them, contact.
 - `/work`, `/work/[slug]` — all the work on one page, by kind (`src/lib/work-groups.ts`), and project pages.
-- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (a perfume from drawing to picture, a lens that comes apart, and four examples).
+- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (a perfume from drawing to picture, a film of television sets in a forest, and three examples).
 - `/contact` — phone, address, "Book et møte" (Cal.com) and the enquiry form (sent through Formspree; without a form ID it opens an email draft instead).
 - `/privacy` — the privacy notice (GDPR art. 13/14) and the storage the site uses. It lists only the services that are switched on. Every page's close carries the company line (Syntax Studio AS, org. no., address) that ehandelsloven § 8 requires.
 
@@ -36,17 +36,19 @@ Norwegian and English are supported.
 ## Media pipelines
 
 - Films: `scripts/encode-monolith.py` and `scripts/encode-films.py` from the supplied source files; audit in `assets/footage-audit/`. They cut by the second, so run `scripts/encode-clean-edges.py` after them: it re-cuts the loops by frame number, so none opens or closes on a sliver of another shot.
-- Work page: `scripts/encode-work-stills.py` cuts the still each film and reel stands on, the three 3D pairs with their loops, and Savastan's own loop for the large place (the barber, its first scene).
+- Work page: `scripts/encode-work-stills.py` cuts the still each film and reel stands on, the 3D studies with their loops, and Savastan's own loop for the large place (the barber, its first scene).
 - Homepage films: `scripts/encode-klippet.py`. Service cards, and the scene and reels on the film and social pages: `scripts/encode-service-cards.py`. Services index: `scripts/encode-services-stage.py`. All three write their hashes to `public/media/klippet/provenance.json`, which the tests check.
-- Menu: `scripts/encode-menu-films.py` cuts the three films behind the menu's words from the finished ones, by frame number: the ring from Lalux, the lens and the perfume, each in a wide cut and one for phones and upright tablets. The hashes go in `public/media/menu/manifest.json`, which the tests check.
+- Menu: `scripts/encode-menu-films.py` cuts the three films behind the menu's words from the finished ones, by frame number: the ring from Lalux, the television sets in the forest and the perfume, each in a wide cut and one for phones and upright tablets. The hashes go in `public/media/menu/manifest.json`, which the tests check.
 - Homepage split screen: `scripts/encode-work-split.py` cuts four passages and the four stills they stand on from the finished films, by frame number, with a 4:5 phone reframe of each.
 - Project stills: `scripts/extract-film-frames.py`.
 - CGI: `assets/cgi-cases/`. One script per study builds its scene in Blender 5.2 with the shared `studio.py`; the scenes are not kept, the scripts are. The commands stand at the top of each file:
-  1. `lens_maps.py` and `perfume_maps.py` draw the engravings into `textures/`.
-  2. `lens.py`, `perfume.py` and `grillz.py` build the scenes. The grillz need the model we made for Lalux, which is kept with their files and not in this repository.
-  3. `lens_open.py` takes the lens scene apart into a scene of its own; `looks.py`, run just before `render.py`, turns the perfume into a line drawing, a grey model or another colour.
-  4. `render.py` renders a camera to `render/<camera>/` (git-ignored): frames 1-97 of `<study>-hero`, `lens-open` and `lens-open-tall`, 101-196 of `<study>-macro`.
+  1. `perfume_maps.py` draws the engraving into `textures/`.
+  2. `perfume.py` and `grillz.py` build the scenes. The grillz need the model we made for Lalux, which is kept with their files and not in this repository.
+  3. `looks.py`, run just before `render.py`, turns the perfume into a line drawing, a grey model or another colour.
+  4. `render.py` renders a camera to `render/<camera>/` (git-ignored): frames 1-97 of `<study>-hero`, 101-196 of `<study>-macro`.
   5. `package.py` cuts them into `public/media/cgi-cases/`.
+
+  The forest has a folder of its own, `assets/cgi-cases/forest/`, with a README: the models are fetched from Poly Haven (CC0), and the sets show the films in `public/media/films/`. The site shows the owner's own edit of that film, `SKOG MASTER.mov`, which `package.py` cuts from; the master is kept with the project and not in this repository.
 
   The 35MM mark in metal is `logo.py` in `cgi-cases.blend`, rendered with `render_case.py -- logo final 1 192` and cut by `scripts/encode-cgi-loops.py`; no page shows it now. The retired cartridge study remains in `assets/cgi-study/` as source only.
 - Service figures: `scripts/encode-process-media.py` cuts the Pauserommet scene, its last take, the Overhand open-gate take and key visual and the Svarte hansker reel from the source masters, measures the cut points, draws the storyboard panels, packs the thumbnails and writes `src/lib/process-media.ts` (cuts, waveform peaks) and `public/media/process/provenance.json` (hashes, checked by the tests).
