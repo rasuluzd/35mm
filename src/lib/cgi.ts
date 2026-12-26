@@ -5,15 +5,17 @@ const copy = (nb: string, en: string): Copy => ({ nb, en });
 
 export type CgiStudy = { id: "forest" | "perfume" | "grillz" | "lalux"; title: Copy; alt: string };
 /** What else package.py cuts for the 3D page: the grillz that turn, the drawing that becomes the picture, the same bottle in four
- *  colours, the whole film of the forest, and the film camera that stands there. */
-export const cgiClips = ["grillz-turn", "perfume-made", "perfume-colours", "forest-wide", "forest-close"] as const;
+ *  colours, the forest from drawing to finished film, and the owner's upright edit of it. The menu and /work are cut from "forest-wide",
+ *  the finished film alone. */
+export const cgiClips = ["grillz-turn", "perfume-made", "perfume-colours", "forest-wide", "forest-made", "forest-reel"] as const;
 
 /** Web media from assets/cgi-cases/package.py: a full-size encode and a smaller one for phones, each with a frame-0 poster.
- *  Everything is 4:5 but the whole film of the forest, which is scope on every screen: the owner wants all of it seen. */
+ *  Everything is 4:5 but the whole films of the forest: the owner wants all of them seen. On phones "forest-made" is the
+ *  upright one, which fills the screen (service-cgi.css gives it that shape there). */
 export const cgiMedia = (name: CgiStudy["id"] | (typeof cgiClips)[number], alt = ""): MediaAsset => ({
   src: `/media/cgi-cases/${name}.mp4`, mobileSrc: `/media/cgi-cases/${name}-720.mp4`,
   poster: `/media/cgi-cases/${name}.webp`, mobilePoster: `/media/cgi-cases/${name}-720.webp`,
-  aspectRatio: name === "forest-wide" ? "64 / 27" : "4 / 5", position: "50% 50%", mobilePosition: "50% 50%", alt, status: "final",
+  aspectRatio: name === "forest-wide" || name === "forest-made" ? "64 / 27" : name === "forest-reel" ? "9 / 16" : "4 / 5", position: "50% 50%", mobilePosition: "50% 50%", alt, status: "final",
 });
 
 // What each example is. Three studio studies built in assets/cgi-cases (forest/, perfume.py, grillz.py; the grillz start from our

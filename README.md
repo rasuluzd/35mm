@@ -48,7 +48,7 @@ Norwegian and English are supported.
   4. `render.py` renders a camera to `render/<camera>/` (git-ignored): frames 1-97 of `<study>-hero`, 101-196 of `<study>-macro`.
   5. `package.py` cuts them into `public/media/cgi-cases/`.
 
-  The forest has a folder of its own, `assets/cgi-cases/forest/`, with a README: the models are fetched from Poly Haven (CC0), and the sets show the films in `public/media/films/`. The site shows the owner's own edit of that film, `SKOG MASTER 2.mov`, which `package.py` cuts from; the master is kept with the project and not in this repository.
+  The forest has a folder of its own, `assets/cgi-cases/forest/`, with a README: the models are fetched from Poly Haven (CC0), and the sets show the films in `public/media/films/`. The site shows the owner's own edits of that film, `SKOG MASTER 2.mov` and the upright `SKOG MASTER REEL.mov`, which `package.py` cuts from; the masters are kept with the project and not in this repository. `forest/stages.py` and `forest/drawing.py` make the line drawing and the grey model that come before the film.
 
   The 35MM mark in metal is `logo.py` in `cgi-cases.blend`, rendered with `render_case.py -- logo final 1 192` and cut by `scripts/encode-cgi-loops.py`; no page shows it now. The retired cartridge study remains in `assets/cgi-study/` as source only.
 - Service figures: `scripts/encode-process-media.py` cuts the Pauserommet scene, its last take, the Overhand open-gate take and key visual and the Svarte hansker reel from the source masters, measures the cut points, draws the storyboard panels, packs the thumbnails and writes `src/lib/process-media.ts` (cuts, waveform peaks) and `public/media/process/provenance.json` (hashes, checked by the tests).

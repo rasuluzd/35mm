@@ -36,6 +36,20 @@ Blender 5.3 with an OptiX card, ffmpeg on the PATH, Python with numpy, Pillow an
    python finish.py frames done/close 201 320 1350
    ```
 
-8. The owner graded the wide film, gave it a slow move in and a snap back, and saved it as `SKOG MASTER 2.mov`. That edit is what the site shows: `python ../package.py forest-wide forest forest-close` cuts it, whole and in two upright parts.
+8. The owner graded both films, gave them a slow move in and a snap back, and saved them as `SKOG MASTER 2.mov` and `SKOG MASTER REEL.mov`. Those edits are what the site shows.
+9. On the 3D page the forest is a line drawing and a grey model first. Both are the same scene, seen from the same cameras in the seconds before the film begins, and placed as the owner's move would have shown them:
 
-`layout.npz` holds where every plant, stone and twig lies. `models/`, `tex/`, `screens/`, `frames/`, `done/` and the `.blend` are not in the repository.
+   ```
+   blender -b --factory-startup --disable-autoexec forest.blend -P stages.py -- lines measured/lines 1.35 1 728-744
+   blender -b --factory-startup --disable-autoexec forest.blend -P stages.py -- clay measured/clay 1 64 745-760
+   blender -b --factory-startup --disable-autoexec forest.blend -P stages.py -- lines measured/lines-reel 1.35 1 r728-744
+   blender -b --factory-startup --disable-autoexec forest.blend -P stages.py -- clay measured/clay-reel 1 64 r745-760
+   python drawing.py lines measured/lines ../render/forest-lines
+   python drawing.py clay measured/clay ../render/forest-clay
+   python drawing.py lines measured/lines-reel ../render/forest-lines-reel
+   python drawing.py clay measured/clay-reel ../render/forest-clay-reel
+   ```
+
+   A measured drawing takes 280 MB a picture, so draw them in turns. Then `python ../package.py forest-wide forest-made forest-reel forest` cuts everything.
+
+`layout.npz` holds where every plant, stone and twig lies. `models/`, `tex/`, `screens/`, `frames/`, `done/`, `measured/` and the `.blend` are not in the repository.
