@@ -679,18 +679,18 @@
     "loop": {
       "file": "forest.mp4",
       "frames": 336,
-      "sha256": "52e9176142f45e97dc6405eeaa0130d7d37cb8f530fc10439ac82812679d8da4",
-      "bytes": 1880084
+      "sha256": "12d148c1cab95c473d972a79ee9c0bbfd08772d19bb5d12645788272280dba09",
+      "bytes": 2619957
     },
     "wide": {
       "file": "forest.webp",
-      "sha256": "5ef2717d00755c6c66c4a8bfbeee00feb6af2e0b3c3254c7f861500e1857ba60",
-      "bytes": 67640
+      "sha256": "304b4173ab971ab0b1afe41a416f2ad02765c369dfa87ee0203a814317cbad19",
+      "bytes": 89064
     },
     "mobile": {
       "file": "forest-mobile.webp",
-      "sha256": "a67764eb26c869a05edb704733a9a5409f61cdc94a0f5a14d840edf6b6c28b19",
-      "bytes": 35312
+      "sha256": "0bde17469b2c69a79d8af9a1d2ce48ff5f8f06f61563d6ad76130b0f3cb879df",
+      "bytes": 43230
     }
   },
   "perfume": {
