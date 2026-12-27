@@ -215,6 +215,9 @@ test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
       assert.deepEqual(posterSize(`/media/cgi-cases/${name}.webp`), size, `${name}: poster`);
     }
   }
+  // The grey model fades in over the film and out again, so the film is no longer for it.
+  const length = name => videoFrames(`/media/cgi-cases/${name}.mp4`);
+  assert.deepEqual([length("forest-made"), length("forest-made-720")], [length("forest-wide"), length("forest-reel")]);
 });
 test("the menu's three films are what scripts/encode-menu-films.py cut", () => {
   const films = JSON.parse(readFileSync(publicFile("/media/menu/manifest.json"), "utf8"));

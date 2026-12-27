@@ -12,7 +12,7 @@ const strings: Record<string, string> = {
   "A person spins round and comes out in other clothes.": "En person snurrer rundt og har andre klær på seg.",
   "A perfume bottle as a line drawing, then a grey model, then the finished picture.": "En parfymeflaske som strektegning, så som grå modell og så som ferdig bilde.",
   "The same bottle with green, rose, blue and amber perfume.": "Den samme flasken med grønn, rosa, blå og gyllen parfyme.",
-  "A pile of old television sets on a table in a forest at night: as a line drawing, then a grey model, then finished, each with one of our films on.": "En stabel gamle TV-er på et bord i en skog om natten: som strektegning, så som grå modell og så ferdig, hver med en av filmene våre på.",
+  "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.": "En stabel gamle TV-er på et bord i en skog om natten, hver med en av filmene våre på. I noen sekunder blir alt til en grå modell, og så tilbake igjen.",
   "Old television sets piled on a table in a forest at night, each with one of our films on.": "Gamle TV-er stablet på et bord i en skog om natten, hver med en av filmene våre på.",
   "Old television sets in a forest at night, and a film camera on a tripod beside them.": "Gamle TV-er i en skog om natten, og et filmkamera på stativ ved siden av dem.",
   "A perfume bottle on wet stone, lit from behind.": "En parfymeflaske på våt stein, lyst opp bakfra.",
