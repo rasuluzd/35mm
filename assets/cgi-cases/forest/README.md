@@ -37,19 +37,13 @@ Blender 5.3 with an OptiX card, ffmpeg on the PATH, Python with numpy, Pillow an
    ```
 
 8. The owner graded both films, gave them a slow move in and a snap back, and saved them as `SKOG MASTER 2.mov` and `SKOG MASTER REEL.mov`. Those edits are what the site shows.
-9. On the 3D page the forest is a line drawing and a grey model first. Both are the same scene, seen from the same cameras in the seconds before the film begins, and placed as the owner's move would have shown them:
+9. On the 3D page the film fades over to its grey model at two seconds, and back at five. `model.py` renders the model picture for picture: the same cameras on the same frames, framed as the owner's move shows them there, so it lies exactly under the film. The needles, the leaves and the moss keep their shapes, bark, stone and earth keep their relief, and everything else is plain clay:
 
    ```
-   blender -b --factory-startup --disable-autoexec forest.blend -P stages.py -- lines measured/lines 1.35 1 728-744
-   blender -b --factory-startup --disable-autoexec forest.blend -P stages.py -- clay measured/clay 1 64 745-760
-   blender -b --factory-startup --disable-autoexec forest.blend -P stages.py -- lines measured/lines-reel 1.35 1 r728-744
-   blender -b --factory-startup --disable-autoexec forest.blend -P stages.py -- clay measured/clay-reel 1 64 r745-760
-   python drawing.py lines measured/lines ../render/forest-lines
-   python drawing.py clay measured/clay ../render/forest-clay
-   python drawing.py lines measured/lines-reel ../render/forest-lines-reel
-   python drawing.py clay measured/clay-reel ../render/forest-clay-reel
+   blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- ../render/forest-model 64 49-135
+   blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- ../render/forest-model-reel 64 r49-135
    ```
 
-   A measured drawing takes 280 MB a picture, so draw them in turns. Then `python ../package.py forest-wide forest-made forest-reel forest` cuts everything.
+   Then `python ../package.py forest-wide forest-made forest-reel forest` cuts everything.
 
-`layout.npz` holds where every plant, stone and twig lies. `models/`, `tex/`, `screens/`, `frames/`, `done/`, `measured/` and the `.blend` are not in the repository.
+`layout.npz` holds where every plant, stone and twig lies. `models/`, `tex/`, `screens/`, `frames/`, `done/` and the `.blend` are not in the repository.

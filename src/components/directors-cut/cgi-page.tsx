@@ -17,7 +17,7 @@ const TYPE = "3D modelling";
 const turn = cgiMedia("grillz-turn", "Diamond grillz on a plaster cast of teeth turn slowly in the dark.");
 const made = cgiMedia("perfume-made", "A perfume bottle as a line drawing, then a grey model, then the finished picture.");
 const colours = cgiMedia("perfume-colours", "The same bottle with green, rose, blue and amber perfume.");
-const forestFilm = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night: as a line drawing, then a grey model, then finished, each with one of our films on.");
+const forestFilm = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.");
 const forestReel = cgiMedia("forest-reel", "Old television sets in a forest at night, and a film camera on a tripod beside them.");
 const [forest, perfume, , lalux] = cgiStudies.map(study => ({ ...study, media: cgiMedia(study.id, study.alt) }));
 

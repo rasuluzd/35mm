@@ -5,7 +5,7 @@
 #   perfume-made               8 s: the same swing, first as a drawing, then as a grey model, then finished (looks.py)
 #   perfume-colours            4 s: the close shot in four colours, a second each (looks.py)
 #   forest-wide                14 s: the television sets in the forest (forest/), the owner's own edit of the film, whole and in scope
-#   forest-made                15 s: the same, first as a drawing, then as a grey model, then the whole edit; phones get the owner's upright edit
+#   forest-made                14 s: the same, which fades over to its grey model at two seconds and back at five; phones get the owner's upright edit
 #   forest-reel                14 s: the upright edit alone, whole
 #   forest                     14 s: a 4:5 part of the scope film: the pile of sets
 #   lalux                      17 s: three effects from the film made for Lalux, one after the other
@@ -53,16 +53,25 @@ SKOG, UPRIGHT = os.path.join(MASTERS, "SKOG MASTER 2.mov"), os.path.join(MASTERS
 WHOLE, WHOLE_REEL = [(SKOG, 0, 336, "2560:1080:0:0")], [(UPRIGHT, 0, 338, "1080:1920:0:0")]
 PILE = "864:1080:853:0"
 FOREST = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)]}  # -720: another cut for phones
-# The pictures forest/stages.py and drawing.py make are numbered as the film's last seconds, and the camera moves on from them into its
-# first. The drawing and the model stand for 0.7 s each: at 1.4 s the owner found them slow.
-STAGES = {name: [(f"forest-{'lines' if f < 745 else 'clay'}{end}", f) for f in range(728, 761)] for name, end in (("forest-made", ""), ("forest-made-720", "-reel"))}
+# The film fades over to its grey model at two seconds and back to itself at five (the owner's wish, 27 December 2026). forest/model.py
+# renders the model picture for picture, numbered as the film, so the one lies exactly under the other all through the fade.
+MODEL = {"forest-made": "forest-model", "forest-made-720": "forest-model-reel"}
+OVER, HOME, FADE = 48, 120, 16  # the picture where each fade begins, and how many pictures it takes
 LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 6}  # crf steps up: stones that glitter and moss from edge to edge make heavy files, and nobody sees these
 
 
+def soft(t):
+    t = min(1, max(0, t))
+    return t * t * (3 - 2 * t)
+
+
+def rendered(camera, frame):
+    return Image.open(os.path.join(ROOT, "render", camera, f"{frame:04d}.png")).convert("RGB")
+
+
 def pictures(name):
-    for camera, frame in FRAMES.get(name) or STAGES.get(name, []):
-        yield Image.open(os.path.join(ROOT, "render", camera, f"{frame:04d}.png")).convert("RGB")
     if name in FRAMES:
+        yield from (rendered(*picture) for picture in FRAMES[name])
         return
     for film, first, end, part in FOREST.get(name) or [(FILM, *effect) for effect in EFFECTS]:
         size = tuple(int(side) for side in part.split(":")[:2]) if name in FOREST else (W, H)
@@ -70,8 +79,11 @@ def pictures(name):
         run = subprocess.Popen([FFMPEG, "-loglevel", "error", "-i", film, "-map", "0:v:0", "-vf", take, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         count = 0
         while data := run.stdout.read(size[0] * size[1] * 3):
+            image = Image.frombytes("RGB", size, data)
+            if name in MODEL and (seen := soft((count - OVER) / FADE) - soft((count - HOME) / FADE)):
+                image = Image.blend(image, rendered(MODEL[name], count), seen)
+            yield image
             count += 1
-            yield Image.frombytes("RGB", size, data)
         assert run.wait() == 0 and count == end - first, (film, first, end, count)
 
 

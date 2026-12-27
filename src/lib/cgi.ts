@@ -5,7 +5,7 @@ const copy = (nb: string, en: string): Copy => ({ nb, en });
 
 export type CgiStudy = { id: "forest" | "perfume" | "grillz" | "lalux"; title: Copy; alt: string };
 /** What else package.py cuts for the 3D page: the grillz that turn, the drawing that becomes the picture, the same bottle in four
- *  colours, the forest from drawing to finished film, and the owner's upright edit of it. The menu and /work are cut from "forest-wide",
+ *  colours, the forest that fades over to its grey model and back, and the owner's upright edit of it. The menu and /work are cut from "forest-wide",
  *  the finished film alone. */
 export const cgiClips = ["grillz-turn", "perfume-made", "perfume-colours", "forest-wide", "forest-made", "forest-reel"] as const;
 
