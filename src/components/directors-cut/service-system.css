@@ -65,10 +65,6 @@
 }
 @keyframes sv-gate { from { clip-path: inset(13% 0); } to { clip-path: inset(0); } }
 
-/* Frames in a row: stacked on phones; from 700 px each takes width in proportion to its ratio, so the row stands at one height. */
-.kf-site .sv-row { display: grid; gap: clamp(18px, 1.6vw, 26px); }
-@media (min-width: 700px) { .kf-site .sv-row { display: flex; } .kf-site .sv-row .sv-frame { flex: var(--sv-aspect) 1 0; } }
-
 /* A vertical clip as a phone. */
 .kf-site .sv-phone { display: grid; align-content: start; gap: 8px; min-width: 0; }
 .kf-site .sv-phone-role { font-family: var(--font-display), sans-serif; font-size: 14px; font-weight: 600; line-height: 1; letter-spacing: .07em; text-transform: uppercase; }

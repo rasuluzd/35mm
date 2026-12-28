@@ -1,9 +1,11 @@
 # Cuts the web media for the 3D page from the frames render.py leaves in render/<camera>/:
 #   perfume, grillz            8 s loops: the camera swings over on frames 1-97 and back on the same frames; the grillz
 #                              then cut to 4 s of the stones up close
-#   grillz-turn                8 s: the swing alone, which opens the page
+#   grillz-turn                8 s: the swing alone
 #   perfume-made               8 s: the same swing, first as a drawing, then as a grey model, then finished (looks.py)
 #   perfume-colours            4 s: the close shot in four colours, a second each (looks.py)
+#   perfume-show               12 s: perfume and then perfume-colours, joined without encoding them again; and one still of each
+#                              colour, perfume-<colour>.webp, which the 3D page holds when a visitor picks it
 #   forest-wide                14 s: the television sets in the forest (forest/), the owner's own edit of the film, whole and in scope
 #   forest-made                14 s: the same, which fades over to its grey model at two seconds and back at five; phones get the owner's upright edit
 #   forest-reel                14 s: the upright edit alone, whole
@@ -60,6 +62,8 @@ EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_RE
 # renders the model picture for picture, numbered as the film, so the one lies exactly under the other all through the fade.
 MODEL = {"forest-made": "forest-model", "forest-made-720": "forest-model-reel"}
 OVER, HOME, FADE = 48, 120, 16  # the picture where each fade begins, and how many pictures it takes
+JOINED = {"perfume-show": ("perfume", "perfume-colours")}
+STILLS = {"green": 23, "rose": 47, "blue": 71, "amber": 95}  # the last picture of each colour in perfume-colours
 LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 6}  # crf steps up: stones that glitter and moss from edge to edge make heavy files, and nobody sees these
 
 
@@ -120,9 +124,24 @@ def encode(name, suffix):
     print(f"{name}{suffix}", os.path.getsize(out + ".mp4") // 1024, "KB, poster off by", round(difference, 2), flush=True)
 
 
-for name in sys.argv[1:] or [*FRAMES, *(name for name in EDITS if not name.endswith("-720")), "lalux"]:
+def join(name, suffix):
+    out = os.path.join(OUT, f"{name}{suffix}")
+    parts = [os.path.join(OUT, part + suffix) for part in JOINED[name]]
+    with open(out + ".txt", "w") as f:
+        f.writelines(f"file '{os.path.basename(part)}.mp4'\n" for part in parts)
+    subprocess.run([FFMPEG, "-y", "-loglevel", "error", "-f", "concat", "-i", out + ".txt", "-c", "copy", "-movflags", "+faststart", out + ".mp4"], check=True)
+    os.remove(out + ".txt")
+    shutil.copyfile(parts[0] + ".webp", out + ".webp")
+    width, height, _ = SIZES[suffix]
+    for colour, frame in STILLS.items():
+        raw = subprocess.run([FFMPEG, "-loglevel", "error", "-i", parts[1] + ".mp4", "-vf", f"select=eq(n\\,{frame}),scale=in_color_matrix=bt709", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+        Image.frombytes("RGB", (width, height), raw).save(os.path.join(OUT, f"perfume-{colour}{suffix}.webp"), quality=84, method=6)
+    print(f"{name}{suffix}", os.path.getsize(out + ".mp4") // 1024, "KB, joined", flush=True)
+
+
+for name in sys.argv[1:] or [*FRAMES, *(name for name in EDITS if not name.endswith("-720")), "lalux", *JOINED]:
     for suffix in SIZES:
-        encode(name, suffix)
+        (join if name in JOINED else encode)(name, suffix)
 files = {}
 for file in sorted(os.listdir(OUT)):
     if file.endswith((".mp4", ".webp")):

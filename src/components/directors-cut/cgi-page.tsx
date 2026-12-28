@@ -1,90 +1,103 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
-import { cgiMedia, cgiStudies } from "@/lib/cgi";
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { cgiMedia, cgiStudies, scentColours } from "@/lib/cgi";
+import type { MediaAsset } from "@/lib/projects";
 import { useLanguage } from "../language-provider";
 import { MotionMedia } from "../motion-media";
+import { useMotion } from "../motion-provider";
 import { SiteFrame } from "./site-content";
 import { Arrow, useSlot } from "./service-kit";
-import { Ask, Call, Frame, Loop, ServiceTabs, Together } from "./service-system";
+import { Ask, Call, Frame, ServiceTabs } from "./service-system";
 import "./service-cgi.css";
 
-// 3D and CGI (/services/3d-modellering), as a talk with somebody who calls us: their question in paper, our answer in amber, and
-// the picture that settles it. It opens on what people say about diamonds, over diamonds that were never cut. No heading asks
-// what 3D is or when to use it. Lalux is one tile among the examples (the owner's decision, 24 December 2026).
+// 3D and CGI (/services/3d-modellering): a showcase. "Se nærmere." stands over the grillz, and the film does what the line says:
+// it cuts in to the stones. Then one work at a time, each on a ground of its own colour with a short line. The words sell what
+// is seen; none of them says how it is made or what is real (the owner's wish, 28 December 2026).
 const TYPE = "3D modelling";
-const turn = cgiMedia("grillz-turn", "Diamond grillz on a plaster cast of teeth turn slowly in the dark.");
-const made = cgiMedia("perfume-made", "A perfume bottle as a line drawing, then a grey model, then the finished picture.");
-const colours = cgiMedia("perfume-colours", "The same bottle with green, rose, blue and amber perfume.");
-const forestFilm = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.");
-const forestReel = cgiMedia("forest-reel", "Old television sets in a forest at night, and a film camera on a tripod beside them.");
+const [, , grillz, lalux] = cgiStudies.map(study => cgiMedia(study.id, study.alt));
 const shoe = cgiMedia("shoe", "A yellow running shoe with black stripes, close up and from every side, on a yellow ground.");
-const [forest, perfume, , lalux] = cgiStudies.map(study => ({ ...study, media: cgiMedia(study.id, study.alt) }));
+const forest = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.");
+const scent = cgiMedia("perfume-show", "A perfume bottle on wet stone, then close up with green, rose, blue and amber perfume.");
 
-/** Somebody's question and what we say back; the sentence under it is for the picture beside it. */
-function Talk({ ask, answer, children }: { ask: string; answer: string; children: ReactNode }) {
-  return <div className="cg-talk"><h2>{ask} <span>{answer}</span></h2><p className="sv-text">{children}</p></div>;
+/** One film as a picture in the page. Its own component, since the slot is only known inside the page's frame. */
+function Piece({ media, sizes, priority = false }: { media: MediaAsset; sizes: string; priority?: boolean }) {
+  const { slot, active } = useSlot();
+  return <div className="cg-piece" data-preview-slot={slot}><MotionMedia media={media} active={active} priority={priority} className="sv-media" sizes={sizes} /></div>;
 }
 
-/** The piece the page opens on. Its own component, since the slot is only known inside the page's frame. */
-function Piece() {
-  const { slot, active } = useSlot();
-  return <div className="cg-piece" data-preview-slot={slot}><MotionMedia media={turn} active={active} priority className="sv-media" sizes="(max-width: 699px) 100vw, 57vw" /></div>;
+/** The perfume: the whole bottle, then close up in four colours, a second each, and the ground follows the picture. A press on a
+ *  colour holds it, as a still; a second press lets the film go on. */
+const CLOSE = 8; // the second the film cuts in close
+function Scent() {
+  const { locale, t } = useLanguage(); const { playing } = useMotion(); const { slot, active } = useSlot();
+  const [passing, setPassing] = useState(-1); const [picked, setPicked] = useState<number | null>(null);
+  const video = useRef<HTMLVideoElement | null>(null);
+  const attach = useCallback((element: HTMLVideoElement | null) => { video.current = element; }, []);
+  const running = active && playing && picked === null;
+  useEffect(() => {
+    if (!running) return;
+    let frame = 0;
+    const follow = () => { setPassing(Math.max(-1, Math.min(scentColours.length - 1, Math.floor((video.current?.currentTime ?? 0) - CLOSE)))); frame = requestAnimationFrame(follow); };
+    frame = requestAnimationFrame(follow);
+    return () => cancelAnimationFrame(frame);
+  }, [running]);
+  const on = picked ?? (playing ? passing : -1);
+  return <section className="cg-scent" data-colour={scentColours[on]?.id} style={{ "--scent": scentColours[on]?.ground } as CSSProperties}>
+    <div className="cg-piece" data-preview-slot={slot}>
+      <MotionMedia media={scent} active={active && picked === null} className="sv-media" sizes="(max-width: 699px) 100vw, 47vw" onVideo={attach} />
+      {scentColours.map(({ id }, index) => { const still = `/media/cgi-cases/perfume-${id}`; return <picture key={id} className="cg-still" data-on={picked === index}><source media="(max-width: 700px)" srcSet={`${still}-720.webp`} /><img src={`${still}.webp`} alt="" loading="lazy" decoding="async" /></picture>; })}
+    </div>
+    <div className="cg-words">
+      <h2>{t("Pick", "Velg")} <br />{t("a colour.", "farge.")}</h2>
+      <div className="cg-foot">
+        <p>{t("New colours and versions, ready when you need them.", "Nye farger og varianter, klare når dere trenger dem.")}</p>
+        <ul className="cg-colours">{scentColours.map(({ id, name, ground }, index) => <li key={id}><button type="button" aria-pressed={picked === index} data-on={on === index} style={{ "--chip": ground } as CSSProperties} onClick={() => setPicked(picked === index ? null : index)}>{name[locale]}</button></li>)}</ul>
+      </div>
+    </div>
+  </section>;
 }
 
 export function ModellingPage() {
-  const { locale, t } = useLanguage(); const question = locale === "nb" ? ["Er det", "ekte?"] : ["Is that", "real?"];
+  const { t } = useLanguage();
   return <SiteFrame className="sv-page cg-page" invite={false}>
     <header>
       <ServiceTabs current="3d-modellering" />
       <div className="cg-open">
-        <Piece />
-        <div className="cg-words">
-          <h1 className="cg-title"><span className="sr-only">{t("3D and CGI", "3D og CGI")}: </span>{question.map(line => <span key={line}>{line} </span>)}</h1>
-          <p className="cg-title cg-no">{t("No.", "Nei.")}</p>
-          <p className="sv-say">{t("The stones, the plaster and the light are made on a computer. We can do the same with what you sell, long before it exists.", "Steinene, gipsen og lyset er laget på datamaskin. Det samme kan vi gjøre med det dere selger, lenge før det finnes.")}</p>
-          <div className="sv-actions"><Link className="sv-go" href={`/contact?type=${encodeURIComponent(TYPE)}`}>{t("Get a quote on 3D", "Få tilbud på 3D")}<Arrow /></Link><Call /></div>
-        </div>
+        <Piece media={grillz} sizes="(max-width: 699px) 100vw, 66vw" priority />
+        <h1 className="sv-name">{t("3D and CGI", "3D og CGI")}</h1>
+        <p className="cg-headline">{t("Look closer.", "Se nærmere.")}</p>
       </div>
+      <div className="sv-intro"><p className="sv-say">{t("We make film and pictures in 3D where every detail helps you sell.", "Vi lager film og bilder i 3D der hver detalj er med på å selge.")}</p><div className="sv-actions"><Link className="sv-go" href={`/contact?type=${encodeURIComponent(TYPE)}`}>{t("Get a quote on 3D", "Få tilbud på 3D")}<Arrow /></Link><Call /></div></div>
     </header>
 
-    <div className="cg-pair">
-      <section>
-        <Talk ask={t("All we have is a drawing.", "Vi har bare en tegning.")} answer={t("That’ll do.", "Det holder.")}>{t("We build the product from drawings or measurements. The pictures can be in your online shop before the first one is made.", "Vi bygger produktet etter tegninger eller mål. Bildene kan ligge i nettbutikken før det første er laget.")}</Talk>
-        <Loop media={made} sizes="(max-width: 699px) 100vw, 44vw" />
-      </section>
-      <section>
-        <Talk ask={t("Could it be green?", "Kan den være grønn?")} answer={t("Or pink.", "Eller rosa.")}>{t("A new colour or a new label, and nobody has to take the pictures again.", "Ny farge eller ny etikett, og ingen må ta bildene på nytt.")}</Talk>
-        <Loop media={colours} sizes="(max-width: 699px) 100vw, 44vw" />
-      </section>
-    </div>
-
     <section className="cg-shoe">
-      <Loop media={shoe} sizes="(max-width: 699px) 100vw, 40vw" />
-      <Talk ask={t("Do you need the shoe?", "Trenger dere skoen?")} answer={t("Keep it.", "Behold den.")}>{t("We built it on a computer, from the stitches to the sole. Nobody asked us for this ad. We just wanted to make it.", "Vi bygde den på datamaskin, fra sømmene til sålen. Ingen ba oss om denne reklamen. Vi hadde bare lyst til å lage den.")}</Talk>
-    </section>
-
-    <section className="cg-inside">
-      <Talk ask={t("Where did you film this?", "Hvor filmet dere dette?")} answer={t("Nowhere.", "Ingen steder.")}>{t("The forest, the table and all the screens are made on a computer. The films on them are ours.", "Skogen, bordet og alle skjermene er laget på datamaskin. Filmene på dem er våre.")}</Talk>
-      <Loop className="cg-scope" media={forestFilm} />
-    </section>
-
-    <section className="cg-some">
-      <div className="sv-head">
-        <h2>{t("Some of this is real.", "Noe av dette er ekte.")}</h2>
-        <p className="sv-text">{t("The shop and the street in the film for Lalux are real. The change of clothes, the ring and the man walking on the sign are not.", "Butikken og gata i filmen for Lalux er ekte. Klesbyttet, ringen og mannen som går på skiltet er det ikke.")}</p>
+      <div className="cg-words">
+        <h2>{t("The product", "Produktet")} <br />{t("plays the lead.", "i hovedrollen.")}</h2>
+        <div className="cg-foot"><p>{t("Shape, material and light do the selling.", "Form, materiale og lys gjør salgsjobben.")}</p><p className="cg-credit"><strong>{t("The shoe", "Skoen")}</strong>{t("Concept film", "Konseptfilm")} · 0:15</p></div>
       </div>
-      <Together className="sv-row">
-        <Loop media={forestReel} title={forest.title[locale]} line={t("Not real.", "Ikke ekte.")} sizes="(max-width: 699px) 50vw, 32vw" />
-        <Frame id="lalux" media={lalux.media} line={t("A bit real.", "Litt ekte.")} sizes="(max-width: 699px) 100vw, 32vw" />
-        <Loop media={perfume.media} title={perfume.title[locale]} line={t("Not real.", "Ikke ekte.")} sizes="(max-width: 699px) 50vw, 32vw" />
-      </Together>
+      <Piece media={shoe} sizes="(max-width: 699px) 100vw, 34vw" />
+    </section>
+
+    <section className="cg-forest">
+      <Piece media={forest} sizes="100vw" />
+      <div className="sv-head"><h2>{t("The mood is set.", "Stemningen sitter.")}</h2><p>{t("A world of its own for your brand, down to the last twig.", "Et eget univers for merket deres, ned til minste kvist.")}</p></div>
+    </section>
+
+    <Scent />
+
+    <section className="cg-lalux">
+      <div className="cg-words">
+        <h2>{t("Play it", "Spol")} <br />{t("again.", "tilbake.")}</h2>
+        <div className="cg-foot"><p>{t("Effects people want to see twice. Here in the commercial for Lalux.", "Effekter folk vil se to ganger. Her i reklamefilmen for Lalux.")}</p></div>
+      </div>
+      <Frame id="lalux" media={lalux} sizes="(max-width: 699px) 100vw, 44vw" />
     </section>
 
     <Ask type={TYPE} title={t("What does 3D cost?", "Hva koster 3D?")}>
-      <p>{t("It depends on how much we have to build and how long the film should be. If you have 3D files already, we don’t have to start from scratch.", "Det kommer an på hvor mye vi må bygge, og hvor lang filmen skal være. Har dere 3D-filer fra før, slipper vi å begynne på nytt.")}</p>
-      <p>{t("Send a picture of the product and tell us where it will be shown, and you’ll have a price.", "Send et bilde av produktet og si hvor det skal vises, så får dere en pris.")}</p>
+      <p>{t("The price follows how much there is to make, and how long the film should be.", "Prisen følger hvor mye som skal lages, og hvor lang filmen skal være.")}</p>
+      <p>{t("Two things are enough for a quote: a picture of the product and where it will be shown.", "To ting holder for å få et tilbud: et bilde av produktet og hvor det skal vises.")}</p>
     </Ask>
   </SiteFrame>;
 }

@@ -60,21 +60,12 @@ export function Frame({ id, sizes = "100vw", priority = false, className = "", m
   const film = originalFilm(id); const { t } = useLanguage(); const title = displayFilmTitle(id);
   const { slot, active } = usePlace(); const arrived = useArrived<HTMLElement>();
   const ratio = media?.aspectRatio ?? film.ratio;
-  return <figure ref={priority ? undefined : arrived} className={`sv-frame ${className}`} style={{ "--sv-ratio": ratio, "--sv-aspect": ratio.split("/").map(Number).reduce((w, h) => w / h) } as CSSProperties}>
+  return <figure ref={priority ? undefined : arrived} className={`sv-frame ${className}`} style={{ "--sv-ratio": ratio } as CSSProperties}>
     <FilmTrigger id={id} start={start} className="sv-frame-screen" label={t(`Play ${title}, ${film.duration}`, `Spill ${title}, ${film.duration}`)}>
       <span className="sv-frame-picture" data-preview-slot={slot}><MotionMedia media={media ?? film.media} active={active} priority={priority} className="sv-media" sizes={sizes} /></span>
       <PlayDisc size="small" className="sv-frame-play play-disc-hover" />
     </FilmTrigger>
     <figcaption><Link href={workPath(film.partOf ?? id)}>{title}</Link>{line ? <span>{line}</span> : <><span>{t(film.category, film.categoryNb)}</span><span>{film.duration}</span><span>{ratioLabel(film.ratio)}</span></>}</figcaption>
-  </figure>;
-}
-
-/** A loop in the same frame as the films. It is all there is to see, so it is no link. */
-export function Loop({ media, title, line, sizes = "100vw", className = "" }: { media: MediaAsset; title?: string; line?: string; sizes?: string; className?: string }) {
-  const { slot, active } = usePlace(); const arrived = useArrived<HTMLElement>();
-  return <figure ref={arrived} className={`sv-frame ${className}`} style={{ "--sv-ratio": media.aspectRatio, "--sv-aspect": media.aspectRatio.split("/").map(Number).reduce((w, h) => w / h) } as CSSProperties}>
-    <div className="sv-frame-screen"><span className="sv-frame-picture" data-preview-slot={slot}><MotionMedia media={media} active={active} className="sv-media" sizes={sizes} /></span></div>
-    {title && <figcaption><strong>{title}</strong><span>{line}</span></figcaption>}
   </figure>;
 }
 

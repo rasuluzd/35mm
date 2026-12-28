@@ -4,10 +4,10 @@ import type { Copy } from "./services";
 const copy = (nb: string, en: string): Copy => ({ nb, en });
 
 export type CgiStudy = { id: "forest" | "perfume" | "grillz" | "lalux"; title: Copy; alt: string };
-/** What else package.py cuts for the 3D page: the grillz that turn, the drawing that becomes the picture, the same bottle in four
- *  colours, the forest that fades over to its grey model and back, the owner's upright edit of it, and the owner's ad for the yellow shoe. The menu and /work are cut from "forest-wide",
- *  the finished film alone. */
-export const cgiClips = ["grillz-turn", "perfume-made", "perfume-colours", "forest-wide", "forest-made", "forest-reel", "shoe"] as const;
+/** What else package.py cuts. The 3D page shows "perfume-show" (the bottle, then close up in four colours), "forest-made" (the
+ *  forest that fades over to its grey model and back) and "shoe" (the owner's ad for the yellow shoe). The menu, /work and the
+ *  services page are cut from "perfume-made", "perfume-colours" and "forest-wide". No page shows "grillz-turn" or "forest-reel". */
+export const cgiClips = ["grillz-turn", "perfume-made", "perfume-colours", "perfume-show", "forest-wide", "forest-made", "forest-reel", "shoe"] as const;
 
 /** Web media from assets/cgi-cases/package.py: a full-size encode and a smaller one for phones, each with a frame-0 poster.
  *  Everything is 4:5 but the whole films of the forest and the shoe: the owner wants all of them seen. On phones "forest-made" is the
@@ -25,6 +25,14 @@ export const cgiStudies: CgiStudy[] = [
   { id: "perfume", title: copy("Parfyme", "Perfume"), alt: "A perfume bottle on wet stone, lit from behind." },
   { id: "grillz", title: copy("Grillz", "Grillz"), alt: "Diamond grillz on a plaster cast of teeth." },
   { id: "lalux", title: copy("Lalux", "Lalux"), alt: "An outfit that changes in a spin, a diamond ring, and a road sign whose figure walks." },
+];
+
+/** The four colours in "perfume-show", in the film's order. Each has a still, perfume-<id>.webp, and a ground from its liquid. */
+export const scentColours: { id: string; name: Copy; ground: string }[] = [
+  { id: "green", name: copy("Grønn", "Green"), ground: "#3fa473" },
+  { id: "rose", name: copy("Rosa", "Rose"), ground: "#d5697a" },
+  { id: "blue", name: copy("Blå", "Blue"), ground: "#5f92d6" },
+  { id: "amber", name: copy("Gyllen", "Amber"), ground: "#dc9417" },
 ];
 
 /** The studio's own studies. Lalux is cut from a film with a place of its own on /work, so that page shows these three. */
