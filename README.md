@@ -21,7 +21,7 @@ Before changing Next.js code, read the relevant guide in `node_modules/next/dist
 
 - `/` — the reel over the whole screen, three films in one picture, four service cards (Film, Sosialt, Kampanje, 3D og CGI), a split screen of four works with the way to all of them, contact.
 - `/work`, `/work/[slug]` — all the work on one page, by kind (`src/lib/work-groups.ts`), and project pages.
-- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (a perfume from drawing to picture, a film of television sets in a forest, and three examples).
+- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (a perfume from drawing to picture, an ad for a shoe, a film of television sets in a forest, and three examples).
 - `/contact` — phone, address, "Book et møte" (Cal.com) and the enquiry form (sent through Formspree; without a form ID it opens an email draft instead).
 - `/privacy` — the privacy notice (GDPR art. 13/14) and the storage the site uses. It lists only the services that are switched on. Every page's close carries the company line (Syntax Studio AS, org. no., address) that ehandelsloven § 8 requires.
 
@@ -48,7 +48,7 @@ Norwegian and English are supported.
   4. `render.py` renders a camera to `render/<camera>/` (git-ignored): frames 1-97 of `<study>-hero`, 101-196 of `<study>-macro`.
   5. `package.py` cuts them into `public/media/cgi-cases/`.
 
-  The forest has a folder of its own, `assets/cgi-cases/forest/`, with a README: the models are fetched from Poly Haven (CC0), and the sets show the films in `public/media/films/`. The site shows the owner's own edits of that film, `SKOG MASTER 2.mov` and the upright `SKOG MASTER REEL.mov`, which `package.py` cuts from; the masters are kept with the project and not in this repository. `forest/model.py` renders the grey model that the film fades over to and back from.
+  The forest has a folder of its own, `assets/cgi-cases/forest/`, with a README: the models are fetched from Poly Haven (CC0), and the sets show the films in `public/media/films/`. The site shows the owner's own edits of that film, `SKOG MASTER 2.mov` and the upright `SKOG MASTER REEL.mov`, which `package.py` cuts from; the masters are kept with the project and not in this repository. So is the shoe film, `homie.mov`, and the Blender project it was rendered from. `forest/model.py` renders the grey model that the film fades over to and back from.
 
   The 35MM mark in metal is `logo.py` in `cgi-cases.blend`, rendered with `render_case.py -- logo final 1 192` and cut by `scripts/encode-cgi-loops.py`; no page shows it now. The retired cartridge study remains in `assets/cgi-study/` as source only.
 - Service figures: `scripts/encode-process-media.py` cuts the Pauserommet scene, its last take, the Overhand open-gate take and key visual and the Svarte hansker reel from the source masters, measures the cut points, draws the storyboard panels, packs the thumbnails and writes `src/lib/process-media.ts` (cuts, waveform peaks) and `public/media/process/provenance.json` (hashes, checked by the tests).

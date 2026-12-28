@@ -1,6 +1,6 @@
 {
  "title": "35MM CGI studies",
- "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven.",
+ "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger.",
  "scripts": "assets/cgi-cases: studio.py, perfume.py, looks.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
  "files": {
   "forest-720.mp4": {
@@ -194,6 +194,22 @@
   "perfume.webp": {
    "bytes": 88994,
    "sha256": "753c4bea1ee83856135f9afee9df7e8c81f147605b9d3d688309c1e4f3ad9be1"
+  },
+  "shoe-720.mp4": {
+   "bytes": 3086870,
+   "sha256": "253e5f8300fd4c685f7d74dd2225b0c887b8a1232057ae227fefa79f8622d306"
+  },
+  "shoe-720.webp": {
+   "bytes": 89558,
+   "sha256": "f09e809b83a409c9a441fd164dd7925f3e8ab6b8edbd4c253962c6bd709cbd4c"
+  },
+  "shoe.mp4": {
+   "bytes": 8519639,
+   "sha256": "8d8cc5de54ee8179e92530ab9d729b080c332154d655030eccbd568f9b92a1a4"
+  },
+  "shoe.webp": {
+   "bytes": 165558,
+   "sha256": "8beaaed96e19618d67bea841c5583c26c6b5324397619f1bbb8bb97897c24b43"
   }
  }
 }

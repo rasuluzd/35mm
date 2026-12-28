@@ -19,6 +19,7 @@ const made = cgiMedia("perfume-made", "A perfume bottle as a line drawing, then 
 const colours = cgiMedia("perfume-colours", "The same bottle with green, rose, blue and amber perfume.");
 const forestFilm = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.");
 const forestReel = cgiMedia("forest-reel", "Old television sets in a forest at night, and a film camera on a tripod beside them.");
+const shoe = cgiMedia("shoe", "A yellow running shoe with black stripes, close up and from every side, on a yellow ground.");
 const [forest, perfume, , lalux] = cgiStudies.map(study => ({ ...study, media: cgiMedia(study.id, study.alt) }));
 
 /** Somebody's question and what we say back; the sentence under it is for the picture beside it. */
@@ -58,6 +59,11 @@ export function ModellingPage() {
         <Loop media={colours} sizes="(max-width: 699px) 100vw, 44vw" />
       </section>
     </div>
+
+    <section className="cg-shoe">
+      <Loop media={shoe} sizes="(max-width: 699px) 100vw, 40vw" />
+      <Talk ask={t("Do you need the shoe?", "Trenger dere skoen?")} answer={t("Keep it.", "Behold den.")}>{t("We built it on a computer, from the stitches to the sole. Nobody asked us for this ad. We just wanted to make it.", "Vi bygde den på datamaskin, fra sømmene til sålen. Ingen ba oss om denne reklamen. Vi hadde bare lyst til å lage den.")}</Talk>
+    </section>
 
     <section className="cg-inside">
       <Talk ask={t("Where did you film this?", "Hvor filmet dere dette?")} answer={t("Nowhere.", "Ingen steder.")}>{t("The forest, the table and all the screens are made on a computer. The films on them are ours.", "Skogen, bordet og alle skjermene er laget på datamaskin. Filmene på dem er våre.")}</Talk>
