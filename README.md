@@ -21,7 +21,7 @@ Before changing Next.js code, read the relevant guide in `node_modules/next/dist
 
 - `/` — the reel over the whole screen, three films in one picture, four service cards (Film, Sosialt, Kampanje, 3D og CGI), a split screen of four works with the way to all of them, contact.
 - `/work`, `/work/[slug]` — all the work on one page, by kind (`src/lib/work-groups.ts`), and project pages.
-- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (a perfume from drawing to picture, an ad for a shoe, a film of television sets in a forest, and three examples).
+- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (diamond grillz, an ad for a shoe, a film of television sets in a forest, a perfume in four colours, and the effects for Lalux).
 - `/contact` — phone, address, "Book et møte" (Cal.com) and the enquiry form (sent through Formspree; without a form ID it opens an email draft instead).
 - `/privacy` — the privacy notice (GDPR art. 13/14) and the storage the site uses. It lists only the services that are switched on. Every page's close carries the company line (Syntax Studio AS, org. no., address) that ehandelsloven § 8 requires.
 
