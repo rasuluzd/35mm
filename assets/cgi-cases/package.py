@@ -8,6 +8,7 @@
 #   forest-made                14 s: the same, which fades over to its grey model at two seconds and back at five; phones get the owner's upright edit
 #   forest-reel                14 s: the upright edit alone, whole
 #   forest                     14 s: a 4:5 part of the scope film: the pile of sets
+#   shoe                       14.6 s: the ad for the yellow shoe, the owner's own edit, upright and whole up to its logo
 #   lalux                      17 s: three effects from the film made for Lalux, one after the other
 # Each as <name>.mp4 and <name>-720.mp4, with a poster checked against the video's decoded frame 0.
 # python package.py [name ...]      with numpy and Pillow; ffmpeg on the PATH, or imageio_ffmpeg
@@ -32,7 +33,7 @@ W, H, FPS = 1080, 1350, 24
 SIZES = {"": (W, H, 22), "-720": (720, 900, 24)}  # suffix: width, height, crf
 SCOPE, REEL = (1920, 810, 24), (1080, 1920, 26)
 SHAPES = {("forest-wide", ""): SCOPE, ("forest-wide", "-720"): (1280, 540, 25), ("forest-made", ""): SCOPE, ("forest-made", "-720"): (720, 1280, 26),
-          ("forest-reel", ""): REEL, ("forest-reel", "-720"): (540, 960, 28)}  # everything else is 4:5
+          ("forest-reel", ""): REEL, ("forest-reel", "-720"): (540, 960, 28), ("shoe", ""): (1080, 1920, 23), ("shoe", "-720"): (720, 1280, 23)}  # everything else is 4:5
 BACK = range(96, 1, -1)
 SWING = [*range(1, 98), *BACK]
 FRAMES = {study: [(f"{study}-hero", f) for f in SWING] for study in ("perfume", "grillz")}
@@ -52,7 +53,9 @@ MASTERS = os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 SKOGEN/Mast
 SKOG, UPRIGHT = os.path.join(MASTERS, "SKOG MASTER 2.mov"), os.path.join(MASTERS, "SKOG MASTER REEL.mov")
 WHOLE, WHOLE_REEL = [(SKOG, 0, 336, "2560:1080:0:0")], [(UPRIGHT, 0, 338, "1080:1920:0:0")]
 PILE = "864:1080:853:0"
-FOREST = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)]}  # -720: another cut for phones
+# The shoe: the owner's edit of our own renders. After the logo (298-349) the master has 15 stray pictures and 39 black ones, which stay out of the loop.
+SHOE = [(os.path.expanduser("~/OneDrive/Skrivebord/onitsuka tiger/homie.mov"), 0, 350, "1080:1920:0:0")]
+EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE}  # -720: another cut for phones
 # The film fades over to its grey model at two seconds and back to itself at five (the owner's wish, 27 December 2026). forest/model.py
 # renders the model picture for picture, numbered as the film, so the one lies exactly under the other all through the fade.
 MODEL = {"forest-made": "forest-model", "forest-made-720": "forest-model-reel"}
@@ -73,8 +76,8 @@ def pictures(name):
     if name in FRAMES:
         yield from (rendered(*picture) for picture in FRAMES[name])
         return
-    for film, first, end, part in FOREST.get(name) or [(FILM, *effect) for effect in EFFECTS]:
-        size = tuple(int(side) for side in part.split(":")[:2]) if name in FOREST else (W, H)
+    for film, first, end, part in EDITS.get(name) or [(FILM, *effect) for effect in EFFECTS]:
+        size = tuple(int(side) for side in part.split(":")[:2]) if name in EDITS else (W, H)
         take = f"trim=start_frame={first}:end_frame={end},crop={part},scale={size[0]}:{size[1]}:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt709"
         run = subprocess.Popen([FFMPEG, "-loglevel", "error", "-i", film, "-map", "0:v:0", "-vf", take, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
         count = 0
@@ -91,11 +94,11 @@ def encode(name, suffix):
     width, height, crf = SHAPES.get((name, suffix)) or SIZES[suffix]
     crf += LEANER.get(name, 0)
     out = os.path.join(OUT, f"{name}{suffix}")
-    frames = pictures(name + suffix if name + suffix in FOREST else name)
+    frames = pictures(name + suffix if name + suffix in EDITS else name)
     first = next(frames)
     # aq-mode 3 keeps the dark gradients from banding.
     # The colours are BT.709 and say so, or browsers guess and the picture shifts when it takes over from its poster.
-    run = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % first.size, "-r", "24000/1001" if name in FOREST else str(FPS), "-i", "-",
+    run = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % first.size, "-r", "24000/1001" if name in EDITS else str(FPS), "-i", "-",
                             "-vf", f"scale={width}:{height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709", "-pix_fmt", "yuv420p",
                             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                             "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-aq-mode", "3", "-profile:v", "high", "-level:v", "4.0",
@@ -117,7 +120,7 @@ def encode(name, suffix):
     print(f"{name}{suffix}", os.path.getsize(out + ".mp4") // 1024, "KB, poster off by", round(difference, 2), flush=True)
 
 
-for name in sys.argv[1:] or [*FRAMES, *(name for name in FOREST if not name.endswith("-720")), "lalux"]:
+for name in sys.argv[1:] or [*FRAMES, *(name for name in EDITS if not name.endswith("-720")), "lalux"]:
     for suffix in SIZES:
         encode(name, suffix)
 files = {}
@@ -126,5 +129,5 @@ for file in sorted(os.listdir(OUT)):
         data = open(os.path.join(OUT, file), "rb").read()
         files[file] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 with open(os.path.join(OUT, "manifest.json"), "w", newline="\n") as f:
-    json.dump({"title": "35MM CGI studies", "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven.",
+    json.dump({"title": "35MM CGI studies", "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger.",
                "scripts": "assets/cgi-cases: studio.py, perfume.py, looks.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py", "files": files}, f, indent=1)

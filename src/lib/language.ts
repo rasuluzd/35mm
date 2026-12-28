@@ -15,6 +15,7 @@ const strings: Record<string, string> = {
   "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.": "En stabel gamle TV-er på et bord i en skog om natten, hver med en av filmene våre på. I noen sekunder blir alt til en grå modell, og så tilbake igjen.",
   "Old television sets piled on a table in a forest at night, each with one of our films on.": "Gamle TV-er stablet på et bord i en skog om natten, hver med en av filmene våre på.",
   "Old television sets in a forest at night, and a film camera on a tripod beside them.": "Gamle TV-er i en skog om natten, og et filmkamera på stativ ved siden av dem.",
+  "A yellow running shoe with black stripes, close up and from every side, on a yellow ground.": "En gul joggesko med svarte striper, nært og fra alle kanter, mot gul bakgrunn.",
   "A perfume bottle on wet stone, lit from behind.": "En parfymeflaske på våt stein, lyst opp bakfra.",
   "Diamond grillz on a plaster cast of teeth.": "Grillz med diamanter på en gipsmodell av tenner.",
   "An outfit that changes in a spin, a diamond ring, and a road sign whose figure walks.": "Et antrekk som byttes i et spinn, en ring med diamanter og et skilt der figuren går.",

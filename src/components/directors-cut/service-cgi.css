@@ -22,6 +22,8 @@
 
 .kf-site .cg-pair { display: grid; gap: clamp(64px, 8vw, 120px) clamp(28px, 5vw, 90px); padding: clamp(56px, 7vw, 120px) var(--sv-gutter) 0; }
 .kf-site .cg-pair section { display: grid; align-content: start; gap: clamp(24px, 2.4vw, 40px); }
+/* The shoe: phones get the words and then the film from edge to edge; from 700 px the whole upright film fits the screen, words beside it. */
+.kf-site .cg-shoe { display: grid; gap: clamp(24px, 2.4vw, 40px); padding: clamp(72px, 9vw, 150px) var(--sv-gutter) 0; }
 .kf-site .cg-inside { display: grid; gap: clamp(20px, 2.4vw, 40px); padding: clamp(72px, 9vw, 150px) var(--sv-gutter) 0; }
 .kf-site .cg-scope { margin: 0 calc(-1 * var(--sv-gutter)); }
 .kf-site .cg-some { display: grid; gap: clamp(24px, 2.6vw, 44px); padding: clamp(64px, 8vw, 130px) var(--sv-gutter) clamp(64px, 7vw, 120px); }
@@ -32,6 +34,8 @@
 @media (max-width: 700px) { .kf-site .cg-scope .sv-frame-screen { aspect-ratio: 9 / 16; } }
 @media (max-width: 699px) {
   .kf-site .cg-page h1.cg-title > span:not(.sr-only) { display: inline; }
+  .kf-site .cg-shoe .cg-talk { order: -1; }
+  .kf-site .cg-shoe .sv-frame { margin: 0 calc(-1 * var(--sv-gutter)); }
   /* The film stands large, and the two that never were stand side by side under it, at one height: 9:16 and 4:5. */
   .kf-site .cg-some .sv-row { grid-template-columns: minmax(0, 45fr) minmax(0, 64fr); gap: 20px 12px; }
   .kf-site .cg-some .sv-row > :nth-child(2) { grid-column: 1 / -1; order: -1; margin: 0 calc(-1 * var(--sv-gutter)); }
@@ -48,5 +52,6 @@
   .kf-site .cg-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   /* The second question comes after the first. */
   .kf-site .cg-pair > :last-child { margin-top: 13vw; }
+  .kf-site .cg-shoe { grid-template-columns: min(44vw, calc((100svh - var(--kf-header) - 40px) * 9 / 16)) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 6vw, 110px); }
   .kf-site .cg-inside .cg-talk { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: end; column-gap: clamp(28px, 4vw, 64px); }
 }
