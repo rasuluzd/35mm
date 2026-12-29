@@ -1,12 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
-import { cgiMedia, cgiStudies, scentColours } from "@/lib/cgi";
+import { cgiMedia, cgiStudies } from "@/lib/cgi";
 import type { MediaAsset } from "@/lib/projects";
 import { useLanguage } from "../language-provider";
 import { MotionMedia } from "../motion-media";
-import { useMotion } from "../motion-provider";
 import { SiteFrame } from "./site-content";
 import { Arrow, useSlot } from "./service-kit";
 import { Ask, Call, Frame, ServiceTabs } from "./service-system";
@@ -16,47 +14,14 @@ import "./service-cgi.css";
 // it cuts in to the stones. Then one work at a time, each on a ground of its own colour with a short line. The words sell what
 // is seen; none of them says how it is made or what is real (the owner's wish, 28 December 2026).
 const TYPE = "3D modelling";
-const [, , grillz, lalux] = cgiStudies.map(study => cgiMedia(study.id, study.alt));
+const [, libre, grillz, lalux] = cgiStudies.map(study => cgiMedia(study.id, study.alt));
 const shoe = cgiMedia("shoe", "A yellow running shoe with black stripes, close up and from every side, on a yellow ground.");
 const forest = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.");
-const scent = cgiMedia("perfume-show", "A perfume bottle on wet stone, then close up with green, rose, blue and amber perfume.");
 
 /** One film as a picture in the page. Its own component, since the slot is only known inside the page's frame. */
 function Piece({ media, sizes, priority = false }: { media: MediaAsset; sizes: string; priority?: boolean }) {
   const { slot, active } = useSlot();
   return <div className="cg-piece" data-preview-slot={slot}><MotionMedia media={media} active={active} priority={priority} className="sv-media" sizes={sizes} /></div>;
-}
-
-/** The perfume: the whole bottle, then close up in four colours, a second each, and the ground follows the picture. A press on a
- *  colour holds it, as a still; a second press lets the film go on. */
-const CLOSE = 8; // the second the film cuts in close
-function Scent() {
-  const { locale, t } = useLanguage(); const { playing } = useMotion(); const { slot, active } = useSlot();
-  const [passing, setPassing] = useState(-1); const [picked, setPicked] = useState<number | null>(null);
-  const video = useRef<HTMLVideoElement | null>(null);
-  const attach = useCallback((element: HTMLVideoElement | null) => { video.current = element; }, []);
-  const running = active && playing && picked === null;
-  useEffect(() => {
-    if (!running) return;
-    let frame = 0;
-    const follow = () => { setPassing(Math.max(-1, Math.min(scentColours.length - 1, Math.floor((video.current?.currentTime ?? 0) - CLOSE)))); frame = requestAnimationFrame(follow); };
-    frame = requestAnimationFrame(follow);
-    return () => cancelAnimationFrame(frame);
-  }, [running]);
-  const on = picked ?? (playing ? passing : -1);
-  return <section className="cg-scent" data-colour={scentColours[on]?.id} style={{ "--scent": scentColours[on]?.ground } as CSSProperties}>
-    <div className="cg-piece" data-preview-slot={slot}>
-      <MotionMedia media={scent} active={active && picked === null} className="sv-media" sizes="(max-width: 699px) 100vw, 47vw" onVideo={attach} />
-      {scentColours.map(({ id }, index) => { const still = `/media/cgi-cases/perfume-${id}`; return <picture key={id} className="cg-still" data-on={picked === index}><source media="(max-width: 700px)" srcSet={`${still}-720.webp`} /><img src={`${still}.webp`} alt="" loading="lazy" decoding="async" /></picture>; })}
-    </div>
-    <div className="cg-words">
-      <h2>{t("Pick", "Velg")} <br />{t("a colour.", "farge.")}</h2>
-      <div className="cg-foot">
-        <p>{t("New colours and versions, ready when you need them.", "Nye farger og varianter, klare når dere trenger dem.")}</p>
-        <ul className="cg-colours">{scentColours.map(({ id, name, ground }, index) => <li key={id}><button type="button" aria-pressed={picked === index} data-on={on === index} style={{ "--chip": ground } as CSSProperties} onClick={() => setPicked(picked === index ? null : index)}>{name[locale]}</button></li>)}</ul>
-      </div>
-    </div>
-  </section>;
 }
 
 export function ModellingPage() {
@@ -85,7 +50,13 @@ export function ModellingPage() {
       <div className="sv-head"><h2>{t("The mood is set.", "Stemningen sitter.")}</h2><p>{t("A world of its own for your brand, down to the last twig.", "Et eget univers for merket deres, ned til minste kvist.")}</p></div>
     </section>
 
-    <Scent />
+    <section className="cg-libre">
+      <Piece media={libre} sizes="(max-width: 699px) 100vw, 34vw" />
+      <div className="cg-words">
+        <h2>{t("You can almost", "Du kjenner")} <br />{t("smell it.", "duften.")}</h2>
+        <div className="cg-foot"><p>{t("Gold, glass and blossom, so close that people want the bottle.", "Gull, glass og blomster, så nært at folk får lyst på flasken.")}</p><p className="cg-credit"><strong>{t("The perfume", "Parfymen")}</strong>{t("Concept film", "Konseptfilm")} · 0:24</p></div>
+      </div>
+    </section>
 
     <section className="cg-lalux">
       <div className="cg-words">

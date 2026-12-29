@@ -1,5 +1,5 @@
 /* 3D and CGI (/services/3d-modellering): one work at a time, each on a ground of its own colour, sampled from its film. */
-.kf-site .cg-page { --lean: 7vw; --black: #101b1e; }
+.kf-site .cg-page { --black: #101b1e; }
 .kf-site .cg-piece { position: relative; overflow: hidden; }
 
 /* The opening: the piece stands in the page's own dark, with no edge round it, and the line crosses its reflection. The line
@@ -31,27 +31,16 @@
 .kf-site .cg-forest .sv-head { padding: 30px var(--sv-gutter) 44px; color: #ecc27d; }
 .kf-site .cg-forest h2 { font-size: 12.4vw; }
 
-/* The perfume: the ground takes the colour in the picture. */
-.kf-site .cg-scent { background: var(--scent, #2b1607); color: #f0b45c; transition: background-color 420ms, color 420ms; }
-.kf-site .cg-scent[data-colour] { color: var(--black); }
-.kf-site .cg-scent .cg-piece { aspect-ratio: 4 / 5; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--lean)), 0 100%); }
-.kf-site .cg-still { position: absolute; inset: 0; visibility: hidden; }
-.kf-site .cg-still[data-on="true"] { visibility: visible; }
-.kf-site .cg-still img { width: 100%; height: 100%; object-fit: cover; }
-.kf-site .cg-colours { display: flex; gap: 14px; }
-.kf-site .cg-colours li { flex: 0 1 60px; }
-.kf-site .cg-colours button { display: grid; justify-items: start; gap: 8px; width: 100%; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 500; color: inherit; cursor: pointer; }
-.kf-site .cg-colours button::before { content: ""; width: 100%; aspect-ratio: 1; border: 2px solid transparent; background: var(--chip) padding-box; box-shadow: inset 0 0 0 1px #0003; transition: transform 240ms var(--sv-ease); }
-.kf-site .cg-colours [data-on="true"]::before { border-color: currentColor; box-shadow: inset 0 0 0 3px var(--scent); }
-@media (hover: hover) { .kf-site .cg-colours button:hover::before { transform: translateY(-4px); } }
+/* The perfume ad: the white of its blossoms in the film's own evening light. The film stands whole. */
+.kf-site .cg-libre { background: #e3cdb4; color: var(--black); }
+.kf-site .cg-libre .cg-piece { aspect-ratio: 9 / 16; }
 
 /* Lalux: the purple of the shop's walls. */
 .kf-site .cg-lalux { --sv-quiet: #dccbe6; background: #6b3f86; color: #f1e6f7; }
 .kf-site .cg-lalux .sv-frame { padding: 0 0 28px; }
 .kf-site .cg-lalux figcaption { padding: 0 var(--sv-gutter); }
 
-/* On phones the picture, the line and the colours share one screen. */
-@media (max-width: 699px) { .kf-site :is(.cg-scent, .cg-lalux) h2 br { display: none; } .kf-site .cg-scent .cg-words { padding-top: 26px; } }
+@media (max-width: 699px) { .kf-site .cg-lalux h2 br { display: none; } }
 @media (min-width: 700px) {
   .kf-site .cg-open { container-type: size; height: clamp(480px, calc(100svh - var(--kf-header) - 48px), 62vw); padding: 0; }
   .kf-site .cg-open .cg-piece { --side: linear-gradient(90deg, transparent, #000 24% 76%, transparent); position: absolute; inset: 0; width: 66%; margin: 0 auto; aspect-ratio: auto; -webkit-mask: var(--down), var(--side); -webkit-mask-composite: source-in; mask: var(--down), var(--side); mask-composite: intersect; }
@@ -60,16 +49,17 @@
   .kf-site .cg-open .sv-media.motion-media :is(img, video) { object-position: 50% 38%; }
 
   /* Each work fills one screen: the line at the top, the rest at the foot, the picture beside them from edge to edge. */
-  .kf-site :is(.cg-shoe, .cg-scent, .cg-lalux) { --tall: clamp(540px, calc(100svh - var(--kf-header)), 66vw); display: grid; height: var(--tall); }
+  .kf-site :is(.cg-shoe, .cg-libre, .cg-lalux) { --tall: clamp(540px, calc(100svh - var(--kf-header)), 66vw); display: grid; height: var(--tall); }
   .kf-site .cg-words { align-content: space-between; padding: clamp(24px, 3vw, 52px) var(--sv-gutter) clamp(28px, 3.4vw, 56px); }
   /* The longest line of each fills the room beside its picture: --em again, and --side the picture's shape. */
   .kf-site .cg-words h2 { --side: .8; --em: 3.45; font-size: min((100vw - var(--tall) * var(--side) - 2 * var(--sv-gutter)) / var(--em), 21svh); white-space: nowrap; }
-  .kf-site .cg-shoe { grid-template-columns: minmax(0, 1fr) auto; }
-  .kf-site .cg-shoe .cg-piece { height: var(--tall); }
+  .kf-site :is(.cg-shoe, .cg-libre) { grid-template-columns: minmax(0, 1fr) auto; }
+  .kf-site :is(.cg-shoe, .cg-libre) .cg-piece { height: var(--tall); }
   .kf-site .cg-shoe h2 { --side: .5625; --em: 5.4; }
   .kf-site .cg-shoe h2:lang(en) { --em: 5.65; }
-  .kf-site .cg-scent { --lean: calc(var(--tall) * .2); grid-template-columns: minmax(0, 1fr) auto; }
-  .kf-site .cg-scent .cg-piece { grid-column: 2; grid-row: 1; height: var(--tall); clip-path: polygon(var(--lean) 0, 100% 0, 100% 100%, 0 100%); }
+  .kf-site .cg-libre .cg-piece { grid-column: 2; grid-row: 1; }
+  .kf-site .cg-libre h2 { --side: .5625; --em: 4.5; }
+  .kf-site .cg-libre h2:lang(en) { --em: 5.9; }
   .kf-site .cg-lalux { grid-template-columns: auto minmax(0, 1fr); }
   .kf-site .cg-lalux .cg-words { grid-column: 2; }
   .kf-site .cg-lalux .sv-frame { grid-column: 1; grid-row: 1; padding: clamp(24px, 3vw, 52px) 0 0 var(--sv-gutter); }

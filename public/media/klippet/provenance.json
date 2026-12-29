@@ -408,12 +408,20 @@
  "services-3d": {
   "cuts": [
    {
-    "source": "perfume-colours.mp4",
+    "source": "libre.mp4",
     "frames": [
-     24,
-     96
+     195,
+     249
     ],
-    "crop": "1080:900:0:330"
+    "crop": "1080:900:0:500"
+   },
+   {
+    "source": "libre.mp4",
+    "frames": [
+     385,
+     427
+    ],
+    "crop": "1080:900:0:560"
    },
    {
     "source": "forest.mp4",
@@ -432,30 +440,38 @@
     "crop": "1080:900:0:190"
    }
   ],
-  "duration": "00:00:07.00",
+  "duration": "00:00:08.00",
   "width": 1080,
   "height": 900,
-  "frame0_difference": 2.78,
+  "frame0_difference": 1.62,
   "video": {
    "path": "/media/klippet/services-3d.mp4",
-   "bytes": 2553139,
-   "sha256": "493dba278d256e050fdebb4d55e57782e00768ce2a8c81ff2d3baa432a6c4f2a"
+   "bytes": 2684143,
+   "sha256": "2205797bf53330cf986bbbaf2c417317180a7ed4730ed2a85f0085f43d2e43f7"
   },
   "poster": {
    "path": "/media/klippet/services-3d.webp",
-   "bytes": 33670,
-   "sha256": "6b8fdd3e7b5dad2ecb153477ac5c673cb847fec8c24fd3b88778169560500516"
+   "bytes": 37790,
+   "sha256": "07ba9fedaab1805919fe19b5f09c81771e098005a122bb84bf369a1a5beb1b86"
   }
  },
  "services-3d-mobile": {
   "cuts": [
    {
-    "source": "perfume-colours.mp4",
+    "source": "libre.mp4",
     "frames": [
-     24,
-     96
+     195,
+     249
     ],
-    "crop": "1080:900:0:330"
+    "crop": "1080:900:0:500"
+   },
+   {
+    "source": "libre.mp4",
+    "frames": [
+     385,
+     427
+    ],
+    "crop": "1080:900:0:560"
    },
    {
     "source": "forest.mp4",
@@ -474,19 +490,19 @@
     "crop": "1080:900:0:190"
    }
   ],
-  "duration": "00:00:07.00",
+  "duration": "00:00:08.00",
   "width": 720,
   "height": 600,
-  "frame0_difference": 2.86,
+  "frame0_difference": 1.71,
   "video": {
    "path": "/media/klippet/services-3d-mobile.mp4",
-   "bytes": 1232668,
-   "sha256": "e010bf86fa9f95a83eb8923ac8ade45ff28dbe74b30dc61f28c27f3d5a3c5260"
+   "bytes": 1335330,
+   "sha256": "b93a35ce0010728bd1d8438431aa5e68d47e1030d0918e176f5ca79aee619483"
   },
   "poster": {
    "path": "/media/klippet/services-3d-mobile.webp",
-   "bytes": 21512,
-   "sha256": "20b7a9cb97740ccd860787eff8a862fc0c0b8590667910ab265d5719beb9a3ef"
+   "bytes": 25014,
+   "sha256": "2c8fade9184787bc6ad40b7fef9d1792ae5d3b298a3696c460d0db4446731a1a"
   }
  },
  "services-film": {

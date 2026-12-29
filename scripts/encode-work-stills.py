@@ -17,8 +17,8 @@ Each still is written twice: <id>.webp for wide screens, <id>-mobile.webp for ph
 public/media/work/provenance.json; the tests check them against src/lib/work-groups.ts.
 
 The 3D studies stand as pairs, two 4:5 halves in one 8:5 picture, cut from the 3D page's films in public/media/cgi-cases:
-the finished picture on the left and, on the right, how it is built or its stones close up. Each pair is also a loop, <id>.mp4.
-Both halves end where they began, so it goes round without a jump, and it stands on its own first frame. The forest is one film
+the finished picture on the left and, on the right, the same thing close up. Each pair is also a loop, <id>.mp4, that goes round
+without a jump or on a straight cut, and it stands on its own first frame. The forest is one film
 and stands whole, in its own scope.
 """
 from concurrent.futures import ThreadPoolExecutor
@@ -74,10 +74,12 @@ REELS = {
     'jonk-appen': 182, 'jonk-kombo': 202, 'jonk-milkshake': 132, 'jonk-chicken': 120, 'jonk-gunshot': 313,
     'jonk-kjokken': 415, 'jonk-burgerbygg': 110,
 }
-# The two halves of a pair, each with its passages in turn: (first frame, frame after the last), and True where it runs backwards.
+# The two halves of a pair, each with its passages in turn: (first frame, frame after the last), then True where it runs backwards,
+# and last, from an upright film, where its 4:5 part begins, in px from the top.
 STUDIES = {
     'forest': [('forest-wide', [(204, 336), (0, 204)])],                                           # the whole film, from the eye on the largest set
-    'perfume': [('perfume', [(0, 192)]), ('perfume-made', [(0, 129), (1, 64, True)])],             # line drawing, grey model, picture, and back
+    'libre': [('libre', [(385, 479, False, 285), (97, 194, False, 570)]),                          # the bottle among its blossoms, and from below
+              ('libre', [(195, 249, False, 340), (249, 289, False, 330), (0, 58, False, 300), (58, 97, False, 200)])],   # the gold, the stone, the letters, the chains
     'grillz': [('grillz', [(48, 192), (0, 48)]), ('grillz', [(192, 288), (192, 288, True)])],      # the set, and the stones
 }
 WIDE, PHONE = 960, 640            # films, in px across
@@ -142,8 +144,9 @@ def pair(job):
         chains = []
         for side, (_, passages) in enumerate(halves):
             chains.append(f'[{side}:v]split={len(passages)}' + ''.join(f'[{side}in{n}]' for n in range(len(passages))))
-            for n, (first, end, *back) in enumerate(passages):
-                chains.append(f"[{side}in{n}]trim=start_frame={first}:end_frame={end}{',reverse' if back else ''},setpts=N/({rate})/TB[{side}part{n}]")
+            for n, (first, end, *more) in enumerate(passages):
+                back, top = (*more, False, None)[:2]
+                chains.append(f"[{side}in{n}]trim=start_frame={first}:end_frame={end}{',reverse' if back else ''}{'' if top is None else f',crop=iw:iw*5/4:0:{top}'},setpts=N/({rate})/TB[{side}part{n}]")
             size = f'{width}:{width * 27 // 64}' if whole else f'{width // 2}:{width * 5 // 8}'
             chains.append(''.join(f'[{side}part{n}]' for n in range(len(passages))) + f'concat=n={len(passages)}:v=1:a=0,scale={size}:flags=lanczos,setsar=1,setpts=N/({rate})/TB[half{side}]')
         return ';'.join([*chains, '[half0]format=yuv420p[out]' if whole else '[half0][half1]hstack=inputs=2,format=yuv420p[out]'])
@@ -154,7 +157,7 @@ def pair(job):
     loop = OUT / f'{work}.mp4'
     run(moving, '-r', rate, '-fps_mode', 'cfr', '-frames:v', str(frames), '-c:v', 'libx264', '-preset', 'veryslow', '-crf', '23', '-maxrate', '2.4M', '-bufsize', '4.8M',
         '-profile:v', 'high', '-level:v', '4.0', '-movflags', '+faststart', str(loop))
-    record = dict(halves=[dict(source=f'cgi-cases/{film}.mp4', frames=[[first, end] if not back else [end, first] for first, end, *back in passages]) for film, passages in halves],
+    record = dict(halves=[dict(source=f'cgi-cases/{film}.mp4', frames=[[end, first] if more[:1] == [True] else [first, end] for first, end, *more in passages], **({'tops': [top for *_, top in passages]} if len(passages[0]) == 4 else {})) for film, passages in halves],
                   loop=dict(file=loop.name, frames=frames, sha256=digest(loop), bytes=loop.stat().st_size))
     for key, name, width in (('wide', work, large), ('mobile', f'{work}-mobile', phone)):
         path = OUT / f'{name}.webp'
