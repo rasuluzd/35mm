@@ -32,7 +32,7 @@ W, H, FPS = 1080, 1350, 24
 SIZES = {"": (W, H, 22), "-720": (720, 900, 24)}  # suffix: width, height, crf
 SCOPE, REEL = (1920, 810, 24), (1080, 1920, 26)
 SHAPES = {("forest-wide", ""): SCOPE, ("forest-wide", "-720"): (1280, 540, 25), ("forest-made", ""): SCOPE, ("forest-made", "-720"): (720, 1280, 26),
-          ("forest-reel", ""): REEL, ("forest-reel", "-720"): (540, 960, 28), ("shoe", ""): (1080, 1920, 23), ("shoe", "-720"): (720, 1280, 23),
+          ("forest-reel", ""): REEL, ("forest-reel", "-720"): (720, 1280, 26), ("shoe", ""): (1080, 1920, 23), ("shoe", "-720"): (720, 1280, 23),
           ("libre", ""): (1080, 1920, 21), ("libre", "-720"): (720, 1280, 23), ("lalux", ""): (1440, 1080, 20)}  # everything else is 4:5
 BACK = range(96, 1, -1)
 SWING = [*range(1, 98), *BACK]

@@ -5,7 +5,8 @@ const copy = (nb: string, en: string): Copy => ({ nb, en });
 
 export type CgiStudy = { id: "forest" | "libre" | "grillz" | "lalux"; title: Copy; alt: string };
 /** What else package.py cuts. The 3D page shows "forest-made" (the forest that fades over to its grey model and back) and "shoe"
- *  (the owner's ad for the yellow shoe). The menu and /work are cut from "forest-wide". No page shows "grillz-turn" or "forest-reel". */
+ *  (the owner's ad for the yellow shoe). The menu and /work are cut from "forest-wide". The homepage's 3D card
+ *  shows "forest-wide", and "forest-reel" on phones. No page shows "grillz-turn" or the forest in 4:5. */
 export const cgiClips = ["grillz-turn", "forest-wide", "forest-made", "forest-reel", "shoe"] as const;
 
 /** Web media from assets/cgi-cases/package.py: a full-size encode and a smaller one for phones, each with a frame-0 poster.
