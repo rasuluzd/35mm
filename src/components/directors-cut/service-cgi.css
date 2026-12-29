@@ -65,25 +65,26 @@
   .kf-site .cg-libre .cg-note { justify-items: center; gap: 18px; }
   .kf-site .cg-libre .cg-logo { flex: none; width: min(100%, 220px); }
 }
-/* Computers: the two ads side by side in one screen, the shoe wide and the perfume upright, equally high. The logos stand over the
-   films, and the colours on the outside. The films are as high as the screen lets them, or as the width does: 16/9 + 9/16 = 2.3403. */
+/* Computers: the two ads side by side, the shoe wide and the perfume upright, equally high and as large as the width lets them
+   (16/9 + 9/16 = 2.3403), but never taller than the screen. The shoe has its logo to the left over the film and its colours in a row
+   to the right; the perfume, which is narrow, has only its logo and the small line over it and its colours down the side. */
 @media (min-width: 1000px) {
-  .kf-site .cg-ads { --top: clamp(96px, 8.6vw, 150px); --side: clamp(50px, 4vw, 72px); --gap: clamp(14px, 1.3vw, 24px);
+  .kf-site .cg-ads { --pad: clamp(18px, 1.8vw, 40px); --top: clamp(108px, 8.6vw, 150px); --side: clamp(50px, 4vw, 72px); --gap: clamp(14px, 1.3vw, 24px);
     display: grid; grid-template-columns: auto auto; container-type: inline-size; background: #f3a511; }
-  .kf-site .cg-ads .cg-work { --high: min((100cqw - 4 * var(--pad) - 2 * (var(--side) + var(--gap))) / 2.3403, max(420px, 100svh - var(--kf-header) - var(--top) - var(--pad)));
-    display: grid; grid-template-rows: var(--top) auto; justify-content: center; column-gap: var(--gap); }
-  .kf-site .cg-shoe { grid-template-columns: var(--side) auto; }
-  .kf-site .cg-libre { grid-template-columns: auto var(--side); }
+  .kf-site .cg-ads .cg-work { --high: min((100cqw - 4 * var(--pad) - var(--side) - var(--gap)) / 2.3403, max(420px, 100svh - var(--kf-header) - var(--pad)));
+    display: grid; grid-template: var(--top) auto / auto; justify-content: center; }
   .kf-site .cg-ads .cg-piece { grid-row: 2; width: auto; min-width: 0; height: var(--high); margin: 0; }
-  .kf-site .cg-ads :is(.cg-brand, .cg-note) { display: contents; }
-  .kf-site .cg-ads .cg-note p { grid-row: 1; place-self: center end; font-size: clamp(14px, 1.05vw, 17px); }
-  .kf-site .cg-ads .cg-logo { grid-row: 1; place-self: center start; width: var(--logo); }
-  .kf-site .cg-shoe :is(.cg-piece, .cg-logo, .cg-note p) { grid-column: 2; }
-  .kf-site .cg-libre :is(.cg-piece, .cg-logo) { grid-column: 1; }
-  .kf-site .cg-libre .cg-note p { grid-column: 1 / -1; }
-  .kf-site .cg-ads .cg-colours { --square: var(--side); grid-row: 2; align-self: end; flex-direction: column; gap: clamp(12px, 1.2vw, 20px); font-size: clamp(11px, .78vw, 14px); }
-  .kf-site .cg-ads .cg-colours li { min-width: 0; }
-  .kf-site .cg-libre .cg-colours { grid-column: 2; }
+  .kf-site .cg-ads .cg-note p { font-size: clamp(14px, 1.05vw, 17px); }
+  .kf-site .cg-ads .cg-colours { font-size: clamp(11px, .78vw, 14px); }
+  .kf-site .cg-ads .cg-logo { flex: none; width: var(--logo); }
+  .kf-site .cg-shoe .cg-brand { container-type: inline-size; min-height: 0; }
+  .kf-site .cg-shoe .cg-colours { --square: clamp(38px, 2.9vw, 58px); gap: clamp(8px, .75vw, 16px); }
+  .kf-site .cg-ads .cg-libre { grid-template-columns: auto var(--side); column-gap: var(--gap); }
+  .kf-site .cg-libre :is(.cg-brand, .cg-note) { display: contents; }
+  .kf-site .cg-libre .cg-logo { grid-area: 1 / 1; place-self: center start; }
+  .kf-site .cg-libre .cg-note p { grid-area: 1 / 1 / auto / -1; place-self: center end; }
+  .kf-site .cg-libre .cg-colours { --square: var(--side); grid-area: 2 / 2; align-self: end; flex-direction: column; gap: clamp(12px, 1.2vw, 20px); }
+  .kf-site .cg-libre .cg-colours li { min-width: 0; }
   .kf-site .cg-logo.is-onitsuka-tiger { --logo: calc(var(--top) * 1.06); }
   .kf-site .cg-logo.is-ysl-libre { --logo: calc(var(--top) * 1.4); }
 }
