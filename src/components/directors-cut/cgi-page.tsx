@@ -16,7 +16,7 @@ import { Ask, ServiceTabs, Together, usePlace } from "./service-system";
 import "./service-cgi.css";
 
 // 3D and CGI (/services/3d-modellering): one screen at a time, each film on a ground of its own colour with its brand's logo beside
-// it. The two ads, the shoe and the perfume, share a screen. No headlines and no lines about the work (the owner's wish, 29 December 2026).
+// it. The two ads, the shoe and the perfume, share a screen. The page's name is its one large heading; no headlines and no lines about the work (the owner's wishes, 29 and 30 December 2026).
 const TYPE = "3D modelling";
 const [, libre, grillz, lalux] = cgiStudies.map(study => cgiMedia(study.id, study.alt));
 const shoe = cgiMedia("shoe", "A yellow running shoe with black stripes, close up and from every side, on a yellow ground.");
@@ -47,7 +47,7 @@ export function ModellingPage() {
     <header>
       <ServiceTabs current="3d-modellering" />
       <div className="cg-lead">
-        <h1 className="sv-name">{t("3D and CGI", "3D og CGI")}</h1>
+        <h1>{t("3D and CGI", "3D og CGI")}</h1>
         <p>{t("We make film and pictures in 3D where every detail helps you sell.", "Vi lager film og bilder i 3D der hver detalj er med på å selge.")}</p>
         <Link className="sv-go" href={`/contact?type=${encodeURIComponent(TYPE)}`}>{t("Get a quote on 3D", "Få tilbud på 3D")}<Arrow /></Link>
       </div>
