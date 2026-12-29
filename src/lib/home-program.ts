@@ -35,9 +35,9 @@ export const sitePlacements = {
   // Villain and In the Matrix, Campaign with Motionview's newspaper; 3D is the studio's own forest), then the split screen
   // (its fourth film, Pauserommet, is listed with the programme; the split screen shows another passage of it).
   "/": [...programmeFilms, "gatelys", "jonk-villain", "in-the-matrix", "the-team", "lalux", "utoya", "hoang"],
-  // The index lights one service at a time in its own work and that work's colour: Film with Ilden puster liv, Campaign with
-  // Motionview, Social with three reels side by side; its 3D is the studio's own studies.
-  "/services": ["ilden", "the-team", "jonk-gulldressen", "jonk-mathea", "jonk-bjorvika"],
+  // The index lights one service at a time, one take each: Film with Ilden puster liv, Campaign with Motionview, Social with
+  // two reels side by side; its 3D is the studio's own grillz.
+  "/services": ["ilden", "the-team", "jonk-burgerbygg", "jonk-gulldressen"],
   // Each service page shows the works in its own `examples` (src/lib/services.ts).
   "/services/film": ["savastan", "megamo", "fairlane", "ilden"],
   "/services/kampanje": ["jonk-sheriff", "jonk-oskar-mathea", "jonk-oskar", "jonk-mathea", "jonk-smakstest", "jonk-brasil", "jonk-premien", "texyy", "jonk-mal", "jonk-apent", "pakken", "the-team"],
