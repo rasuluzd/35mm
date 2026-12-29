@@ -125,8 +125,17 @@ test("the service cards and the service pages play the loops cut for them", () =
   const reached = [...film.matchAll(/from: (\d+)/g)].map(match => Number(match[1])); const frames = Number(film.match(/FRAMES = (\d+)/)[1]);
   assert.equal(frames, videoFrames(records[scene].video.path), "the film page's scene length");
   assert.ok(reached[0] === 0 && [...reached, frames].every((from, index, all) => !index || from > all[index - 1]), "the script's lines come in the scene's order");
-  // The services page cuts on just before a loop ends, so it must know how long each one is.
-  assert.deepEqual([...page("services-index.tsx").matchAll(/seconds: ([\d.]+)/g)].map(match => Number(match[1])), stage.map(name => Number(records[name].duration.slice(6))), "the services page's loop lengths");
+  // The services page is calm: a loop there takes one unbroken run of frames from each film it shows, so it never cuts.
+  // Run slower each frame lasts longer, and run back again every frame but the two ends comes twice.
+  for (const name of stage) {
+    const { cuts, slow = 1, back = false, video } = records[name]; const lengths = new Set();
+    for (const source of new Set(cuts.map(cut => cut.source))) {
+      const run = cuts.filter(cut => cut.source === source).map(cut => cut.frames).sort((a, b) => a[0] - b[0]);
+      assert.ok(run.every(([first], index) => !index || first === run[index - 1][1]), `${name}: a cut in ${source}`);
+      const taken = slow * (run.at(-1)[1] - run[0][0] - 1) + 1; lengths.add(back ? 2 * taken - 2 : taken);
+    }
+    assert.deepEqual([...lengths], [videoFrames(video.path)], `${name}: frames`);
+  }
   for (const name of [...cards, ...stage, scene, ...feed].flatMap(item => [item, `${item}-mobile`])) {
     const record = records[name];
     assert.deepEqual([record.video.path, record.poster.path], [`/media/klippet/${name}.mp4`, `/media/klippet/${name}.webp`], `${name}: paths`);
