@@ -15,10 +15,13 @@
 /* A work's words: the line, and at the foot what it is good for. */
 .kf-site .cg-words { display: grid; gap: 20px; padding: 40px var(--sv-gutter) 32px; }
 .kf-site .cg-words h2 { font-size: 15vw; line-height: .86; letter-spacing: -.024em; }
-.kf-site .cg-foot { display: grid; gap: 16px; }
+.kf-site .cg-foot { display: grid; gap: clamp(24px, 2.2vw, 36px); }
 .kf-site .cg-foot > p:first-child, .kf-site .cg-forest .sv-head p { max-width: 22em; font-size: clamp(18px, 1.7vw, 27px); font-weight: 500; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
-.kf-site .cg-credit { font-size: 13px; font-variant-numeric: tabular-nums; }
-.kf-site .cg-credit strong { margin-right: 12px; font-family: var(--font-display), sans-serif; font-size: 19px; font-weight: 600; text-transform: uppercase; }
+/* The brand's logo with "Spec ad" beside it. The two logos have different shapes, so each has a height of its own and they weigh the same. */
+.kf-site .cg-credit { display: flex; align-items: center; gap: 16px; font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
+.kf-site .cg-credit img { width: auto; height: var(--logo); }
+.kf-site .cg-credit.is-onitsuka-tiger { --logo: clamp(76px, 6.4vw, 112px); }
+.kf-site .cg-credit.is-ysl-libre { --logo: clamp(60px, 5vw, 88px); }
 
 /* The shoe: the film's own yellow, so on its last card the picture and the page are one. The film stands whole. */
 .kf-site .cg-shoe { background: #f3a511; color: var(--black); }
