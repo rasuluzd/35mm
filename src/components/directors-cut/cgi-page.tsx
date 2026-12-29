@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { cgiMedia, cgiStudies } from "@/lib/cgi";
 import { originalFilm } from "@/lib/original-films";
 import type { MediaAsset } from "@/lib/projects";
@@ -29,12 +29,16 @@ function Piece({ media, sizes, priority = false }: { media: MediaAsset; sizes: s
   return <div className="cg-piece" data-preview-slot={slot}><MotionMedia media={media} active={active} priority={priority} className="sv-media" sizes={sizes} /></div>;
 }
 
-/** Whose a film is, by the brand's own logo, and one small line: beside the film, or over it on narrow screens. */
-function Brand({ logo, name, width, height, children }: { logo: string; name: string; width: number; height: number; children: ReactNode }) {
+/** Whose a film is, by the brand's own logo, one small line and the film's three colours: beside the film, or over it on narrow screens. */
+function Brand({ logo, name, width, height, colours, children }: { logo: string; name: string; width: number; height: number; colours?: string[]; children: ReactNode }) {
+  const { t } = useLanguage();
   return <div className="cg-brand">
     {/* eslint-disable-next-line @next/next/no-img-element -- a vector, which next/image has nothing to do with */}
     <h2 className={`cg-logo is-${logo}`}><img src={`/brand/${logo}.svg`} alt={name} width={width} height={height} /></h2>
-    <p>{children}</p>
+    <div className="cg-note">
+      <p>{children}</p>
+      {colours && <ul className="cg-colours" aria-label={t("The film's colours", "Fargene i filmen")}>{colours.map(colour => <li key={colour} style={{ "--colour": colour } as CSSProperties}>{colour}</li>)}</ul>}
+    </div>
   </div>;
 }
 
@@ -52,11 +56,11 @@ export function ModellingPage() {
 
     <Together className="cg-ads">
       <section className="cg-work cg-shoe">
-        <Brand logo="onitsuka-tiger" name="Onitsuka Tiger" width={100} height={63}>Spec ad · 0:15</Brand>
+        <Brand logo="onitsuka-tiger" name="Onitsuka Tiger" width={100} height={63} colours={["#F3A511", "#F6F1EA", "#1C1918"]}>Spec ad · 0:15</Brand>
         <Piece media={shoe} sizes={UPRIGHT} />
       </section>
       <section className="cg-work cg-libre">
-        <Brand logo="ysl-libre" name="Libre, Yves Saint Laurent" width={1000} height={400}>Spec ad · 0:24</Brand>
+        <Brand logo="ysl-libre" name="Libre, Yves Saint Laurent" width={1000} height={400} colours={["#E3CDB4", "#C9A459", "#2D1B10"]}>Spec ad · 0:24</Brand>
         <Piece media={libre} sizes={UPRIGHT} />
       </section>
     </Together>
