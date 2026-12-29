@@ -8,7 +8,7 @@
 #   forest                     14 s: a 4:5 part of the scope film: the pile of sets
 #   shoe                       14.6 s: the ad for the yellow shoe, the owner's own edit, upright and whole up to its logo
 #   libre                      24 s: the ad for the perfume, the owner's own edit, upright and whole
-#   lalux                      17 s: three effects from the film made for Lalux, one after the other
+#   lalux                      17 s: three effects from the film made for Lalux, one after the other, in the film's whole 4:3 picture; phones get a 4:5 part
 # Each as <name>.mp4 and <name>-720.mp4, with a poster checked against the video's decoded frame 0.
 # python package.py [name ...]      with numpy and Pillow; ffmpeg on the PATH, or imageio_ffmpeg
 import hashlib
@@ -33,17 +33,19 @@ SIZES = {"": (W, H, 22), "-720": (720, 900, 24)}  # suffix: width, height, crf
 SCOPE, REEL = (1920, 810, 24), (1080, 1920, 26)
 SHAPES = {("forest-wide", ""): SCOPE, ("forest-wide", "-720"): (1280, 540, 25), ("forest-made", ""): SCOPE, ("forest-made", "-720"): (720, 1280, 26),
           ("forest-reel", ""): REEL, ("forest-reel", "-720"): (540, 960, 28), ("shoe", ""): (1080, 1920, 23), ("shoe", "-720"): (720, 1280, 23),
-          ("libre", ""): (1080, 1920, 21), ("libre", "-720"): (720, 1280, 23)}  # everything else is 4:5
+          ("libre", ""): (1080, 1920, 21), ("libre", "-720"): (720, 1280, 23), ("lalux", ""): (1440, 1080, 20)}  # everything else is 4:5
 BACK = range(96, 1, -1)
 SWING = [*range(1, 98), *BACK]
 FRAMES = {study: [(f"{study}-hero", f) for f in SWING] for study in ("grillz",)}
 FRAMES["grillz"] += [("grillz-macro", f) for f in range(101, 197)]
 FRAMES["grillz-turn"] = [("grillz-hero", f) for f in SWING]
-# Lalux: runs of frames in the delivered film, each with the 4:5 part of the picture that is shown. The outfit that changes in a
+# Lalux: runs of frames in the film, whole from the site's own copy of it. Phones get the 4:5 part named here, cut from the delivered
+# film, which was not on the PC on 29 December 2026; without it the phone's file is left as it is. The outfit that changes in a
 # spin, the ring out of the dark (its engraving stands further right), and the road sign from where the camera has found focus.
 FILM = os.path.expanduser("~/Downloads/uten ai.mp4")
 EFFECTS = [(165, 271, "1728:2160:720:0"), (526, 619, "1728:2160:576:0"), (619, 632, "1728:2160:706:0"), (632, 638, "1728:2160:576:0"),
            (734, 918, "1104:1380:1024:270")]
+LALUX = [(os.path.join(OUT, "..", "films", "lalux-full.mp4"), first, end, "1440:1080:0:0") for first, end in ((165, 271), (526, 638), (734, 918))]
 # The forest: the owner graded the two films forest/ makes and gave them their move. The camera goes slowly in, and in the last
 # three frames it snaps back to where it began, so it goes round. The page shows them whole and in their own order. The 4:5 part
 # is as long, but begins where the picture is strongest: on the eye.
@@ -55,7 +57,7 @@ PILE = "864:1080:853:0"
 SHOE = [(os.path.expanduser("~/OneDrive/Skrivebord/onitsuka tiger/homie.mov"), 0, 350, "1080:1920:0:0")]
 # The perfume ad: the owner's edit and grade of our own renders, in 4K. It ends on its name and goes straight round to the first shot.
 LIBRE = [(os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/LIBRE2.mov"), 0, 577, "2160:3840:0:0")]
-EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE, "libre": LIBRE}  # -720: another cut for phones
+EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE, "libre": LIBRE, "lalux": LALUX}  # -720: another cut for phones
 # The film fades over to its grey model at two seconds and back to itself at five (the owner's wish, 27 December 2026). forest/model.py
 # renders the model picture for picture, numbered as the film, so the one lies exactly under the other all through the fade.
 MODEL = {"forest-made": "forest-model", "forest-made-720": "forest-model-reel"}
@@ -94,11 +96,12 @@ def encode(name, suffix):
     width, height, crf = SHAPES.get((name, suffix)) or SIZES[suffix]
     crf += LEANER.get(name, 0)
     out = os.path.join(OUT, f"{name}{suffix}")
-    frames = pictures(name + suffix if name + suffix in EDITS else name)
+    cut = name + suffix if name + suffix in (*EDITS, "lalux-720") else name
+    frames = pictures(cut)
     first = next(frames)
     # aq-mode 3 keeps the dark gradients from banding.
     # The colours are BT.709 and say so, or browsers guess and the picture shifts when it takes over from its poster.
-    run = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % first.size, "-r", "24000/1001" if name in EDITS else str(FPS), "-i", "-",
+    run = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % first.size, "-r", "24000/1001" if cut in EDITS else str(FPS), "-i", "-",
                             "-vf", f"scale={width}:{height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709", "-pix_fmt", "yuv420p",
                             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                             "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-aq-mode", "3", "-profile:v", "high", "-level:v", "4.0",
@@ -120,9 +123,12 @@ def encode(name, suffix):
     print(f"{name}{suffix}", os.path.getsize(out + ".mp4") // 1024, "KB, poster off by", round(difference, 2), flush=True)
 
 
-for name in sys.argv[1:] or [*FRAMES, *(name for name in EDITS if not name.endswith("-720")), "lalux"]:
+for name in sys.argv[1:] or [*FRAMES, *(name for name in EDITS if not name.endswith("-720"))]:
     for suffix in SIZES:
-        encode(name, suffix)
+        if name + suffix == "lalux-720" and not os.path.exists(FILM):
+            print("lalux-720 is left as it is: the delivered film is not here")
+        else:
+            encode(name, suffix)
 files = {}
 for file in sorted(os.listdir(OUT)):
     if file.endswith((".mp4", ".webp")):
