@@ -1,7 +1,7 @@
 # The forest as a grey model, for the seconds in which the film on the 3D page fades over to it.
 # Every picture is the film's own: the same camera on the same frame, framed as the owner's slow move in shows it there, so the
 # model lies exactly under the film. Leaves and needles keep their own shapes, and the distance goes into the page's colour.
-# blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- <out> <samples> <pictures of the film: 49-135, or 49,135,50-134>
+# blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- <out> <samples> <pictures of the film: 25-111, or 25,111,26-110>
 # An r in front of the pictures is the upright film. Pictures that are there already are left alone.
 import os
 import sys

@@ -37,11 +37,11 @@ Blender 5.3 with an OptiX card, ffmpeg on the PATH, Python with numpy, Pillow an
    ```
 
 8. The owner graded both films, gave them a slow move in and a snap back, and saved them as `SKOG MASTER 2.mov` and `SKOG MASTER REEL.mov`. Those edits are what the site shows.
-9. On the 3D page the film fades over to its grey model at two seconds, and back at five. `model.py` renders the model picture for picture: the same cameras on the same frames, framed as the owner's move shows them there, so it lies exactly under the film. The needles, the leaves and the moss keep their shapes, bark, stone and earth keep their relief, and everything else is plain clay:
+9. On the 3D page the film fades over to its grey model at one second, and back at four. `model.py` renders the model picture for picture: the same cameras on the same frames, framed as the owner's move shows them there, so it lies exactly under the film. The needles, the leaves and the moss keep their shapes, bark, stone and earth keep their relief, and everything else is plain clay:
 
    ```
-   blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- ../render/forest-model 64 49-135
-   blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- ../render/forest-model-reel 64 r49-135
+   blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- ../render/forest-model 64 25-111
+   blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- ../render/forest-model-reel 64 r25-111
    ```
 
    Then `python ../package.py forest-wide forest-made forest-reel forest` cuts everything.
