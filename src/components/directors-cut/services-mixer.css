@@ -22,13 +22,13 @@
 .kf-site .sm-all svg { width: 18px; height: 18px; }
 
 /* Two rows on wide screens; widths follow the shapes, so the pictures in a row share a height: Film beside two reels
-   (16:9 + 9:16 + 9:16), Campaign beside 3D (5:4 + 4:5). */
+   (16:9 + 9:16 + 9:16), Campaign beside the forest (5:4 + 64:27). */
 .kf-site .sm-cards { display: flex; flex-wrap: wrap; gap: 28px var(--sm-gap); margin: 0; padding: 0; list-style: none; }
 .kf-site .sm-card { min-width: 0; }
 .kf-site .sm-card-film { width: calc((100% - 2 * var(--sm-gap)) * 1.7778 / 2.9028); }
 .kf-site .sm-card-sosialt { width: calc((100% - 2 * var(--sm-gap)) * 1.125 / 2.9028 + var(--sm-gap)); }
-.kf-site .sm-card-kampanje { width: calc((100% - var(--sm-gap)) * 1.25 / 2.05); }
-.kf-site .sm-card-cgi { width: calc((100% - var(--sm-gap)) * .8 / 2.05); }
+.kf-site .sm-card-kampanje { width: calc((100% - var(--sm-gap)) * 1.25 / 3.6204); }
+.kf-site .sm-card-cgi { width: calc((100% - var(--sm-gap)) * 2.3704 / 3.6204); }
 .kf-site .sm-card-link { display: grid; gap: 14px; color: inherit; }
 .kf-site .sm-card-pictures { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--sm-gap); }
 .kf-site .sm-card-picture { position: relative; aspect-ratio: var(--ratio); overflow: hidden; background: #0b1416; }
@@ -57,14 +57,13 @@
   .kf-site .sm-card-link:hover .sm-card-go { background: #fff; border-color: #fff; color: #0b1416; }
 }
 
-/* Phones and tablets: one column. Wide cards put the text under the picture, tall cards beside it. */
+/* Phones and tablets: one column, with the text under the picture. */
 @media (max-width: 899px) {
   .kf-site .sm { padding: 44px var(--sm-gutter) 52px; }
   .kf-site .sm-head { margin-bottom: 20px; }
   .kf-site .sm-cards { display: grid; gap: 26px; }
   .kf-site .sm-card:is(.sm-card-film, .sm-card-sosialt, .sm-card-kampanje, .sm-card-cgi) { width: auto; }
-  .kf-site .sm-card[data-shape="tall"] .sm-card-link { grid-template-columns: 52% minmax(0, 1fr); align-items: end; gap: 16px; }
-  .kf-site .sm-card[data-shape="tall"] .sm-card-text { padding-right: 0; padding-bottom: 50px; }
-  .kf-site .sm-card[data-shape="tall"] .sm-card-go { top: auto; bottom: 0; left: 0; }
   .kf-site .sm-card-text h3 { font-size: clamp(34px, 9vw, 44px); }
 }
+/* Where MotionMedia takes the phone's file, the forest is upright. */
+@media (max-width: 700px) { .kf-site .sm-card-cgi .sm-card-picture { aspect-ratio: 9 / 16; } }
