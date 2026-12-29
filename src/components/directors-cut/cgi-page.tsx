@@ -24,10 +24,10 @@ function Piece({ media, sizes, priority = false }: { media: MediaAsset; sizes: s
   return <div className="cg-piece" data-preview-slot={slot}><MotionMedia media={media} active={active} priority={priority} className="sv-media" sizes={sizes} /></div>;
 }
 
-/** Whose product the film is about, by the brand's own logo, and that nobody ordered it: "Spec ad" stands beside the logo. */
-function SpecAd({ logo, brand, width, height, length }: { logo: string; brand: string; width: number; height: number; length: string }) {
+/** Whose the work is, by the brand's own logo. The two ads nobody ordered say so: "Spec ad" stands beside the logo. */
+function Brand({ logo, name, width, height, specAd }: { logo: string; name: string; width: number; height: number; specAd?: string }) {
   // eslint-disable-next-line @next/next/no-img-element -- a vector, which next/image has nothing to do with
-  return <p className={`cg-credit is-${logo}`}><img src={`/brand/${logo}.svg`} alt={brand} width={width} height={height} />Spec ad · {length}</p>;
+  return <p className={`cg-credit is-${logo}`}><img src={`/brand/${logo}.svg`} alt={name} width={width} height={height} />{specAd && <>Spec ad · {specAd}</>}</p>;
 }
 
 export function ModellingPage() {
@@ -46,28 +46,28 @@ export function ModellingPage() {
     <section className="cg-shoe">
       <div className="cg-words">
         <h2>{t("The product", "Produktet")} <br />{t("plays the lead.", "i hovedrollen.")}</h2>
-        <div className="cg-foot"><p>{t("Shape, material and light do the selling.", "Form, materiale og lys gjør salgsjobben.")}</p><SpecAd logo="onitsuka-tiger" brand="Onitsuka Tiger" width={100} height={63} length="0:15" /></div>
+        <div className="cg-foot"><p>{t("Shape, material and light do the selling.", "Form, materiale og lys gjør salgsjobben.")}</p><Brand logo="onitsuka-tiger" name="Onitsuka Tiger" width={100} height={63} specAd="0:15" /></div>
       </div>
       <Piece media={shoe} sizes="(max-width: 699px) 100vw, 34vw" />
     </section>
 
     <section className="cg-forest">
       <Piece media={forest} sizes="100vw" />
-      <div className="sv-head"><h2>{t("The mood is set.", "Stemningen sitter.")}</h2><p>{t("A world of its own for your brand, down to the last twig.", "Et eget univers for merket deres, ned til minste kvist.")}</p></div>
+      <div className="sv-head"><h2>{t("The mood is set.", "Stemningen sitter.")}</h2><p>{t("A world of its own for your brand, down to the last twig.", "Et eget univers for merket deres, ned til minste kvist.")}</p><Brand logo="ddv" name="DDV" width={1000} height={427} /></div>
     </section>
 
     <section className="cg-libre">
       <Piece media={libre} sizes="(max-width: 699px) 100vw, 34vw" />
       <div className="cg-words">
         <h2>{t("You can almost", "Du kjenner")} <br />{t("smell it.", "duften.")}</h2>
-        <div className="cg-foot"><p>{t("Gold, glass and blossom, so close that people want the bottle.", "Gull, glass og blomster, så nært at folk får lyst på flasken.")}</p><SpecAd logo="ysl-libre" brand="Libre, Yves Saint Laurent" width={1000} height={400} length="0:24" /></div>
+        <div className="cg-foot"><p>{t("Gold, glass and blossom, so close that people want the bottle.", "Gull, glass og blomster, så nært at folk får lyst på flasken.")}</p><Brand logo="ysl-libre" name="Libre, Yves Saint Laurent" width={1000} height={400} specAd="0:24" /></div>
       </div>
     </section>
 
     <section className="cg-lalux">
       <div className="cg-words">
         <h2>{t("Play it", "Spol")} <br />{t("again.", "tilbake.")}</h2>
-        <div className="cg-foot"><p>{t("Effects people want to see twice. Here in the commercial for Lalux.", "Effekter folk vil se to ganger. Her i reklamefilmen for Lalux.")}</p></div>
+        <div className="cg-foot"><p>{t("Effects people want to see twice. Here in the commercial for Lalux.", "Effekter folk vil se to ganger. Her i reklamefilmen for Lalux.")}</p><Brand logo="lalux" name="Lalux" width={969} height={640} /></div>
       </div>
       <Frame id="lalux" media={lalux} sizes="(max-width: 699px) 100vw, 44vw" />
     </section>
