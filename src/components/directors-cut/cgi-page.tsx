@@ -54,6 +54,9 @@ export function ModellingPage() {
       </div>
     </header>
 
+    {/* The film alone: the owner wanted no words and no logo on the forest. */}
+    <section className="cg-forest"><Piece media={forest} sizes="100vw" /></section>
+
     <Together className="cg-ads">
       <section className="cg-work cg-shoe">
         <Brand logo="onitsuka-tiger" name="Onitsuka Tiger" width={100} height={63} colours={["#F3A511", "#F6F1EA", "#1C1918"]}>Spec ad · 0:15</Brand>
@@ -64,9 +67,6 @@ export function ModellingPage() {
         <Piece media={libre} sizes={UPRIGHT} />
       </section>
     </Together>
-
-    {/* The film alone: the owner wanted no words and no logo on the forest. */}
-    <section className="cg-forest"><Piece media={forest} sizes="100vw" /></section>
 
     <section className="cg-work cg-lalux">
       <Brand logo="lalux" name="Lalux" width={969} height={640}><Link href={workPath("lalux")}>{t("See the film", "Se filmen")} · {film.duration}</Link></Brand>
