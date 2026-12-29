@@ -5,14 +5,13 @@
 /* A pixel over the edge on every side, or the browser draws a dark hairline where a video ends between two pixels. */
 .kf-site .cg-piece .sv-media.motion-media { inset: -1px; width: auto; height: auto; background: none; }
 
-/* The opening: the piece stands in the page's own dark, with no edge round it. */
-.kf-site .cg-open { position: relative; padding: 16px var(--sv-gutter) 26px; }
-.kf-site .cg-open .cg-piece { --down: linear-gradient(transparent, #000 14%, #000 66%, transparent 98%); margin: 6px calc(-1 * var(--sv-gutter)) 0; aspect-ratio: 1; -webkit-mask: var(--down); mask: var(--down); }
-.kf-site .cg-open .sv-media.motion-media :is(img, video) { object-position: 50% 32%; }
-.kf-site .cg-open .sv-name { position: absolute; z-index: 1; top: 16px; }
-.kf-site .cg-lead { position: relative; display: grid; gap: 6px; }
-.kf-site .cg-lead p { font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
+/* The opening is one line over the first film: the page's name, what we do and the way to a quote. */
+.kf-site .cg-lead { display: grid; padding: 14px var(--sv-gutter) 12px; }
+.kf-site .cg-lead p { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
 .kf-site .cg-lead .sv-go { width: fit-content; min-height: 44px; font-size: 16px; white-space: nowrap; }
+/* The grillz close the page in its own dark, with no edge round them. */
+.kf-site .cg-grillz .cg-piece { --down: linear-gradient(transparent, #000 14%, #000 82%, transparent 98%); aspect-ratio: 1; -webkit-mask: var(--down); mask: var(--down); }
+.kf-site .cg-grillz .sv-media.motion-media :is(img, video) { object-position: 50% 32%; }
 
 /* On narrow screens the logo stands over its film, with the small line at the other end. An upright film is never taller than the screen. */
 .kf-site .cg-work { padding: 0 var(--pad) var(--pad); }
@@ -47,11 +46,9 @@
 
 @media (min-width: 701px) {
   .kf-site .cg-page { --pad: clamp(20px, 2.7vw, 52px); }
-  .kf-site .cg-open { height: clamp(460px, calc(100svh - var(--kf-header) - 48px), 56vw); padding: 0; }
-  .kf-site .cg-open .cg-piece { --side: linear-gradient(90deg, transparent, #000 22% 78%, transparent); position: absolute; inset: 0; width: 70%; margin: 0 auto; aspect-ratio: auto; -webkit-mask: var(--down), var(--side); -webkit-mask-composite: source-in; mask: var(--down), var(--side); mask-composite: intersect; }
-  .kf-site .cg-open .sv-name { left: var(--sv-gutter); }
-  .kf-site .cg-lead { position: absolute; inset: auto var(--sv-gutter) clamp(16px, 2vw, 34px); grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 32px; }
-  .kf-site .cg-lead p { max-width: 21em; font-size: clamp(18px, 1.6vw, 26px); }
+  .kf-site .cg-lead { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 2.4vw, 44px); min-height: 60px; padding-block: 4px; }
+  .kf-site .cg-lead p { margin: 0; font-size: clamp(16px, 1.25vw, 21px); }
+  .kf-site .cg-grillz .cg-piece { --side: linear-gradient(90deg, transparent, #000 22% 78%, transparent); width: 70%; height: clamp(460px, calc(100svh - var(--kf-header)), 56vw); margin: 0 auto; aspect-ratio: auto; -webkit-mask: var(--down), var(--side); -webkit-mask-composite: source-in; mask: var(--down), var(--side); mask-composite: intersect; }
   .kf-site .cg-work .cg-piece { width: 100%; }
   .kf-site .cg-shoe .cg-piece { aspect-ratio: 16 / 9; }
   .kf-site .cg-lalux .cg-piece { aspect-ratio: 4 / 3; }
