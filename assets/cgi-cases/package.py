@@ -3,7 +3,7 @@
 #                              the stones up close
 #   grillz-turn                8 s: the swing alone
 #   forest-wide                14 s: the television sets in the forest (forest/), the owner's own edit of the film, whole and in scope
-#   forest-made                14 s: the same, which fades over to its grey model at two seconds and back at five; phones get the owner's upright edit
+#   forest-made                14 s: the same, which fades over to its grey model at one second and back at four; phones get the owner's upright edit
 #   forest-reel                14 s: the upright edit alone, whole
 #   forest                     14 s: a 4:5 part of the scope film: the pile of sets
 #   shoe                       14.6 s: the ad for the yellow shoe, the owner's own edit, upright and whole up to its logo
@@ -58,10 +58,11 @@ SHOE = [(os.path.expanduser("~/OneDrive/Skrivebord/onitsuka tiger/homie.mov"), 0
 # The perfume ad: the owner's edit and grade of our own renders, in 4K. It ends on its name and goes straight round to the first shot.
 LIBRE = [(os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/LIBRE2.mov"), 0, 577, "2160:3840:0:0")]
 EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE, "libre": LIBRE, "lalux": LALUX}  # -720: another cut for phones
-# The film fades over to its grey model at two seconds and back to itself at five (the owner's wish, 27 December 2026). forest/model.py
+# The film fades over to its grey model at one second and back to itself at four: the owner wanted both a little sooner than the
+# two and five seconds they first had. forest/model.py
 # renders the model picture for picture, numbered as the film, so the one lies exactly under the other all through the fade.
 MODEL = {"forest-made": "forest-model", "forest-made-720": "forest-model-reel"}
-OVER, HOME, FADE = 48, 120, 16  # the picture where each fade begins, and how many pictures it takes
+OVER, HOME, FADE = 24, 96, 16  # the picture where each fade begins, and how many pictures it takes
 LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 6}  # crf steps up: stones that glitter and moss from edge to edge make heavy files, and nobody sees these
 
 
