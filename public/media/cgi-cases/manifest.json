@@ -172,12 +172,12 @@
    "sha256": "f09e809b83a409c9a441fd164dd7925f3e8ab6b8edbd4c253962c6bd709cbd4c"
   },
   "shoe.mp4": {
-   "bytes": 8519639,
-   "sha256": "8d8cc5de54ee8179e92530ab9d729b080c332154d655030eccbd568f9b92a1a4"
+   "bytes": 4827768,
+   "sha256": "c0ca8ac326166186013192eca428db4017fc5c9d0878434cb0673d6c948a9d4e"
   },
   "shoe.webp": {
-   "bytes": 165558,
-   "sha256": "8beaaed96e19618d67bea841c5583c26c6b5324397619f1bbb8bb97897c24b43"
+   "bytes": 108422,
+   "sha256": "7dd299730a14529c0ac74f8ffc598581d4f49f81e17c3bce9d8f2ad9189d5b7f"
   }
  }
 }

@@ -21,7 +21,6 @@ const TYPE = "3D modelling";
 const [, libre, grillz, lalux] = cgiStudies.map(study => cgiMedia(study.id, study.alt));
 const shoe = cgiMedia("shoe", "A yellow running shoe with black stripes, close up and from every side, on a yellow ground.");
 const forest = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.");
-const UPRIGHT = "(max-width: 700px) 100vw, 46vw";
 
 /** One film as a picture in the page. Two that share a row play together. */
 function Piece({ media, sizes, priority = false }: { media: MediaAsset; sizes: string; priority?: boolean }) {
@@ -60,11 +59,11 @@ export function ModellingPage() {
     <Together className="cg-ads">
       <section className="cg-work cg-shoe">
         <Brand logo="onitsuka-tiger" name="Onitsuka Tiger" width={100} height={63} colours={["#F3A511", "#F6F1EA", "#1C1918"]}>Spec ad · 0:15</Brand>
-        <Piece media={shoe} sizes={UPRIGHT} />
+        <Piece media={shoe} sizes="(max-width: 999px) 100vw, 70vw" />
       </section>
       <section className="cg-work cg-libre">
         <Brand logo="ysl-libre" name="Libre, Yves Saint Laurent" width={1000} height={400} colours={["#E3CDB4", "#C9A459", "#2D1B10"]}>Spec ad · 0:24</Brand>
-        <Piece media={libre} sizes={UPRIGHT} />
+        <Piece media={libre} sizes="(max-width: 700px) 100vw, (max-width: 999px) 54vw, 24vw" />
       </section>
     </Together>
 
