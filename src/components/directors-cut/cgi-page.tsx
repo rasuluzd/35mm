@@ -36,7 +36,7 @@ function Brand({ logo, name, width, height, colours, children }: { logo: string;
     <h2 className={`cg-logo is-${logo}`}><img src={`/brand/${logo}.svg`} alt={name} width={width} height={height} /></h2>
     <div className="cg-note">
       <p>{children}</p>
-      {colours && <ul className="cg-colours" aria-label={t("The film's colours", "Fargene i filmen")}>{colours.map(colour => <li key={colour} style={{ "--colour": colour } as CSSProperties}>{colour}</li>)}</ul>}
+      {colours && <div className="cg-colours" role="img" aria-label={t("The film's colours", "Fargene i filmen")}>{colours.map(colour => <i key={colour} style={{ "--colour": colour } as CSSProperties} />)}</div>}
     </div>
   </div>;
 }
@@ -46,15 +46,15 @@ export function ModellingPage() {
   return <SiteFrame className="sv-page cg-page" invite={false}>
     <header>
       <ServiceTabs current="3d-modellering" />
-      <div className="cg-open">
-        <Piece media={grillz} sizes="(max-width: 700px) 100vw, 66vw" priority />
+      <div className="cg-lead">
         <h1 className="sv-name">{t("3D and CGI", "3D og CGI")}</h1>
-        <div className="cg-lead"><p>{t("We make film and pictures in 3D where every detail helps you sell.", "Vi lager film og bilder i 3D der hver detalj er med på å selge.")}</p><Link className="sv-go" href={`/contact?type=${encodeURIComponent(TYPE)}`}>{t("Get a quote on 3D", "Få tilbud på 3D")}<Arrow /></Link></div>
+        <p>{t("We make film and pictures in 3D where every detail helps you sell.", "Vi lager film og bilder i 3D der hver detalj er med på å selge.")}</p>
+        <Link className="sv-go" href={`/contact?type=${encodeURIComponent(TYPE)}`}>{t("Get a quote on 3D", "Få tilbud på 3D")}<Arrow /></Link>
       </div>
     </header>
 
     {/* The film alone: the owner wanted no words and no logo on the forest. */}
-    <section className="cg-forest"><Piece media={forest} sizes="100vw" /></section>
+    <section className="cg-forest"><Piece media={forest} sizes="100vw" priority /></section>
 
     <Together className="cg-ads">
       <section className="cg-work cg-shoe">
@@ -74,6 +74,8 @@ export function ModellingPage() {
         <PlayDisc size="small" className="sv-frame-play play-disc-hover" />
       </FilmTrigger>
     </section>
+
+    <section className="cg-grillz"><Piece media={grillz} sizes="(max-width: 700px) 100vw, 66vw" /></section>
 
     <Ask type={TYPE} title={t("What does 3D cost?", "Hva koster 3D?")}>
       <p>{t("The price follows how much there is to make, and how long the film should be.", "Prisen følger hvor mye som skal lages, og hvor lang filmen skal være.")}</p>
