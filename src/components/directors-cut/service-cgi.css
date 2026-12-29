@@ -5,9 +5,10 @@
 /* A pixel over the edge on every side, or the browser draws a dark hairline where a video ends between two pixels. */
 .kf-site .cg-piece .sv-media.motion-media { inset: -1px; width: auto; height: auto; background: none; }
 
-/* The opening is one line over the first film: the page's name, what we do and the way to a quote. */
-.kf-site .cg-lead { display: grid; padding: 14px var(--sv-gutter) 12px; }
-.kf-site .cg-lead p { margin-top: 10px; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
+/* The opening over the first film: the page's name, as wide as a phone and large beside the rest on wider screens, what we do and the way to a quote. */
+.kf-site .cg-lead { display: grid; padding: 16px var(--sv-gutter) 12px; }
+.kf-site .cg-lead h1 { font-size: clamp(76px, 26vw, 150px); line-height: .8; letter-spacing: -.02em; white-space: nowrap; }
+.kf-site .cg-lead p { margin-top: 18px; font-size: 18px; font-weight: 500; line-height: 1.3; letter-spacing: -.01em; text-wrap: balance; }
 .kf-site .cg-lead .sv-go { width: fit-content; min-height: 44px; font-size: 16px; white-space: nowrap; }
 /* The grillz close the page in its own dark, with no edge round them. */
 .kf-site .cg-grillz .cg-piece { --down: linear-gradient(transparent, #000 14%, #000 82%, transparent 98%); aspect-ratio: 1; -webkit-mask: var(--down); mask: var(--down); }
@@ -46,8 +47,10 @@
 
 @media (min-width: 701px) {
   .kf-site .cg-page { --pad: clamp(20px, 2.7vw, 52px); }
-  .kf-site .cg-lead { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(20px, 2.4vw, 44px); min-height: 60px; padding-block: 4px; }
-  .kf-site .cg-lead p { margin: 0; font-size: clamp(16px, 1.25vw, 21px); }
+  .kf-site .cg-lead { grid-template: auto auto / minmax(0, 1fr) auto; align-content: end; column-gap: 32px; padding-block: clamp(14px, 1.4vw, 28px) clamp(18px, 1.8vw, 36px); }
+  .kf-site .cg-lead h1 { grid-row: 1 / 3; align-self: end; font-size: clamp(88px, 10.4vw, 220px); }
+  .kf-site .cg-lead p { max-width: 14em; margin: 0; align-self: end; font-size: clamp(16px, 1.25vw, 21px); }
+  .kf-site .cg-lead .sv-go { grid-column: 2; margin-bottom: -10px; }
   .kf-site .cg-grillz .cg-piece { --side: linear-gradient(90deg, transparent, #000 22% 78%, transparent); width: 70%; height: clamp(460px, calc(100svh - var(--kf-header)), 56vw); margin: 0 auto; aspect-ratio: auto; -webkit-mask: var(--down), var(--side); -webkit-mask-composite: source-in; mask: var(--down), var(--side); mask-composite: intersect; }
   .kf-site .cg-work .cg-piece { width: 100%; }
   .kf-site .cg-shoe .cg-piece { aspect-ratio: 16 / 9; }
