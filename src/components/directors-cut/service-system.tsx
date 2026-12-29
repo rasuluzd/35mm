@@ -48,7 +48,7 @@ export function Together({ className = "", style, children }: { className?: stri
   return <Group.Provider value={group}><div className={className} style={style} data-preview-slot={group.slot}>{children}</div></Group.Provider>;
 }
 /** The slot a picture plays in: its row's, or its own. */
-function usePlace() {
+export function usePlace() {
   const own = useSlot(); const group = useContext(Group);
   return group ? { slot: undefined, active: group.active } : own;
 }

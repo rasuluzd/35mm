@@ -108,12 +108,12 @@
    "sha256": "f541b51cf22625a69f873822afa366bc0bbcff8d36cd26a1a8e89d307a8d902a"
   },
   "lalux.mp4": {
-   "bytes": 5213726,
-   "sha256": "413ddcd4242bef92b4714d64642022cd45685c6a09d3b6daf293e6f0d6882b8e"
+   "bytes": 6108124,
+   "sha256": "9c94b9cc98d97ed151a3eb202cccdcb91cef0e20859af99a8643c056f0ec17cc"
   },
   "lalux.webp": {
-   "bytes": 35374,
-   "sha256": "bd208bb74cbf4b3ae60e7ac7f2fdd198e66dd5778806a6a53759da4c7cfbfa52"
+   "bytes": 42280,
+   "sha256": "5e63d17c57fcc75116484dd57adc1b474497bd84eb4a009a19bb744ff23a829d"
   },
   "libre-720.mp4": {
    "bytes": 3656978,

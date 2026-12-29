@@ -205,8 +205,8 @@ test("each service has complete content, and no film stands on two service pages
 });
 test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
-  // Everything is 4:5 but the shoe and the perfume, which are upright, and the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
-  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [540, 960], shoe: [1080, 1920], "shoe-720": [720, 1280], libre: [1080, 1920], "libre-720": [720, 1280] };
+  // Everything is 4:5 but the shoe and the perfume, which are upright, Lalux, which is whole in 4:3 except on phones, and the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
+  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [540, 960], shoe: [1080, 1920], "shoe-720": [720, 1280], libre: [1080, 1920], "libre-720": [720, 1280], lalux: [1440, 1080] };
   for (const id of [...cgiStudies.map(study => study.id), ...cgiClips]) {
     for (const [suffix, upright] of [["", [1080, 1350]], ["-720", [720, 900]]]) {
       const name = `${id}${suffix}`; const size = shapes[name] ?? upright;
