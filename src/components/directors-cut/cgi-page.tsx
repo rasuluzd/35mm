@@ -36,7 +36,7 @@ function Brand({ logo, name, width, height, colours, children }: { logo: string;
     <h2 className={`cg-logo is-${logo}`}><img src={`/brand/${logo}.svg`} alt={name} width={width} height={height} /></h2>
     <div className="cg-note">
       <p>{children}</p>
-      {colours && <ul className="cg-colours" aria-label={t("The film's colours", "Fargene i filmen")}>{colours.map(colour => <li key={colour} style={{ "--colour": colour } as CSSProperties}>{colour}</li>)}</ul>}
+      {colours && <div className="cg-colours" role="img" aria-label={t("The film's colours", "Fargene i filmen")}>{colours.map(colour => <i key={colour} style={{ "--colour": colour } as CSSProperties} />)}</div>}
     </div>
   </div>;
 }
