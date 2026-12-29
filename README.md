@@ -21,7 +21,7 @@ Before changing Next.js code, read the relevant guide in `node_modules/next/dist
 
 - `/` — the reel over the whole screen, three films in one picture, four service cards (Film, Sosialt, Kampanje, 3D og CGI), a split screen of four works with the way to all of them, contact.
 - `/work`, `/work/[slug]` — all the work on one page, by kind (`src/lib/work-groups.ts`), and project pages.
-- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (diamond grillz, an ad for a shoe, a film of television sets in a forest, a perfume in four colours, and the effects for Lalux).
+- `/services`, `/services/[slug]`, `/services/3d-modellering` — the four services in their work's colours, one page per service, 3D and CGI (diamond grillz, an ad for a shoe, a film of television sets in a forest, an ad for a perfume, and the effects for Lalux).
 - `/contact` — phone, address, "Book et møte" (Cal.com) and the enquiry form (sent through Formspree; without a form ID it opens an email draft instead).
 - `/privacy` — the privacy notice (GDPR art. 13/14) and the storage the site uses. It lists only the services that are switched on. Every page's close carries the company line (Syntax Studio AS, org. no., address) that ehandelsloven § 8 requires.
 
@@ -42,13 +42,13 @@ Norwegian and English are supported.
 - Homepage split screen: `scripts/encode-work-split.py` cuts four passages and the four stills they stand on from the finished films, by frame number, with a 4:5 phone reframe of each.
 - Project stills: `scripts/extract-film-frames.py`.
 - CGI: `assets/cgi-cases/`. One script per study builds its scene in Blender 5.2 with the shared `studio.py`; the scenes are not kept, the scripts are. The commands stand at the top of each file:
-  1. `perfume_maps.py` draws the engraving into `textures/`.
-  2. `perfume.py` and `grillz.py` build the scenes. The grillz need the model we made for Lalux, which is kept with their files and not in this repository.
-  3. `looks.py`, run just before `render.py`, turns the perfume into a line drawing, a grey model or another colour.
-  4. `render.py` renders a camera to `render/<camera>/` (git-ignored): frames 1-97 of `<study>-hero`, 101-196 of `<study>-macro`.
-  5. `package.py` cuts them into `public/media/cgi-cases/`.
+  1. `grillz.py` builds the scene. It needs the model we made for Lalux, which is kept with its files and not in this repository.
+  2. `render.py` renders a camera to `render/<camera>/` (git-ignored): frames 1-97 of `<study>-hero`, 101-196 of `<study>-macro`.
+  3. `package.py` cuts them into `public/media/cgi-cases/`.
 
-  The forest has a folder of its own, `assets/cgi-cases/forest/`, with a README: the models are fetched from Poly Haven (CC0), and the sets show the films in `public/media/films/`. The site shows the owner's own edits of that film, `SKOG MASTER 2.mov` and the upright `SKOG MASTER REEL.mov`, which `package.py` cuts from; the masters are kept with the project and not in this repository. So is the shoe film, `homie.mov`, and the Blender project it was rendered from. `forest/model.py` renders the grey model that the film fades over to and back from.
+  `perfume_maps.py`, `perfume.py` and `looks.py` made the studio's own perfume, which the site no longer shows (29 December 2026).
+
+  The forest has a folder of its own, `assets/cgi-cases/forest/`, with a README: the models are fetched from Poly Haven (CC0), and the sets show the films in `public/media/films/`. The site shows the owner's own edits of that film, `SKOG MASTER 2.mov` and the upright `SKOG MASTER REEL.mov`, which `package.py` cuts from; the masters are kept with the project and not in this repository. So are the shoe film, `homie.mov`, and the perfume ad, `LIBRE2.mov`, with the Blender projects they were rendered from. `forest/model.py` renders the grey model that the film fades over to and back from.
 
   The 35MM mark in metal is `logo.py` in `cgi-cases.blend`, rendered with `render_case.py -- logo final 1 192` and cut by `scripts/encode-cgi-loops.py`; no page shows it now. The retired cartridge study remains in `assets/cgi-study/` as source only.
 - Service figures: `scripts/encode-process-media.py` cuts the Pauserommet scene, its last take, the Overhand open-gate take and key visual and the Svarte hansker reel from the source masters, measures the cut points, draws the storyboard panels, packs the thumbnails and writes `src/lib/process-media.ts` (cuts, waveform peaks) and `public/media/process/provenance.json` (hashes, checked by the tests).

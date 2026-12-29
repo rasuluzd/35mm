@@ -7,7 +7,7 @@ import { services } from "../src/lib/services.ts";
 import { workNotes } from "../src/lib/work-notes.ts";
 import { jonkWall } from "../src/lib/jonk.ts";
 import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guangzhou.ts";
-import { cgiClips, cgiStudies, ownStudies, scentColours } from "../src/lib/cgi.ts";
+import { cgiClips, cgiStudies, ownStudies } from "../src/lib/cgi.ts";
 import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
 import { programmeFilms, programmeMedia, sitePlacements, splitFilms, splitMedia } from "../src/lib/home-program.ts";
 import { elsewhere, filmGroups, reels, workOrder } from "../src/lib/work-groups.ts";
@@ -205,8 +205,8 @@ test("each service has complete content, and no film stands on two service pages
 });
 test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
-  // Everything is 4:5 but the shoe, which is upright, and the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
-  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [540, 960], shoe: [1080, 1920], "shoe-720": [720, 1280] };
+  // Everything is 4:5 but the shoe and the perfume, which are upright, and the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
+  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [540, 960], shoe: [1080, 1920], "shoe-720": [720, 1280], libre: [1080, 1920], "libre-720": [720, 1280] };
   for (const id of [...cgiStudies.map(study => study.id), ...cgiClips]) {
     for (const [suffix, upright] of [["", [1080, 1350]], ["-720", [720, 900]]]) {
       const name = `${id}${suffix}`; const size = shapes[name] ?? upright;
@@ -220,18 +220,12 @@ test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   assert.deepEqual([length("forest-made"), length("forest-made-720")], [length("forest-wide"), length("forest-reel")]);
   // The shoe goes round from its logo to its first picture: the stray pictures and the black after the logo stay out.
   assert.deepEqual([length("shoe"), length("shoe-720")], [350, 350]);
-  // The perfume's film is the whole bottle for eight seconds, then a second of each colour: the page turns its ground by that.
-  assert.deepEqual([length("perfume"), length("perfume-colours"), length("perfume-show"), length("perfume-show-720")], [8 * 24, scentColours.length * 24, 288, 288]);
-  assert.ok(readFileSync(new URL("../src/components/directors-cut/cgi-page.tsx", import.meta.url), "utf8").includes("CLOSE = 8;"), "the second the perfume's film cuts in close");
-  for (const { id } of scentColours) for (const [suffix, size] of [["", [1080, 1350]], ["-720", [720, 900]]]) {
-    const still = `perfume-${id}${suffix}.webp`;
-    assert.equal(sha256(`/media/cgi-cases/${still}`), files[still]?.sha256, `${still} is not the one assets/cgi-cases/package.py recorded`);
-    assert.deepEqual(posterSize(`/media/cgi-cases/${still}`), size, `${still}: size`);
-  }
+  // The perfume's ad is the owner's edit, whole.
+  assert.deepEqual([length("libre"), length("libre-720")], [577, 577]);
 });
 test("the menu's three films are what scripts/encode-menu-films.py cut", () => {
   const films = JSON.parse(readFileSync(publicFile("/media/menu/manifest.json"), "utf8"));
-  assert.deepEqual(Object.keys(films), ["lalux-ring", "forest-set", "perfume-bottle"]);
+  assert.deepEqual(Object.keys(films), ["lalux-ring", "forest-set", "libre-bottle"]);
   assert.deepEqual(readdirSync(publicFile("/media/menu")).sort(), ["manifest.json", ...Object.values(films).flatMap(film => Object.keys(film.files))].sort(), "A file in the menu's folder that nothing uses");
   for (const [name, { passages, files }] of Object.entries(films)) {
     for (const [file, { sha256: recorded }] of Object.entries(files)) assert.equal(sha256(`/media/menu/${file}`), recorded, `${file} changed; re-run scripts/encode-menu-films.py`);

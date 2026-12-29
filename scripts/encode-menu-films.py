@@ -6,7 +6,7 @@ Three things that catch the light, one behind each word, all from the studio's o
 
   lalux-ring      Work: the diamond ring from Lalux, whole, then so close that the stones fill the strip, then out of the dark again.
   forest-set      Services: the pile of television sets in the 3D forest, from the 3D page's own film, whole; it begins on the eye.
-  perfume-bottle  Contact: the 3D bottle, whole, then close on its 35MM label while the perfume goes green, red, blue and amber.
+  libre-bottle    Contact: the perfume from the owner's ad, whole on the wet stone, then close on its gold letters.
 
 An unlit field shows the same picture, only dimmed, so each film opens on its subject whole and standing free of the edges: the
 ring and the bottle stand on black and never meet the frame. The menu is black too, and has to be: black is the one colour that is
@@ -55,11 +55,6 @@ def melt(left, top, bottom):
     return 'geq=' + ':'.join(f"{name}='{name}(X,Y)*{edges}'" for name in 'rgb')
 
 
-def draw_on(width, height, more):
-    """Carry the picture's last column on to the right."""
-    return f'pad={width + more}:{height}:0:0,fillborders=right={more}:mode=smear'
-
-
 # Lalux stands on a black of 2 or 3 and not 0, which drew the film's frame in the menu as a faint line. Up to 4 is black here.
 BLACK = 'lutrgb=' + ':'.join(f"{name}='max(val-4,0)*255/251'" for name in 'rgb')
 RING = {'': f'scale=540:405{RGB},{BLACK},{on_black(1280, 432, 610, 14)}', '-mobile': f'scale=480:360{RGB},{BLACK},{on_black(720, 384, 293, 12)}'}
@@ -67,19 +62,17 @@ STONES = {'': f'scale=1280:960{RGB},{BLACK},crop=1280:432:0:211', '-mobile': f's
 # n is the film's own frame. Moving crops are made at twice the size, or they would step from pixel to pixel.
 # The forest round the sets goes to black on every side but the right, so the strip has no edge above, below or beside the word.
 SETS = {'': f"crop=1300:600:330:20,scale=936:432{RGB},{melt(330, 50, 90)},{on_black(1280, 432, 344)}", '-mobile': f"crop=960:640:500:30,scale=576:384{RGB},{melt(190, 50, 80)},{on_black(720, 384, 144)}"}
-BOTTLE = {'': f'crop=1080:1176:0:66,scale=396:432{RGB},{soften(120, 120)},{on_black(1280, 432, 682)}',
-          '-mobile': f'crop=1080:1176:0:66,scale=352:384{RGB},{soften(100, 100)},{on_black(720, 384, 357)}'}
-# The camera sinks through the shot; the crop goes with it, so the name on the label stands still and only the colour changes.
-# The shot ends close behind that name, so the label's brushed metal is drawn on a little way as it goes into the ground.
-LABEL = 'st(0,n/95)*0+997-207*ld(0)*ld(0)*(3-2*ld(0))'
-COLOURS = {'': f"scale=2160:2700{RGB},crop=2160:1332:0:'2*({LABEL})-666',scale=700:432:flags=lanczos,{draw_on(700, 432, 60)},{soften(240, 60)},{on_black(1280, 432, 520)}",
-           '-mobile': f"scale=2160:2700{RGB},crop=2160:1338:0:'2*({LABEL})-669',scale=620:384:flags=lanczos,{draw_on(620, 384, 44)},{soften(220, 44)},{on_black(720, 384, 56)}"}
+# The bottle on the stone, and its gold letters: both stand in the dark of their own film, which goes to black on every side.
+BOTTLE = {'': f'crop=1080:1060:0:540,scale=440:432{RGB},{melt(140, 34, 110)},{soften(1, 120)},{on_black(1280, 432, 654)}',
+          '-mobile': f'crop=1080:1060:0:540,scale=391:384{RGB},{melt(120, 30, 100)},{soften(1, 104)},{on_black(720, 384, 312)}'}
+LETTERS = {'': f'crop=1080:640:0:690,scale=729:432{RGB},{melt(260, 40, 60)},{soften(1, 60)},{on_black(1280, 432, 520)}',
+           '-mobile': f'crop=1080:700:0:660,scale=592:384{RGB},{melt(200, 40, 50)},{soften(1, 40)},{on_black(720, 384, 128)}'}
 
 # name: rate, quality (the forest stands in a dark haze that breaks into blocks at less), and the passages in order: (film, first frame, frame after the last, the picture in each strip)
 FILMS = {
     'lalux-ring': ('24000/1001', 23, [('films/lalux-full.mp4', 553, 573, RING), ('films/lalux-full.mp4', 586, 612, STONES), ('films/lalux-full.mp4', 539, 553, RING)]),
     'forest-set': ('24000/1001', 23, [('cgi-cases/forest-wide.mp4', 204, 336, SETS), ('cgi-cases/forest-wide.mp4', 0, 204, SETS)]),
-    'perfume-bottle': ('24', 22, [('cgi-cases/perfume.mp4', 40, 64, BOTTLE), ('cgi-cases/perfume-colours.mp4', 0, 96, COLOURS)]),
+    'libre-bottle': ('24000/1001', 22, [('cgi-cases/libre.mp4', 249, 289, BOTTLE), ('cgi-cases/libre.mp4', 195, 249, LETTERS)]),
 }
 
 

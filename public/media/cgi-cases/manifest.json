@@ -1,7 +1,7 @@
 {
  "title": "35MM CGI studies",
- "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger.",
- "scripts": "assets/cgi-cases: studio.py, perfume.py, looks.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
+ "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger. So is the perfume ad (libre); its name and marks belong to Yves Saint Laurent.",
+ "scripts": "assets/cgi-cases: studio.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
  "files": {
   "forest-720.mp4": {
    "bytes": 1292608,
@@ -115,6 +115,22 @@
    "bytes": 35374,
    "sha256": "bd208bb74cbf4b3ae60e7ac7f2fdd198e66dd5778806a6a53759da4c7cfbfa52"
   },
+  "libre-720.mp4": {
+   "bytes": 3656978,
+   "sha256": "71db57d4c943d6087c053c82d16f79555861effcc31779f1034c62678317f9e6"
+  },
+  "libre-720.webp": {
+   "bytes": 43308,
+   "sha256": "1d7b1cbc0a698699dd61acfe3477c790c39a497846684da6ca1556d37a102f69"
+  },
+  "libre.mp4": {
+   "bytes": 8859840,
+   "sha256": "19c1c78ebd47b480d69b46be17cd6a8e9d27108bf6d63d197eb41ea366277fab"
+  },
+  "libre.webp": {
+   "bytes": 72378,
+   "sha256": "ee7e2b38ddb692f5435bf217fc8cc38c1cda82f8ac6e3fcd0db13b5155a02445"
+  },
   "logo-metal-720.mp4": {
    "bytes": 545334,
    "sha256": "6ccaf3219a70d4d7a64f2be9e17913f88417391b441b41709cd0657a27a1de2a"
@@ -146,102 +162,6 @@
   "logo-metal.webp": {
    "bytes": 22054,
    "sha256": "0fd9c82a9bcaa2b31bdcfb90b0e57c046d52f372825fd7a7e3e6c547c9cff31a"
-  },
-  "perfume-720.mp4": {
-   "bytes": 1378155,
-   "sha256": "d34a1abc220d23f0dd8dd18fd5f3f5084f4e6c6202e2a1e010662a7d0b014611"
-  },
-  "perfume-720.webp": {
-   "bytes": 54548,
-   "sha256": "09d82b8b1680ee1b643fa7657184573d90fb0f0e3460ebdbe21df1496abe310f"
-  },
-  "perfume-amber-720.webp": {
-   "bytes": 36756,
-   "sha256": "2ddd71cf118256ad06d2a858ffeeb7344a4fc0fd243e2b67d345b6da3c547b2b"
-  },
-  "perfume-amber.webp": {
-   "bytes": 60154,
-   "sha256": "7857595f56b0a70b84b54de75425de63eed036fd24573926507de67ccd6b80e6"
-  },
-  "perfume-blue-720.webp": {
-   "bytes": 36352,
-   "sha256": "2ec414afb60b4f921019a347ce678ce576bc2fdc6b7b4125cb9af5ce7e5f14f2"
-  },
-  "perfume-blue.webp": {
-   "bytes": 57326,
-   "sha256": "a8f8b896880930fd21c36c2dd638e52982471b7c9f483ade00e0f5bc6d00476d"
-  },
-  "perfume-colours-720.mp4": {
-   "bytes": 536204,
-   "sha256": "75020ee3d1c2c84e6e754106802fe8eeae335acba46819df7a9956611337c3d3"
-  },
-  "perfume-colours-720.webp": {
-   "bytes": 41332,
-   "sha256": "edafda417d1fb028687db5d229798c12f507e95de26b130485715b1b57b6dae0"
-  },
-  "perfume-colours.mp4": {
-   "bytes": 1417819,
-   "sha256": "a40f789a6127e260fef1a820e51d44a8f749cdbc58b2804850811dd956bb64fe"
-  },
-  "perfume-colours.webp": {
-   "bytes": 65650,
-   "sha256": "6d11ab1831289bfbc2a07b9fdfbadd97d487cde45e478390f21e4bd080b75721"
-  },
-  "perfume-green-720.webp": {
-   "bytes": 37294,
-   "sha256": "9d41200c89d77554e08a02c51e13c40a2401109d64bfe5959e6d2cd8e9e48487"
-  },
-  "perfume-green.webp": {
-   "bytes": 61068,
-   "sha256": "af4d379d6afb149021b66d135294be27edf87a16a6f6b563d7757cbf9246d65f"
-  },
-  "perfume-made-720.mp4": {
-   "bytes": 1096071,
-   "sha256": "faff9ee6abbb79971668053d3f9e3fe33af63e743443dba02e64d6033d2ebbf8"
-  },
-  "perfume-made-720.webp": {
-   "bytes": 39290,
-   "sha256": "db7bee138522896a87c3dc7832777a8cedbf8c229c0723a645b0d14ce8a27369"
-  },
-  "perfume-made.mp4": {
-   "bytes": 2784935,
-   "sha256": "3e3b2d1199fb8a9ce0baa5d4b004235a19c41735b29e4564dec2afea5c23905a"
-  },
-  "perfume-made.webp": {
-   "bytes": 66020,
-   "sha256": "233011bd2cac7858bab4ff0ac5b7b8088a6ddb2dbd8c10243b14506287188ca6"
-  },
-  "perfume-rose-720.webp": {
-   "bytes": 35476,
-   "sha256": "8e4f95c838079df3cc24617c97155cabcc95b0432f54abf421403a507cf372a1"
-  },
-  "perfume-rose.webp": {
-   "bytes": 57242,
-   "sha256": "0a59241a03e19ed0cd56bc30a44f9070dbde1afb07fa42f07d8883f0344c5c47"
-  },
-  "perfume-show-720.mp4": {
-   "bytes": 1913737,
-   "sha256": "46ad7da57ae545b43df6044204772df534b41e3036bfcb48b2b5dbefdb0669e3"
-  },
-  "perfume-show-720.webp": {
-   "bytes": 54548,
-   "sha256": "09d82b8b1680ee1b643fa7657184573d90fb0f0e3460ebdbe21df1496abe310f"
-  },
-  "perfume-show.mp4": {
-   "bytes": 5063652,
-   "sha256": "82a694abf1b4f3bdd75e52f44d2c0dd1ed796067652d936d871c6ea6f1ad71da"
-  },
-  "perfume-show.webp": {
-   "bytes": 88994,
-   "sha256": "753c4bea1ee83856135f9afee9df7e8c81f147605b9d3d688309c1e4f3ad9be1"
-  },
-  "perfume.mp4": {
-   "bytes": 3646438,
-   "sha256": "3d4d576806066e2f6c27da479a2994eed391666f75871650aede93bdb9cf3dfc"
-  },
-  "perfume.webp": {
-   "bytes": 88994,
-   "sha256": "753c4bea1ee83856135f9afee9df7e8c81f147605b9d3d688309c1e4f3ad9be1"
   },
   "shoe-720.mp4": {
    "bytes": 3086870,

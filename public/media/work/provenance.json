@@ -693,46 +693,68 @@
       "bytes": 43230
     }
   },
-  "perfume": {
+  "libre": {
     "halves": [
       {
-        "source": "cgi-cases/perfume.mp4",
+        "source": "cgi-cases/libre.mp4",
         "frames": [
           [
-            0,
-            192
+            385,
+            479
+          ],
+          [
+            97,
+            194
           ]
+        ],
+        "tops": [
+          285,
+          570
         ]
       },
       {
-        "source": "cgi-cases/perfume-made.mp4",
+        "source": "cgi-cases/libre.mp4",
         "frames": [
           [
-            0,
-            129
+            195,
+            249
           ],
           [
-            64,
-            1
+            249,
+            289
+          ],
+          [
+            0,
+            58
+          ],
+          [
+            58,
+            97
           ]
+        ],
+        "tops": [
+          340,
+          330,
+          300,
+          200
         ]
       }
     ],
     "loop": {
-      "file": "perfume.mp4",
-      "frames": 192,
-      "sha256": "afc8bdda68123e375d3609157c75088938f2c5b44738b5dfd49c6dd771636602",
-      "bytes": 1456882
+      "file": "libre.mp4",
+      "frames": 191,
+      "sha256": "73ff7edb07dfe68c5cac7cf160ad546e50f53d7925c7a77936f0ec67a3f09065",
+      "bytes": 1033699
     },
     "wide": {
-      "file": "perfume.webp",
-      "sha256": "aa6076f9ba477b181bc74f0d5f761f60d2b39c87af1415d3e85ab07cce02e3bb",
-      "bytes": 82018
+      "file": "libre.webp",
+      "sha256": "e922ed29f4767e26de6e24b9a31300ca5dcd3b05b97bb5479067d7aad109d0c9",
+      "bytes": 109504
     },
     "mobile": {
-      "file": "perfume-mobile.webp",
-      "sha256": "7fc4f0a6b3bd4a4eab33c16877d674d68788045b5ea22775bbd2e198f6d6a603",
-      "bytes": 26112
+      "file": "libre-mobile.webp",
+      "sha256": "0289ec91b87a3d2e994bc9f32d8228cf0015285ecf2a5b2c817ac85e7dc7305a",
+      "bytes": 40608
     }
   },
   "grillz": {
