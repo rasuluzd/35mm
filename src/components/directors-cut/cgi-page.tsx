@@ -51,9 +51,9 @@ export function ModellingPage() {
       <Piece media={shoe} sizes="(max-width: 699px) 100vw, 34vw" />
     </section>
 
+    {/* The film alone: the owner wanted no words and no logo on the forest. */}
     <section className="cg-forest">
       <Piece media={forest} sizes="100vw" />
-      <div className="sv-head"><h2>{t("The mood is set.", "Stemningen sitter.")}</h2><p>{t("A world of its own for your brand, down to the last twig.", "Et eget univers for merket deres, ned til minste kvist.")}</p><Brand logo="ddv" name="DDV" width={1000} height={427} /></div>
     </section>
 
     <section className="cg-libre">
