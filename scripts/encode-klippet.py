@@ -35,11 +35,13 @@ parser.add_argument('source', nargs='?', type=Path, default=Path.home() / 'Downl
 parser.add_argument('names', nargs='*')
 args = parser.parse_args()
 
-# Pauserommet's walker, followed across the wall: fraction of the width, a cubic in seconds after 57.0.
-WALK = [-0.08016432271560266, 0.4852322765658083, -1.073459782447154, 1.238012274370495]
-PAUSE_PRE = 'crop=3840:1620:0:270'  # the film is letterboxed 2.37:1 inside UHD
 # Each master's frame rate, kept by its loops.
-RATES = {'uten tekst pr.mp4': '24', 'ILDENPUSTERLIV.mp4': '24000/1001', 'megamo megamo4.mp4': '24000/1001'}
+RATES = {'ILDENPUSTERLIV.mp4': '24000/1001', 'megamo megamo4.mp4': '24000/1001', 'wide version onisuka.mp4': '24000/1001'}
+# The shoe film is the owner's own edit, and lies beside its renders. It carries no colour tag, and the shoe's yellow shifts if a
+# player guesses, so its cuts are tagged and its poster is read as Rec. 709.
+FOLDERS = {'wide version onisuka.mp4': Path.home() / 'OneDrive/Skrivebord/onitsuka tiger/4K 3840x2160'}
+TAGGED = {'wide version onisuka.mp4'}
+BT709 = ['-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709']
 
 
 def both(name, **edit):
@@ -47,13 +49,14 @@ def both(name, **edit):
     return {name: dict(size=(1560, 1040), maxrate=4, **edit), f'{name}-mobile': dict(size=(960, 640), maxrate=1.6, **{**edit, 'crf': edit['crf'] + 1})}
 
 
-# Segments: (start, end, horizontal crop centre, "follow" or ("pan", from x, to x)).
+# Segments: (start, end, horizontal crop centre).
 EDITS = {
     # The homepage's three films, standing together in one picture (klippet-work.tsx). Each takes half the width when it is
-    # open and a quarter when it is not, and then only the middle of its picture shows, so the subject is kept there:
-    # Pauserommet's walker is followed, softly at both ends of the wall, and the chase is panned with the runners.
-    **both('pauserommet-strip', file='uten tekst pr.mp4', pre=PAUSE_PRE, crf=25, crop=(2430, 1620, 3840),
-           segs=[(58.40, 60.10, 'follow'), (61.45, 63.45, ('pan', 1410, 150)), (57.55, 58.40, 'follow')]),
+    # open and a quarter when it is not, and then only the middle of its picture shows, so the subject is kept there.
+    # Onitsuka Tiger: the heel with the name and the sole, the laces, then the side and the shoe on its heel. Whole shots, cut on the
+    # film's own cuts (frames 72-108, 127-145 and 202-249), so none leaves a stray picture.
+    **both('onitsuka-tiger-strip', file='wide version onisuka.mp4', pre=None, crf=21, crop=(3240, 2160, 3840),
+           segs=[(3.00, 4.50, 0.48), (5.29, 6.04, 0.45), (8.42, 10.38, 0.46)]),
     # Overhand opens on the red gloves, then shadow boxing, the corner and the sparring, and returns to the gloves on the same
     # source frame (15.68 -> 15.68), so the loop point is continuous. The top edge is kept, where the heads are.
     **both('megamo-strip', file='megamo megamo4.mp4', pre=None, crf=23, crop=(1564, 1042, 1564),
@@ -70,45 +73,32 @@ def digest(path):
         return hashlib.file_digest(stream, 'sha256').hexdigest()
 
 
-def follow_x(seg_start, crop_w, full_w):
-    """The walker in the middle of the crop. The crop eases to a stop where the picture ends, so it never halts abruptly."""
-    s = f'(t+{seg_start - 57.0:.4f})'
-    a, b, c, d = WALK
-    room = full_w - crop_w
-    return f'{room}/(1+exp(-(({a:.6f}*{s}*{s}*{s}+{b:.6f}*{s}*{s}+{c:.6f}*{s}+{d:.6f})*{full_w}-{full_w / 2})/300))'
-
-
-def pan_x(first, last, seconds):
-    return f'{first}+({last}-{first})*(1-cos(PI*t/{seconds:.3f}))/2'
-
-
-def chain(edit, seg_start, seg_end, how):
+def chain(edit, centre):
     parts = [edit['pre']] if edit['pre'] else []
     if 'crop' in edit:
         cw, ch, fw = edit['crop']
-        x = follow_x(seg_start, cw, fw) if how == 'follow' else pan_x(*how[1:], seg_end - seg_start) if isinstance(how, tuple) \
-            else str(max(0, min(fw - cw, round(how * fw - cw / 2))))
-        parts.append(f'crop={cw}:{ch}:{x}:0')
-    parts += [f"scale={edit['size'][0]}:{edit['size'][1]}:flags=lanczos", 'setsar=1']
+        parts.append(f'crop={cw}:{ch}:{max(0, min(fw - cw, round(centre * fw - cw / 2)))}:0')
+    parts += [f"scale={edit['size'][0]}:{edit['size'][1]}:flags=lanczos{':in_color_matrix=bt709:out_color_matrix=bt709' if edit['file'] in TAGGED else ''}", 'setsar=1']
     return ','.join(parts)
 
 
 def encode(name, edit):
-    src = args.source / edit['file']
+    src = FOLDERS.get(edit['file'], args.source) / edit['file']
+    tagged = edit['file'] in TAGGED
     command = [FF, '-hide_banner', '-loglevel', 'error', '-y']
     for start, end, _ in edit['segs']:
         command += ['-ss', f'{start:.3f}', '-t', f'{end - start:.3f}', '-i', str(src)]
-    graph = ';'.join(f'[{i}:v]{chain(edit, start, end, how)},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v{i}]'
-                     for i, (start, end, how) in enumerate(edit['segs']))
-    graph += ';' + ''.join(f'[v{i}]' for i in range(len(edit['segs']))) + f"concat=n={len(edit['segs'])}:v=1:a=0[out]"
+    graph = ';'.join(f'[{i}:v]{chain(edit, centre)},format=yuv420p,settb=AVTB,setpts=PTS-STARTPTS[v{i}]'
+                     for i, (_, _, centre) in enumerate(edit['segs']))
+    graph += ';' + ''.join(f'[v{i}]' for i in range(len(edit['segs']))) + f"concat=n={len(edit['segs'])}:v=1:a=0{',setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709' if tagged else ''}[out]"
     rate = ['-maxrate', f"{edit['maxrate']}M", '-bufsize', f"{2 * edit['maxrate']}M"] if 'maxrate' in edit else []
     mp4, webp = OUT / f'{name}.mp4', OUT / f'{name}.webp'
     subprocess.run(command + ['-filter_complex', graph, '-map', '[out]', '-an', '-r', RATES[edit['file']], '-fps_mode', 'cfr',
                               '-c:v', 'libx264', '-preset', 'slow', '-crf', str(edit['crf']), *rate, '-profile:v', 'high',
-                              '-level:v', '4.0', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(mp4)], check=True)
-    start, end, how = edit['segs'][0]
+                              '-level:v', '4.0', '-pix_fmt', 'yuv420p', *(BT709 if tagged else []), '-movflags', '+faststart', str(mp4)], check=True)
+    start, _, centre = edit['segs'][0]
     subprocess.run([FF, '-hide_banner', '-loglevel', 'error', '-y', '-ss', f'{start:.3f}', '-i', str(src), '-frames:v', '1',
-                    '-vf', chain(edit, start, end, how), '-c:v', 'libwebp', '-quality', '84', str(webp)], check=True)
+                    '-vf', chain(edit, centre) + (',format=bgra' if tagged else ''), '-c:v', 'libwebp', '-quality', '84', str(webp)], check=True)
     # The poster must be the loop's frame 0, or the picture jumps when playback starts.
     with tempfile.TemporaryDirectory() as folder:
         first = Path(folder) / 'frame0.png'

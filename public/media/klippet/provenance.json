@@ -279,80 +279,72 @@
    "sha256": "097e8d8853514ea0dbf68c3de1b5a09cb9bb1f19fbacf461c2c6695c207fca6b"
   }
  },
- "pauserommet-strip": {
-  "source": "uten tekst pr.mp4",
+ "onitsuka-tiger-strip": {
+  "source": "wide version onisuka.mp4",
   "segments": [
    [
-    58.4,
-    60.1,
-    "follow"
+    3.0,
+    4.5,
+    0.48
    ],
    [
-    61.45,
-    63.45,
-    [
-     "pan",
-     1410,
-     150
-    ]
+    5.29,
+    6.04,
+    0.45
    ],
    [
-    57.55,
-    58.4,
-    "follow"
+    8.42,
+    10.38,
+    0.46
    ]
   ],
-  "duration": "00:00:04.58",
+  "duration": "00:00:04.21",
   "width": 1560,
   "height": 1040,
-  "frame0_difference": 2.77,
+  "frame0_difference": 1.33,
   "video": {
-   "path": "/media/klippet/pauserommet-strip.mp4",
-   "bytes": 1862887,
-   "sha256": "10f059aee380e0cfc0a7e3c79046d84acd5c8863ccf4f0c41912864b24693031"
+   "path": "/media/klippet/onitsuka-tiger-strip.mp4",
+   "bytes": 1210427,
+   "sha256": "f841d36f64bb1fd9740720c567e6a98c3a60a06263716d85262e1d03e726ac00"
   },
   "poster": {
-   "path": "/media/klippet/pauserommet-strip.webp",
-   "bytes": 192478,
-   "sha256": "8b853a07141df1ec9dcb031330a65304317d025cc9c19954533e0691c22a5f61"
+   "path": "/media/klippet/onitsuka-tiger-strip.webp",
+   "bytes": 61110,
+   "sha256": "da96e0358e03db48f8ef17102b447360ce9f54fdd4fbd0cb465e9e55e87593a6"
   }
  },
- "pauserommet-strip-mobile": {
-  "source": "uten tekst pr.mp4",
+ "onitsuka-tiger-strip-mobile": {
+  "source": "wide version onisuka.mp4",
   "segments": [
    [
-    58.4,
-    60.1,
-    "follow"
+    3.0,
+    4.5,
+    0.48
    ],
    [
-    61.45,
-    63.45,
-    [
-     "pan",
-     1410,
-     150
-    ]
+    5.29,
+    6.04,
+    0.45
    ],
    [
-    57.55,
-    58.4,
-    "follow"
+    8.42,
+    10.38,
+    0.46
    ]
   ],
-  "duration": "00:00:04.58",
+  "duration": "00:00:04.21",
   "width": 960,
   "height": 640,
-  "frame0_difference": 3.42,
+  "frame0_difference": 1.81,
   "video": {
-   "path": "/media/klippet/pauserommet-strip-mobile.mp4",
-   "bytes": 778357,
-   "sha256": "eddf0f480a62989298b4f118afa55ec04d45d303d1bdc13d887b7829bdc313c1"
+   "path": "/media/klippet/onitsuka-tiger-strip-mobile.mp4",
+   "bytes": 511594,
+   "sha256": "44059abb3abd23b553871191a7fc97c7b9695388fdb5995f506dbc1492b106cb"
   },
   "poster": {
-   "path": "/media/klippet/pauserommet-strip-mobile.webp",
-   "bytes": 100918,
-   "sha256": "400f641391702f861c84338fae77a15d8ef23a6842c0ee4948a62f6fc54b86e5"
+   "path": "/media/klippet/onitsuka-tiger-strip-mobile.webp",
+   "bytes": 29386,
+   "sha256": "ca6ceccdb9176620815678cf6d5b576c2c89e611a13c0e41d8b628d095ae8a0d"
   }
  },
  "savastan-scene": {

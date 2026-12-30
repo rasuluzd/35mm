@@ -18,7 +18,7 @@ test("public editorial pages never duplicate a film, and placements refer to sup
     assert.equal(new Set(ids).size, ids.length, `Repeated material on ${route}`);
     for (const id of ids) assert.ok(known.has(id), `Unknown work ${id} on ${route}`);
   }
-  assert.deepEqual([...programmeFilms], ["pauserommet", "megamo", "ilden"]);
+  assert.deepEqual([...programmeFilms], ["megamo", "onitsuka-tiger", "ilden"]);
   assert.deepEqual(sitePlacements["/"].slice(0, 3), [...programmeFilms]);
   assert.deepEqual(sitePlacements["/contact"], []);
 });

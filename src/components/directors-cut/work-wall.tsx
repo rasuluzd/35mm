@@ -50,10 +50,11 @@ const works = new Map<string, Work>([
 /** Each column as wide as its work's own shape, so the frames in a row share one height. */
 const columns = (row: string[]) => row.map(id => `minmax(0, ${works.get(id)!.aspect.toFixed(4)}fr)`).join(" ");
 const kinds: { id: string; name: Copy; count: number }[] = [
-  ...filmGroups.slice(0, 2).map(group => ({ ...group, count: filmsOf(group).length })),
-  { id: "reels", name: { nb: "Reels", en: "Reels" }, count: reels.length },
-  ...filmGroups.slice(2).map(group => ({ ...group, count: filmsOf(group).length })),
+  { ...filmGroups[0], count: filmsOf(filmGroups[0]).length },
   { id: "3d", name: { nb: "3D", en: "3D" }, count: ads.length + idents.length + ownStudies.length },
+  { ...filmGroups[1], count: filmsOf(filmGroups[1]).length },
+  { id: "reels", name: { nb: "Reels", en: "Reels" }, count: reels.length },
+  { ...filmGroups[2], count: filmsOf(filmGroups[2]).length },
 ];
 
 const LAST = "35mm:work-last"; // the film the visitor opened, so its rail can stand where they left it
@@ -173,15 +174,16 @@ export function WorkWall() {
       <nav aria-label={t("Kinds of work", "Typer arbeid")}>{kinds.map(kind => <a key={kind.id} href={`#${kind.id}`} onClick={event => jump(event, kind.id)}>{kind.name[locale]} <small>{kind.count}</small></a>)}</nav>
     </header>
     <div ref={root} className="ww" onClickCapture={remember}>
-      {group(0)}{group(1)}
+      {group(0)}
+      <Kind id="3d" name="3D" first={false}>{near => <div className="ww-rail" role="list">
+        <div className="ww-rows">{line(ads, near)}{line([...idents, ...ownStudies.map(({ id }) => id)], near)}</div>
+      </div>}</Kind>
+      {group(1)}
       <Kind id="reels" name="Reels" first={false}>{near => <div className="ww-rail" role="list">
         {reels.map(id => <Frame key={id} id={id} live={live === id} near={near} point={point} kind="reel" />)}
         <div role="listitem" className="ww-jonk"><Link href={workPath("jonk")}><strong>JØNK</strong><span>{t("The whole project", "Hele prosjektet")}<Arrow /></span></Link></div>
       </div>}</Kind>
       {group(2)}
-      <Kind id="3d" name="3D" first={false}>{near => <div className="ww-rail" role="list">
-        <div className="ww-rows">{line(ads, near)}{line([...idents, ...ownStudies.map(({ id }) => id)], near)}</div>
-      </div>}</Kind>
     </div>
   </>;
 }
