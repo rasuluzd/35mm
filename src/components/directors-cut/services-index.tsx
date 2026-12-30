@@ -28,7 +28,8 @@ const [film, campaign, social] = services.map(service => ({ key: service.slug, h
 const stages: Stage[] = [
   { ...film, line: { nb: "Reklamefilm, produktfilm og kortfilm", en: "Commercials, product and short films" } },
   { ...campaign, line: { nb: "Idéen, lanseringen og alt som følger", en: "The idea, the launch and everything after" } },
-  { ...social, line: { nb: "Reels og serier, måned etter måned", en: "Reels and series, month after month" } },
+  // Two people side by side: a narrow window takes its cut off the right, so both stay in the picture.
+  { ...social, media: { ...social.media, position: "10% 50%" }, line: { nb: "Reels og serier, måned etter måned", en: "Reels and series, month after month" } },
   { key: "3d", href: cgiHref, name: { nb: "3D", en: "3D" }, media: loop("3d"), line: { nb: "Produkter, rom og logoer", en: "Products, places and logos" } },
 ];
 

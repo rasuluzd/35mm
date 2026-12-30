@@ -464,69 +464,59 @@
  "services-3d": {
   "cuts": [
    {
-    "source": "grillz-turn.mp4",
+    "source": "LIBRE2.mov",
     "frames": [
-     84,
-     192
+     385,
+     481
     ],
-    "crop": "1080:900:0:140"
-   },
-   {
-    "source": "grillz-turn.mp4",
-    "frames": [
-     0,
-     84
-    ],
-    "crop": "1080:900:0:140"
+    "crop": "2160:1800:0:1080"
    }
   ],
-  "duration": "00:00:08.00",
-  "width": 1080,
-  "height": 900,
-  "frame0_difference": 1.5,
+  "soft": 16,
+  "back": true,
+  "opens": 0,
+  "duration": "00:00:10.59",
+  "width": 1440,
+  "height": 1200,
+  "frame0_difference": 0.96,
   "video": {
    "path": "/media/klippet/services-3d.mp4",
-   "bytes": 2708310,
-   "sha256": "1c9c4bd54ca77ea3f387fffec325ce939fc8e79c82155c065354cec9a2d38689"
+   "bytes": 1948835,
+   "sha256": "b3d3987540f67f92f29d7afb1f344a4b096df6830197fc3989139a5044ff1e48"
   },
   "poster": {
    "path": "/media/klippet/services-3d.webp",
-   "bytes": 111176,
-   "sha256": "639094c104f9617a3c8cb545bd6ef02bbe55bfbca70c4c04d0a70b695eccbbb3"
+   "bytes": 139608,
+   "sha256": "cf7bd50a7577a3cd32cffeca1e527d4139169612c26c9c2f7b1547ef574d4c2d"
   }
  },
  "services-3d-mobile": {
   "cuts": [
    {
-    "source": "grillz-turn.mp4",
+    "source": "LIBRE2.mov",
     "frames": [
-     84,
-     192
+     385,
+     481
     ],
-    "crop": "1080:900:0:140"
-   },
-   {
-    "source": "grillz-turn.mp4",
-    "frames": [
-     0,
-     84
-    ],
-    "crop": "1080:900:0:140"
+    "crop": "2160:1800:0:1080"
    }
   ],
-  "duration": "00:00:08.00",
+  "soft": 16,
+  "back": true,
+  "opens": 0,
+  "duration": "00:00:10.59",
   "width": 720,
   "height": 600,
-  "frame0_difference": 1.61,
+  "frame0_difference": 1.06,
   "video": {
    "path": "/media/klippet/services-3d-mobile.mp4",
-   "bytes": 1099285,
-   "sha256": "bdbe2836f57c5949ffff6af2d376bf1e6c809e9e580b88a23c16ab053dd8cc7c"
+   "bytes": 535715,
+   "sha256": "407dfdff7fbf1eccc040a7475624a319f92318db63e48c37ce1d317cc20c3142"
   },
   "poster": {
    "path": "/media/klippet/services-3d-mobile.webp",
-   "bytes": 62056,
-   "sha256": "61af23ddf18480c7928508ba493145c3c6e13ebf26ad990204b562ce7bf17e7a"
+   "bytes": 62348,
+   "sha256": "cd82b92ec8d89c78f292fbe0a85fdbcf88a86e1ab1ed1aa9b22ab1d722456a6a"
   }
  },
  "services-film": {
@@ -534,27 +524,29 @@
    {
     "source": "ILDENPUSTERLIV.mp4",
     "frames": [
-     326,
-     385
+     1098,
+     1133
     ],
-    "crop": "2592:2160:840:0"
+    "crop": "2592:2160:700:0"
    }
   ],
+  "slow": 2,
+  "soft": 8,
   "back": true,
-  "opens": 40,
-  "duration": "00:00:04.84",
+  "opens": 0,
+  "duration": "00:00:08.34",
   "width": 1440,
   "height": 1200,
-  "frame0_difference": 0.39,
+  "frame0_difference": 0.86,
   "video": {
    "path": "/media/klippet/services-film.mp4",
-   "bytes": 1334412,
-   "sha256": "e2efade4f29ed25b62e5823a995936d11b15f24eff0a98cdbb345dac70b7703b"
+   "bytes": 1553019,
+   "sha256": "2983598738cab04665d0c99cbfb39b5281cc09da20e26eaf8947bfe65fff8c6f"
   },
   "poster": {
    "path": "/media/klippet/services-film.webp",
-   "bytes": 50428,
-   "sha256": "42918899dd5b7f4e9a62956617801e9d112a193cab9b74226995a5118b751829"
+   "bytes": 38430,
+   "sha256": "f4783d01a9bc53f332f51d0a87ac6689868bd11c97046b2e11e4854f0ec14303"
   }
  },
  "services-film-mobile": {
@@ -562,27 +554,29 @@
    {
     "source": "ILDENPUSTERLIV.mp4",
     "frames": [
-     326,
-     385
+     1098,
+     1133
     ],
-    "crop": "2592:2160:840:0"
+    "crop": "2592:2160:700:0"
    }
   ],
+  "slow": 2,
+  "soft": 8,
   "back": true,
-  "opens": 40,
-  "duration": "00:00:04.84",
+  "opens": 0,
+  "duration": "00:00:08.34",
   "width": 720,
   "height": 600,
-  "frame0_difference": 0.63,
+  "frame0_difference": 0.98,
   "video": {
    "path": "/media/klippet/services-film-mobile.mp4",
-   "bytes": 209223,
-   "sha256": "804d3da0882b45f5ab3e6c48685a43c36ae08e5d20428bea5903e8d557f38191"
+   "bytes": 264637,
+   "sha256": "565d378f488bd33fb59a7bd96906f3bebbc80bbf1a2187167906cc06c95ff2c5"
   },
   "poster": {
    "path": "/media/klippet/services-film-mobile.webp",
-   "bytes": 21368,
-   "sha256": "a2678e47f89f514410bc7fd251c262bf628313a933be9eb5b7989c26880a02b9"
+   "bytes": 15956,
+   "sha256": "1ac5840884c3a9dfdbe572faa96c42aac73b04a2e55f88540546e147244079c5"
   }
  },
  "services-kampanje": {
@@ -646,73 +640,59 @@
  "services-sosialt": {
   "cuts": [
    {
-    "source": "jonk-burgerbygg-full.mp4",
+    "source": "jonk-oskar-mathea-full.mp4",
     "frames": [
-     377,
-     471
+     797,
+     900
     ],
-    "crop": "720:900:0:330"
-   },
-   {
-    "source": "jonk-gulldressen-full.mp4",
-    "frames": [
-     1062,
-     1156
-    ],
-    "crop": "720:900:0:100"
+    "crop": "720:600:0:160"
    }
   ],
+  "soft": 5,
   "back": true,
-  "opens": 69,
-  "duration": "00:00:07.44",
+  "opens": 103,
+  "duration": "00:00:08.96",
   "width": 1080,
   "height": 900,
-  "frame0_difference": 2.1,
+  "frame0_difference": 1.0,
   "video": {
    "path": "/media/klippet/services-sosialt.mp4",
-   "bytes": 1634490,
-   "sha256": "54c9c419dc338acc6582569d5e30a5a9c86ce3afd870deab2d7eb904cec787d1"
+   "bytes": 1769876,
+   "sha256": "f3a8045d7a731eb1277bd48bdcb1bcebab3333f22b604cb647e5f22fc81e2f54"
   },
   "poster": {
    "path": "/media/klippet/services-sosialt.webp",
-   "bytes": 66458,
-   "sha256": "a737a6370475ad9b5d063a6d68ced2469010c17c91597a2db3b6c31c40b921fa"
+   "bytes": 69662,
+   "sha256": "12441b2b185a8ab54dfe266d379dee130cf151ef454759baa23b8be3d3ad16f8"
   }
  },
  "services-sosialt-mobile": {
   "cuts": [
    {
-    "source": "jonk-burgerbygg-full.mp4",
+    "source": "jonk-oskar-mathea-full.mp4",
     "frames": [
-     377,
-     471
+     797,
+     900
     ],
-    "crop": "720:900:0:330"
-   },
-   {
-    "source": "jonk-gulldressen-full.mp4",
-    "frames": [
-     1062,
-     1156
-    ],
-    "crop": "720:900:0:100"
+    "crop": "720:600:0:160"
    }
   ],
+  "soft": 5,
   "back": true,
-  "opens": 69,
-  "duration": "00:00:07.44",
+  "opens": 103,
+  "duration": "00:00:08.96",
   "width": 720,
   "height": 600,
-  "frame0_difference": 2.14,
+  "frame0_difference": 1.16,
   "video": {
    "path": "/media/klippet/services-sosialt-mobile.mp4",
-   "bytes": 641408,
-   "sha256": "edc1a9c2ce2a1087b8aed8b70644a6a59cc2ad749901ed39d2b48d7ad216f702"
+   "bytes": 706695,
+   "sha256": "c592564a5ce2bf2d5e63983f2e18c956a41b03b6e456eba608b238a2142dd17b"
   },
   "poster": {
    "path": "/media/klippet/services-sosialt-mobile.webp",
-   "bytes": 41220,
-   "sha256": "b028eb98eb6e33046b4449ba03b008efdd1dbd2a5e5023d04cddbfde6879a32c"
+   "bytes": 44604,
+   "sha256": "caf33758e16916bcf3b215d6e6fabbf9cab468a1337e735ac9f942f8ba16c985"
   }
  },
  "split-hoang": {
