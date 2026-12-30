@@ -30,18 +30,32 @@
 .kf-site .cg-logo.is-ysl-libre { --logo: 142px; }
 .kf-site .cg-logo.is-lalux { --logo: 112px; }
 .kf-site .cg-logo.is-nocco { --logo: 136px; }
+.kf-site .cg-logo.is-eksentrisk { --logo: 172px; }
 
-/* The films in their own shapes, whole. Phones get the forest, the shoe and Lalux upright. */
-.kf-site .cg-work .cg-piece { aspect-ratio: 9 / 16; width: min(100%, (100svh - var(--kf-header) - 112px - var(--pad)) * .5625); min-width: min(100%, 300px); margin-inline: auto; }
-.kf-site .cg-lalux .cg-piece { aspect-ratio: 4 / 5; width: 100%; }
+/* The films in their own shapes, whole. Phones get the forest, the shoe and Lalux upright. A press on one opens it with its sound. */
+.kf-site .cg-watch { position: relative; display: block; text-decoration: none; }
+.kf-site .cg-work .cg-watch { width: min(100%, (100svh - var(--kf-header) - 112px - var(--pad)) * .5625); min-width: min(100%, 300px); margin-inline: auto; }
+.kf-site .cg-work .cg-piece { aspect-ratio: 9 / 16; }
+.kf-site .cg-lalux .cg-watch { width: 100%; }
+/* The vignette comes out of black onto a ground a shade under the page's: only what is lighter than that is drawn, so the film has no edge
+   at any time. Phones get it across the whole screen. */
+.kf-site .cg-eksentrisk .cg-piece { clip-path: inset(2px); mix-blend-mode: lighten; }
+.kf-site .cg-eksentrisk .cg-watch { width: auto; margin-inline: calc(-1 * var(--pad)); }
+.kf-site .cg-eksentrisk .cg-piece { aspect-ratio: 10 / 9; }
+.kf-site .cg-eksentrisk .cg-sound { left: calc(12px + var(--pad)); }
+.kf-site .cg-lalux .cg-piece { aspect-ratio: 4 / 5; }
 .kf-site .cg-forest .cg-piece { aspect-ratio: 9 / 16; }
-.kf-site .cg-watch { position: relative; display: block; color: #fff; }
+.kf-site .cg-sound { position: absolute; z-index: 2; left: 12px; bottom: 12px; display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 15px 0 11px; border-radius: 19px; background: #101b1ed9; color: #f1f4f2; font-size: 14px; font-weight: 500; line-height: 1; transition: background-color 200ms, color 200ms; }
+.kf-site .cg-sound svg { width: 17px; height: 17px; }
+.kf-site .cg-watch:is(:hover, :focus-visible) .cg-sound { background: #f1f4f2; color: var(--black); }
+.kf-site .cg-watch:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
 
-/* The yellow of the shoe's film, the white of the perfume's blossoms in evening light, the black-blue of the can, the purple of Lalux's walls. */
+/* The black-blue of the can (its film ends on it), the white of the perfume's blossoms in evening light, the yellow of the shoe's film, the black round the vignette's strip, so that film has no edge, and the purple of Lalux's walls. */
 .kf-site .cg-shoe { background: #f3a511; color: var(--black); }
 .kf-site .cg-libre { background: #e3cdb4; color: var(--black); }
 .kf-site .cg-nocco { background: #04262d; color: #e9e5c5; }
 .kf-site .cg-nocco .cg-colours i { box-shadow: inset 0 0 0 1px #e9e5c55c; }
+.kf-site .cg-eksentrisk { background: #0d0d0d; color: #c19c5d; }
 .kf-site .cg-lalux { background: #6b3f86; color: #f1e6f7; }
 
 /* The ask, with a heading no larger than it needs. */
@@ -55,51 +69,40 @@
   .kf-site .cg-lead p { max-width: 14em; margin: 0; align-self: end; font-size: clamp(16px, 1.25vw, 21px); }
   .kf-site .cg-lead .sv-go { grid-column: 2; margin-bottom: -10px; }
   .kf-site .cg-grillz .cg-piece { --side: linear-gradient(90deg, transparent, #000 22% 78%, transparent); width: 70%; height: clamp(460px, calc(100svh - var(--kf-header)), 56vw); margin: 0 auto; aspect-ratio: auto; -webkit-mask: var(--down), var(--side); -webkit-mask-composite: source-in; mask: var(--down), var(--side); mask-composite: intersect; }
-  .kf-site .cg-work .cg-piece { width: 100%; }
-  .kf-site .cg-shoe .cg-piece { aspect-ratio: 16 / 9; }
-  .kf-site .cg-lalux .cg-piece { aspect-ratio: 4 / 3; }
   .kf-site .cg-forest .cg-piece { aspect-ratio: 64 / 27; }
+  .kf-site .cg-lalux .cg-piece { aspect-ratio: 4 / 3; }
+  /* The can and the perfume side by side, equally large. The shoe and the vignette under them, as wide as lets the whole of each stand on the screen. */
+  .kf-site .cg-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kf-site :is(.cg-nocco, .cg-libre) { --wide: min(100%, (100svh - var(--kf-header) - 112px - var(--pad)) * .5625); }
+  .kf-site :is(.cg-shoe, .cg-eksentrisk) { --wide: min(100%, max(420px, 100svh - var(--kf-header) - var(--pad)) * 16 / 9); }
+  .kf-site :is(.cg-shoe, .cg-eksentrisk) .cg-piece { aspect-ratio: 16 / 9; }
+  .kf-site .cg-eksentrisk .cg-sound { left: 12px; }
+  .kf-site :is(.cg-shoe, .cg-eksentrisk, .cg-nocco, .cg-libre) :is(.cg-brand, .cg-watch) { width: var(--wide); margin-inline: auto; }
 }
-/* From tablets up, the can fills one screen: the film to the right, whole, and its logo large in the room beside it. */
-@media (min-width: 701px) {
-  .kf-site .cg-nocco { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-top: var(--pad); }
-  .kf-site .cg-nocco .cg-piece { width: auto; min-width: 0; height: clamp(480px, calc(100svh - var(--kf-header) - 2 * var(--pad)), 96vw); margin: 0; }
-  .kf-site .cg-nocco .cg-brand { container-type: inline-size; flex-direction: column; justify-content: center; gap: clamp(22px, 2.4vw, 44px); padding-right: var(--pad); font-size: clamp(14px, 1.05vw, 17px); }
-  .kf-site .cg-nocco .cg-logo { flex: none; width: min(64cqi, 34vw); }
-  .kf-site .cg-nocco .cg-note { --square: clamp(26px, 2vw, 38px); justify-items: center; gap: 14px; }
-}
-/* Upright tablets: the shoe over the whole width, and the perfume under it with its logo beside it. */
-@media (min-width: 701px) and (max-width: 999px) {
-  .kf-site .cg-libre { display: grid; grid-template-columns: 54vw minmax(0, 1fr); align-items: center; padding-top: var(--pad); }
-  .kf-site .cg-libre .cg-brand { grid-column: 2; grid-row: 1; flex-direction: column; justify-content: center; gap: 24px; padding-left: var(--pad); }
-  .kf-site .cg-libre .cg-note { justify-items: center; gap: 18px; }
-  .kf-site .cg-libre .cg-logo { flex: none; width: min(100%, 220px); }
-}
-/* Computers: the two ads side by side, the shoe wide and the perfume upright, equally high and as large as the width lets them
-   (16/9 + 9/16 = 2.3403), but never taller than the screen. The shoe has its logo to the left over the film and its colours in a row
-   to the right; the perfume, which is narrow, has only its logo and the small line over it and its colours down the side. */
 @media (min-width: 1000px) {
-  .kf-site .cg-ads { --pad: clamp(18px, 1.8vw, 40px); --top: clamp(108px, 8.6vw, 150px); --square: clamp(26px, 2vw, 38px); --gap: clamp(14px, 1.2vw, 22px);
-    display: grid; grid-template-columns: auto auto; container-type: inline-size; background: #f3a511; }
-  .kf-site .cg-ads .cg-work { --high: min((100cqw - 4 * var(--pad) - var(--square) - var(--gap)) / 2.3403, max(420px, 100svh - var(--kf-header) - var(--pad)));
-    display: grid; grid-template: var(--top) auto / auto; justify-content: center; }
-  .kf-site .cg-ads .cg-piece { grid-row: 2; width: auto; min-width: 0; height: var(--high); margin: 0; }
-  .kf-site .cg-ads .cg-note p { font-size: clamp(14px, 1.05vw, 17px); }
-  .kf-site .cg-ads .cg-logo { flex: none; width: var(--logo); }
-  .kf-site .cg-shoe .cg-brand { container-type: inline-size; min-height: 0; }
-  .kf-site .cg-ads .cg-libre { grid-template-columns: auto var(--square); column-gap: var(--gap); }
-  .kf-site .cg-libre :is(.cg-brand, .cg-note) { display: contents; }
-  .kf-site .cg-libre .cg-logo { grid-area: 1 / 1; place-self: center start; }
-  .kf-site .cg-libre .cg-note p { grid-area: 1 / 1 / auto / -1; place-self: center end; }
-  .kf-site .cg-libre .cg-colours { grid-area: 2 / 2; align-self: end; flex-direction: column; }
-  .kf-site .cg-logo.is-onitsuka-tiger { --logo: calc(var(--top) * 1.06); }
-  .kf-site .cg-logo.is-ysl-libre { --logo: clamp(138px, 12vw, 210px); }
+  .kf-site :is(.cg-shoe, .cg-eksentrisk) { --square: clamp(26px, 2vw, 38px); --logo: clamp(114px, 9.1vw, 160px); }
+  .kf-site .cg-eksentrisk { --logo: clamp(230px, 21vw, 400px); }
+  .kf-site :is(.cg-shoe, .cg-eksentrisk) .cg-brand { min-height: clamp(108px, 8.6vw, 150px); font-size: clamp(14px, 1.05vw, 17px); }
+  .kf-site :is(.cg-shoe, .cg-eksentrisk) .cg-logo { flex: none; width: var(--logo); }
+  .kf-site .cg-logo:is(.is-onitsuka-tiger, .is-eksentrisk) { --logo: inherit; }
+}
+/* With room for it, the two upright films stand together in the middle in the height of the screen, their logos large on the outside. */
+@media (min-width: 1000px) and (min-aspect-ratio: 8 / 5) {
+  .kf-site .cg-pair .cg-work { --square: clamp(26px, 2vw, 38px); display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; height: var(--tall); padding: var(--pad); }
+  .kf-site .cg-pair .cg-libre { grid-template-columns: auto minmax(0, 1fr); }
+  .kf-site .cg-pair .cg-watch { width: auto; min-width: 0; margin: 0; }
+  .kf-site .cg-pair .cg-piece { height: calc(var(--tall) - 2 * var(--pad)); }
+  .kf-site .cg-pair .cg-brand { flex-direction: column; justify-content: center; gap: clamp(18px, 1.8vw, 32px); width: auto; min-height: 0; margin: 0; padding-right: var(--pad); font-size: clamp(14px, 1.05vw, 17px); }
+  .kf-site .cg-libre .cg-brand { grid-column: 2; grid-row: 1; padding: 0 0 0 var(--pad); }
+  .kf-site .cg-pair .cg-note { justify-items: center; gap: 14px; }
+  .kf-site .cg-pair .cg-logo { flex: none; width: min(100%, 15vw); }
 }
 /* With room beside it, Lalux fills one screen with its logo beside the film. */
 @media (min-width: 1000px) and (min-aspect-ratio: 7 / 5) {
   .kf-site .cg-page { --tall: clamp(520px, calc(100svh - var(--kf-header)), 62vw); }
   .kf-site .cg-lalux { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; height: var(--tall); padding: var(--pad); }
-  .kf-site .cg-lalux .cg-piece { width: auto; height: calc(var(--tall) - 2 * var(--pad)); margin: 0; }
+  .kf-site .cg-lalux .cg-watch { width: auto; min-width: 0; margin: 0; }
+  .kf-site .cg-lalux .cg-piece { height: calc(var(--tall) - 2 * var(--pad)); }
   .kf-site .cg-lalux .cg-brand { grid-column: 2; grid-row: 1; flex-direction: column; justify-content: center; gap: clamp(14px, 1.4vw, 24px); min-height: 0; padding-left: var(--pad); font-size: clamp(14px, 1.05vw, 17px); }
   .kf-site .cg-lalux .cg-logo { flex: none; width: min(100%, 17vw); }
 }

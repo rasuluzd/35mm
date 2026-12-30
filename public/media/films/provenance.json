@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-12-24T22:53:04.907098+00:00",
+  "updated_utc": "2026-12-30T18:12:37.237183+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -2955,6 +2955,166 @@
         "in-the-matrix-full.mp4": {
           "bytes": 3596267,
           "sha256": "d3eb104fcee3b0496b879932a9f06f51a18608bdfdd4865d978d5543193bdd81"
+        }
+      }
+    },
+    "nocco": {
+      "source_folder": "User-provided; originals unchanged",
+      "script": "scripts/encode-ads.py",
+      "source": {
+        "pictures": "cgi-cases/nocco.mp4",
+        "sound": "sippepånocco2.mp4"
+      },
+      "preview": {
+        "frames": [
+          0,
+          419
+        ]
+      },
+      "artifacts": {
+        "nocco-full.mp4": {
+          "bytes": 9257019,
+          "sha256": "ffc3e76d7c7614ac85da90cd22fbef6dcce6241646243bc7a42c094bacf793c2"
+        },
+        "nocco.mp4": {
+          "bytes": 4004883,
+          "sha256": "1d573f3c7c25d323a2bc44b774603340599d194e4499684ff4872e4f17c5363a"
+        },
+        "nocco.webp": {
+          "bytes": 63398,
+          "sha256": "b608e54df8c853076d6b906417e8c6b821ba1867f6732e91725a87419cd2e672"
+        },
+        "nocco-mobile.mp4": {
+          "bytes": 1480562,
+          "sha256": "4cb42ccecc97236b0a6ff3a2ca99d83411f151f83e83dd8061311204bda84c22"
+        },
+        "nocco-mobile.webp": {
+          "bytes": 31696,
+          "sha256": "b1481963b790e53130d90ccfd47f519ee8d9f0d49b22d2890a46ab44419d6e39"
+        },
+        "nocco-share.webp": {
+          "bytes": 62420,
+          "sha256": "78cf631c5802d886d4d6bde761a1d32d37515145f7d6798eb837f4aea5168848"
+        }
+      }
+    },
+    "libre": {
+      "source_folder": "User-provided; originals unchanged",
+      "script": "scripts/encode-ads.py",
+      "source": {
+        "pictures": "cgi-cases/libre.mp4",
+        "sound": "libre ig og tiktok2.mp4"
+      },
+      "preview": {
+        "frames": [
+          0,
+          577
+        ]
+      },
+      "artifacts": {
+        "libre-full.mp4": {
+          "bytes": 9450884,
+          "sha256": "56c51777b6e46a672ace3f641a16f5b60392db365a3dbfb82376684bee9b8e64"
+        },
+        "libre.mp4": {
+          "bytes": 2690253,
+          "sha256": "0342d530d441394157ea7177d761f10c56dd7669b78ac87c5e347014d0d75fd7"
+        },
+        "libre.webp": {
+          "bytes": 39942,
+          "sha256": "afcc8cdd7d90bafedc720db1f7d708006465baacfb059fab0e3ae6cf44449da3"
+        },
+        "libre-mobile.mp4": {
+          "bytes": 1132482,
+          "sha256": "eb3d872685b9423a9227ebe147621b65bce0f4f4ba5eaa7366fc5bc198207cf4"
+        },
+        "libre-mobile.webp": {
+          "bytes": 19934,
+          "sha256": "086c48f931b0e5f8d51de78bd1cc306fc279cffeea87f8b1d6cb66b81f3df65d"
+        },
+        "libre-share.webp": {
+          "bytes": 33828,
+          "sha256": "b0552a1ea6793e0480e9cfc4bfea993c5bc8d558a19797eb842cf3b14833fe77"
+        }
+      }
+    },
+    "onitsuka-tiger": {
+      "source_folder": "User-provided; originals unchanged",
+      "script": "scripts/encode-ads.py",
+      "source": {
+        "pictures": "cgi-cases/shoe.mp4",
+        "sound": "wide version onisuka.mp4"
+      },
+      "preview": {
+        "frames": [
+          0,
+          348
+        ]
+      },
+      "artifacts": {
+        "onitsuka-tiger-full.mp4": {
+          "bytes": 5189726,
+          "sha256": "2449e0844c756b6113fa15feafa0f3f70f5aed2e02cfeeb3e6c1342e6a1e7a0b"
+        },
+        "onitsuka-tiger.mp4": {
+          "bytes": 1859528,
+          "sha256": "3c5438f9affdda3a5b2237f06bd242105ebb9bcc55a58ee026b01800fa8562e8"
+        },
+        "onitsuka-tiger.webp": {
+          "bytes": 71068,
+          "sha256": "c21bf5754b24014801934cb99647b2d8da14403f7546e1ca0dde93a690b2e0b9"
+        },
+        "onitsuka-tiger-mobile.mp4": {
+          "bytes": 544087,
+          "sha256": "d38501751f30e295552cbc01bc21008bc8e78f12a6f122c44afe0a4ba14fa632"
+        },
+        "onitsuka-tiger-mobile.webp": {
+          "bytes": 26916,
+          "sha256": "253e6276fbad93e1cab31917a3080afad0155d85073cf4059a6bc2af87e292e4"
+        },
+        "onitsuka-tiger-share.webp": {
+          "bytes": 45994,
+          "sha256": "cec0b4be6cb602005fd77c07472d8b81624002a4858af62246118d68c1511e05"
+        }
+      }
+    },
+    "eksentrisk": {
+      "source_folder": "User-provided; originals unchanged",
+      "script": "scripts/encode-ads.py",
+      "source": {
+        "pictures": "cgi-cases/eksentrisk.mp4",
+        "sound": null
+      },
+      "preview": {
+        "frames": [
+          0,
+          408
+        ]
+      },
+      "artifacts": {
+        "eksentrisk-full.mp4": {
+          "bytes": 7153607,
+          "sha256": "b4088013ce5ad40fef215cdbe1996308bb47a9906617fcb7c64ca3b8ce3d4ac1"
+        },
+        "eksentrisk.mp4": {
+          "bytes": 2683480,
+          "sha256": "b88420d977f57a652aa86c64990d14f08f710548f23390c8b9fce9bc9d6bac42"
+        },
+        "eksentrisk.webp": {
+          "bytes": 50566,
+          "sha256": "9bd9391470ecf06abccd871d0ef1b65bcf842cede8e5385e91ad90091fff2e30"
+        },
+        "eksentrisk-mobile.mp4": {
+          "bytes": 888917,
+          "sha256": "e9a0b180d88e89c0f97d03fe66cc33cbef01d5f55ee65bc5566cc560b0ccd8d0"
+        },
+        "eksentrisk-mobile.webp": {
+          "bytes": 22170,
+          "sha256": "b067a04dc4739624e5d9aa0d851f9ff621dd1e48c625155aa6067a531fe09f12"
+        },
+        "eksentrisk-share.webp": {
+          "bytes": 53426,
+          "sha256": "d072423b78e3b7df049c1336ca748f74485e9820aebc2aa871be4c4fa86c4d2c"
         }
       }
     }

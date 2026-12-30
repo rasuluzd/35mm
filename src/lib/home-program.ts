@@ -42,7 +42,7 @@ export const sitePlacements = {
   "/services/film": ["savastan", "megamo", "fairlane", "ilden"],
   "/services/kampanje": ["jonk-sheriff", "jonk-oskar-mathea", "jonk-oskar", "jonk-mathea", "jonk-smakstest", "jonk-brasil", "jonk-premien", "texyy", "jonk-mal", "jonk-apent", "pakken", "the-team"],
   "/services/sosialt": ["jonk-wingman", "jonk-10kr", "jonk-burgerbygg"],
-  // Three effects from the Lalux film in one cut (src/lib/cgi.ts); the other examples are the studio's own studies.
-  "/services/3d-modellering": ["lalux"],
+  // The three spec ads, the vignette, and three effects from the Lalux film in one cut (src/lib/cgi.ts); the other examples are the studio's own studies.
+  "/services/3d-modellering": ["nocco", "libre", "onitsuka-tiger", "eksentrisk", "lalux"],
   "/contact": [],
 } as const;

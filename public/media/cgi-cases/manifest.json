@@ -3,6 +3,22 @@
  "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger. So is the perfume ad (libre); its name and marks belong to Yves Saint Laurent. So is the ad for the can (nocco); its name and marks belong to NOCCO.",
  "scripts": "assets/cgi-cases: studio.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
  "files": {
+  "eksentrisk-720.mp4": {
+   "bytes": 2751206,
+   "sha256": "ed1ad61bfb2b869e0392fd2a0e207e660bc465af97ed4e49986f5ae5a708ea1c"
+  },
+  "eksentrisk-720.webp": {
+   "bytes": 37832,
+   "sha256": "59e33b0ba10ac717123380db969702bc20e9153e065d1cbd747cd0004474249b"
+  },
+  "eksentrisk.mp4": {
+   "bytes": 6777031,
+   "sha256": "a6fec0e319742127e93989b528e3637ac73dd88fdf93ea9641f3e2ffff54af1c"
+  },
+  "eksentrisk.webp": {
+   "bytes": 78410,
+   "sha256": "d48a3acd1c67e61f45fc8da303432d147ecbe8e9b8af759c4901a8902a24429c"
+  },
   "forest-720.mp4": {
    "bytes": 1292608,
    "sha256": "b38233f8c1be3f4798723f29108b36008fcca114c9a829d0278c571b40c6d93e"
@@ -164,20 +180,20 @@
    "sha256": "0fd9c82a9bcaa2b31bdcfb90b0e57c046d52f372825fd7a7e3e6c547c9cff31a"
   },
   "nocco-720.mp4": {
-   "bytes": 3411411,
-   "sha256": "9d3d2766e582042fb032af8e1c69c3af145fce5b6b6817fe1e7683d8e461baa8"
+   "bytes": 3437291,
+   "sha256": "2eb86ae88ca29f5954958a62129cd8c5a2c5cca95686728e38a2dc965d680695"
   },
   "nocco-720.webp": {
-   "bytes": 68458,
-   "sha256": "27779002a1b36c1f66eeeb4599ab847bb5cf02bcd75430566d9ff3f060d43759"
+   "bytes": 68122,
+   "sha256": "a49715d0ea6d68b136250294021a8a58e14a68cbbb1824f40a0f9872e9a76e97"
   },
   "nocco.mp4": {
-   "bytes": 8797849,
-   "sha256": "83fcbff15542ef6706e572a992f3c7a695769add9e8b0ed89db2b418cc3b9603"
+   "bytes": 8817025,
+   "sha256": "c07c65463fd5f2ea58db9805f0af6018e06c7ae7494d3a96d6915f1d11acd154"
   },
   "nocco.webp": {
-   "bytes": 116350,
-   "sha256": "c7725b6eff513fdbd1cc9b6cd2cc455c757667110cc3b00a018578d425a3c11e"
+   "bytes": 115708,
+   "sha256": "7ed36b7b1b8d630d35dd16dacd958f123be744583af4c40e7edc7ac9d9d63254"
   },
   "shoe-720.mp4": {
    "bytes": 3086870,

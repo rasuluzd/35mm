@@ -31,8 +31,12 @@ export type Service = (typeof services)[number];
 export function serviceBySlug(slug: string) { return services.find(service => service.slug === slug); }
 // Short films made for the feed. Like the JØNK reels, they are social content even though the page doesn't show them.
 const madeForTheFeed = ["darlig-taper", "hoang", "brodre", "lokern", "tokyo", "gatelys", "in-the-matrix"];
+/** What an enquiry about 3D is filed under: a page of its own (cgi-page.tsx), so it is not one of the services above. */
+export const cgiType = "3D modelling";
+const madeIn3d = ["nocco", "libre", "onitsuka-tiger", "eksentrisk"];
 /** The service a film's "something like this?" enquiry is filed under. */
-export function serviceForWork(id: string) {
+export function serviceForWork(id: string): { type: string } {
+  if (madeIn3d.includes(id)) return { type: cgiType };
   if ((services[1].examples as readonly string[]).includes(id)) return services[1];
   if (id.startsWith("jonk") || madeForTheFeed.includes(id)) return services[2];
   return services[0];
