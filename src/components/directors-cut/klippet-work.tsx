@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useCallback, useContext, useEffect, useId, useRef, useState, useSyncExternalStore } from "react";
 import type { MediaAsset } from "@/lib/projects";
 import { originalFilm } from "@/lib/original-films";
-import { programmeFilms as films, programmeMedia, type ProgrammeFilm } from "@/lib/home-program";
+import { openingFilm, programmeFilms as films, programmeMedia, type ProgrammeFilm } from "@/lib/home-program";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { filmGroups, filmsOf } from "@/lib/work-groups";
 import { workPath } from "@/lib/work-paths";
@@ -57,7 +57,7 @@ function Slice({ id, open, playing, cue, beside, slot, onOpen }: { id: Programme
  *  the pointer (or the keyboard) opens another, and it stays open. Phones, and tablets held upright, get them one over the other, on one screen. */
 function FilmStrip() {
   const { t } = useLanguage();
-  const [open, setOpen] = useState(0);
+  const [open, setOpen] = useState(films.indexOf(openingFilm));
   const beside = useSyncExternalStore(abreast.subscribe, abreast.matches, no);
   const pointer = useSyncExternalStore(mouse.subscribe, mouse.matches, no);
   const base = useId(); const slots = films.map(id => `${base}${id}`);

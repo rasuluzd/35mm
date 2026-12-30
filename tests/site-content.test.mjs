@@ -9,7 +9,7 @@ import { jonkWall } from "../src/lib/jonk.ts";
 import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guangzhou.ts";
 import { cgiClips, cgiStudies, ownStudies } from "../src/lib/cgi.ts";
 import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
-import { programmeFilms, programmeMedia, sitePlacements, splitFilms, splitMedia } from "../src/lib/home-program.ts";
+import { openingFilm, programmeFilms, programmeMedia, sitePlacements, splitFilms, splitMedia } from "../src/lib/home-program.ts";
 import { ads, elsewhere, filmGroups, idents, reels, workOrder } from "../src/lib/work-groups.ts";
 
 test("public editorial pages never duplicate a film, and placements refer to supplied work", () => {
@@ -19,6 +19,7 @@ test("public editorial pages never duplicate a film, and placements refer to sup
     for (const id of ids) assert.ok(known.has(id), `Unknown work ${id} on ${route}`);
   }
   assert.deepEqual([...programmeFilms], ["megamo", "onitsuka-tiger", "ilden"]);
+  assert.equal(openingFilm, "onitsuka-tiger", "The shoe is the one that is up first");
   assert.deepEqual(sitePlacements["/"].slice(0, 3), [...programmeFilms]);
   assert.deepEqual(sitePlacements["/contact"], []);
 });
@@ -117,7 +118,7 @@ test("the service cards and the service pages play the loops cut for them", () =
   const page = file => readFileSync(new URL(`../src/components/directors-cut/${file}`, import.meta.url), "utf8");
   const cards = [...page("services-mixer.tsx").matchAll(/cut\("([a-z-]+)"/g)].map(match => match[1]);
   const stage = ["film", "kampanje", "sosialt", "3d"].map(name => `services-${name}`);
-  assert.deepEqual(cards, ["gatelys-card", "villain-card", "the-team-campaign"]);
+  assert.deepEqual(cards, ["gatelys-card", "villain-card", "nocco-card", "the-team-campaign"]);
   // The film page follows one scene frame by frame beside its script, and the social page's feed stops on three reels.
   const film = page("service-film.tsx"); const scene = film.match(/klippet\/([a-z-]+)"/)[1];
   const feed = [...page("service-social.tsx").matchAll(/reel\("[a-z0-9-]+", "([a-z0-9-]+)"/g)].map(match => match[1]);
@@ -174,7 +175,8 @@ test("the work page holds every film, reel and 3D study once, each on its own st
   assert.equal(new Set([...shown, ...studies]).size, shown.length + studies.length, "A work is on the page twice");
   assert.deepEqual([...shown, ...elsewhere].sort(), originalFilms.filter(film => film.id !== "jonk").map(film => film.id).sort(), "Give every work a place in src/lib/work-groups.ts");
   const otherPlaces = [...sitePlacements["/"], ...jonkWall.flatMap(group => group.ids)];
-  for (const id of elsewhere) assert.ok(otherPlaces.includes(id), `${id} is not on the work page, so it needs a place on the homepage or JØNK's page`);
+  // In the Matrix has only its own page: the owner put Nocco in its place on the homepage.
+  for (const id of elsewhere.filter(id => id !== "in-the-matrix")) assert.ok(otherPlaces.includes(id), `${id} is not on the work page, so it needs a place on the homepage or JØNK's page`);
   assert.equal(reels.length % 2, 0, "The phone shows the reels in two rows: an odd one leaves a hole");
   for (const { id, rows } of filmGroups) for (const row of rows) assert.ok(row.length >= 3 && row.length <= 5, `${id}: a row holds three to five films`);
   const stills = JSON.parse(readFileSync(publicFile("/media/work/provenance.json"), "utf8"));
