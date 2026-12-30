@@ -26,7 +26,7 @@ export const reels = [
   "jonk-milkshake", "jonk-mathea", "jonk-brasil", "jonk-sheriff", "jonk-mal", "jonk-chicken",
 ];
 /** Not on the work page, at the owner's request: In the Matrix isn't JØNK's as the other reels are, and without Brettet the
- *  phone's two rows come out even. Both keep their own page, and their place on the homepage and JØNK's page. */
+ *  phone's two rows come out even. Brettet stands on JØNK's page; In the Matrix has only its own page since Nocco took its place on the homepage (30 December). */
 export const elsewhere = ["in-the-matrix", "jonk-brettet"];
 
 /** The films made in 3D, in the 3D page's order: the owner's spec ads in a row of their own, then the vignette, which shares the next with

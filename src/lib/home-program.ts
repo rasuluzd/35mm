@@ -1,6 +1,8 @@
 // The homepage's three films, together in one picture after the hero: sport, a spec ad made in 3D, then night and fire. The owner's order.
 export const programmeFilms = ["megamo", "onitsuka-tiger", "ilden"] as const;
 export type ProgrammeFilm = (typeof programmeFilms)[number];
+/** The one that is up first, at the owner's request: open and playing when the row comes into view; phones have it on top (klippet-work.css). */
+export const openingFilm: ProgrammeFilm = "onitsuka-tiger";
 
 // Silent 3:2 cuts from the source masters, straight cuts and real time, framed so the subject keeps to the middle: a film
 // that waits beside the open one shows only that. Overhand: the red gloves, shadow boxing, the corner, sparring. Onitsuka
@@ -32,8 +34,8 @@ export const splitMedia: Record<SplitFilm, ReturnType<typeof splitEdit>> = {
 // are separate presentation roles, not additional principal placements here.
 export const sitePlacements = {
   // The films programme, the service cards (Film with Gatelys, Social with
-  // Villain and In the Matrix, Campaign with Motionview's newspaper; 3D is the studio's own forest), then the split screen.
-  "/": [...programmeFilms, "gatelys", "jonk-villain", "in-the-matrix", "the-team", "lalux", "utoya", "hoang", "pauserommet"],
+  // Villain and Nocco, Campaign with Motionview's newspaper; 3D is the studio's own forest), then the split screen.
+  "/": [...programmeFilms, "gatelys", "jonk-villain", "nocco", "the-team", "lalux", "utoya", "hoang", "pauserommet"],
   // The index lights one service at a time, one take each: Film with Ilden puster liv, Campaign with Motionview, Social with
   // two reels side by side; its 3D is the studio's own grillz.
   "/services": ["ilden", "the-team", "jonk-burgerbygg", "jonk-gulldressen"],

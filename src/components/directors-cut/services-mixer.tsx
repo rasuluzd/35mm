@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useContext, useId, useState, type CSSProperties } from "react";
 import { cgiMedia } from "@/lib/cgi";
-import { originalFilm } from "@/lib/original-films";
 import type { MediaAsset } from "@/lib/projects";
 import type { Copy } from "@/lib/services";
 import { useLanguage } from "../language-provider";
@@ -14,8 +13,8 @@ import "./services-mixer.css";
 // English first, as the page reads it in t(en, nb).
 const text = (en: string, nb: string): Copy => ({ nb, en });
 // The cards' films and passages are the owner's choice: Gatelys whole, the first nine seconds of Villain and Motionview's
-// newspaper, cut frame by frame in scripts/encode-service-cards.py; and beside Villain, In the Matrix from 0:14 to 0:20, which
-// is that film's own loop. 3D is the forest, whole: the wide film, and on phones the upright one. Each keeps its footage's
+// newspaper, cut frame by frame in scripts/encode-service-cards.py; and beside Villain, the ad for Nocco, opening on
+// the can on the ice. 3D is the forest, whole: the wide film, and on phones the upright one. Each keeps its footage's
 // shape, so nothing is cropped.
 const cut = (name: string, aspectRatio: string): MediaAsset => ({
   src: `/media/klippet/${name}.mp4`, poster: `/media/klippet/${name}.webp`, mobileSrc: `/media/klippet/${name}-mobile.mp4`, mobilePoster: `/media/klippet/${name}-mobile.webp`,
@@ -31,7 +30,7 @@ type Card = { id: string; href: string; ratio: number; title: Copy; line: Copy; 
 const cards: Card[] = [
   { id: "film", href: "/services/film", ratio: 16 / 9, title: text("Film", "Film"), media: [cut("gatelys-card", "16 / 9")],
     line: text("Commercials, product films and short films. We handle the idea, the shoot and the edit, and deliver a finished film.", "Reklamefilm, produktfilm og kortfilm. Vi tar oss av idé, opptak og klipp, og leverer en ferdig film.") },
-  { id: "sosialt", href: "/services/sosialt", ratio: 9 / 16, title: text("Social", "Sosialt"), media: [cut("villain-card", "9 / 16"), { ...originalFilm("in-the-matrix").media, alt: "" }],
+  { id: "sosialt", href: "/services/sosialt", ratio: 9 / 16, title: text("Social", "Sosialt"), media: [cut("villain-card", "9 / 16"), cut("nocco-card", "9 / 16")],
     line: text("Reels and short videos every month. One shoot day gives you content for weeks.", "Reels og korte videoer hver måned. Én opptaksdag gir innhold til flere uker.") },
   { id: "kampanje", href: "/services/kampanje", ratio: 5 / 4, title: text("Campaign", "Kampanje"), media: [cut("the-team-campaign", "5 / 4")],
     line: text("One main film and shorter cuts for web, social media and screens in store.", "En hovedfilm og kortere klipp til nett, sosiale medier og skjermer i butikk.") },

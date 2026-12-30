@@ -26,9 +26,12 @@
 /* Three bands. The seams rise to the right, and each band reaches over the next by as much as its seam climbs. */
 @media (max-width: 900px) and (orientation: portrait) {
   .kf-site .kp-strip { --kp-climb: 7vw; --kp-band: max(190px, calc((100svh - var(--kf-header)) / 3)); }
-  .kf-site .kp-film { position: relative; height: calc(var(--kp-band) + var(--kp-climb)); clip-path: polygon(0 calc(var(--kp-climb) + var(--kp-gap)), 100% var(--kp-gap), 100% calc(100% - var(--kp-climb) - var(--kp-gap)), 0 calc(100% - var(--kp-gap))); }
-  .kf-site .kp-film + .kp-film { margin-top: calc(-1 * var(--kp-climb)); }
-  .kf-site .kp-film:first-child { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--kp-climb) - var(--kp-gap)), 0 calc(100% - var(--kp-gap))); }
+  /* The shoe stands on top here, though Overhand comes first side by side. */
+  .kf-site .kp-strip { display: flex; flex-direction: column; }
+  .kf-site .kp-onitsuka-tiger { order: -1; }
+  .kf-site .kp-film { flex: none; position: relative; height: calc(var(--kp-band) + var(--kp-climb)); clip-path: polygon(0 calc(var(--kp-climb) + var(--kp-gap)), 100% var(--kp-gap), 100% calc(100% - var(--kp-climb) - var(--kp-gap)), 0 calc(100% - var(--kp-gap))); }
+  .kf-site .kp-film:not(.kp-onitsuka-tiger) { margin-top: calc(-1 * var(--kp-climb)); }
+  .kf-site .kp-film.kp-onitsuka-tiger { clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--kp-climb) - var(--kp-gap)), 0 calc(100% - var(--kp-gap))); }
   .kf-site .kp-film:last-child { height: var(--kp-band); clip-path: polygon(0 calc(var(--kp-climb) + var(--kp-gap)), 100% var(--kp-gap), 100% 100%, 0 100%); }
   .kf-site .kp-caption { left: var(--kp-gutter); bottom: calc(var(--kp-climb) + 14px); }
   .kf-site .kp-play { position: absolute; right: var(--kp-gutter); bottom: calc(var(--kp-climb) + 14px); }
