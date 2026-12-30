@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-12-30T19:36:24.529462+00:00",
+  "updated_utc": "2026-12-30T19:42:13.646573+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -2973,20 +2973,20 @@
       },
       "artifacts": {
         "nocco-full.mp4": {
-          "bytes": 9282065,
-          "sha256": "49bd8b7e406c53f7e675cd0923e30ae729a51867dee1697554779a61a4ec09f9"
+          "bytes": 9280456,
+          "sha256": "ff8316317699e0cfa1ec9aaf478678108177ec98ae940057d9e5f9487bc7526a"
         },
         "nocco.mp4": {
-          "bytes": 4012161,
-          "sha256": "256113542d649997fcc8cd35706558ca68485f0075fcca5db32eb27f3da09ff2"
+          "bytes": 4012145,
+          "sha256": "fd83fbf3755b71c8bda93f891dbed0fab3501a5632239015e713a619a53fc54e"
         },
         "nocco.webp": {
           "bytes": 63398,
           "sha256": "b608e54df8c853076d6b906417e8c6b821ba1867f6732e91725a87419cd2e672"
         },
         "nocco-mobile.mp4": {
-          "bytes": 1473307,
-          "sha256": "89ec1b9b6f170e290cdcb29cdf8262dff3a1216eede4e41ef9b47b564db5c8a8"
+          "bytes": 1472915,
+          "sha256": "036eeca0275d3a8b0f3bc2ec6630cb8fcbc6ab60dfadd32ba674405a9f98088a"
         },
         "nocco-mobile.webp": {
           "bytes": 31696,
