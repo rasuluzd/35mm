@@ -1,6 +1,6 @@
 {
  "title": "35MM CGI studies",
- "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger. So is the perfume ad (libre); its name and marks belong to Yves Saint Laurent.",
+ "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger. So is the perfume ad (libre); its name and marks belong to Yves Saint Laurent. So is the ad for the can (nocco); its name and marks belong to NOCCO.",
  "scripts": "assets/cgi-cases: studio.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py",
  "files": {
   "forest-720.mp4": {
@@ -162,6 +162,22 @@
   "logo-metal.webp": {
    "bytes": 22054,
    "sha256": "0fd9c82a9bcaa2b31bdcfb90b0e57c046d52f372825fd7a7e3e6c547c9cff31a"
+  },
+  "nocco-720.mp4": {
+   "bytes": 3411411,
+   "sha256": "9d3d2766e582042fb032af8e1c69c3af145fce5b6b6817fe1e7683d8e461baa8"
+  },
+  "nocco-720.webp": {
+   "bytes": 68458,
+   "sha256": "27779002a1b36c1f66eeeb4599ab847bb5cf02bcd75430566d9ff3f060d43759"
+  },
+  "nocco.mp4": {
+   "bytes": 8797849,
+   "sha256": "83fcbff15542ef6706e572a992f3c7a695769add9e8b0ed89db2b418cc3b9603"
+  },
+  "nocco.webp": {
+   "bytes": 116350,
+   "sha256": "c7725b6eff513fdbd1cc9b6cd2cc455c757667110cc3b00a018578d425a3c11e"
   },
   "shoe-720.mp4": {
    "bytes": 3086870,

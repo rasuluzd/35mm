@@ -29,6 +29,7 @@
 .kf-site .cg-logo.is-onitsuka-tiger { --logo: 112px; }
 .kf-site .cg-logo.is-ysl-libre { --logo: 142px; }
 .kf-site .cg-logo.is-lalux { --logo: 112px; }
+.kf-site .cg-logo.is-nocco { --logo: 136px; }
 
 /* The films in their own shapes, whole. Phones get the forest, the shoe and Lalux upright. */
 .kf-site .cg-work .cg-piece { aspect-ratio: 9 / 16; width: min(100%, (100svh - var(--kf-header) - 112px - var(--pad)) * .5625); min-width: min(100%, 300px); margin-inline: auto; }
@@ -36,9 +37,10 @@
 .kf-site .cg-forest .cg-piece { aspect-ratio: 9 / 16; }
 .kf-site .cg-watch { position: relative; display: block; color: #fff; }
 
-/* The yellow of the shoe's film, the white of the perfume's blossoms in evening light, the purple of Lalux's walls. */
+/* The yellow of the shoe's film, the white of the perfume's blossoms in evening light, the turquoise light behind the can, the purple of Lalux's walls. */
 .kf-site .cg-shoe { background: #f3a511; color: var(--black); }
 .kf-site .cg-libre { background: #e3cdb4; color: var(--black); }
+.kf-site .cg-nocco { background: #4ba2a8; color: var(--black); }
 .kf-site .cg-lalux { background: #6b3f86; color: #f1e6f7; }
 
 /* The ask, with a heading no larger than it needs. */
@@ -56,6 +58,14 @@
   .kf-site .cg-shoe .cg-piece { aspect-ratio: 16 / 9; }
   .kf-site .cg-lalux .cg-piece { aspect-ratio: 4 / 3; }
   .kf-site .cg-forest .cg-piece { aspect-ratio: 64 / 27; }
+}
+/* From tablets up, the can fills one screen: the film to the right, whole, and its logo large in the room beside it. */
+@media (min-width: 701px) {
+  .kf-site .cg-nocco { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding-top: var(--pad); }
+  .kf-site .cg-nocco .cg-piece { width: auto; min-width: 0; height: clamp(480px, calc(100svh - var(--kf-header) - 2 * var(--pad)), 96vw); margin: 0; }
+  .kf-site .cg-nocco .cg-brand { container-type: inline-size; flex-direction: column; justify-content: center; gap: clamp(22px, 2.4vw, 44px); padding-right: var(--pad); font-size: clamp(14px, 1.05vw, 17px); }
+  .kf-site .cg-nocco .cg-logo { flex: none; width: min(64cqi, 34vw); }
+  .kf-site .cg-nocco .cg-note { --square: clamp(26px, 2vw, 38px); justify-items: center; gap: 14px; }
 }
 /* Upright tablets: the shoe over the whole width, and the perfume under it with its logo beside it. */
 @media (min-width: 701px) and (max-width: 999px) {

@@ -8,6 +8,7 @@
 #   forest                     14 s: a 4:5 part of the scope film: the pile of sets
 #   shoe                       14.5 s: the ad for the yellow shoe, the owner's own wide edit, whole up to its logo; phones get the owner's upright edit
 #   libre                      24 s: the ad for the perfume, the owner's own edit, upright and whole
+#   nocco                      17 s: the ad for the can, the owner's own edit, upright and whole up to its logo
 #   lalux                      17 s: three effects from the film made for Lalux, one after the other, in the film's whole 4:3 picture; phones get a 4:5 part
 # Each as <name>.mp4 and <name>-720.mp4, with a poster checked against the video's decoded frame 0.
 # python package.py [name ...]      with numpy and Pillow; ffmpeg on the PATH, or imageio_ffmpeg
@@ -33,7 +34,7 @@ SIZES = {"": (W, H, 22), "-720": (720, 900, 24)}  # suffix: width, height, crf
 SCOPE, REEL = (1920, 810, 24), (1080, 1920, 26)
 SHAPES = {("forest-wide", ""): SCOPE, ("forest-wide", "-720"): (1280, 540, 25), ("forest-made", ""): SCOPE, ("forest-made", "-720"): (720, 1280, 26),
           ("forest-reel", ""): REEL, ("forest-reel", "-720"): (720, 1280, 26), ("shoe", ""): (1920, 1080, 21), ("shoe", "-720"): (720, 1280, 23),
-          ("libre", ""): (1080, 1920, 21), ("libre", "-720"): (720, 1280, 23), ("lalux", ""): (1440, 1080, 20)}  # everything else is 4:5
+          ("libre", ""): (1080, 1920, 21), ("libre", "-720"): (720, 1280, 23), ("nocco", ""): (1080, 1920, 21), ("nocco", "-720"): (720, 1280, 23), ("lalux", ""): (1440, 1080, 20)}  # everything else is 4:5
 BACK = range(96, 1, -1)
 SWING = [*range(1, 98), *BACK]
 FRAMES = {study: [(f"{study}-hero", f) for f in SWING] for study in ("grillz",)}
@@ -59,13 +60,15 @@ TIGER = os.path.expanduser("~/OneDrive/Skrivebord/onitsuka tiger")
 SHOE, SHOE_REEL = [(os.path.join(TIGER, "4K 3840x2160", "wide version onisuka.mp4"), 0, 348, "3840:2160:0:0")], [(os.path.join(TIGER, "homie.mov"), 0, 350, "1080:1920:0:0")]
 # The perfume ad: the owner's edit and grade of our own renders, in 4K. It ends on its name and goes straight round to the first shot.
 LIBRE = [(os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/LIBRE2.mov"), 0, 577, "2160:3840:0:0")]
-EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE, "shoe-720": SHOE_REEL, "libre": LIBRE, "lalux": LALUX}  # -720: another cut for phones
+# The can: the owner's edit and grade, in 4K. It ends on its logo, with no stray pictures after it.
+NOCCO = [(os.path.expanduser("~/OneDrive/Skrivebord/sippep\u00e5nocco.mp4"), 0, 419, "2160:3840:0:0")]
+EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE, "shoe-720": SHOE_REEL, "libre": LIBRE, "nocco": NOCCO, "lalux": LALUX}  # -720: another cut for phones
 # The film fades over to its grey model at one second and back to itself at four: the owner wanted both a little sooner than the
 # two and five seconds they first had. forest/model.py
 # renders the model picture for picture, numbered as the film, so the one lies exactly under the other all through the fade.
 MODEL = {"forest-made": "forest-model", "forest-made-720": "forest-model-reel"}
 OVER, HOME, FADE = 24, 96, 16  # the picture where each fade begins, and how many pictures it takes
-LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 6}  # crf steps up: stones that glitter and moss from edge to edge make heavy files, and nobody sees these
+LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 6, "nocco": 3}  # crf steps up: stones that glitter, moss from edge to edge and drops all over a can make heavy files, and nobody sees these
 
 
 def soft(t):
@@ -138,5 +141,5 @@ for file in sorted(os.listdir(OUT)):
         data = open(os.path.join(OUT, file), "rb").read()
         files[file] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
 with open(os.path.join(OUT, "manifest.json"), "w", newline="\n") as f:
-    json.dump({"title": "35MM CGI studies", "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger. So is the perfume ad (libre); its name and marks belong to Yves Saint Laurent.",
+    json.dump({"title": "35MM CGI studies", "kind": "Original studio CGI studies made in Blender 5 (Cycles). Not client productions, but for lalux: three effects cut from the film made for Lalux. The sets in the forest show the studio's own films; the plants are CC0 models from Poly Haven. The shoe is an unsolicited spec ad, modelled from scratch; its name and marks belong to Onitsuka Tiger. So is the perfume ad (libre); its name and marks belong to Yves Saint Laurent. So is the ad for the can (nocco); its name and marks belong to NOCCO.",
                "scripts": "assets/cgi-cases: studio.py, grillz.py, render.py, forest/, package.py; the 35MM mark: logo.py, render_case.py, scripts/encode-cgi-loops.py", "files": files}, f, indent=1)

@@ -16,10 +16,11 @@ import { Ask, ServiceTabs, Together, usePlace } from "./service-system";
 import "./service-cgi.css";
 
 // 3D and CGI (/services/3d-modellering): one screen at a time, each film on a ground of its own colour with its brand's logo beside
-// it. The two ads, the shoe and the perfume, share a screen. The page's name is its one large heading; no headlines and no lines about the work (the owner's wishes, 29 and 30 December 2026).
+// it. The ads for the shoe and the perfume share a screen; the one for the can has the next to itself. The page's name is its one large heading; no headlines and no lines about the work (the owner's wishes, 29 and 30 December 2026).
 const TYPE = "3D modelling";
 const [, libre, grillz, lalux] = cgiStudies.map(study => cgiMedia(study.id, study.alt));
 const shoe = cgiMedia("shoe", "A yellow running shoe with black stripes, close up and from every side, on a yellow ground.");
+const nocco = cgiMedia("nocco", "A cold can of Nocco with drops all over it, shooting up through ice, opened, and standing on ice against turquoise light.");
 const forest = cgiMedia("forest-made", "A pile of old television sets on a table in a forest at night, each with one of our films on. For a few seconds everything turns into a grey model, and back again.");
 
 /** One film as a picture in the page. Two that share a row play together. */
@@ -66,6 +67,11 @@ export function ModellingPage() {
         <Piece media={libre} sizes="(max-width: 700px) 100vw, (max-width: 999px) 54vw, 24vw" />
       </section>
     </Together>
+
+    <section className="cg-work cg-nocco">
+      <Brand logo="nocco" name="Nocco" width={1000} height={327} colours={["#4BA2A8", "#E9E5C5", "#07191D"]}>Spec ad · 0:17</Brand>
+      <Piece media={nocco} sizes="(max-width: 700px) 100vw, (max-width: 999px) 54vw, 30vw" />
+    </section>
 
     <section className="cg-work cg-lalux">
       <Brand logo="lalux" name="Lalux" width={969} height={640}><Link href={workPath("lalux")}>{t("See the film", "Se filmen")} · {film.duration}</Link></Brand>
