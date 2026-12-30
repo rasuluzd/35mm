@@ -37,10 +37,11 @@
 .kf-site .cg-forest .cg-piece { aspect-ratio: 9 / 16; }
 .kf-site .cg-watch { position: relative; display: block; color: #fff; }
 
-/* The yellow of the shoe's film, the white of the perfume's blossoms in evening light, the turquoise light behind the can, the purple of Lalux's walls. */
+/* The yellow of the shoe's film, the white of the perfume's blossoms in evening light, the black-blue of the can, the purple of Lalux's walls. */
 .kf-site .cg-shoe { background: #f3a511; color: var(--black); }
 .kf-site .cg-libre { background: #e3cdb4; color: var(--black); }
-.kf-site .cg-nocco { background: #4ba2a8; color: var(--black); }
+.kf-site .cg-nocco { background: #04262d; color: #e9e5c5; }
+.kf-site .cg-nocco .cg-colours i { box-shadow: inset 0 0 0 1px #e9e5c55c; }
 .kf-site .cg-lalux { background: #6b3f86; color: #f1e6f7; }
 
 /* The ask, with a heading no larger than it needs. */
