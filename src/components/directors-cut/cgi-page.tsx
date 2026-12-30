@@ -69,7 +69,7 @@ export function ModellingPage() {
     </Together>
 
     <section className="cg-work cg-nocco">
-      <Brand logo="nocco" name="Nocco" width={1000} height={327} colours={["#4BA2A8", "#E9E5C5", "#07191D"]}>Spec ad · 0:17</Brand>
+      <Brand logo="nocco" name="Nocco" width={1000} height={327} colours={["#04262D", "#E9E5C5", "#4BA2A8"]}>Spec ad · 0:17</Brand>
       <Piece media={nocco} sizes="(max-width: 700px) 100vw, (max-width: 999px) 54vw, 30vw" />
     </section>
 
