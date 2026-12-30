@@ -37,7 +37,7 @@ if not FF:
     import imageio_ffmpeg
     FF = imageio_ffmpeg.get_ffmpeg_exe()
 
-# id: frame, or a dict with `crop` (w:h:x:y in the film's own pixels), `wide` (width of the large still), `source`, or `loop`
+# id: frame, or a dict with `crop` (w:h:x:y in the film's own pixels), `wide` (width of the large still), `phone` (the phone's), `source`, or `loop`
 # (the passages of its own loop, each: first frame, frame after the last; the first one begins on `frame`).
 FILMS = {
     # Commercials
@@ -61,6 +61,11 @@ FILMS = {
     'hoang': 368,
     'fairlane': 130,
     'gatelys': dict(frame=195, crop='1788:1006:66:37'),   # the film carries thin black bars; the still leaves them out
+    # The spec ads in 3D
+    'nocco': dict(frame=300, wide=640, phone=360),    # the can on its ice
+    'libre': dict(frame=272, wide=640, phone=360),    # the bottle on wet stone, blossoms falling
+    'onitsuka-tiger': dict(frame=212, wide=1440),     # the shoe in the air, its stripes and its sole
+    'eksentrisk': dict(frame=166, wide=1440),         # the golden strip, two of its pictures whole
     # Travel
     'tokyo': 354,
     'osaka': 280,
@@ -78,8 +83,6 @@ REELS = {
 # and last, from an upright film, where its 4:5 part begins, in px from the top.
 STUDIES = {
     'forest': [('forest-wide', [(204, 336), (0, 204)])],                                           # the whole film, from the eye on the largest set
-    'libre': [('libre', [(385, 479, False, 285), (97, 194, False, 570)]),                          # the bottle among its blossoms, and from below
-              ('libre', [(195, 249, False, 340), (249, 289, False, 330), (0, 58, False, 300), (58, 97, False, 200)])],   # the gold, the stone, the letters, the chains
     'grillz': [('grillz', [(48, 192), (0, 48)]), ('grillz', [(192, 288), (192, 288, True)])],      # the set, and the stones
 }
 WIDE, PHONE = 960, 640            # films, in px across
@@ -110,7 +113,7 @@ def still(job):
     spec = spec if isinstance(spec, dict) else dict(frame=spec)
     source = MEDIA / spec.get('source', f'films/{work}-full.mp4')
     crop = f"crop={spec['crop']}," if 'crop' in spec else ''
-    widths = (REEL_WIDE, REEL_PHONE) if reel else (spec.get('wide', WIDE), PHONE)
+    widths = (REEL_WIDE, REEL_PHONE) if reel else (spec.get('wide', WIDE), spec.get('phone', PHONE))
     record = dict(source=source.relative_to(MEDIA).as_posix(), frame=spec['frame'], **({'crop': spec['crop']} if 'crop' in spec else {}))
     for name, width in zip((work, f'{work}-mobile'), widths):
         path = OUT / f'{name}.webp'

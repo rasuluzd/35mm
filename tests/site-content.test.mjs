@@ -10,7 +10,7 @@ import { guangzhouRows, guangzhouRuntime, guangzhouShots } from "../src/lib/guan
 import { cgiClips, cgiStudies, ownStudies } from "../src/lib/cgi.ts";
 import { movedWork, workId, workPath } from "../src/lib/work-paths.ts";
 import { programmeFilms, programmeMedia, sitePlacements, splitFilms, splitMedia } from "../src/lib/home-program.ts";
-import { elsewhere, filmGroups, reels, workOrder } from "../src/lib/work-groups.ts";
+import { ads, elsewhere, filmGroups, idents, reels, workOrder } from "../src/lib/work-groups.ts";
 
 test("public editorial pages never duplicate a film, and placements refer to supplied work", () => {
   const known = new Set(originalFilms.map(film => film.id));
@@ -214,8 +214,8 @@ test("each service has complete content, and no film stands on two service pages
 });
 test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
-  // Everything is 4:5 but the shoe, which is wide and upright on phones, the perfume and the can, which are upright, Lalux, which is whole in 4:3 except on phones, and the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
-  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [720, 1280], shoe: [1920, 1080], "shoe-720": [720, 1280], libre: [1080, 1920], "libre-720": [720, 1280], nocco: [1080, 1920], "nocco-720": [720, 1280], lalux: [1440, 1080] };
+  // Everything is 4:5 but the shoe, which is wide and upright on phones, the vignette, which is wide and 10:9 there, the perfume and the can, which are upright, Lalux, which is whole in 4:3 except on phones, and the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
+  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [720, 1280], shoe: [1920, 1080], "shoe-720": [720, 1280], libre: [1080, 1920], "libre-720": [720, 1280], nocco: [1080, 1920], "nocco-720": [720, 1280], eksentrisk: [1920, 1080], "eksentrisk-720": [900, 810], lalux: [1440, 1080] };
   for (const id of [...cgiStudies.map(study => study.id), ...cgiClips]) {
     for (const [suffix, upright] of [["", [1080, 1350]], ["-720", [720, 900]]]) {
       const name = `${id}${suffix}`; const size = shapes[name] ?? upright;
@@ -229,9 +229,21 @@ test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   assert.deepEqual([length("forest-made"), length("forest-made-720")], [length("forest-wide"), length("forest-reel")]);
   // The shoe goes round from its logo to its first picture: the stray pictures and the black after the logo stay out.
   assert.deepEqual([length("shoe"), length("shoe-720")], [348, 350]);
-  // The ads for the perfume and the can are the owner's edits, whole.
+  // The ads for the perfume and the can are the owner's edits, whole, and so is the vignette.
+  assert.deepEqual([length("eksentrisk"), length("eksentrisk-720")], [408, 408]);
   assert.deepEqual([length("libre"), length("libre-720")], [577, 577]);
   assert.deepEqual([length("nocco"), length("nocco-720")], [419, 419]);
+});
+test("the 3D films open whole in the player, from the 3D page and the work page", () => {
+  const page = readFileSync(new URL("../src/components/directors-cut/cgi-page.tsx", import.meta.url), "utf8");
+  for (const [id, frames, size] of [["nocco", 419, [1080, 1920]], ["libre", 577, [1080, 1920]], ["onitsuka-tiger", 348, [1920, 1080]], ["eksentrisk", 408, [1920, 1080]]]) {
+    const film = originalFilms.find(item => item.id === id); const full = `/media/films/${id}-full.mp4`;
+    assert.deepEqual([videoFrames(full), videoSize(full)], [frames, size], `${id}: the whole film`);
+    // Sound in the file, unless the registry says there is none: the page's label and the player both promise it.
+    assert.equal(readFileSync(publicFile(full)).includes("mp4a"), !film.silent, `${id}: sound`);
+    assert.ok(page.includes(`<Watch id="${id}">`), `${id} can't be opened from the 3D page`);
+    assert.ok([...ads, ...idents].includes(id) && workOrder.includes(id), `${id} is not on the work page`);
+  }
 });
 test("the menu's three films are what scripts/encode-menu-films.py cut", () => {
   const films = JSON.parse(readFileSync(publicFile("/media/menu/manifest.json"), "utf8"));

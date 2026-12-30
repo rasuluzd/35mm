@@ -50,6 +50,10 @@
 .kf-site .ww-jonk span { display: flex; align-items: flex-end; justify-content: space-between; gap: 4px; font-size: 12px; line-height: 1.2; }
 .kf-site .ww-jonk svg { flex: none; width: 11px; height: 11px; }
 
+/* The 3D rail holds upright films beside wide ones, so it stands a little higher, and an upright one keeps to its title and length. */
+.kf-site .ww-kind-3d { --h: clamp(150px, 39.5vw, 270px); }
+@media (max-width: 700px) { .kf-site .ww-kind-3d .ww-film .ww-caption span { display: none; } }
+
 @media (min-width: 1000px) {
   .kf-site .ww-page { --ww-g: clamp(6px, .55vw, 12px); }
   .kf-site .ww-head { grid-template-columns: auto minmax(0, 1fr); align-items: last baseline; column-gap: 5vw; padding-top: calc(var(--kf-header) + 32px); padding-bottom: clamp(24px, 2.2vw, 42px); }
@@ -82,8 +86,6 @@
   .kf-site .ww-jonk strong { font-size: 4.6cqi; }
   .kf-site .ww-jonk span { font-size: clamp(14px, 1.05cqi, 22px); }
   .kf-site .ww-jonk svg { width: 1.1cqi; height: 1.1cqi; }
-
-  .kf-site .ww-kind-3d .ww-rail { display: grid; grid-template-columns: var(--cols); gap: var(--ww-g); }
 }
 
 /* The film in play holds; everything else steps back. */

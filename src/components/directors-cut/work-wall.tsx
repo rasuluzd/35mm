@@ -7,7 +7,7 @@ import { displayFilmTitle } from "@/lib/display-film-title";
 import { originalFilm } from "@/lib/original-films";
 import type { MediaAsset } from "@/lib/projects";
 import type { Copy } from "@/lib/services";
-import { details, filmGroups, filmsOf, reels, type WorkGroup } from "@/lib/work-groups";
+import { ads, details, filmGroups, idents, filmsOf, reels, type WorkGroup } from "@/lib/work-groups";
 import { workPath } from "@/lib/work-paths";
 import { ArchiveOriginLink } from "../archive-origin-link";
 import { useLanguage } from "../language-provider";
@@ -44,6 +44,7 @@ const study = ({ id, title }: (typeof ownStudies)[number]): Work => {
 const works = new Map<string, Work>([
   ...filmGroups.flatMap(filmsOf).map(id => [id, film(id)] as const),
   ...reels.map(id => [id, reel(id)] as const),
+  ...[...ads, ...idents].map(id => [id, film(id)] as const),
   ...ownStudies.map(item => [item.id, study(item)] as const),
 ]);
 /** Each column as wide as its work's own shape, so the frames in a row share one height. */
@@ -52,7 +53,7 @@ const kinds: { id: string; name: Copy; count: number }[] = [
   ...filmGroups.slice(0, 2).map(group => ({ ...group, count: filmsOf(group).length })),
   { id: "reels", name: { nb: "Reels", en: "Reels" }, count: reels.length },
   ...filmGroups.slice(2).map(group => ({ ...group, count: filmsOf(group).length })),
-  { id: "3d", name: { nb: "3D", en: "3D" }, count: ownStudies.length },
+  { id: "3d", name: { nb: "3D", en: "3D" }, count: ads.length + idents.length + ownStudies.length },
 ];
 
 const LAST = "35mm:work-last"; // the film the visitor opened, so its rail can stand where they left it
@@ -153,16 +154,16 @@ export function WorkWall() {
     event.preventDefault(); const section = document.getElementById(id);
     section?.scrollIntoView(); section?.querySelector<HTMLElement>("a")?.focus({ preventScroll: true });
   };
+  const frame = (id: string, near: boolean, kind: "film" | "study" = "film") => <Frame key={id} id={id} live={live === id} near={near} point={point} kind={kind} />;
+  const line = (row: string[], near: boolean) => <div className="ww-row" key={row[0]} style={{ "--cols": columns(row) } as CSSProperties}>{row.map(id => frame(id, near, ownStudies.some(study => study.id === id) ? "study" : "film"))}</div>;
   const films = (group: WorkGroup, near: boolean) => {
     const sums = group.rows.map(row => row.reduce((sum, id) => sum + works.get(id)!.aspect, 0));
-    const frame = (id: string) => <Frame key={id} id={id} live={live === id} near={near} point={point} kind="film" />;
     // The lead's width that makes it exactly as tall as the rows beside it (work-wall.css): Σ 1/sum, and Σ gaps/sum.
     const style = group.lead ? { "--lead": works.get(group.lead)!.aspect.toFixed(4), "--k": sums.reduce((k, sum) => k + 1 / sum, 0).toFixed(5), "--m": group.rows.reduce((m, row, index) => m + (row.length - 1) / sums[index], 0).toFixed(5) } as CSSProperties : undefined;
-    const line = (row: string[]) => <div className="ww-row" key={row[0]} style={{ "--cols": columns(row) } as CSSProperties}>{row.map(frame)}</div>;
     return <div className="ww-rail" role="list" data-lead={Boolean(group.lead)} style={style}>
-      {group.lead && frame(group.lead)}
-      <div className="ww-rows">{group.rows.map(line)}</div>
-      {group.last && line(group.last)}
+      {group.lead && frame(group.lead, near)}
+      <div className="ww-rows">{group.rows.map(row => line(row, near))}</div>
+      {group.last && line(group.last, near)}
     </div>;
   };
   const group = (index: number) => { const item = filmGroups[index]; return <Kind key={item.id} id={item.id} name={item.name[locale]} first={index === 0}>{near => films(item, near)}</Kind>; };
@@ -178,8 +179,8 @@ export function WorkWall() {
         <div role="listitem" className="ww-jonk"><Link href={workPath("jonk")}><strong>JØNK</strong><span>{t("The whole project", "Hele prosjektet")}<Arrow /></span></Link></div>
       </div>}</Kind>
       {group(2)}
-      <Kind id="3d" name="3D" first={false}>{near => <div className="ww-rail" role="list" style={{ "--cols": columns(ownStudies.map(({ id }) => id)) } as CSSProperties}>
-        {ownStudies.map(item => <Frame key={item.id} id={item.id} live={live === item.id} near={near} point={point} kind="study" />)}
+      <Kind id="3d" name="3D" first={false}>{near => <div className="ww-rail" role="list">
+        <div className="ww-rows">{line(ads, near)}{line([...idents, ...ownStudies.map(({ id }) => id)], near)}</div>
       </div>}</Kind>
     </div>
   </>;

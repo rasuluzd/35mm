@@ -1,7 +1,7 @@
 import type { Copy } from "./services";
 
 // /work: all the work on one page, each kind standing together. Client work first, then the studio's own films.
-// Every film, every reel and every 3D study is here exactly once (the tests check it), so a new work gets a place in one
+// Every film, every reel, every film made in 3D and every 3D study is here exactly once (the tests check it), so a new work gets a place in one
 // of these lists and a still in scripts/encode-work-stills.py. The only ones left out stand in `elsewhere`.
 //
 // `lead` stands large beside `rows`, and `last` is a row of its own under them; a group without a lead is its rows alone.
@@ -16,7 +16,7 @@ export const filmGroups: WorkGroup[] = [
 ];
 
 /** What a title alone doesn't say: who the film is for, or where it was shot. The words are the films' own categories. */
-export const details: Record<string, string> = { pakken: "PUMA", flamme: "Espoil Hope", glans: "Lalux", tokyo: "Tokyo", passages: "Japan" };
+export const details: Record<string, string> = { nocco: "Spec ad", libre: "Spec ad", "onitsuka-tiger": "Spec ad", eksentrisk: "Vignette", pakken: "PUMA", flamme: "Espoil Hope", glans: "Lalux", tokyo: "Tokyo", passages: "Japan" };
 
 // The reels in reading order, nine to a row on wide screens: people, food and lettering take turns, so the wall never
 // shows two burgers side by side. All twenty-four are JØNK's, and the wall ends on the way to that project's own page.
@@ -29,6 +29,11 @@ export const reels = [
  *  phone's two rows come out even. Both keep their own page, and their place on the homepage and JØNK's page. */
 export const elsewhere = ["in-the-matrix", "jonk-brettet"];
 
+/** The films made in 3D, in the 3D page's order: the owner's spec ads in a row of their own, then the vignette, which shares the next with
+ *  the studio's own studies (src/lib/cgi.ts). */
+export const ads = ["nocco", "libre", "onitsuka-tiger"];
+export const idents = ["eksentrisk"];
+
 export const filmsOf = ({ lead, rows, last }: WorkGroup) => [...(lead ? [lead] : []), ...rows.flat(), ...(last ?? [])];
 /** Every film in the page's order, with JØNK where its reels stand: what comes after a film on its page and in the player. */
-export const workOrder: string[] = [...filmGroups.slice(0, 2).flatMap(filmsOf), "jonk", ...filmGroups.slice(2).flatMap(filmsOf)];
+export const workOrder: string[] = [...filmGroups.slice(0, 2).flatMap(filmsOf), "jonk", ...filmGroups.slice(2).flatMap(filmsOf), ...ads, ...idents];

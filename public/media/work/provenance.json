@@ -268,6 +268,62 @@
       "bytes": 4418
     }
   },
+  "nocco": {
+    "source": "films/nocco-full.mp4",
+    "frame": 300,
+    "wide": {
+      "file": "nocco.webp",
+      "sha256": "29849ba81732910521cb02e4d67c779ff7c247ffd3040506a882f1633cea0370",
+      "bytes": 67390
+    },
+    "mobile": {
+      "file": "nocco-mobile.webp",
+      "sha256": "175f0154617f1634aba67f5896262f23e9ed6f1b64d4700265fca0c2f1da6bab",
+      "bytes": 31638
+    }
+  },
+  "libre": {
+    "source": "films/libre-full.mp4",
+    "frame": 272,
+    "wide": {
+      "file": "libre.webp",
+      "sha256": "c7af7d69b514db9f647990d2fdbfb02d4bbc8ac40c1fa47a720a7f0de4ac91e6",
+      "bytes": 42298
+    },
+    "mobile": {
+      "file": "libre-mobile.webp",
+      "sha256": "b01e21f722c73d4a4bfbca12e8a86dfb1c6157200a04cf70b013ee8ed5be8a58",
+      "bytes": 21014
+    }
+  },
+  "onitsuka-tiger": {
+    "source": "films/onitsuka-tiger-full.mp4",
+    "frame": 212,
+    "wide": {
+      "file": "onitsuka-tiger.webp",
+      "sha256": "c704b1313d66bbf32f6c02102732dedc87a7362e839b89de78519b5f4405629d",
+      "bytes": 39050
+    },
+    "mobile": {
+      "file": "onitsuka-tiger-mobile.webp",
+      "sha256": "f9f0d8ea63e1de8befcec867e2b4900c7b65d266e9ebcba89e850cd12df4e298",
+      "bytes": 14304
+    }
+  },
+  "eksentrisk": {
+    "source": "films/eksentrisk-full.mp4",
+    "frame": 166,
+    "wide": {
+      "file": "eksentrisk.webp",
+      "sha256": "77345fe52d8ad88f0cae03313f6e571f445c26d40de4a1559e88ee0fc19381f3",
+      "bytes": 50244
+    },
+    "mobile": {
+      "file": "eksentrisk-mobile.webp",
+      "sha256": "808fc35a148d1addd58594c32872c348e74b8f279472132743b4908c3af8b902",
+      "bytes": 20984
+    }
+  },
   "tokyo": {
     "source": "films/tokyo-full.mp4",
     "frame": 354,
@@ -691,70 +747,6 @@
       "file": "forest-mobile.webp",
       "sha256": "0bde17469b2c69a79d8af9a1d2ce48ff5f8f06f61563d6ad76130b0f3cb879df",
       "bytes": 43230
-    }
-  },
-  "libre": {
-    "halves": [
-      {
-        "source": "cgi-cases/libre.mp4",
-        "frames": [
-          [
-            385,
-            479
-          ],
-          [
-            97,
-            194
-          ]
-        ],
-        "tops": [
-          285,
-          570
-        ]
-      },
-      {
-        "source": "cgi-cases/libre.mp4",
-        "frames": [
-          [
-            195,
-            249
-          ],
-          [
-            249,
-            289
-          ],
-          [
-            0,
-            58
-          ],
-          [
-            58,
-            97
-          ]
-        ],
-        "tops": [
-          340,
-          330,
-          300,
-          200
-        ]
-      }
-    ],
-    "loop": {
-      "file": "libre.mp4",
-      "frames": 191,
-      "sha256": "73ff7edb07dfe68c5cac7cf160ad546e50f53d7925c7a77936f0ec67a3f09065",
-      "bytes": 1033699
-    },
-    "wide": {
-      "file": "libre.webp",
-      "sha256": "e922ed29f4767e26de6e24b9a31300ca5dcd3b05b97bb5479067d7aad109d0c9",
-      "bytes": 109504
-    },
-    "mobile": {
-      "file": "libre-mobile.webp",
-      "sha256": "0289ec91b87a3d2e994bc9f32d8228cf0015285ecf2a5b2c817ac85e7dc7305a",
-      "bytes": 40608
     }
   },
   "grillz": {
