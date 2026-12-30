@@ -71,7 +71,7 @@ Owner request: remove everything that reads as AI-written or as explanation, rem
 On top of the September 24 outreach pass:
 - The film-strip section dividers are removed site-wide.
 - The service process illustrations are rebuilt as refined production-tool interface scenes: storyboard, on-set monitor, edit timeline, brief, formats, delivery, content calendar, safe zones and vertical edit. They live in `illustrations/`, use only the studio's own CGI renders, and scale by container query.
-- The homepage programme is Pauserommet, Overhand, Ilden puster liv (Operation Deichman's layout is gone). On phones each film is a full-screen screening with a "Spill filmen" action and diagonal scroll-driven handoffs.
+- The homepage programme is Overhand, Onitsuka Tiger, Ilden puster liv (Operation Deichman's layout is gone). On phones each film is a full-screen screening with a "Spill filmen" action and diagonal scroll-driven handoffs.
 - The hero rotates Dør til dør, Avreise and Døgnåpent (Tokyo, slowed with frame interpolation; see scripts/encode-klippet.py).
 - /work is restructured: one-row category chips and consistent full-width films in native ratio.
 - Seven films have new display titles (see Evidence on Hand).

@@ -34,7 +34,7 @@ function Arrow() { return <svg viewBox="0 0 32 32" fill="none" aria-hidden="true
 function Slice({ id, open, playing, cue, beside, slot, onOpen }: { id: ProgrammeFilm; open: boolean; playing: boolean; cue: boolean; beside: boolean; slot: string; onOpen: () => void }) {
   const { t } = useLanguage();
   const film = originalFilm(id); const title = displayFilmTitle(id);
-  const kind = filmGroups.find(group => filmsOf(group).includes(id))!.name;
+  const kind = filmGroups.find(group => filmsOf(group).includes(id))?.name ?? { en: film.category, nb: film.categoryNb };
   const video = useRef<HTMLVideoElement | null>(null);
   const attach = useCallback((element: HTMLVideoElement | null) => { video.current = element; }, []);
   useEffect(() => { if (beside && !open && video.current?.readyState) video.current.currentTime = 0; }, [beside, open]);
