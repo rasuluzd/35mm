@@ -37,8 +37,8 @@ export const sitePlacements = {
   // Villain and Nocco, Campaign with Motionview's newspaper; 3D is the studio's own forest), then the split screen.
   "/": [...programmeFilms, "gatelys", "jonk-villain", "nocco", "the-team", "lalux", "utoya", "hoang", "pauserommet"],
   // The index lights one service at a time, one take each: Film with Ilden puster liv, Campaign with Motionview, Social with
-  // Oskar × Mathea, 3D with Libre.
-  "/services": ["ilden", "the-team", "jonk-oskar-mathea", "libre"],
+  // two reels side by side, 3D with Libre.
+  "/services": ["ilden", "the-team", "jonk-burgerbygg", "jonk-gulldressen", "libre"],
   // Each service page shows the works in its own `examples` (src/lib/services.ts).
   "/services/film": ["savastan", "megamo", "fairlane", "ilden"],
   "/services/kampanje": ["jonk-sheriff", "jonk-oskar-mathea", "jonk-oskar", "jonk-mathea", "jonk-smakstest", "jonk-brasil", "jonk-premien", "texyy", "jonk-mal", "jonk-apent", "pakken", "the-team"],
