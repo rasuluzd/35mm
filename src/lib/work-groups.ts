@@ -1,6 +1,6 @@
 import type { Copy } from "./services";
 
-// /work: all the work on one page, each kind standing together. Client work first, then the studio's own films.
+// /work: all the work on one page, each kind standing together. Client work first, then what is made in 3D, then the studio's own films.
 // Every film, every reel, every film made in 3D and every 3D study is here exactly once (the tests check it), so a new work gets a place in one
 // of these lists and a still in scripts/encode-work-stills.py. The only ones left out stand in `elsewhere`.
 //
@@ -35,5 +35,5 @@ export const ads = ["nocco", "libre", "onitsuka-tiger"];
 export const idents = ["eksentrisk"];
 
 export const filmsOf = ({ lead, rows, last }: WorkGroup) => [...(lead ? [lead] : []), ...rows.flat(), ...(last ?? [])];
-/** Every film in the page's order, with JØNK where its reels stand: what comes after a film on its page and in the player. */
-export const workOrder: string[] = [...filmGroups.slice(0, 2).flatMap(filmsOf), "jonk", ...filmGroups.slice(2).flatMap(filmsOf), ...ads, ...idents];
+/** Every film in the page's order, with the 3D films after the commercials and JØNK where its reels stand: what comes after a film on its page and in the player. */
+export const workOrder: string[] = [...filmsOf(filmGroups[0]), ...ads, ...idents, ...filmsOf(filmGroups[1]), "jonk", ...filmsOf(filmGroups[2])];
