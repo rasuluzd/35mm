@@ -10,8 +10,7 @@ frame by frame, so a loop never opens or closes on a sliver of the neighbouring 
   villain-card       0:00-0:09, frames 0-239. The passage's own cuts stay (frames 51, 96 and 172); the next scene starts on
                      frame 241.
   nocco-card         the ad for the can, without its end card. It opens on the can standing on the ice (frames 244-320), so the card stands on
-                     that and not on the empty dial the film opens with, and goes on with the film from its start. Frames 111 and 112 are
-                     left out: the edit has grey and black blocks in them.
+                     that and not on the empty dial the film opens with, and goes on with the film from its start.
   the-team-campaign  the newspaper: from the first frame where the cover has landed after the zoom, through its pages and the
                      product board to the shirt. Frame 504 already carries a trace of the next shot, so 503 is the last.
                      Also played on /services/kampanje.
@@ -53,7 +52,7 @@ CARDS = {
                          size=(1792, 1008), phone=(960, 540), crf=20, cap=4),
     'villain-card': dict(master='DOOM-uten stemme.mp4', rate='24', frames=(0, 240), crop=None,
                          size=(720, 1280), phone=(540, 960), crf=22, cap=3),
-    'nocco-card': dict(film='nocco-full.mp4', rate='24000/1001', frames=[(244, 321), (0, 111), (113, 244)], crop=None,
+    'nocco-card': dict(film='nocco-full.mp4', rate='24000/1001', frames=[(244, 321), (0, 244)], crop=None,
                        size=(720, 1280), phone=(540, 960), crf=22, cap=3),
     'the-team-campaign': dict(film='the-team-full.mp4', rate='24000/1001', frames=(402, 504), crop=None,
                               size=(1350, 1080), phone=(750, 600), crf=21, cap=6),
