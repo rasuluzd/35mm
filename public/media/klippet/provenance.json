@@ -281,7 +281,7 @@
  },
  "nocco-card": {
   "source": "/media/films/nocco-full.mp4",
-  "source_sha256": "ffc3e76d7c7614ac85da90cd22fbef6dcce6241646243bc7a42c094bacf793c2",
+  "source_sha256": "49bd8b7e406c53f7e675cd0923e30ae729a51867dee1697554779a61a4ec09f9",
   "frames": [
    [
     244,
@@ -289,21 +289,17 @@
    ],
    [
     0,
-    111
-   ],
-   [
-    113,
     244
    ]
   ],
-  "duration": "00:00:13.30",
+  "duration": "00:00:13.39",
   "width": 720,
   "height": 1280,
   "frame0_difference": 0.97,
   "video": {
    "path": "/media/klippet/nocco-card.mp4",
-   "bytes": 4275887,
-   "sha256": "931ec2413e96bef0c80be8661a2ea7ad75580a6ad36f62df990ac5e5176040f4"
+   "bytes": 4332040,
+   "sha256": "4cd77c929c37e8a522d73441c159e56961c05a7561083cabc1e817ab55801635"
   },
   "poster": {
    "path": "/media/klippet/nocco-card.webp",
@@ -313,7 +309,7 @@
  },
  "nocco-card-mobile": {
   "source": "/media/films/nocco-full.mp4",
-  "source_sha256": "ffc3e76d7c7614ac85da90cd22fbef6dcce6241646243bc7a42c094bacf793c2",
+  "source_sha256": "49bd8b7e406c53f7e675cd0923e30ae729a51867dee1697554779a61a4ec09f9",
   "frames": [
    [
     244,
@@ -321,21 +317,17 @@
    ],
    [
     0,
-    111
-   ],
-   [
-    113,
     244
    ]
   ],
-  "duration": "00:00:13.30",
+  "duration": "00:00:13.39",
   "width": 540,
   "height": 960,
   "frame0_difference": 1.13,
   "video": {
    "path": "/media/klippet/nocco-card-mobile.mp4",
-   "bytes": 2145306,
-   "sha256": "722e3634898d7cd3b0fb2c1bf1939b06867cd9e853516c892637c023e79bde73"
+   "bytes": 2167977,
+   "sha256": "11cb258d251a1f6774252e1e7282f185638e1f5f64675d6c4aee9ece5e435501"
   },
   "poster": {
    "path": "/media/klippet/nocco-card-mobile.webp",

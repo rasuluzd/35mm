@@ -61,7 +61,10 @@ SHOE = [(os.path.join(TIGER, "4K 3840x2160", "wide version onisuka.mp4"), 0, 348
 # The perfume ad: the owner's edit and grade of our own renders, in 4K. It ends on its name and goes straight round to the first shot.
 LIBRE = [(os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/LIBRE2.mov"), 0, 577, "2160:3840:0:0")]
 # The can: the owner's edit and grade, in 4K. It ends on its logo, on the same black-blue as its ground on the page (#04262d), with no stray pictures after it.
-NOCCO = [(os.path.expanduser("~/OneDrive/Skrivebord/sippep\u00e5nocco2.mp4"), 0, 419, "2160:3840:0:0")]
+# Pictures 111 and 112 have grey and black blocks in the edit. They are whole in a repaired copy beside it, made from the clean render in the
+# edit's colours; 110, which had a dark mark in its corner, comes from there too.
+NOCCO = [(os.path.expanduser(f"~/OneDrive/Skrivebord/sippep\u00e5nocco2{copy}.mp4"), first, end, "2160:3840:0:0")
+         for copy, first, end in (("", 0, 110), (" \u2013 rettet", 110, 113), ("", 113, 419))]
 # The vignette (EKSENTRISK Ident/LES MEG.md): 408 pictures, 24 a second, no sound. It comes out of black, so the loop begins where the strip
 # fills the picture, or its poster would be empty. Phones get the middle: the lettering stays whole in it.
 IDENT = os.path.expanduser("~/EKSENTRISK Ident/renders/EKSENTRISK_ident_4K_preview.mp4")
