@@ -127,13 +127,13 @@ test("the service cards and the service pages play the loops cut for them", () =
   assert.equal(frames, videoFrames(records[scene].video.path), "the film page's scene length");
   assert.ok(reached[0] === 0 && [...reached, frames].every((from, index, all) => !index || from > all[index - 1]), "the script's lines come in the scene's order");
   // The services page is calm: a loop there takes one unbroken run of frames from each film it shows, so it never cuts.
-  // Run slower each frame lasts longer, and run back again every frame but the two ends comes twice.
+  // Run slower each frame lasts longer, a soft start and stop take twice their frames' time, and run back again every frame but the two ends comes twice.
   for (const name of stage) {
-    const { cuts, slow = 1, back = false, video } = records[name]; const lengths = new Set();
+    const { cuts, slow = 1, soft = 0, back = false, video } = records[name]; const lengths = new Set();
     for (const source of new Set(cuts.map(cut => cut.source))) {
       const run = cuts.filter(cut => cut.source === source).map(cut => cut.frames).sort((a, b) => a[0] - b[0]);
       assert.ok(run.every(([first], index) => !index || first === run[index - 1][1]), `${name}: a cut in ${source}`);
-      const taken = slow * (run.at(-1)[1] - run[0][0] - 1) + 1; lengths.add(back ? 2 * taken - 2 : taken);
+      const taken = slow * (run.at(-1)[1] - run[0][0] - 1 + 2 * soft) + 1; lengths.add(back ? 2 * taken - 2 : taken);
     }
     assert.deepEqual([...lengths], [videoFrames(video.path)], `${name}: frames`);
   }
