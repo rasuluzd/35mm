@@ -4,14 +4,14 @@ Usage: python scripts/encode-services-stage.py [masters-directory] [name ...]   
 
 One loop per service, 6:5, to stand on the right of the 35mm seam on the site's ink. One take each and no cut in it: the owner
 found the earlier loops, with up to eight cuts each, too much. A take that doesn't end where it began runs back again
-(`back`), so the loop never jumps; it slows down before it turns (`soft`), and it opens on the frame that makes the best still
+(`back`), so the loop never jumps; `soft` slows it down before it turns, and it opens on the frame that makes the best still
 (`opens`). Every edge is a frame number, read frame by frame, so no take opens or closes on a sliver of its neighbour:
 
-  services-film      Ilden puster liv: the eye with the flame in it, at half speed. It ends on frame 1132; the subtitle comes in on the
-                     next. Cut from the 4K master, sharp on large screens.
+  services-film      Ilden puster liv: the eye, as the light finds it. Cut from the 4K master, sharp on large screens.
   services-kampanje  Motionview: the painted portrait. The film gives it 19 frames of slow drift; here it drifts four times as
                      slowly, each frame going over into the next.
-  services-sosialt   Oskar × Mathea: the two side by side, he talking into the camera, she smiling at him. The captions are below the crop.
+  services-sosialt   Two reels side by side, cut on the seam's own angle and shown at their own size: the hand on the burger from
+                     Burgerbygg, and Gulldressen.
   services-3d        Libre: the bottle among the orange blossoms, turning slowly. The take ends on frame 480; the film's title comes in
                      on the next. Cut from the 4K master.
 
@@ -41,15 +41,19 @@ MASTERS = Path(arguments.pop(0)) if arguments and Path(arguments[0]).is_dir() el
 
 ILDEN, TEAM = MASTERS / 'ILDENPUSTERLIV.mp4', MEDIA / 'films/the-team-full.mp4'
 LIBRE = Path.home() / 'OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/LIBRE2.mov'
-TOGETHER = MEDIA / 'films/jonk-oskar-mathea-full.mp4'
+GOLD, BURGER = (MEDIA / f'films/jonk-{name}-full.mp4' for name in ('gulldressen', 'burgerbygg'))
+LEAN = 1 / 5        # the seam leans a fifth of the height, as in services-index.css
+GROUND = '0x101b1e'  # the site's ink, between the reels as beside them
 
-# A part is (film, first frame, frame after the last, crop).
+# A part is (film, first frame, frame after the last, crop). `strips` stand side by side, each with its parts in turn.
 # `slow` gives every frame that many times its length. `back` runs the take back to its start, `soft` is how many of
 # the take's frames it needs to stop and to get going again, and `opens` is counted from the first frame of the finished take.
 PICTURES = {
-    'services-film': dict(rate='24000/1001', size=(1440, 1200), crf=21, cap=6, slow=2, soft=8, back=True, opens=0, parts=[(ILDEN, 1098, 1133, '2592:2160:700:0')]),
+    'services-film': dict(rate='24000/1001', size=(1440, 1200), crf=21, cap=6, back=True, opens=40, parts=[(ILDEN, 326, 385, '2592:2160:840:0')]),
     'services-kampanje': dict(rate='24000/1001', size=(1296, 1080), crf=20, cap=6, slow=4, back=True, opens=0, parts=[(TEAM, 506, 525, '1296:1080:27:0')]),
-    'services-sosialt': dict(rate='25', size=(1080, 900), crf=22, cap=4, soft=5, back=True, opens=103, parts=[(TOGETHER, 797, 900, '720:600:0:160')]),
+    'services-sosialt': dict(rate='25', size=(1080, 900), crf=21, cap=5, back=True, opens=69, strips=[
+        [(BURGER, 377, 471, '720:900:0:330')],
+        [(GOLD, 1062, 1156, '720:900:0:100')]]),
     'services-3d': dict(rate='24000/1001', size=(1440, 1200), crf=23, cap=5, soft=16, back=True, opens=0, parts=[(LIBRE, 385, 481, '2160:1800:0:1080')]),
 }
 PHONE = (720, 600)
@@ -71,6 +75,36 @@ def join(parts, start, rate, width, height, label):
     chains = [f'[{start + i}:v]trim=start_frame={first}:end_frame={end},crop={crop},scale={width}:{height}:flags=lanczos,setsar=1,format=yuv444p,setpts=N/({rate})/TB[{label}{i}]'
               for i, (_, first, end, crop) in enumerate(parts)]
     return chains + [''.join(f'[{label}{i}]' for i in range(len(parts))) + f'concat=n={len(parts)}:v=1:a=0,setpts=N/({rate})/TB[{label}]']
+
+
+def graph(picture):
+    """The inputs and the filter graph that ends in [picture], at the picture's full size."""
+    width, height = picture['size']
+    rate = picture['rate']
+    if 'parts' in picture:
+        return [part[0] for part in picture['parts']], join(picture['parts'], 0, rate, width, height, 'picture')
+    strips, column = picture['strips'], width / len(picture['strips'])
+    films, chains = [], []
+    for index, parts in enumerate(strips):
+        box = int(parts[0][3].split(':')[0])
+        chains += join(parts, len(films), rate, box, height, f'strip{index}')
+        films += [part[0] for part in parts]
+        # Each reel on the whole canvas, its box starting where its strip starts at the foot. The last one runs out of the
+        # picture on the right, so it is moved in by half the lean and its middle is seen.
+        left = int(index * column - (height * LEAN / 2 if index == len(strips) - 1 else 0))
+        chains.append(f'[strip{index}]pad={max(width, left + box)}:{height}:{left}:0,crop={width}:{height}:0:0[wide{index}]')
+    # A mask is white from an edge and on; the reel after it is laid there. The edges lean as the seam does.
+    edge = [f'({index * column}+{height * LEAN}*(1-Y/{height}))' for index in range(len(strips))]
+    def mask(expression, label):
+        return f"color=black:s={width}x{height}:r={rate}:d=0.04,format=yuv444p,geq=lum='{expression}':cb='{expression}':cr='{expression}'[{label}]"
+    under = 'wide0'
+    for index in range(1, len(strips)):
+        chains += [mask(f'255*clip(X-{edge[index]}+0.5,0,1)', f'mask{index}'), f'[{under}][wide{index}][mask{index}]maskedmerge[over{index}]']
+        under = f'over{index}'
+    gaps = '+'.join(f'255*clip(4.5-abs(X-{edge[index]}),0,1)' for index in range(1, len(strips)))
+    chains += [mask(gaps, 'gaps'), f'color={GROUND}:s={width}x{height}:r={rate}:d=0.04,scale=out_color_matrix=bt709:out_range=tv,format=yuv444p[ground]',
+               f'[{under}][ground][gaps]maskedmerge[picture]']
+    return films, chains
 
 
 def paced(length, slow, soft):
@@ -97,10 +131,12 @@ def small(path):
 def encode(name, phone):
     picture = PICTURES[name]
     rate, (width, height) = picture['rate'], PHONE if phone else picture['size']
-    parts = picture['parts']
-    inputs = [item for part in parts for item in ('-i', part[0])]
-    chains = join(parts, 0, rate, *picture['size'], 'picture')
-    frames = sum(end - first for _, first, end, _ in parts)
+    films, chains = graph(picture)
+    inputs = [item for film in films for item in ('-i', film)]
+    lanes = picture.get('strips') or [picture['parts']]
+    frames = sum(end - first for _, first, end, _ in lanes[0])
+    if any(sum(end - first for _, first, end, _ in lane) != frames for lane in lanes):
+        raise SystemExit(f'{name}: the reels are not equally long')
     slow, soft, back = picture.get('slow', 1), picture.get('soft', 0), picture.get('back', False)
     chains.append(f'[picture]scale={width}:{height}:flags=lanczos,setsar=1,format=yuv420p[take]')
     if slow > 1 or soft:
@@ -127,7 +163,7 @@ def encode(name, phone):
         raise SystemExit(f'{stem}: the poster differs from frame 0 by {difference:.1f}')
     top, _, bottom = rate.partition('/')
     seconds = frames * int(bottom or 1) / int(top)
-    cuts = [{'source': film.name, 'frames': [first, end], 'crop': crop} for film, first, end, crop in parts]
+    cuts = [{'source': film.name, 'frames': [first, end], 'crop': crop} for lane in lanes for film, first, end, crop in lane]
     turned = {key: picture[key] for key in ('slow', 'soft', 'back', 'opens') if key in picture}
     return stem, {'cuts': cuts, **turned, 'duration': f'00:00:{seconds:05.2f}', 'width': width, 'height': height, 'frame0_difference': round(difference, 2),
                   'video': {'path': f'/media/klippet/{mp4.name}', 'bytes': mp4.stat().st_size, 'sha256': digest(mp4)},
