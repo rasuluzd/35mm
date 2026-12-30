@@ -214,8 +214,8 @@ test("each service has complete content, and no film stands on two service pages
 });
 test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   const { files } = JSON.parse(readFileSync(publicFile("/media/cgi-cases/manifest.json"), "utf8"));
-  // Everything is 4:5 but the shoe, which is wide and upright on phones, the vignette, which is wide and 10:9 there, the perfume and the can, which are upright, Lalux, which is whole in 4:3 except on phones, and the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
-  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [720, 1280], shoe: [1920, 1080], "shoe-720": [720, 1280], libre: [1080, 1920], "libre-720": [720, 1280], nocco: [1080, 1920], "nocco-720": [720, 1280], eksentrisk: [1920, 1080], "eksentrisk-720": [900, 810], lalux: [1440, 1080] };
+  // Everything is 4:5 but the shoe, which is wide on phones too, the vignette, which is wide and 10:9 there, the perfume and the can, which are upright, Lalux, which is whole in 4:3 except on phones, and the two whole films of the forest: scope, and the upright one, which phones get where others get scope.
+  const shapes = { "forest-wide": [1920, 810], "forest-wide-720": [1280, 540], "forest-made": [1920, 810], "forest-made-720": [720, 1280], "forest-reel": [1080, 1920], "forest-reel-720": [720, 1280], shoe: [1920, 1080], "shoe-720": [1280, 720], libre: [1080, 1920], "libre-720": [720, 1280], nocco: [1080, 1920], "nocco-720": [720, 1280], eksentrisk: [1920, 1080], "eksentrisk-720": [900, 810], lalux: [1440, 1080] };
   for (const id of [...cgiStudies.map(study => study.id), ...cgiClips]) {
     for (const [suffix, upright] of [["", [1080, 1350]], ["-720", [720, 900]]]) {
       const name = `${id}${suffix}`; const size = shapes[name] ?? upright;
@@ -227,8 +227,8 @@ test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   // The grey model fades in over the film and out again, so the film is no longer for it.
   const length = name => videoFrames(`/media/cgi-cases/${name}.mp4`);
   assert.deepEqual([length("forest-made"), length("forest-made-720")], [length("forest-wide"), length("forest-reel")]);
-  // The shoe goes round from its logo to its first picture: the stray pictures and the black after the logo stay out.
-  assert.deepEqual([length("shoe"), length("shoe-720")], [348, 350]);
+  // The shoe goes round from its logo to its first picture: the stray pictures after the logo stay out.
+  assert.deepEqual([length("shoe"), length("shoe-720")], [348, 348]);
   // The ads for the perfume and the can are the owner's edits, whole, and so is the vignette.
   assert.deepEqual([length("eksentrisk"), length("eksentrisk-720")], [408, 408]);
   assert.deepEqual([length("libre"), length("libre-720")], [577, 577]);

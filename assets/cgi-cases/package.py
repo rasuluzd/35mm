@@ -6,7 +6,7 @@
 #   forest-made                14 s: the same, which fades over to its grey model at one second and back at four; phones get the owner's upright edit
 #   forest-reel                14 s: the upright edit alone, whole
 #   forest                     14 s: a 4:5 part of the scope film: the pile of sets
-#   shoe                       14.5 s: the ad for the yellow shoe, the owner's own wide edit, whole up to its logo; phones get the owner's upright edit
+#   shoe                       14.5 s: the ad for the yellow shoe, the owner's own wide edit, whole up to its logo
 #   libre                      24 s: the ad for the perfume, the owner's own edit, upright and whole
 #   nocco                      17 s: the ad for the can, the owner's own edit, upright and whole up to its logo
 #   eksentrisk                 17 s: the vignette for Eksentrisk, whole; it goes round from its strongest picture, and phones get its middle
@@ -34,7 +34,7 @@ W, H, FPS = 1080, 1350, 24
 SIZES = {"": (W, H, 22), "-720": (720, 900, 24)}  # suffix: width, height, crf
 SCOPE, REEL = (1920, 810, 24), (1080, 1920, 26)
 SHAPES = {("forest-wide", ""): SCOPE, ("forest-wide", "-720"): (1280, 540, 25), ("forest-made", ""): SCOPE, ("forest-made", "-720"): (720, 1280, 26),
-          ("forest-reel", ""): REEL, ("forest-reel", "-720"): (720, 1280, 26), ("shoe", ""): (1920, 1080, 21), ("shoe", "-720"): (720, 1280, 23),
+          ("forest-reel", ""): REEL, ("forest-reel", "-720"): (720, 1280, 26), ("shoe", ""): (1920, 1080, 21), ("shoe", "-720"): (1280, 720, 23),
           ("libre", ""): (1080, 1920, 21), ("libre", "-720"): (720, 1280, 23), ("nocco", ""): (1080, 1920, 21), ("nocco", "-720"): (720, 1280, 23), ("eksentrisk", ""): (1920, 1080, 20), ("eksentrisk", "-720"): (900, 810, 22), ("lalux", ""): (1440, 1080, 20)}  # everything else is 4:5
 BACK = range(96, 1, -1)
 SWING = [*range(1, 98), *BACK]
@@ -55,10 +55,9 @@ MASTERS = os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 SKOGEN/Mast
 SKOG, UPRIGHT = os.path.join(MASTERS, "SKOG MASTER 2.mov"), os.path.join(MASTERS, "SKOG MASTER REEL.mov")
 WHOLE, WHOLE_REEL = [(SKOG, 0, 336, "2560:1080:0:0")], [(UPRIGHT, 0, 338, "1080:1920:0:0")]
 PILE = "864:1080:853:0"
-# The shoe: the owner's two edits of our own renders, wide and upright. Both have stray pictures after their logo (wide: 15 after 296-347;
-# upright: 15 and then 39 black ones after 298-349), which stay out of the loop.
+# The shoe: the owner's wide edit of our own renders, on phones too. It has 15 stray pictures after its logo (296-347), which stay out of the loop.
 TIGER = os.path.expanduser("~/OneDrive/Skrivebord/onitsuka tiger")
-SHOE, SHOE_REEL = [(os.path.join(TIGER, "4K 3840x2160", "wide version onisuka.mp4"), 0, 348, "3840:2160:0:0")], [(os.path.join(TIGER, "homie.mov"), 0, 350, "1080:1920:0:0")]
+SHOE = [(os.path.join(TIGER, "4K 3840x2160", "wide version onisuka.mp4"), 0, 348, "3840:2160:0:0")]
 # The perfume ad: the owner's edit and grade of our own renders, in 4K. It ends on its name and goes straight round to the first shot.
 LIBRE = [(os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/LIBRE2.mov"), 0, 577, "2160:3840:0:0")]
 # The can: the owner's edit and grade, in 4K. It ends on its logo, on the same black-blue as its ground on the page (#04262d), with no stray pictures after it.
@@ -67,7 +66,7 @@ NOCCO = [(os.path.expanduser("~/OneDrive/Skrivebord/sippep\u00e5nocco2.mp4"), 0,
 # fills the picture, or its poster would be empty. Phones get the middle: the lettering stays whole in it.
 IDENT = os.path.expanduser("~/EKSENTRISK Ident/renders/EKSENTRISK_ident_4K_preview.mp4")
 EKSENTRISK, EKSENTRISK_MIDDLE = ([(IDENT, 166, 408, part), (IDENT, 0, 166, part)] for part in ("3840:2160:0:0", "2400:2160:720:0"))
-EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE, "shoe-720": SHOE_REEL, "libre": LIBRE, "nocco": NOCCO, "eksentrisk": EKSENTRISK, "eksentrisk-720": EKSENTRISK_MIDDLE, "lalux": LALUX}  # -720: another cut for phones
+EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE, "libre": LIBRE, "nocco": NOCCO, "eksentrisk": EKSENTRISK, "eksentrisk-720": EKSENTRISK_MIDDLE, "lalux": LALUX}  # -720: another cut for phones
 # The film fades over to its grey model at one second and back to itself at four: the owner wanted both a little sooner than the
 # two and five seconds they first had. forest/model.py
 # renders the model picture for picture, numbered as the film, so the one lies exactly under the other all through the fade.

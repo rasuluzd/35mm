@@ -10,8 +10,8 @@ export type CgiStudy = { id: "forest" | "libre" | "grillz" | "lalux"; title: Cop
 export const cgiClips = ["grillz-turn", "forest-wide", "forest-made", "forest-reel", "shoe", "nocco", "eksentrisk"] as const;
 
 /** Web media from assets/cgi-cases/package.py: a full-size encode and a smaller one for phones, each with a frame-0 poster.
- *  Everything is 4:5 but the whole films of the forest, the shoe, the perfume, the can, the vignette and Lalux: the owner wants all of them seen. On phones "forest-made" and
- *  "shoe" are the upright ones, "eksentrisk" is 10:9 and "lalux" is 4:5 (service-cgi.css gives them those shapes there). */
+ *  Everything is 4:5 but the whole films of the forest, the shoe, the perfume, the can, the vignette and Lalux: the owner wants all of them seen. On phones "forest-made" is
+ *  the upright one, "eksentrisk" is 10:9 and "lalux" is 4:5 (service-cgi.css gives them those shapes there). */
 export const cgiMedia = (name: CgiStudy["id"] | (typeof cgiClips)[number], alt = ""): MediaAsset => ({
   src: `/media/cgi-cases/${name}.mp4`, mobileSrc: `/media/cgi-cases/${name}-720.mp4`,
   poster: `/media/cgi-cases/${name}.webp`, mobilePoster: `/media/cgi-cases/${name}-720.webp`,

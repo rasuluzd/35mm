@@ -196,12 +196,12 @@
    "sha256": "7ed36b7b1b8d630d35dd16dacd958f123be744583af4c40e7edc7ac9d9d63254"
   },
   "shoe-720.mp4": {
-   "bytes": 3086870,
-   "sha256": "253e5f8300fd4c685f7d74dd2225b0c887b8a1232057ae227fefa79f8622d306"
+   "bytes": 1762125,
+   "sha256": "939aa20ff70e5d67b5860d45d27c80c8e16d60b26e0d69b4a32ec13dab4dc1bd"
   },
   "shoe-720.webp": {
-   "bytes": 89558,
-   "sha256": "f09e809b83a409c9a441fd164dd7925f3e8ab6b8edbd4c253962c6bd709cbd4c"
+   "bytes": 61662,
+   "sha256": "0970b4fb6b14e5c5d3a1f980624197a26f6c45a0bf4d884e93ca4a39dd363acb"
   },
   "shoe.mp4": {
    "bytes": 4827768,
