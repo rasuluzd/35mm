@@ -68,9 +68,9 @@ LIBRE = [(os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE S
 # edit's colours; 110, which had a dark mark in its corner, comes from there too.
 NOCCO = [(os.path.expanduser(f"~/OneDrive/Skrivebord/sippep\u00e5nocco2{copy}.mp4"), first, end, "2160:3840:0:0")
          for copy, first, end in (("", 0, 110), (" \u2013 rettet", 110, 113), ("", 113, 419))]
-# The vignette (EKSENTRISK Ident/LES MEG.md): 408 pictures, 24 a second, no sound. It comes out of black, so the loop begins where the strip
+# The vignette (EKSENTRISK Ident/LES MEG.md): 408 pictures, 24 a second. Its sound is a file of its own (scripts/encode-ads.py). It comes out of black, so the loop begins where the strip
 # fills the picture, or its poster would be empty. Phones get the middle: the lettering stays whole in it.
-IDENT = os.path.expanduser("~/EKSENTRISK Ident/renders/EKSENTRISK_ident_4K_preview.mp4")
+IDENT = os.path.expanduser("~/OneDrive/Skrivebord/EKSENTRISK Ident/renders/EKSENTRISK_ident_4K_preview.mp4")
 EKSENTRISK, EKSENTRISK_MIDDLE = ([(IDENT, 166, 408, part), (IDENT, 0, 166, part)] for part in ("3840:2160:0:0", "2400:2160:720:0"))
 EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_REEL, "forest-reel": WHOLE_REEL, "forest": [(SKOG, 204, 336, PILE), (SKOG, 0, 204, PILE)], "shoe": SHOE, "libre": LIBRE, "nocco": NOCCO, "eksentrisk": EKSENTRISK, "eksentrisk-720": EKSENTRISK_MIDDLE, "lalux": LALUX}  # -720: another cut for phones
 # The film fades over to its grey model at one second and back to itself at four: the owner wanted both a little sooner than the
