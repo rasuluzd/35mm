@@ -41,8 +41,9 @@ function Watch({ id, children }: { id: string; children: ReactNode }) {
   </FilmTrigger>;
 }
 
-/** Whose a film is, by the brand's own logo, one small line and the film's three colours: beside the film, or over it on narrow screens. */
-function Brand({ logo, name, width, height, colours, children }: { logo: string; name: string; width: number; height: number; colours?: string[]; children: ReactNode }) {
+/** Whose a film is, by the brand's own logo, one small line and the film's three colours: beside the film, or over it on narrow screens.
+ *  An ad nobody ordered says so in small print under the colours (the owner's words, and never on the film itself: 31 December 2026). */
+function Brand({ logo, name, width, height, colours, spec = false, children }: { logo: string; name: string; width: number; height: number; colours?: string[]; spec?: boolean; children: ReactNode }) {
   const { t } = useLanguage();
   return <div className="cg-brand">
     {/* eslint-disable-next-line @next/next/no-img-element -- a vector, which next/image has nothing to do with */}
@@ -50,6 +51,7 @@ function Brand({ logo, name, width, height, colours, children }: { logo: string;
     <div className="cg-note">
       <p>{children}</p>
       {colours && <div className="cg-colours" role="img" aria-label={t("The film's colours", "Fargene i filmen")}>{colours.map(colour => <i key={colour} style={{ "--colour": colour } as CSSProperties} />)}</div>}
+      {spec && <small>{t("Independent spec ad by 35MM.", "Selvinitiert reklamekonsept produsert av 35MM.")}</small>}
     </div>
   </div>;
 }
@@ -71,17 +73,17 @@ export function ModellingPage() {
 
     <Together className="cg-pair">
       <section className="cg-work cg-nocco">
-        <Brand logo="nocco" name="Nocco" width={1000} height={327} colours={["#04262D", "#E9E5C5", "#4BA2A8"]}>Spec ad · 0:17</Brand>
+        <Brand logo="nocco" name="Nocco" width={1000} height={327} colours={["#04262D", "#E9E5C5", "#4BA2A8"]} spec>Spec ad · 0:17</Brand>
         <Watch id="nocco"><Piece media={nocco} sizes="(max-width: 700px) 100vw, (max-width: 999px) 50vw, 30vw" /></Watch>
       </section>
       <section className="cg-work cg-libre">
-        <Brand logo="ysl-libre" name="Libre, Yves Saint Laurent" width={1000} height={400} colours={["#E3CDB4", "#C9A459", "#2D1B10"]}>Spec ad · 0:24</Brand>
+        <Brand logo="ysl-libre" name="Libre, Yves Saint Laurent" width={1000} height={400} colours={["#E3CDB4", "#C9A459", "#2D1B10"]} spec>Spec ad · 0:24</Brand>
         <Watch id="libre"><Piece media={libre} sizes="(max-width: 700px) 100vw, (max-width: 999px) 50vw, 30vw" /></Watch>
       </section>
     </Together>
 
     <section className="cg-work cg-shoe">
-      <Brand logo="onitsuka-tiger" name="Onitsuka Tiger" width={100} height={63} colours={["#F3A511", "#F6F1EA", "#1C1918"]}>Spec ad · 0:15</Brand>
+      <Brand logo="onitsuka-tiger" name="Onitsuka Tiger" width={100} height={63} colours={["#F3A511", "#F6F1EA", "#1C1918"]} spec>Spec ad · 0:15</Brand>
       <Watch id="onitsuka-tiger"><Piece media={shoe} sizes="100vw" /></Watch>
     </section>
 
