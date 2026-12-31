@@ -72,7 +72,7 @@ LETTERS = {'': f'crop=1080:640:0:690,scale=729:432{RGB},{melt(260, 40, 60)},{sof
 FILMS = {
     'lalux-ring': ('24000/1001', 23, [('films/lalux-full.mp4', 553, 573, RING), ('films/lalux-full.mp4', 586, 612, STONES), ('films/lalux-full.mp4', 539, 553, RING)]),
     'forest-set': ('24000/1001', 23, [('cgi-cases/forest-wide.mp4', 204, 336, SETS), ('cgi-cases/forest-wide.mp4', 0, 204, SETS)]),
-    'libre-bottle': ('24000/1001', 22, [('cgi-cases/libre.mp4', 249, 289, BOTTLE), ('cgi-cases/libre.mp4', 195, 249, LETTERS)]),
+    'libre-bottle': ('24000/1001', 22, [('cgi-cases/libre.mp4', 267, 307, BOTTLE), ('cgi-cases/libre.mp4', 209, 267, LETTERS)]),
 }
 
 

@@ -132,20 +132,20 @@
    "sha256": "5e63d17c57fcc75116484dd57adc1b474497bd84eb4a009a19bb744ff23a829d"
   },
   "libre-720.mp4": {
-   "bytes": 3656978,
-   "sha256": "71db57d4c943d6087c053c82d16f79555861effcc31779f1034c62678317f9e6"
+   "bytes": 3800964,
+   "sha256": "cd938d5bf1a4fccdd2cbb38e5364f8dd99f8da90f6c1b357219c5292da77046f"
   },
   "libre-720.webp": {
-   "bytes": 43308,
-   "sha256": "1d7b1cbc0a698699dd61acfe3477c790c39a497846684da6ca1556d37a102f69"
+   "bytes": 41718,
+   "sha256": "654d4b5a0bfc1a9635730e538ccdd5938f42d1b54cb642ed49b910b733730bd9"
   },
   "libre.mp4": {
-   "bytes": 8859840,
-   "sha256": "19c1c78ebd47b480d69b46be17cd6a8e9d27108bf6d63d197eb41ea366277fab"
+   "bytes": 9379172,
+   "sha256": "23820ed6de1ec2381c70194e2b0fb2bc2b73bd9297f2013cecf8cfbbb2568a6f"
   },
   "libre.webp": {
-   "bytes": 72378,
-   "sha256": "ee7e2b38ddb692f5435bf217fc8cc38c1cda82f8ac6e3fcd0db13b5155a02445"
+   "bytes": 69212,
+   "sha256": "ab9695ac672b6d253dfaefe76d5a43ff4b7f9a2ce71a50bd8fa78c2080095d9a"
   },
   "logo-metal-720.mp4": {
    "bytes": 545334,

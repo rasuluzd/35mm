@@ -63,7 +63,7 @@ FILMS = {
     'gatelys': dict(frame=195, crop='1788:1006:66:37'),   # the film carries thin black bars; the still leaves them out
     # The spec ads in 3D
     'nocco': dict(frame=300, wide=640, phone=360),    # the can on its ice
-    'libre': dict(frame=272, wide=640, phone=360),    # the bottle on wet stone, blossoms falling
+    'libre': dict(frame=292, wide=640, phone=360),    # the bottle on wet stone, blossoms falling
     'onitsuka-tiger': dict(frame=212, wide=1440),     # the shoe in the air, its stripes and its sole
     'eksentrisk': dict(frame=166, wide=1440),         # the golden strip, two of its pictures whole
     # Travel

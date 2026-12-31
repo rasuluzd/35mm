@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-12-30T19:42:13.646573+00:00",
+  "updated_utc": "2026-12-31T20:28:37.707865+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -3002,39 +3002,39 @@
       "source_folder": "User-provided; originals unchanged",
       "script": "scripts/encode-ads.py",
       "source": {
-        "pictures": "cgi-cases/libre.mp4",
-        "sound": "libre ig og tiktok2.mp4"
+        "pictures": "libre ig og tiktok3.mp4",
+        "sound": "libre ig og tiktok3.mp4"
       },
       "preview": {
         "frames": [
           0,
-          577
+          599
         ]
       },
       "artifacts": {
         "libre-full.mp4": {
-          "bytes": 9450884,
-          "sha256": "56c51777b6e46a672ace3f641a16f5b60392db365a3dbfb82376684bee9b8e64"
+          "bytes": 10013218,
+          "sha256": "53fe2fd6c1a7e9f8c9eb4ee11d5bdb466f00a5641df0cbe1ceddd03559e018d9"
         },
         "libre.mp4": {
-          "bytes": 2690253,
-          "sha256": "0342d530d441394157ea7177d761f10c56dd7669b78ac87c5e347014d0d75fd7"
+          "bytes": 2749108,
+          "sha256": "70ef5b96976b4e7db7b812e9d0f5f7b12b9cb31b23e8d9941344cc212f1045f8"
         },
         "libre.webp": {
-          "bytes": 39942,
-          "sha256": "afcc8cdd7d90bafedc720db1f7d708006465baacfb059fab0e3ae6cf44449da3"
+          "bytes": 38640,
+          "sha256": "c2a6b5736be59364b8f700e8743ec4992339d897782cc9c9c9678c48ed3d2809"
         },
         "libre-mobile.mp4": {
-          "bytes": 1132482,
-          "sha256": "eb3d872685b9423a9227ebe147621b65bce0f4f4ba5eaa7366fc5bc198207cf4"
+          "bytes": 1158254,
+          "sha256": "d59ae239316ccddb3698550eda5175ca907c12a5de6114e4cad65c6b2a7d7d4a"
         },
         "libre-mobile.webp": {
-          "bytes": 19934,
-          "sha256": "086c48f931b0e5f8d51de78bd1cc306fc279cffeea87f8b1d6cb66b81f3df65d"
+          "bytes": 19660,
+          "sha256": "28c7a93f2de53ce9872f8656676f8b6b2b8e6dcf6a3d3410aa0cf229723dd16e"
         },
         "libre-share.webp": {
-          "bytes": 33828,
-          "sha256": "b0552a1ea6793e0480e9cfc4bfea993c5bc8d558a19797eb842cf3b14833fe77"
+          "bytes": 33830,
+          "sha256": "e7c1adfe6ba29f49ab32f477977eafc37f587bd8ec2e1f98001d018b793e2d6f"
         }
       }
     },

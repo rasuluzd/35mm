@@ -456,7 +456,7 @@
  "services-3d": {
   "cuts": [
    {
-    "source": "LIBRE2.mov",
+    "source": "libre ig og tiktok3.mp4",
     "frames": [
      385,
      481
@@ -470,22 +470,22 @@
   "duration": "00:00:10.59",
   "width": 1440,
   "height": 1200,
-  "frame0_difference": 0.96,
+  "frame0_difference": 0.92,
   "video": {
    "path": "/media/klippet/services-3d.mp4",
-   "bytes": 1948835,
-   "sha256": "b3d3987540f67f92f29d7afb1f344a4b096df6830197fc3989139a5044ff1e48"
+   "bytes": 1916831,
+   "sha256": "4b02fac35f80681a5a69b563144fbb6acc61a5f3e0e0c370b856c353c2d50a7f"
   },
   "poster": {
    "path": "/media/klippet/services-3d.webp",
-   "bytes": 139608,
-   "sha256": "cf7bd50a7577a3cd32cffeca1e527d4139169612c26c9c2f7b1547ef574d4c2d"
+   "bytes": 134838,
+   "sha256": "1d1b2b659f7a025e1024d29641d4e2c6fb5206360adf89a7929da29e974ca7c1"
   }
  },
  "services-3d-mobile": {
   "cuts": [
    {
-    "source": "LIBRE2.mov",
+    "source": "libre ig og tiktok3.mp4",
     "frames": [
      385,
      481
@@ -499,16 +499,16 @@
   "duration": "00:00:10.59",
   "width": 720,
   "height": 600,
-  "frame0_difference": 1.06,
+  "frame0_difference": 1.04,
   "video": {
    "path": "/media/klippet/services-3d-mobile.mp4",
-   "bytes": 535715,
-   "sha256": "407dfdff7fbf1eccc040a7475624a319f92318db63e48c37ce1d317cc20c3142"
+   "bytes": 518254,
+   "sha256": "0fdd66596d1d29c02d0ddfcd4acdfac729dc07064ca32e182aa8ffbb61e7fa39"
   },
   "poster": {
    "path": "/media/klippet/services-3d-mobile.webp",
-   "bytes": 62348,
-   "sha256": "cd82b92ec8d89c78f292fbe0a85fdbcf88a86e1ab1ed1aa9b22ab1d722456a6a"
+   "bytes": 60922,
+   "sha256": "23740773f36c0c1597c7a96700529ccc23f5ec0e53de18be6e9fb384ddc2a45a"
   }
  },
  "services-film": {

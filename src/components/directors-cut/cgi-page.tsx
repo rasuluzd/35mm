@@ -77,7 +77,7 @@ export function ModellingPage() {
         <Watch id="nocco"><Piece media={nocco} sizes="(max-width: 700px) 100vw, (max-width: 999px) 50vw, 30vw" /></Watch>
       </section>
       <section className="cg-work cg-libre">
-        <Brand logo="ysl-libre" name="Libre, Yves Saint Laurent" width={1000} height={400} colours={["#E3CDB4", "#C9A459", "#2D1B10"]} spec>Spec ad · 0:24</Brand>
+        <Brand logo="ysl-libre" name="Libre, Yves Saint Laurent" width={1000} height={400} colours={["#E3CDB4", "#C9A459", "#2D1B10"]} spec>Spec ad · 0:28</Brand>
         <Watch id="libre"><Piece media={libre} sizes="(max-width: 700px) 100vw, (max-width: 999px) 50vw, 30vw" /></Watch>
       </section>
     </Together>

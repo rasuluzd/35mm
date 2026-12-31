@@ -7,7 +7,7 @@
 #   forest-reel                14 s: the upright edit alone, whole
 #   forest                     14 s: a 4:5 part of the scope film: the pile of sets
 #   shoe                       14.5 s: the ad for the yellow shoe, the owner's own wide edit, whole up to its logo
-#   libre                      24 s: the ad for the perfume, the owner's own edit, upright and whole
+#   libre                      25 s: the ad for the perfume, the owner's own edit, upright and whole up to its black end
 #   nocco                      17 s: the ad for the can, the owner's own edit, upright and whole up to its logo
 #   eksentrisk                 17 s: the vignette for Eksentrisk, whole; it goes round from its strongest picture, and phones get its middle
 #   lalux                      17 s: three effects from the film made for Lalux, one after the other, in the film's whole 4:3 picture; phones get a 4:5 part
@@ -60,8 +60,9 @@ PILE = "864:1080:853:0"
 # The shoe: the owner's wide edit of our own renders, on phones too. It has 15 stray pictures after its logo (296-347), which stay out of the loop.
 TIGER = os.path.expanduser("~/OneDrive/Skrivebord/onitsuka tiger")
 SHOE = [(os.path.join(TIGER, "4K 3840x2160", "wide version onisuka.mp4"), 0, 348, "3840:2160:0:0")]
-# The perfume ad: the owner's edit and grade of our own renders, in 4K. It ends on its name and goes straight round to the first shot.
-LIBRE = [(os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/LIBRE2.mov"), 0, 577, "2160:3840:0:0")]
+# The perfume ad: the owner's edit and grade of our own renders, in 4K. The picture goes black after the name (599-676) while the sound
+# rings out: only the player has that (scripts/encode-ads.py). The loop goes from the name straight round to the first shot.
+LIBRE = [(os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/libre ig og tiktok3.mp4"), 0, 599, "2160:3840:0:0")]
 # The can: the owner's edit and grade, in 4K. It ends on its logo, on the same black-blue as its ground on the page (#04262d), with no stray pictures after it.
 # Pictures 111 and 112 have grey and black blocks in the edit. They are whole in a repaired copy beside it, made from the clean render in the
 # edit's colours; 110, which had a dark mark in its corner, comes from there too.

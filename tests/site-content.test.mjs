@@ -231,14 +231,14 @@ test("the 3D page's films are what assets/cgi-cases/package.py cut", () => {
   assert.deepEqual([length("forest-made"), length("forest-made-720")], [length("forest-wide"), length("forest-reel")]);
   // The shoe goes round from its logo to its first picture: the stray pictures after the logo stay out.
   assert.deepEqual([length("shoe"), length("shoe-720")], [348, 348]);
-  // The ads for the perfume and the can are the owner's edits, whole, and so is the vignette.
+  // The ads for the perfume and the can are the owner's edits, whole, and so is the vignette. The perfume's black end is only in the player.
   assert.deepEqual([length("eksentrisk"), length("eksentrisk-720")], [408, 408]);
-  assert.deepEqual([length("libre"), length("libre-720")], [577, 577]);
+  assert.deepEqual([length("libre"), length("libre-720")], [599, 599]);
   assert.deepEqual([length("nocco"), length("nocco-720")], [419, 419]);
 });
 test("the 3D films open whole in the player, from the 3D page and the work page", () => {
   const page = readFileSync(new URL("../src/components/directors-cut/cgi-page.tsx", import.meta.url), "utf8");
-  for (const [id, frames, size] of [["nocco", 419, [1080, 1920]], ["libre", 577, [1080, 1920]], ["onitsuka-tiger", 348, [1920, 1080]], ["eksentrisk", 408, [1920, 1080]]]) {
+  for (const [id, frames, size] of [["nocco", 419, [1080, 1920]], ["libre", 677, [1080, 1920]], ["onitsuka-tiger", 348, [1920, 1080]], ["eksentrisk", 408, [1920, 1080]]]) {
     const film = originalFilms.find(item => item.id === id); const full = `/media/films/${id}-full.mp4`;
     assert.deepEqual([videoFrames(full), videoSize(full)], [frames, size], `${id}: the whole film`);
     // Sound in the file, unless the registry says there is none: the page's label and the player both promise it.
