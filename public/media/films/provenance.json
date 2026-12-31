@@ -1,6 +1,6 @@
 {
   "source": "User-provided Downloads/35mm_material; originals unchanged",
-  "updated_utc": "2026-12-31T20:28:37.707865+00:00",
+  "updated_utc": "2026-12-31T21:10:09.552720+00:00",
   "pipeline": "native-composition-v3-fast-24fps-preview",
   "encoding": {
     "video_codec": "libx264",
@@ -3082,8 +3082,8 @@
       "source_folder": "User-provided; originals unchanged",
       "script": "scripts/encode-ads.py",
       "source": {
-        "pictures": "cgi-cases/eksentrisk.mp4",
-        "sound": null
+        "pictures": "EKSENTRISK_ident_4K_preview.mp4",
+        "sound": "eksentrisk intro.wav"
       },
       "preview": {
         "frames": [
@@ -3093,8 +3093,8 @@
       },
       "artifacts": {
         "eksentrisk-full.mp4": {
-          "bytes": 7153607,
-          "sha256": "b4088013ce5ad40fef215cdbe1996308bb47a9906617fcb7c64ca3b8ce3d4ac1"
+          "bytes": 7889985,
+          "sha256": "8dd49fa4e90a15672d72ff87d6705cf1f3aafc19a509e282a3c2f3fa02c1091c"
         },
         "eksentrisk.mp4": {
           "bytes": 2683480,

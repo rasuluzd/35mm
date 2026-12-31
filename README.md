@@ -41,7 +41,7 @@ Norwegian and English are supported.
 - Menu: `scripts/encode-menu-films.py` cuts the three films behind the menu's words from the finished ones, by frame number: the ring from Lalux, the television sets in the forest and the perfume, each in a wide cut and one for phones and upright tablets. The hashes go in `public/media/menu/manifest.json`, which the tests check.
 - Homepage split screen: `scripts/encode-work-split.py` cuts four passages and the four stills they stand on from the finished films, by frame number, with a 4:5 phone reframe of each.
 - Project stills: `scripts/extract-film-frames.py`.
-- 3D films with sound: `scripts/encode-ads.py` cuts the three spec ads and the vignette (which has no sound) for the player, their own pages and the work page, after `package.py` has cut their pictures.
+- 3D films with sound: `scripts/encode-ads.py` cuts the three spec ads and the vignette for the player, their own pages and the work page, after `package.py` has cut their pictures.
 - CGI: `assets/cgi-cases/`. One script per study builds its scene in Blender 5.2 with the shared `studio.py`; the scenes are not kept, the scripts are. The commands stand at the top of each file:
   1. `grillz.py` builds the scene. It needs the model we made for Lalux, which is kept with its files and not in this repository.
   2. `render.py` renders a camera to `render/<camera>/` (git-ignored): frames 1-97 of `<study>-hero`, 101-196 of `<study>-macro`.
