@@ -63,20 +63,20 @@
     ],
     "files": {
       "forest-set.mp4": {
-        "bytes": 1437129,
-        "sha256": "f9e62b6c5c3de3afabc579781d4938e43e461188f3dab8d0fb646c7314f4c2d5"
+        "bytes": 1371247,
+        "sha256": "2224e6c9e026586cf014114e7a1c4323fdb8a57da7164369c207bd40de44c305"
       },
       "forest-set.webp": {
-        "bytes": 38318,
-        "sha256": "f77a204084128bb68e88faf668ede951217f12b2d8aa2f69e43bf60d0f2ffd92"
+        "bytes": 41216,
+        "sha256": "04e71178f4c941e2cbca695c25e53c878da93df499283aa436a111ecbf9986da"
       },
       "forest-set-mobile.mp4": {
-        "bytes": 922857,
-        "sha256": "8c9c96913958d280c53b1cb1640a2c97957546b3512d63d03659755a2c172363"
+        "bytes": 910213,
+        "sha256": "7d1e7fd7db899d02033aee2dafad92602268d30e22fbd25815c2cba8754730c7"
       },
       "forest-set-mobile.webp": {
-        "bytes": 27156,
-        "sha256": "994c779ba7efcede3bbc5020b687f66877b75fd0a7200c96ddb116a4e946b3d3"
+        "bytes": 28638,
+        "sha256": "afcf6cce868b755d943789a951109b8d6cd38f03d8c9bf357e9d6137ad96f369"
       }
     }
   },
