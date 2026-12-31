@@ -735,18 +735,18 @@
     "loop": {
       "file": "forest.mp4",
       "frames": 336,
-      "sha256": "12d148c1cab95c473d972a79ee9c0bbfd08772d19bb5d12645788272280dba09",
-      "bytes": 2619957
+      "sha256": "b6db91fdaaed00cd8a656b76ae5f923b5bef361a4659ab3657d389104127076a",
+      "bytes": 2227327
     },
     "wide": {
       "file": "forest.webp",
-      "sha256": "304b4173ab971ab0b1afe41a416f2ad02765c369dfa87ee0203a814317cbad19",
-      "bytes": 89064
+      "sha256": "8abf650ec6d81c19c30f64e9983133eba294fd59e0175c7b01f6daa783290a34",
+      "bytes": 96044
     },
     "mobile": {
       "file": "forest-mobile.webp",
-      "sha256": "0bde17469b2c69a79d8af9a1d2ce48ff5f8f06f61563d6ad76130b0f3cb879df",
-      "bytes": 43230
+      "sha256": "20fc776926882b0ad7d51f3f6550144d6e29311099bf2b7e524cf421c3a9354a",
+      "bytes": 44930
     }
   },
   "grillz": {

@@ -32,9 +32,9 @@ if not FFMPEG:
     FFMPEG = imageio_ffmpeg.get_ffmpeg_exe()
 W, H, FPS = 1080, 1350, 24
 SIZES = {"": (W, H, 22), "-720": (720, 900, 24)}  # suffix: width, height, crf
-SCOPE, REEL = (1920, 810, 24), (1080, 1920, 26)
-SHAPES = {("forest-wide", ""): SCOPE, ("forest-wide", "-720"): (1280, 540, 25), ("forest-made", ""): SCOPE, ("forest-made", "-720"): (720, 1280, 26),
-          ("forest-reel", ""): REEL, ("forest-reel", "-720"): (720, 1280, 26), ("shoe", ""): (1920, 1080, 21), ("shoe", "-720"): (1280, 720, 23),
+SCOPE, REEL = (1920, 810, 20), (1080, 1920, 22)
+SHAPES = {("forest-wide", ""): SCOPE, ("forest-wide", "-720"): (1280, 540, 22), ("forest-made", ""): SCOPE, ("forest-made", "-720"): (720, 1280, 23),
+          ("forest-reel", ""): REEL, ("forest-reel", "-720"): (720, 1280, 23), ("shoe", ""): (1920, 1080, 21), ("shoe", "-720"): (1280, 720, 23),
           ("libre", ""): (1080, 1920, 21), ("libre", "-720"): (720, 1280, 23), ("nocco", ""): (1080, 1920, 21), ("nocco", "-720"): (720, 1280, 23), ("eksentrisk", ""): (1920, 1080, 20), ("eksentrisk", "-720"): (900, 810, 22), ("lalux", ""): (1440, 1080, 20)}  # everything else is 4:5
 BACK = range(96, 1, -1)
 SWING = [*range(1, 98), *BACK]
@@ -51,8 +51,10 @@ LALUX = [(os.path.join(OUT, "..", "films", "lalux-full.mp4"), first, end, "1440:
 # The forest: the owner graded the two films forest/ makes and gave them their move. The camera goes slowly in, and in the last
 # three frames it snaps back to where it began, so it goes round. The page shows them whole and in their own order. The 4:5 part
 # is as long, but begins where the picture is strongest: on the eye.
+# The owner then wanted them without grain and without specks that come and go in the background. forest/calm.py makes them again from
+# the renderer's own light, picture for picture in the owner's framing and grade; those are the files used here.
 MASTERS = os.path.expanduser("~/OneDrive/Skrivebord/TRETTIFEM \u2014 SKOGEN/Mastere")
-SKOG, UPRIGHT = os.path.join(MASTERS, "SKOG MASTER 2.mov"), os.path.join(MASTERS, "SKOG MASTER REEL.mov")
+SKOG, UPRIGHT = os.path.join(MASTERS, "SKOG MASTER 2 \u2013 uten korn.mov"), os.path.join(MASTERS, "SKOG MASTER REEL \u2013 uten korn.mov")
 WHOLE, WHOLE_REEL = [(SKOG, 0, 336, "2560:1080:0:0")], [(UPRIGHT, 0, 338, "1080:1920:0:0")]
 PILE = "864:1080:853:0"
 # The shoe: the owner's wide edit of our own renders, on phones too. It has 15 stray pictures after its logo (296-347), which stay out of the loop.
@@ -75,7 +77,7 @@ EDITS = {"forest-wide": WHOLE, "forest-made": WHOLE, "forest-made-720": WHOLE_RE
 # renders the model picture for picture, numbered as the film, so the one lies exactly under the other all through the fade.
 MODEL = {"forest-made": "forest-model", "forest-made-720": "forest-model-reel"}
 OVER, HOME, FADE = 24, 96, 16  # the picture where each fade begins, and how many pictures it takes
-LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 6, "nocco": 3}  # crf steps up: stones that glitter, moss from edge to edge and drops all over a can make heavy files, and nobody sees these
+LEANER = {"grillz": 5, "grillz-turn": 5, "lalux": 5, "forest": 3, "nocco": 3}  # crf steps up: stones that glitter, moss from edge to edge and drops all over a can make heavy files, and nobody sees these
 
 
 def soft(t):
@@ -93,13 +95,14 @@ def pictures(name):
         return
     for film, first, end, part in EDITS.get(name) or [(FILM, *effect) for effect in EFFECTS]:
         size = tuple(int(side) for side in part.split(":")[:2]) if name in EDITS else (W, H)
+        deep = film in (SKOG, UPRIGHT)  # no grain hides the steps between two shades in the mist, so these stay in 16 bits until ffmpeg writes the file
         take = f"trim=start_frame={first}:end_frame={end},crop={part},scale={size[0]}:{size[1]}:flags=lanczos+accurate_rnd+full_chroma_int:in_color_matrix=bt709"
-        run = subprocess.Popen([FFMPEG, "-loglevel", "error", "-i", film, "-map", "0:v:0", "-vf", take, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], stdout=subprocess.PIPE)
+        run = subprocess.Popen([FFMPEG, "-loglevel", "error", "-i", film, "-map", "0:v:0", "-vf", take, "-fps_mode", "passthrough", "-f", "rawvideo", "-pix_fmt", "rgb48le" if deep else "rgb24", "-"], stdout=subprocess.PIPE)
         count = 0
-        while data := run.stdout.read(size[0] * size[1] * 3):
-            image = Image.frombytes("RGB", size, data)
+        while data := run.stdout.read(size[0] * size[1] * (6 if deep else 3)):
+            image = np.frombuffer(data, "<u2").reshape(size[1], size[0], 3) if deep else Image.frombytes("RGB", size, data)
             if name in MODEL and (seen := soft((count - OVER) / FADE) - soft((count - HOME) / FADE)):
-                image = Image.blend(image, rendered(MODEL[name], count), seen)
+                image = (image * (1 - seen) + np.asarray(rendered(MODEL[name], count), np.float32) * 257 * seen + .5).astype("<u2")
             yield image
             count += 1
         assert run.wait() == 0 and count == end - first, (film, first, end, count)
@@ -112,21 +115,24 @@ def encode(name, suffix):
     cut = name + suffix if name + suffix in (*EDITS, "lalux-720") else name
     frames = pictures(cut)
     first = next(frames)
+    deep = isinstance(first, np.ndarray)  # height, width, colours in 16 bits; the others are 8-bit pictures
+    measure = (lambda image: image.shape[1::-1]) if deep else (lambda image: image.size)
     # aq-mode 3 keeps the dark gradients from banding.
+    # The forest starts afresh only on its first picture: every new start draws the mist and the trees anew, which showed as a blink every other second.
     # The colours are BT.709 and say so, or browsers guess and the picture shifts when it takes over from its poster.
-    run = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", "%dx%d" % first.size, "-r", "24000/1001" if cut in EDITS and name != "eksentrisk" else str(FPS), "-i", "-",
+    run = subprocess.Popen([FFMPEG, "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb48le" if deep else "rgb24", "-s", "%dx%d" % measure(first), "-r", "24000/1001" if cut in EDITS and name != "eksentrisk" else str(FPS), "-i", "-",
                             "-vf", f"scale={width}:{height}:flags=lanczos:out_color_matrix=bt709:out_range=tv,setsar=1,setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709", "-pix_fmt", "yuv420p",
                             "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
                             "-c:v", "libx264", "-preset", "slow", "-crf", str(crf), "-aq-mode", "3", "-profile:v", "high", "-level:v", "4.0",
-                            "-g", "48", "-movflags", "+faststart", "-an", out + ".mp4"], stdin=subprocess.PIPE)
+                            "-g", "400" if deep else "48", "-movflags", "+faststart", "-an", out + ".mp4"], stdin=subprocess.PIPE)
     for image in itertools.chain([first], frames):
-        assert image.size == first.size and width / height == image.width / image.height, (name, suffix, image.size)
+        assert measure(image) == measure(first) and width * measure(image)[1] == height * measure(image)[0], (name, suffix, measure(image))
         run.stdin.write(image.tobytes())
     run.stdin.close()
     if run.wait():
         raise SystemExit(f"{name}{suffix}: ffmpeg failed")
     # The poster is the video's first frame, or the picture jumps when playback starts.
-    poster = first.resize((width, height), Image.LANCZOS)
+    poster = (Image.fromarray((first / 257 + .5).astype(np.uint8)) if deep else first).resize((width, height), Image.LANCZOS)
     poster.save(out + ".webp", quality=84, method=6)
     raw = subprocess.run([FFMPEG, "-loglevel", "error", "-i", out + ".mp4", "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
     decoded = np.frombuffer(raw, np.uint8).reshape(height, width, 3).astype(float)

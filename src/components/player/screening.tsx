@@ -16,6 +16,8 @@ export type ScreeningFilm = {
   title: string;
   /** Category and runtime, one line under the title. */
   meta?: string;
+  /** Small print under that line. */
+  note?: string;
   src: string;
   mobileSrc?: string;
   poster?: string;
@@ -415,6 +417,7 @@ export function Screening({ ref, next, onClose, onNext, onFullscreenChange, labe
         <div className="sc-heading">
           <h2>{film?.title}</h2>
           {film && <p>{film.meta}{film.silent ? <span className="sc-silent">{t("No sound", "Uten lyd")}</span> : null}</p>}
+          {film?.note && <small className="sc-note">{film.note}</small>}
         </div>
         <button type="button" className="sc-close" onClick={requestClose} aria-label={t("Close the film", "Lukk filmen")}><Icon d={CLOSE} /></button>
       </div>

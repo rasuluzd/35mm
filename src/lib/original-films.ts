@@ -84,6 +84,9 @@ export const originalFilms = entries.map((item) => {
   return { ...item, title: item.title.toLocaleUpperCase("nb-NO"), media, film, detail: `${base}-detail.webp` };
 });
 export type OriginalFilm = (typeof originalFilms)[number];
+/** What stands in small print by an ad nobody ordered: on the 3D page, on its own page and in the player. The owner's words. */
+export const specAdNote = { en: "Independent spec ad by 35MM.", nb: "Selvinitiert reklamekonsept produsert av 35MM." };
+export const isSpecAd = (film: { category: string }) => film.category === "Spec ad";
 export function originalFilm(id: string): OriginalFilm {
   const item = originalFilms.find((project) => project.id === id);
   if (!item) throw new Error(`Unknown work: ${id}`);

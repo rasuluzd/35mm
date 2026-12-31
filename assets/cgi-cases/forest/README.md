@@ -36,7 +36,7 @@ Blender 5.3 with an OptiX card, ffmpeg on the PATH, Python with numpy, Pillow an
    python finish.py frames done/close 201 320 1350
    ```
 
-8. The owner graded both films, gave them a slow move in and a snap back, and saved them as `SKOG MASTER 2.mov` and `SKOG MASTER REEL.mov`. Those edits are what the site shows.
+8. The owner graded both films, gave them a slow move in and a snap back, and saved them as `SKOG MASTER 2.mov` and `SKOG MASTER REEL.mov`. The site shows those edits, made again without grain (step 10).
 9. On the 3D page the film fades over to its grey model at one second, and back at four. `model.py` renders the model picture for picture: the same cameras on the same frames, framed as the owner's move shows them there, so it lies exactly under the film. The needles, the leaves and the moss keep their shapes, bark, stone and earth keep their relief, and everything else is plain clay:
 
    ```
@@ -44,6 +44,18 @@ Blender 5.3 with an OptiX card, ffmpeg on the PATH, Python with numpy, Pillow an
    blender -b --factory-startup --disable-autoexec forest.blend -P model.py -- ../render/forest-model-reel 64 r25-111
    ```
 
-   Then `python ../package.py forest-wide forest-made forest-reel forest` cuts everything.
+10. On 31 December 2026 the owner wanted both edits exactly as they were, but without the grain and without the specks that came and went in the background. The grain was `finish.py`'s, so it is left out. The specks were small bright points out of focus that too few rays had found. `calm.py` lays every picture on its neighbours the way the camera really moved and keeps what they agree on, then gives it the owner's framing and grade, learnt from their own edit:
 
-`layout.npz` holds where every plant, stone and twig lies. `models/`, `tex/`, `screens/`, `frames/`, `done/` and the `.blend` are not in the repository.
+    ```
+    blender -b --factory-startup --disable-autoexec forest.blend -P calm_scene.py -- data
+    python calm.py film frames clean
+    python calm.py grade clean "SKOG MASTER 2.mov"
+    python calm.py cut clean "SKOG MASTER 2 – uten korn.mov"
+    python calm.py model ../render/forest-model ../render/forest-model-calm
+    ```
+
+    With an `r` at the end, the same for the upright film. The calm model pictures then take the place of the first ones.
+
+Then `python ../package.py forest-wide forest-made forest-reel forest` cuts everything.
+
+`layout.npz` holds where every plant, stone and twig lies. `models/`, `tex/`, `screens/`, `frames/`, `done/`, `data/` and the `.blend` are not in the repository.
