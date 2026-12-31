@@ -86,34 +86,34 @@
       {
         "from": "cgi-cases/libre.mp4",
         "frames": [
-          249,
-          289
+          267,
+          307
         ]
       },
       {
         "from": "cgi-cases/libre.mp4",
         "frames": [
-          195,
-          249
+          209,
+          267
         ]
       }
     ],
     "files": {
       "libre-bottle.mp4": {
-        "bytes": 215046,
-        "sha256": "09732d0bbb748c615c5edd07237fd1afe36f59438aea2437c1e2ed17ba74c33b"
+        "bytes": 216413,
+        "sha256": "1d187529ea7d9880d3f52e9d2886c66966a1cca96909b031c28de5f45ad8f99e"
       },
       "libre-bottle.webp": {
-        "bytes": 17086,
-        "sha256": "f0883cf8c69bee3acc4eefd9ef2782a7b03a240970baed2a2a3f5407731ad2e4"
+        "bytes": 16764,
+        "sha256": "4393d1e67489a7b1c23f3970ad464bf20346ec2828a565679247c84edff1fd56"
       },
       "libre-bottle-mobile.mp4": {
-        "bytes": 156529,
-        "sha256": "d1669234c9d52afcb584f06a46b7144a94495a9fc076bd2e596d5810d9181196"
+        "bytes": 156926,
+        "sha256": "05dec6282255514aa99380e1b8c9d7b4fd3ec49c690db70e421e1d0f6079f1db"
       },
       "libre-bottle-mobile.webp": {
-        "bytes": 14150,
-        "sha256": "b89bbb3b52d4c1da61eedf283578bfe0126db484d0adbb092340941195023b8a"
+        "bytes": 13888,
+        "sha256": "2bbb40d6b6f3897676e1cc8a23121dd86fab52ab62fd771b7c93e5eec640567f"
       }
     }
   }

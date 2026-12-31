@@ -13,10 +13,10 @@ found the earlier loops, with up to eight cuts each, too much. A take that doesn
   services-sosialt   Two reels side by side, cut on the seam's own angle and shown at their own size: the hand on the burger from
                      Burgerbygg, and Gulldressen.
   services-3d        Libre: the bottle among the orange blossoms, turning slowly. The take ends on frame 480; the film's title comes in
-                     on the next. Cut from the 4K master.
+                     on the next. Cut from the owner's 4K edit.
 
 Ilden is cut from its master (ILDENPUSTERLIV.mp4), which lies in the masters directory (default: Downloads); it counts its
-frames like the site's own copy. Libre is cut from the owner's edit (LIBRE2.mov), beside its project. The rest come
+frames like the site's own copy. Libre is cut from the owner's edit (libre ig og tiktok3.mp4), beside its project. The rest come
 from the finished films in public/media.
 Each poster is its loop's frame 0, checked against the decoded frame. The records go into
 public/media/klippet/provenance.json, beside those of encode-klippet.py; the tests check them.
@@ -40,7 +40,7 @@ arguments = sys.argv[1:]
 MASTERS = Path(arguments.pop(0)) if arguments and Path(arguments[0]).is_dir() else Path.home() / 'Downloads'
 
 ILDEN, TEAM = MASTERS / 'ILDENPUSTERLIV.mp4', MEDIA / 'films/the-team-full.mp4'
-LIBRE = Path.home() / 'OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/LIBRE2.mov'
+LIBRE = Path.home() / 'OneDrive/Skrivebord/TRETTIFEM \u2014 YSL LIBRE SPEC AD/libre ig og tiktok3.mp4'
 GOLD, BURGER = (MEDIA / f'films/jonk-{name}-full.mp4' for name in ('gulldressen', 'burgerbygg'))
 LEAN = 1 / 5        # the seam leans a fifth of the height, as in services-index.css
 GROUND = '0x101b1e'  # the site's ink, between the reels as beside them
