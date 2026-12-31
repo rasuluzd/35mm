@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { jonkWall } from "@/lib/jonk";
 import { elsewhere, reels, workOrder } from "@/lib/work-groups";
-import { originalFilm, originalFilms } from "@/lib/original-films";
+import { isSpecAd, originalFilm, originalFilms, specAdNote } from "@/lib/original-films";
 import { serviceForWork } from "@/lib/services";
 import { contactEmail } from "@/lib/site";
 import { useMotion } from "../motion-provider";
@@ -85,7 +85,7 @@ export function DirectorsShell({ concept, children, baseHref = "", navigation, p
   function screeningFilm(id: string): ScreeningFilm {
     const film = originalFilm(id); const [width, height] = film.ratio.split("/").map(Number);
     // Always the full-resolution encode: the phone cuts are 960 px wide and too soft once the film is fullscreen.
-    return { id, title: displayFilmTitle(id), meta: `${t(film.category, film.categoryNb)} · ${film.duration}`, src: film.film!.src!, poster: film.media.poster,
+    return { id, title: displayFilmTitle(id), meta: `${t(film.category, film.categoryNb)} · ${film.duration}`, note: isSpecAd(film) ? t(specAdNote.en, specAdNote.nb) : undefined, src: film.film!.src!, poster: film.media.poster,
       ratio: width / height, silent: film.silent === true, captions: film.film?.captions, projectHref: projectBaseHref === "/work" ? workPath(film.partOf ?? id) : `${projectBaseHref}/${film.partOf ?? id}`,
       askHref: `/contact?type=${encodeURIComponent(serviceForWork(id).type)}&ref=${id}` };
   }

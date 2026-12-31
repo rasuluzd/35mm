@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useContext, useId, useState, ViewTransition, type CSSProperties } from "react";
-import { originalFilm } from "@/lib/original-films";
+import { isSpecAd, originalFilm, specAdNote } from "@/lib/original-films";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { workOrder } from "@/lib/work-groups";
 import { serviceForWork } from "@/lib/services";
@@ -73,6 +73,7 @@ export function ProjectFilm({ id }: { id: string }) {
         <div><dt>{t("Length", "Varighet")}</dt><dd>{film.duration}</dd></div>
         <div><dt>{t("Format", "Format")}</dt><dd>{film.ratio.replaceAll(" / ", ":")}</dd></div>
       </dl>
+      {isSpecAd(film) && <p className="pf-fine">{t(specAdNote.en, specAdNote.nb)}</p>}
     </header>
     <Screen id={id} />
     <FilmAsk id={id} />

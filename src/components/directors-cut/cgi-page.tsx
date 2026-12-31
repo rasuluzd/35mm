@@ -3,7 +3,7 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { cgiMedia, cgiStudies } from "@/lib/cgi";
-import { originalFilm } from "@/lib/original-films";
+import { originalFilm, specAdNote } from "@/lib/original-films";
 import type { MediaAsset } from "@/lib/projects";
 import { displayFilmTitle } from "@/lib/display-film-title";
 import { cgiType as TYPE } from "@/lib/services";
@@ -51,7 +51,7 @@ function Brand({ logo, name, width, height, colours, spec = false, children }: {
     <div className="cg-note">
       <p>{children}</p>
       {colours && <div className="cg-colours" role="img" aria-label={t("The film's colours", "Fargene i filmen")}>{colours.map(colour => <i key={colour} style={{ "--colour": colour } as CSSProperties} />)}</div>}
-      {spec && <small>{t("Independent spec ad by 35MM.", "Selvinitiert reklamekonsept produsert av 35MM.")}</small>}
+      {spec && <small>{t(specAdNote.en, specAdNote.nb)}</small>}
     </div>
   </div>;
 }
